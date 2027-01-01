@@ -15,6 +15,10 @@ from app.ai.common import AIError, Answer, ServiceBusy, ask_until_it_fits, hide_
 from app.settings import settings
 
 
+# One call is sent again at most 2 times, whatever went wrong. 75 seconds in total, so a "too many this minute" limit can clear.
+RETRY_WAITS = (20, 55)
+
+
 class EyesUnavailable(AIError):
     """"eyes" cannot answer now, and this job may not use "fast"."""
 
@@ -130,8 +134,15 @@ def _model_name(model: str) -> str:
 
 
 def _ask_model(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], close_up: bytes | None) -> Answer:
+    waits = iter(RETRY_WAITS)  # shared, so a busy service and a wrong shape together still give at most 2 retries
+    sent = False
+
     def send(text: str) -> str:
-        return wait_and_retry(lambda: _call(model_name, text, image, schema, close_up), "Gemini")
+        nonlocal sent
+        if sent and next(waits, None) is None:
+            raise AIError(f"Gemini answered in the wrong shape, and this call was already sent {len(RETRY_WAITS) + 1} times.")
+        sent = True
+        return wait_and_retry(lambda: _call(model_name, text, image, schema, close_up), "Gemini", waits)
     return ask_until_it_fits(send, prompt, schema, "Gemini")
 
 
@@ -141,6 +152,8 @@ def _call(model_name: str, prompt: str, image: bytes | None, schema: type[Answer
         if picture is not None:
             parts.append({"type": "image", "data": base64.b64encode(picture).decode("ascii"), "mime_type": _mime_type(picture)})
     client = make_client()
+    if model_name == settings.gemini_eyes_model:
+        calls.count_eyes(model_name)
     calls.requests[model_name] += 1
     try:
         result = client.interactions.create(
@@ -155,11 +168,11 @@ def _call(model_name: str, prompt: str, image: bytes | None, schema: type[Answer
         if status == 429:
             # Google's docs do not say how a daily limit looks. Its quota names contain "PerDay".
             squashed = message.lower().replace(" ", "").replace("_", "")
-            raise ServiceBusy(f"Gemini limit reached: {message}", daily="perday" in squashed) from None
+            raise ServiceBusy(f"Gemini limit reached: {message}", daily="perday" in squashed or "daily" in squashed) from None
         if status == 503:
             raise ServiceBusy(f"Gemini is overloaded: {message}") from None
         if type(error).__name__ == "APITimeoutError":
-            # We already waited for the full timeout, so do not wait 4 more times.
+            # We already waited for the full timeout, so do not wait again.
             raise ServiceBusy("Gemini did not answer in time", try_again=False) from None
         raise AIError(f"Gemini call to {model_name} failed ({status or type(error).__name__}): {message}") from None
     return result.output_text or ""

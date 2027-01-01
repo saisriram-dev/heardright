@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -63,6 +64,6 @@ def stop_if_cache_only(what: str) -> None:
 def write_json(path: Path, data: dict) -> None:
     """Write to a side file first, so a crash cannot leave half a file behind."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    side_file = path.with_suffix(f".{os.getpid()}.tmp")
+    side_file = path.with_suffix(f".{os.getpid()}-{threading.get_ident()}.tmp")  # two runs can save at once
     side_file.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     side_file.replace(path)

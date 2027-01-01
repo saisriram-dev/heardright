@@ -3,6 +3,8 @@
 The hidden text inside our PDFs is broken (letters are split apart), so nothing here ever reads it.
 Docs: https://pymupdf.readthedocs.io/en/latest/page.html
 """
+import threading
+from functools import wraps
 from pathlib import Path
 
 import pymupdf
@@ -11,6 +13,21 @@ HEIGHT = 1600
 MAX_WIDTH = 3200  # a very wide page is made less tall, so one odd file cannot fill the memory
 MAX_MB = 10
 STARTS = {b"%PDF": "pdf", b"\x89PNG": "png", b"\xff\xd8": "jpeg"}
+
+
+_lock = threading.RLock()
+
+
+def _one_at_a_time(work):
+    """PyMuPDF must not be used by two threads at once, and the server does two runs at the same time.
+
+    https://pymupdf.readthedocs.io/en/latest/recipes-multiprocessing.html
+    """
+    @wraps(work)
+    def wait_for_my_turn(*values, **named):
+        with _lock:
+            return work(*values, **named)
+    return wait_for_my_turn
 
 
 class PageError(Exception):
@@ -32,6 +49,7 @@ def book_page(path: Path, page: int) -> bytes:
     return _draw(path.read_bytes(), page)
 
 
+@_one_at_a_time
 def hide_areas(image: bytes, boxes: list[tuple[float, float, float, float]]) -> bytes:
     """Paints these parts of the page white. Each box is x0, y0, x1, y1, from 0 to 1 of the page."""
     if not boxes:
@@ -43,6 +61,7 @@ def hide_areas(image: bytes, boxes: list[tuple[float, float, float, float]]) -> 
     return picture.tobytes("png")
 
 
+@_one_at_a_time
 def cut_out(image: bytes, box: tuple[float, float, float, float], longer_side: int = 0) -> bytes:
     """One part of the page, with a small edge around it. longer_side = enlarge it to this many pixels if it is smaller."""
     page = pymupdf.Pixmap(image)
@@ -58,6 +77,7 @@ def cut_out(image: bytes, box: tuple[float, float, float, float], longer_side: i
     return part.tobytes("png")
 
 
+@_one_at_a_time
 def _draw(data: bytes, page: int) -> bytes:
     kind = next((kind for start, kind in STARTS.items() if data.startswith(start)), None)
     if kind is None:

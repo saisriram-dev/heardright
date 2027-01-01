@@ -287,7 +287,7 @@ def test_the_command_shows_the_most_calls_and_waits_for_go(use, command):
     ai = use()
     code, shown = command("yes")
     assert code == 0 and "Stopped. No AI was called." in shown and (ai.eyes, ai.text, ai.voice) == ([], [], [])
-    assert 'Gemini "eyes" (eyes-model): 11' in shown and "Gemini 110, Sarvam text 150, Sarvam voice 75" in shown
+    assert 'Gemini "eyes" (eyes-model): 11' in shown and "Gemini 12, Sarvam text 150, Sarvam voice 75" in shown
     assert not (run.REPORTS_DIR / "typed").exists()
 
 

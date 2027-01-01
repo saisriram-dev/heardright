@@ -1,7 +1,7 @@
 """Shared by gemini.py, sarvam.py and speech.py: plain errors, waiting when a service is busy, checking answers."""
 import logging
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from typing import TypeVar
 
 from pydantic import BaseModel, ValidationError
@@ -39,17 +39,18 @@ def hide_keys(text: str) -> str:
     return text
 
 
-def wait_and_retry(call: Callable, service: str):
-    """Run call(). If the service is busy, wait and try again, up to 4 times, unless waiting cannot help."""
-    for wait in RETRY_WAITS:
+def wait_and_retry(call: Callable, service: str, waits: Iterable[int] = RETRY_WAITS):
+    """Run call(). If the service is busy, wait and try again, once for each wait, unless waiting cannot help."""
+    waits = iter(waits)
+    while True:
         try:
             return call()
         except ServiceBusy as error:
-            if not error.try_again:
+            wait = next(waits, None) if error.try_again else None
+            if wait is None:
                 raise
             log.warning("%s is busy. Trying again in %s seconds.", service, wait)
             time.sleep(wait)
-    return call()
 
 
 def ask_until_it_fits(send: Callable[[str], str], prompt: str, schema: type[Answer], service: str) -> Answer:

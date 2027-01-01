@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     database_url: SecretStr | None = None  # can contain a password
     allowed_origins: str = "http://localhost:5173"  # split with commas for more than one
     cache_only: bool = False
+    uploads_enabled: bool = False  # off = nobody can start a new run on the website
 
     @property
     def origins(self) -> list[str]:

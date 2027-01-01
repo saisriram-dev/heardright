@@ -3,12 +3,16 @@ import socket
 import pytest
 from pydantic import SecretStr
 
-from app.ai import cache, common, gemini, sarvam, speech, spend
+from app import db, runs, stats
+from app.ai import cache, calls, common, gemini, sarvam, speech, spend
 from app.pipeline import run
 from app.settings import BACKEND_DIR, settings
 
 THIS_COMPUTER = ("127.0.0.1", "::1", "localhost")  # Windows itself needs this for the test web server
-REAL_FOLDERS = [BACKEND_DIR / "data" / name for name in ("cache", "demo", "audio")] + [BACKEND_DIR / "eval" / "results"]
+REAL_FOLDERS = [BACKEND_DIR / "data" / name for name in ("cache", "demo", "audio")] + [BACKEND_DIR / "eval" / "results", runs.UPLOADS_DIR]
+
+
+REAL_DATABASE = db.DB_FILE
 
 
 @pytest.fixture
@@ -48,6 +52,8 @@ def no_network(monkeypatch, tried):
 @pytest.fixture(autouse=True)
 def safe_ai(monkeypatch, tmp_path, tried):
     """No internet, no real keys, no real waiting, and nothing written into backend/data."""
+    calls.reset()
+
     def no_internet():
         tried.append("a real AI")
         raise AssertionError("This test tried to call a real AI")
@@ -59,11 +65,15 @@ def safe_ai(monkeypatch, tmp_path, tried):
     monkeypatch.setattr(speech, "AUDIO_DIR", tmp_path / "audio")
     monkeypatch.setattr(spend, "SPEND_FILE", tmp_path / "spend.json")
     monkeypatch.setattr(run, "REPORTS_DIR", tmp_path / "reports")
+    monkeypatch.setattr(db, "DB_FILE", tmp_path / "test.db")
+    monkeypatch.setattr(runs, "UPLOADS_DIR", tmp_path / "uploads")
+    monkeypatch.setattr(stats, "RESULTS_DIR", tmp_path / "results")
+    runs._started.clear()
     for name, value in {
         "gemini_api_key": SecretStr("gemini-secret"), "sarvam_api_key": SecretStr("sarvam-secret"),
         "gemini_eyes_model": "eyes-model", "gemini_fast_model": "fast-model",
         "listener_model": "sarvam-105b", "tts_model": "bulbul:v3",
-        "sarvam_budget_rupees": 220, "cache_only": False,
+        "sarvam_budget_rupees": 220, "cache_only": False, "database_url": None, "uploads_enabled": False,
     }.items():
         monkeypatch.setattr(settings, name, value)
 
@@ -73,7 +83,7 @@ def real_folders_stay_the_same():
     """Fake answers, audio and reports must never land in the real folders."""
     def look():
         files = [file for folder in REAL_FOLDERS for file in folder.rglob("*") if file.is_file()]
-        return {file: file.stat().st_mtime_ns for file in [*files, BACKEND_DIR / "data" / "spend.json"] if file.exists()}
+        return {file: file.stat().st_mtime_ns for file in [*files, BACKEND_DIR / "data" / "spend.json", REAL_DATABASE] if file.exists()}
     before = look()
     yield
     assert look() == before, "a test changed a real data folder"

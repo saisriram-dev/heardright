@@ -16,7 +16,7 @@ TEXT_PRICES = {"sarvam-105b": (10, 25), "sarvam-105b-conversations": (10, 25)}
 # Rupees per 1,000 characters.
 VOICE_PRICES = {"bulbul:v3": 3, "bulbul:v4-flash": 2}
 
-_lock = threading.Lock()
+_lock = threading.RLock()  # Windows cannot replace a file while another run reads it
 
 
 class BudgetReached(AIError):
@@ -33,10 +33,11 @@ def voice_cost(model: str, characters: int) -> float:
 
 
 def totals() -> dict:
-    if not SPEND_FILE.exists():
-        return {"text_tokens_in": 0, "text_tokens_out": 0, "voice_characters": 0, "rupees": 0.0}
     try:
-        return json.loads(SPEND_FILE.read_text(encoding="utf-8"))
+        with _lock:
+            if not SPEND_FILE.exists():
+                return {"text_tokens_in": 0, "text_tokens_out": 0, "voice_characters": 0, "rupees": 0.0}
+            return json.loads(SPEND_FILE.read_text(encoding="utf-8"))
     except ValueError:
         # Starting again from zero would hide real spending.
         raise AIError(f"{SPEND_FILE} is damaged, so the spending so far is unknown. Fix it before calling Sarvam.")

@@ -11,6 +11,7 @@ import json
 import logging
 import re
 import sys
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import get_args
@@ -25,7 +26,7 @@ from app.pipeline.describe import figures_of
 from app.pipeline.export import lesson_html
 from app.pipeline.grade import grade
 from app.pipeline.page_image import PageError, book_page
-from app.pipeline.plan import MOST_SENDS, MOST_SENDS_WITH_SHAPE, Most, most_calls
+from app.pipeline.plan import MOST_SENDS, MOST_SENDS_WITH_SHAPE, Most, most_calls, most_eyes_sends
 from app.pipeline.work import Saved, Work
 from app.settings import BACKEND_DIR, settings
 
@@ -42,14 +43,22 @@ def start_run(id: str) -> Run:
     return Run(id=id, steps=[Step(name=name) for name in get_args(StepName)])
 
 
+@calls.one_run()
 def run_page(image: bytes, *, id: str, language: str, class_level: int, source: Source,
-             is_sample: bool = False, agreed: Most | None = None) -> Run:
+             is_sample: bool = False, agreed: Most | None = None, folder: Path | None = None,
+             tell: Callable[[Run], None] = lambda run: None) -> Run:
     """Makes the report and the offline lesson. The Run says how it went, and is saved after every change.
 
     agreed = the most calls a person said yes to. If the page turns out to need more, the run stops after the Reader.
+    folder = where the files go, if not in data/demo. tell = called with the Run after every change.
     """
-    folder = _folder(id)
+    folder = folder or _folder(id)
     run = start_run(id)
+
+    def save_run() -> None:
+        _save_run(folder, run)
+        tell(run)
+
     _stop_if_approved(folder)
     work = _work(folder, image, language, class_level, is_sample)
     run.state = "running"
@@ -59,12 +68,12 @@ def run_page(image: bytes, *, id: str, language: str, class_level: int, source: 
         nonlocal step
         step = next(one for one in run.steps if one.name == name)
         step.state = "running"
-        _save_run(folder, run)
+        save_run()
         return step
 
     def finish(detail: str) -> None:
         step.state, step.detail = "done", detail
-        _save_run(folder, run)
+        save_run()
 
     try:
         begin("read_page")
@@ -98,7 +107,7 @@ def run_page(image: bytes, *, id: str, language: str, class_level: int, source: 
         first = work.first_after()
         if work.still_missing():
             step.detail = "Some figure questions still fail, so the Describer tries once more."
-            _save_run(folder, run)
+            save_run()
             work.second_after()
         fixes, after = work.result()
         finish(_score_words("With descriptions", after) + _retry_words(work, first))
@@ -120,18 +129,23 @@ def run_page(image: bytes, *, id: str, language: str, class_level: int, source: 
             models_used={"eyes": settings.gemini_eyes_model or "", "listener": settings.listener_model or "",
                          "voice": settings.tts_model or ""})
         (folder / "page.png").write_bytes(image)
-        (folder / "lesson.html").write_text(lesson_html(report, image), encoding="utf-8", newline="\n")
-        write_json(folder / "report.json", report.model_dump(mode="json"))
+        save_report(folder, report, image)
         run.state, run.report_id = "done", id
     except (AIError, PageError) as error:
         _fail(run, step, str(error) if isinstance(error, Stopped) else f"{error} {CARRY_ON}")
     except BaseException as error:
         _fail(run, step, "You stopped the run. " + CARRY_ON if isinstance(error, KeyboardInterrupt)
               else "Something in our own code went wrong. " + CARRY_ON)
-        _save_run(folder, run)
+        save_run()
         raise
-    _save_run(folder, run)
+    save_run()
     return run
+
+
+def save_report(folder: Path, report: Report, image: bytes) -> None:
+    """The report and its offline lesson always change together."""
+    (folder / "lesson.html").write_text(lesson_html(report, image), encoding="utf-8", newline="\n")
+    write_json(folder / "report.json", report.model_dump(mode="json"))
 
 
 def load_report(id: str) -> Report:
@@ -231,7 +245,7 @@ def _ask_to_start(most: Most) -> bool:
     print(f"  Sarvam text ({settings.listener_model}): {most.text}")
     print(f"  Sarvam voice ({settings.tts_model}): {most.voice}")
     print("If a service is busy or answers in the wrong shape, the same call is sent again. At the very worst that makes:")
-    print(f"  Gemini {most.eyes * MOST_SENDS_WITH_SHAPE}, Sarvam text {most.text * MOST_SENDS_WITH_SHAPE}, "
+    print(f"  Gemini {most_eyes_sends(most.eyes)}, Sarvam text {most.text * MOST_SENDS_WITH_SHAPE}, "
           f"Sarvam voice {most.voice * MOST_SENDS}")
     print(spend.summary())
     if settings.cache_only:

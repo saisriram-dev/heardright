@@ -193,13 +193,13 @@ def saved_models():
 
 
 def test_503_uses_fast_for_one_call_only(use_gemini, waits, caplog):
-    fake = use_gemini(*[OVERLOADED] * 5, GOOD, GOOD)
+    fake = use_gemini(*[OVERLOADED] * 3, GOOD, GOOD)
     gemini.ask("Q1", schema=Pick)
-    assert models_called(fake) == ["eyes-model"] * 5 + ["fast-model"]
-    assert len(waits) == 4
+    assert models_called(fake) == ["eyes-model"] * 3 + ["fast-model"]
+    assert len(waits) == 2
     assert "Using fast-model for this question" in caplog.text
     gemini.ask("Q2", schema=Pick)
-    assert models_called(fake)[6:] == ["eyes-model"]
+    assert models_called(fake)[4:] == ["eyes-model"]
 
 
 def test_no_answer_in_time_uses_fast_for_one_call_only(use_gemini, waits):
@@ -227,7 +227,7 @@ def test_daily_limit_uses_fast_until_the_reset(use_gemini, waits, monkeypatch):
     assert models_called(fake)[3:] == ["eyes-model"]
 
 
-@pytest.mark.parametrize("problem", [[OVERLOADED] * 5, [DAY_USED_UP]])
+@pytest.mark.parametrize("problem", [[OVERLOADED] * 3, [DAY_USED_UP]])
 def test_fast_answer_is_never_saved_as_eyes(use_gemini, waits, monkeypatch, problem):
     use_gemini(*problem, '{"choice": 1}', GOOD)
     assert gemini.ask("Q", schema=Pick).choice == 1
@@ -242,7 +242,7 @@ def test_fast_answer_is_never_saved_as_eyes(use_gemini, waits, monkeypatch, prob
 
 
 def test_saved_fast_answer_is_reused_while_eyes_is_busy(use_gemini, waits, monkeypatch, caplog):
-    fake = use_gemini(*[OVERLOADED] * 5, GOOD, *[OVERLOADED] * 5)
+    fake = use_gemini(*[OVERLOADED] * 3, GOOD, *[OVERLOADED] * 3)
     for _ in range(2):
         gemini.ask("Q", schema=Pick)
     assert models_called(fake).count("fast-model") == 1
