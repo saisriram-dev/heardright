@@ -10,9 +10,13 @@ from typing import Literal
 from google import genai
 from google.genai import types
 
-from app.ai import cache
+from app.ai import cache, calls
 from app.ai.common import AIError, Answer, ServiceBusy, ask_until_it_fits, hide_keys, log, wait_and_retry
 from app.settings import settings
+
+
+class EyesUnavailable(AIError):
+    """"eyes" cannot answer now, and this job may not use "fast"."""
 
 
 @lru_cache
@@ -35,11 +39,12 @@ _eyes_back_at: datetime | None = None
 
 
 def ask(prompt: str, image: bytes | None = None, *, schema: type[Answer],
-        model: Literal["eyes", "fast"] = "eyes", vote: int = 0) -> Answer:
+        model: Literal["eyes", "fast"] = "eyes", vote: int = 0, eyes_only: bool = False) -> Answer:
     """Ask Gemini and get back a checked schema object. image = the bytes of a PNG, JPEG or WebP file.
 
     If "eyes" stays busy, "fast" answers this one call. If the daily limit of "eyes" is used up,
     "fast" answers until the limit resets.
+    eyes_only = never use "fast": stop with EyesUnavailable instead. Every job that makes a real exam needs this.
     """
     global _eyes_back_at
     question = (prompt, image, schema, vote)
@@ -49,6 +54,9 @@ def ask(prompt: str, image: bytes | None = None, *, schema: type[Answer],
         return saved
     if model == "fast":
         return _ask_and_save(model_name, *question)
+
+    if eyes_only:
+        return _ask_eyes_or_stop(model_name, *question)
 
     fast_name = _model_name("fast")
     if settings.cache_only:
@@ -69,8 +77,26 @@ def ask(prompt: str, image: bytes | None = None, *, schema: type[Answer],
     return saved if saved is not None else _ask_and_save(fast_name, *question)
 
 
+def _ask_eyes_or_stop(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], vote: int) -> Answer:
+    global _eyes_back_at
+    if not (_eyes_back_at and datetime.now(timezone.utc) < _eyes_back_at):
+        try:
+            return _ask_and_save(model_name, prompt, image, schema, vote)
+        except ServiceBusy as error:
+            if not error.daily:
+                raise EyesUnavailable(f'Stopped: "eyes" ({model_name}) is too busy right now. Try again in a few minutes. '
+                                      'The weaker "fast" model was not used.') from None
+            _eyes_back_at = _next_daily_reset()
+    raise EyesUnavailable(f'Stopped: "eyes" ({model_name}) has used up its daily limit. Try again after '
+                          f'{_eyes_back_at.astimezone():%d %B, %H:%M} (this computer\'s time). '
+                          'The weaker "fast" model was not used.')
+
+
 def _saved(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], vote: int) -> Answer | None:
-    return cache.load_answer(cache.make_key(model_name, prompt, image, schema.__name__, vote), schema)
+    answer = cache.load_answer(cache.make_key(model_name, prompt, image, schema.__name__, vote), schema)
+    if answer is not None:
+        calls.answers.append(calls.Answered(schema.__name__, model_name, saved=True))
+    return answer
 
 
 def _ask_and_save(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], vote: int) -> Answer:
@@ -79,6 +105,7 @@ def _ask_and_save(model_name: str, prompt: str, image: bytes | None, schema: typ
     answer = _ask_model(model_name, prompt, image, schema)
     cache.save(cache.make_key(model_name, prompt, image, schema.__name__, vote), model=model_name, prompt=prompt,
                schema_name=schema.__name__, vote=vote, answer=answer.model_dump(mode="json"))
+    calls.answers.append(calls.Answered(schema.__name__, model_name, saved=False))
     return answer
 
 
@@ -109,6 +136,7 @@ def _call(model_name: str, prompt: str, image: bytes | None, schema: type[Answer
     if image is not None:
         parts.append({"type": "image", "data": base64.b64encode(image).decode("ascii"), "mime_type": _mime_type(image)})
     client = make_client()
+    calls.requests[model_name] += 1
     try:
         result = client.interactions.create(
             model=model_name,

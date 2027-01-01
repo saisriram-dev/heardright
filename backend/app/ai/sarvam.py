@@ -6,7 +6,7 @@ from functools import lru_cache
 
 import httpx
 
-from app.ai import cache, spend
+from app.ai import cache, calls, spend
 from app.ai.common import AIError, Answer, ServiceBusy, ask_until_it_fits, hide_keys, wait_and_retry
 from app.settings import settings
 
@@ -36,12 +36,14 @@ def ask(prompt: str, schema: type[Answer], vote: int = 0) -> Answer:
     key = cache.make_key(model_name, prompt, None, schema.__name__, vote)
     saved = cache.load_answer(key, schema)
     if saved is not None:
+        calls.answers.append(calls.Answered(schema.__name__, model_name, saved=True))
         return saved
     cache.stop_if_cache_only(f"{model_name} ({schema.__name__})")
 
     answer = ask_until_it_fits(lambda text: _chat(model_name, text, schema), prompt, schema, "Sarvam")
     cache.save(key, model=model_name, prompt=prompt,
                schema_name=schema.__name__, vote=vote, answer=answer.model_dump(mode="json"))
+    calls.answers.append(calls.Answered(schema.__name__, model_name, saved=False))
     return answer
 
 

@@ -1,0 +1,319 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "schema": "ExaminerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-01T16:40:36.261525+00:00",
+  "prompt": "You write an exam about one page of a school textbook for Class 8 students. The page is in Telugu.\nYou see the page. These are its blocks:\n{\"id\": \"b1\", \"type\": \"figure\", \"text\": \"దూరం కాలం గ్రాఫ్\", \"en\": \"distance-time graph\"}\n{\"id\": \"b2\", \"type\": \"question\", \"text\": \"సమయం t4 తో కూడా కలవడం జరుగుతోంది. రెండు వేర్వేరు సమయాల బిందువులకి, ప్రారంభబిందువు నుండి దూరం ఒకేలా ఉంది. అందుకే గ్రాఫ్ యొక్క ఈ భాగంలోని స్థితి యొక్క సమయాసాపేక్షతలో మార్పు లేదు. అంటే ఇది విశ్రాంతి స్థితిలో ఉంది. మీరు వక్రంగా ఉన్న - ABCD లు - మరియు AED లలో భేదాన్ని కనిపెట్టి, దీనిలో కుందేలుతో దేనికి సంబంధం ఉందో చెప్పగలరా?\", \"en\": \"It also coincides with time t4. For two different time points, the distance from the starting point is the same. Therefore, there is no change in the state of this part of the graph relative to time. That means it is in a state of rest. Can you find the difference between the curved ABCD and AED, and tell which one is related to the rabbit?\"}\n{\"id\": \"b3\", \"type\": \"text\", \"text\": \"చలనం | 21\", \"en\": \"Motion | 21\"}\n\nWrite 10 to 12 multiple-choice questions.\n\nWhich questions:\n- At least 7 must need a figure. At least 1 must be answerable from the printed text alone.\n- If the page itself prints multiple-choice questions with four options, use those first, word for word, with written_by \"book\".\n  Every other question has written_by \"ai\".\n- Ask about what THIS figure shows, never about general science. A student who has not seen this page must not be able\n  to work out the answer from common sense, from a well-known story, or from the other questions.\n- Only ask for a number if the axis labels or the printed labels in the figure make it clear. Textbooks have printing\n  mistakes: if a label or an axis looks wrong or is hard to read, do not ask about it. Do not ask for a value that lies\n  between two marks.\n- Spread the kinds: \"number\" (read a value), \"comparison\" (compare two things), \"shape\" (what a line or part looks like),\n  \"label\" (what a label or sign stands for), \"position\" (where something is), \"text\" (answered by the printed text).\n\nHow to write them:\n- Exactly 4 options, one clearly right, the other three wrong but believable. All four have a similar length.\n- Never \"all of the above\" or \"none of the above\".\n- \"text\" is in Telugu, with short sentences and words a Class 8 student knows. \"en\" says the same in simple English.\n- \"answer\" is the letter of the right option: A is the first option, D is the last.\n- \"about\" is the id of the one block the student needs for the answer.",
+  "answer": {
+    "questions": [
+      {
+        "ask": {
+          "text": "గ్రాఫ్ లో X అక్షం మీద ఉన్న స్కేల్ ఏమిటి?",
+          "en": "What is the scale on the X axis in the graph?"
+        },
+        "options": [
+          {
+            "text": "10 విభాగాలు = 1 నిమిషం",
+            "en": "10 divisions = 1 minute"
+          },
+          {
+            "text": "10 విభాగాలు = 10 మీటర్లు",
+            "en": "10 divisions = 10 meters"
+          },
+          {
+            "text": "5 విభాగాలు = 1 నిమిషం",
+            "en": "5 divisions = 1 minute"
+          },
+          {
+            "text": "1 విభాగం = 1 నిమిషం",
+            "en": "1 division = 1 minute"
+          }
+        ],
+        "answer": "A",
+        "about": "b1",
+        "kind": "label",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "గ్రాఫ్ లో Y అక్షం మీద ఉన్న స్కేల్ ఏమిటి?",
+          "en": "What is the scale on the Y axis in the graph?"
+        },
+        "options": [
+          {
+            "text": "10 విభాగాలు = 1 నిమిషం",
+            "en": "10 divisions = 1 minute"
+          },
+          {
+            "text": "10 విభాగాలు = 10 మీటర్లు",
+            "en": "10 divisions = 10 meters"
+          },
+          {
+            "text": "5 విభాగాలు = 10 మీటర్లు",
+            "en": "5 divisions = 10 meters"
+          },
+          {
+            "text": "1 విభాగం = 10 మీటర్లు",
+            "en": "1 division = 10 meters"
+          }
+        ],
+        "answer": "B",
+        "about": "b1",
+        "kind": "label",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "కుందేలు (Rabbit) యొక్క గ్రాఫ్ లైన్ ఏ విధంగా సూచించబడింది?",
+          "en": "How is the rabbit's graph line indicated?"
+        },
+        "options": [
+          {
+            "text": "చుక్కల గీత (Dotted line)",
+            "en": "Dotted line"
+          },
+          {
+            "text": "విరిగిన గీత (Broken dashed line)",
+            "en": "Broken dashed line"
+          },
+          {
+            "text": "ముదురు గీత (Dark solid line)",
+            "en": "Dark solid line"
+          },
+          {
+            "text": "తేలికపాటి గీత (Light solid line)",
+            "en": "Light solid line"
+          }
+        ],
+        "answer": "B",
+        "about": "b1",
+        "kind": "label",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "తాబేలు (Tortoise) యొక్క గ్రాఫ్ లైన్ ఏ విధంగా సూచించబడింది?",
+          "en": "How is the tortoise's graph line indicated?"
+        },
+        "options": [
+          {
+            "text": "చుక్కల గీత (Dotted line)",
+            "en": "Dotted line"
+          },
+          {
+            "text": "విరిగిన గీత (Dashed line)",
+            "en": "Dashed line"
+          },
+          {
+            "text": "గీత మరియు చుక్క (Dash-dot line)",
+            "en": "Dash-dot line"
+          },
+          {
+            "text": "నిరంతర గీత (Solid line)",
+            "en": "Solid line"
+          }
+        ],
+        "answer": "A",
+        "about": "b1",
+        "kind": "label",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "గ్రాఫ్ లో B బిందువు దగ్గర దూరం విలువ ఎంత?",
+          "en": "What is the distance value at point B in the graph?"
+        },
+        "options": [
+          {
+            "text": "50 మీటర్లు",
+            "en": "50 meters"
+          },
+          {
+            "text": "60 మీటర్లు",
+            "en": "60 meters"
+          },
+          {
+            "text": "70 మీటర్లు",
+            "en": "70 meters"
+          },
+          {
+            "text": "100 మీటర్లు",
+            "en": "100 meters"
+          }
+        ],
+        "answer": "B",
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "గ్రాఫ్ లో E బిందువు దగ్గర ఉన్న దూరం విలువ ఎంత?",
+          "en": "What is the distance value at point E in the graph?"
+        },
+        "options": [
+          {
+            "text": "80 మీటర్లు",
+            "en": "80 meters"
+          },
+          {
+            "text": "90 మీటర్లు",
+            "en": "90 meters"
+          },
+          {
+            "text": "100 మీటర్లు",
+            "en": "100 meters"
+          },
+          {
+            "text": "60 మీటర్లు",
+            "en": "60 meters"
+          }
+        ],
+        "answer": "C",
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "ABCD భాగంలో గ్రాఫ్ యొక్క స్థితి దేన్ని సూచిస్తుంది?",
+          "en": "What does the state of the graph in the ABCD section indicate?"
+        },
+        "options": [
+          {
+            "text": "విశ్రాంతి స్థితిలో ఉంది",
+            "en": "It is in a state of rest"
+          },
+          {
+            "text": "వేగంగా కదులుతోంది",
+            "en": "It is moving fast"
+          },
+          {
+            "text": "వెనక్కి వస్తోంది",
+            "en": "It is coming back"
+          },
+          {
+            "text": "కిందకు పడుతోంది",
+            "en": "It is falling down"
+          }
+        ],
+        "answer": "A",
+        "about": "b2",
+        "kind": "text",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "గ్రాఫ్ లో అత్యధిక దూర బిందువు D వద్ద X అక్షం మీద సమయం ఎంత?",
+          "en": "What is the time on the X axis at the maximum distance point D in the graph?"
+        },
+        "options": [
+          {
+            "text": "10 నిమిషాలు",
+            "en": "10 minutes"
+          },
+          {
+            "text": "11 నిమిషాలు",
+            "en": "11 minutes"
+          },
+          {
+            "text": "12 నిమిషాలు",
+            "en": "12 minutes"
+          },
+          {
+            "text": "13 నిమిషాలు",
+            "en": "13 minutes"
+          }
+        ],
+        "answer": "C",
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "తాబేలు ప్రయాణాన్ని సూచించే AED రేఖ ఏ విధంగా ఉంది?",
+          "en": "How is the AED line representing the tortoise's journey shaped?"
+        },
+        "options": [
+          {
+            "text": "ఒకే వాలుతో కూడిన సరళ రేఖ",
+            "en": "A straight line with a single slope"
+          },
+          {
+            "text": "మెట్లు వలె ఉన్న రేఖ",
+            "en": "A stair-like line"
+          },
+          {
+            "text": "వంపు తిరిగి ఉన్న రేఖ",
+            "en": "A curved line"
+          },
+          {
+            "text": "నిలువుగా ఉన్న రేఖ",
+            "en": "A vertical line"
+          }
+        ],
+        "answer": "A",
+        "about": "b1",
+        "kind": "shape",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "గ్రాఫ్ లోని B మరియు C బిందువుల మధ్య దూరం ఎంత?",
+          "en": "What is the distance between points B and C in the graph?"
+        },
+        "options": [
+          {
+            "text": "60 మీటర్లు",
+            "en": "60 meters"
+          },
+          {
+            "text": "50 మీటర్లు",
+            "en": "50 meters"
+          },
+          {
+            "text": "40 మీటర్లు",
+            "en": "40 meters"
+          },
+          {
+            "text": "0 మీటర్లు",
+            "en": "0 meters"
+          }
+        ],
+        "answer": "A",
+        "about": "b1",
+        "kind": "comparison",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "కుందేలు విశ్రాంతి తీసుకున్న ప్రాంతాన్ని గ్రాఫ్ లో ఏ అక్షరాలు సూచిస్తాయి?",
+          "en": "Which letters in the graph indicate the region where the rabbit rested?"
+        },
+        "options": [
+          {
+            "text": "ABCD",
+            "en": "ABCD"
+          },
+          {
+            "text": "AED",
+            "en": "AED"
+          },
+          {
+            "text": "OA",
+            "en": "OA"
+          },
+          {
+            "text": "DE",
+            "en": "DE"
+          }
+        ],
+        "answer": "A",
+        "about": "b2",
+        "kind": "shape",
+        "written_by": "ai"
+      }
+    ]
+  }
+}
