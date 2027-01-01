@@ -55,9 +55,9 @@ def _check(image: bytes, questions: list[Question], language: str) -> list[Quest
 
 def sighted_answers(image: bytes, questions: list[Question], language: str) -> dict[str, int | None]:
     """Question id -> the option the Sighted checker chose, or None if it could not tell."""
-    exam = "\n\n".join(_as_text(question, range(4)) for question in questions)
+    exam = "\n\n".join(as_text(question, range(4)) for question in questions)
     prompt = SIGHTED_PROMPT.format(language=get_language(language).english_name, exam=exam)
-    sheet = _answer_sheet("SightedCheckerAnswer", questions, *LETTERS, "unclear")
+    sheet = answer_sheet("SightedCheckerAnswer", questions, *LETTERS, "unclear")
     answer = gemini.ask(prompt, image, schema=sheet, eyes_only=True)
     return {id: None if letter == "unclear" else LETTERS.index(letter) for id, letter in answer.model_dump().items()}
 
@@ -66,28 +66,28 @@ def guesses_right(questions: list[Question], language: str) -> dict[str, int]:
     """Question id -> how many of the 3 guesses were right. The Guesser has no lesson: there is no way to pass one in."""
     right = dict.fromkeys((question.id for question in questions), 0)
     for vote in range(GUESSES):
-        orders = {question.id: _option_order(question, vote) for question in questions}
-        exam = "\n\n".join(_as_text(question, orders[question.id]) for question in questions)
+        orders = {question.id: option_order(question, vote) for question in questions}
+        exam = "\n\n".join(as_text(question, orders[question.id]) for question in questions)
         prompt = GUESSER_PROMPT.format(language=get_language(language).english_name, exam=exam)
-        sheet = sarvam.ask(prompt, _answer_sheet("GuesserAnswer", questions, *LETTERS), vote=vote).model_dump()
+        sheet = sarvam.ask(prompt, answer_sheet("GuesserAnswer", questions, *LETTERS), vote=vote).model_dump()
         for question in questions:
             right[question.id] += orders[question.id][LETTERS.index(sheet[question.id])] == question.answer
     return right
 
 
-def _option_order(question: Question, vote: int) -> list[int]:
+def option_order(question: Question, vote: int) -> list[int]:
     """Every option moves to a new place in each vote. The same every run, so saved answers still fit."""
     order = list(range(4))
     random.Random(question.ask.text).shuffle(order)
     return order[vote:] + order[:vote]
 
 
-def _as_text(question: Question, order) -> str:
+def as_text(question: Question, order) -> str:
     """Only the words a student would see: no answer, no kind, no block, no English."""
     options = [f"{letter}. {question.options[place].text}" for letter, place in zip(LETTERS, order)]
     return "\n".join([f"{question.id}. {question.ask.text}", *options])
 
 
-def _answer_sheet(name: str, questions: list[Question], *allowed: str) -> type[BaseModel]:
+def answer_sheet(name: str, questions: list[Question], *allowed: str) -> type[BaseModel]:
     """One box to fill in per question, so no question can be skipped."""
     return create_model(name, **{question.id: (Literal[allowed], ...) for question in questions})

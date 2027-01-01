@@ -18,7 +18,8 @@ from app.settings import BACKEND_DIR, settings
 
 LESSONS = BACKEND_DIR / "data" / "lessons"
 JOBS = {"ReaderAnswer": "Reader", "ExaminerAnswer": "Examiner",
-        "SightedCheckerAnswer": "Sighted checker", "GuesserAnswer": "Guesser"}
+        "SightedCheckerAnswer": "Sighted checker", "GuesserAnswer": "Guesser",
+        "ListenerAnswer": "Listener", "DescriberAnswer": "Describer"}
 
 
 def show(book: str, page: int) -> None:

@@ -32,6 +32,17 @@ def book_page(path: Path, page: int) -> bytes:
     return _draw(path.read_bytes(), page)
 
 
+def hide_areas(image: bytes, boxes: list[tuple[float, float, float, float]]) -> bytes:
+    """Paints these parts of the page white. Each box is x0, y0, x1, y1, from 0 to 1 of the page."""
+    if not boxes:
+        return image
+    picture = pymupdf.Pixmap(image)
+    for x0, y0, x1, y1 in boxes:
+        area = pymupdf.Rect(x0 * picture.width, y0 * picture.height, x1 * picture.width, y1 * picture.height)
+        picture.set_rect(area.irect, (255,) * picture.n)
+    return picture.tobytes("png")
+
+
 def _draw(data: bytes, page: int) -> bytes:
     kind = next((kind for start, kind in STARTS.items() if data.startswith(start)), None)
     if kind is None:

@@ -34,6 +34,9 @@ LANGUAGES = {
     ),
 }
 
+# The picture word in the English twin, which judges and teachers read.
+PICTURE_WORD_IN_ENGLISH = "Image"
+
 # The smoke script makes one short sound file in each of these.
 SMOKE_TEST = ("te", "hi")
 
