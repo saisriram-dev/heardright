@@ -12,6 +12,7 @@ dist/
 .DS_Store
 Thumbs.db
 backend/uploads/
+backend/data/uploads/
 discovery-private/
 backend/data/smoke/
 backend/data/spend.json

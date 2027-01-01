@@ -97,7 +97,8 @@ def test_upload_page_85_and_every_call(address, use, monkeypatch):
         report = Report.model_validate(call("GET /api/reports/{id}", "GET", here, Report).json())
         assert report.source.page == 85
         print(f"\nState: {run.state}. Score before: {report.scores.before}. Score after: {report.scores.after}. (pretend)")
-        assert len(call("GET /api/reports", "GET", "/api/reports", list[dict]).json()) == 1
+        listed = call("GET /api/reports", "GET", "/api/reports", list[dict]).json()
+        assert [row["id"] for row in listed] == ["sample-hare-tortoise"]  # an upload is private
         broken = call("POST /api/reports/{id}/retest", "POST", f"{here}/retest", RetestResult,
                       json={"block_id": "b3", "description": PAGES["te"]["weak"]}).json()
         print(f"Retest with a worse description: score {broken['score']}, broken {broken['broken']}, repaired {broken['repaired']}")

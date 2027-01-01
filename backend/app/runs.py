@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from app import db
+from app.ai import cache
 from app.models import Report, Run, Source
 from app.pipeline.run import run_page, start_run
 from app.settings import BACKEND_DIR
@@ -41,7 +42,7 @@ _started: dict[str, list[float]] = defaultdict(list)  # visitor -> when their ru
 def start(image: bytes, *, language: str, class_level: int, title: str, page: int) -> Run:
     """Saves the page, puts the run in the queue and comes back at once."""
     db.delete_old()
-    run = start_run(f"up-{secrets.token_hex(8)}")
+    run = start_run(f"up-{secrets.token_hex(16)}")  # the only way to open this report, so nobody may guess it
     folder = UPLOADS_DIR / run.id
     folder.mkdir(parents=True)
     (folder / "page.png").write_bytes(image)
@@ -73,7 +74,7 @@ def clean_up() -> None:
         if run.state in ("queued", "running"):
             _fail(run, "The server restarted before this run was finished. Please upload the page again.")
     for folder in UPLOADS_DIR.glob("up-*"):
-        if re.fullmatch(r"up-[0-9a-f]{16}", folder.name):
+        if re.fullmatch(r"up-([0-9a-f]{16}){1,2}", folder.name):
             _delete(folder)
 
 
@@ -106,8 +107,9 @@ def _do(job: Job) -> None:
 
     try:
         image = (folder / "page.png").read_bytes()
-        run_page(image, id=job.id, language=job.language, class_level=job.class_level, source=job.source,
-                 folder=folder, tell=tell)
+        with cache.for_upload():
+            run_page(image, id=job.id, language=job.language, class_level=job.class_level, source=job.source,
+                     folder=folder, tell=tell)
     except Exception as error:
         log.exception("Run %s failed in our own code: %s", job.id, type(error).__name__)
         _fail(db.load_run(job.id), "Something went wrong on our side. Please upload the page again.")

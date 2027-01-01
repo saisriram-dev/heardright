@@ -1,6 +1,7 @@
-"""Every call in API_CONTRACT.md, except the /listen page. Pretend AI, a temporary folder and a temporary database only."""
+"""Every call in API_CONTRACT.md. The listening test has its own file, test_listening.py. Pretend AI, a temporary folder and a temporary database only."""
 import json
 import re
+import subprocess
 import threading
 import time
 
@@ -11,13 +12,14 @@ from fastapi.testclient import TestClient
 from app import db, reports, runs, stats
 from app.ai import cache, sarvam, speech
 from app.main import app
-from app.models import HumanResult, Report, RetestResult, Run
+from app.models import Report, RetestResult, Run
 from app.pipeline import run as pipeline
 from app.pipeline import work
-from app.settings import REPO_DIR, settings
+from app.settings import BACKEND_DIR, REPO_DIR, settings
 from tests.fakes import PAGE_PICTURE, PAGES
 from tests.test_run import go, use  # noqa: F401
 
+SAMPLE = "sample-hare-tortoise"
 GOOD, WEAK = PAGES["te"]["good"], PAGES["te"]["weak"]
 FORM = {"language": "te", "class_level": "8", "title": "Pretend upload", "i_may_use_this": "true"}
 
@@ -63,7 +65,7 @@ def test_every_call_in_the_contract_is_built():
     contract = (REPO_DIR / "contract" / "API_CONTRACT.md").read_text(encoding="utf-8")
     wanted = {(method, re.sub(r"{\w+}", "{}", path)) for method, path in re.findall(r"^\| `(GET|POST) (\S+)`", contract, re.M)}
     built = {(method.upper(), re.sub(r"{\w+}", "{}", path)) for path, calls in app.openapi()["paths"].items() for method in calls}
-    assert len(wanted) == 11 and wanted - built == {("GET", "/listen/{}")}
+    assert len(wanted) == 11 and wanted <= built
 
 
 # Health and numbers
@@ -98,14 +100,38 @@ def test_each_stats_file_fills_only_its_own_numbers(web):
 
 # Reports
 
-def test_no_reports_yet(web):
-    assert web.get("/api/reports").json() == []
+def listed(web) -> list[str]:
+    return [row["id"] for row in web.get("/api/reports").json()]
+
+
+def test_the_sample_is_listed_until_there_is_a_real_demo_report(web, use):
+    row, = web.get("/api/reports").json()
+    assert (row["id"], row["is_sample"]) == (SAMPLE, True)
+    use()
+    go()  # a pretend report is also only a sample
+    assert listed(web) == ["fake-te", SAMPLE]
+    go(id="real-te", is_sample=False)
+    assert listed(web) == ["fake-te", "real-te"]
+    assert web.get(f"/api/reports/{SAMPLE}").status_code == 200  # its own address always works
+
+
+def test_the_sample_opens_but_cannot_be_changed(web, use):
+    ai = use()
+    files = [REPO_DIR / "contract" / name for name in ("sample_report.json", "sample-page.png")]
+    before = [file.read_bytes() for file in files]
+    report = Report.model_validate(web.get(f"/api/reports/{SAMPLE}").json())
+    assert report.id == SAMPLE and report.is_sample is True
+    assert "Sample data" in web.get(f"/api/reports/{SAMPLE}/lesson.html").text
+    assert "cannot be changed" in problem(web.post(f"/api/reports/{SAMPLE}/approve", json={"block_id": "b2"}), 400)
+    assert "cannot be changed" in problem(web.post(f"/api/reports/{SAMPLE}/retest", json={
+        "block_id": "b2", "description": "x", "keep": True}), 400)
+    assert ai.text == [] and [file.read_bytes() for file in files] == before
 
 
 def test_demo_reports_come_from_the_folder_of_step_5(web, use):
     use()
     go()
-    row, = web.get("/api/reports").json()
+    row = web.get("/api/reports").json()[0]
     assert row == {"id": "fake-te", "title": "Pretend lesson", "language": "te", "class_level": 8, "before": 10, "after": 100,
                    "status_before": "fail", "status_after": "pass", "page_image_url": "/files/fake-te/page.png", "is_sample": True}
     answer = web.get("/api/reports/fake-te").json()
@@ -118,7 +144,7 @@ def test_a_damaged_demo_report_does_not_hide_the_others(web, use):
     (pipeline.REPORTS_DIR / "broken").mkdir()
     (pipeline.REPORTS_DIR / "broken" / "report.json").write_text("{}")
     (pipeline.REPORTS_DIR / "broken" / "page.png").write_bytes(b"")
-    assert [row["id"] for row in web.get("/api/reports").json()] == ["fake-te"]
+    assert listed(web) == ["fake-te", SAMPLE]
 
 
 def test_the_addresses_in_a_report_work(web, use):
@@ -177,9 +203,6 @@ def test_listening_is_null_until_people_have_listened(web, use):
     go()
     answer = web.get("/api/listening/fake-te")
     assert answer.status_code == 200 and answer.json() is None
-    human = HumanResult.model_validate({"before": {"people": 2, "correct": 1, "total": 10}, "after": {"people": 2, "correct": 8, "total": 10}})
-    reports.save_change(pipeline.load_report("fake-te").model_copy(update={"human": human}))
-    assert web.get("/api/listening/fake-te").json()["after"]["score"] == 80
 
 
 def test_approve(web, use):
@@ -268,7 +291,7 @@ def test_uploads_are_off_by_default(web, use):
     used = len(ai.eyes)
     words = problem(upload(web), 503)
     assert "paused" in words and "demo reports still work" in words
-    assert len(ai.eyes) == used and len(web.get("/api/reports").json()) == 1
+    assert len(ai.eyes) == used and listed(web) == ["fake-te", SAMPLE]
 
 
 def test_an_upload_becomes_a_report(web, use, uploads_on):
@@ -278,7 +301,8 @@ def test_an_upload_becomes_a_report(web, use, uploads_on):
     report = Report.model_validate(web.get(f"/api/reports/{done.report_id}").json())
     assert (report.scores.before, report.scores.after, report.source.page, report.is_sample) == (10, 100, 2, False)
     assert report.fixes[0].state == "proposed"
-    assert [row["id"] for row in web.get("/api/reports").json()] == [done.report_id]
+    assert re.fullmatch(r"up-[0-9a-f]{32}", done.report_id)  # long and random: the only way to open it
+    assert listed(web) == [SAMPLE]
     assert web.get(report.page_image_url).content.startswith(b"\x89PNG")
     assert GOOD in web.get(f"/api/reports/{done.report_id}/lesson.html").text
     assert list(runs.UPLOADS_DIR.iterdir()) == []  # nothing stays on the disk
@@ -288,6 +312,34 @@ def test_an_upload_becomes_a_report(web, use, uploads_on):
     web.post(f"/api/reports/{done.report_id}/approve", json={"block_id": "b3"})
     report = Report.model_validate(web.get(f"/api/reports/{done.report_id}").json())
     assert (report.scores.after, report.fixes[0].state, report.fixes[0].description.text) == (80, "approved", WEAK)
+
+
+def test_answers_and_audio_of_an_upload_stay_out_of_git(web, use, uploads_on):
+    ai = use()
+    done = finished(web, upload(web))
+    assert not cache.CACHE_DIR.exists() and not speech.AUDIO_DIR.exists()
+    saved = len(list(cache.UPLOADS_CACHE_DIR.glob("*.json")))
+    assert saved and len(list(speech.UPLOADS_AUDIO_DIR.glob("*.wav"))) == 2
+    retest(web, WEAK, id=done.report_id)
+    assert not cache.CACHE_DIR.exists() and len(list(cache.UPLOADS_CACHE_DIR.glob("*.json"))) == saved + 3
+    sound = web.get(f"/api/reports/{done.report_id}").json()["heard_after"]["audio_url"]
+    assert web.get(sound).content[:4] == b"RIFF"
+
+    used = len(ai.eyes)
+    go()  # the same page as a book page: nothing is borrowed from the upload
+    assert len(ai.eyes) == 2 * used
+    assert list(cache.CACHE_DIR.glob("*.json")) and len(list(speech.AUDIO_DIR.glob("*.wav"))) == 2
+    used = len(ai.eyes)
+    finished(web, upload(web))  # but an upload may use the answers for a book page
+    assert len(ai.eyes) == used
+
+
+def test_git_ignores_everything_from_uploads():
+    real = BACKEND_DIR / "data" / "uploads"
+    for path in (real / "cache" / "x.json", real / "audio" / "x.wav", BACKEND_DIR / "uploads" / "up-1" / "page.png"):
+        assert subprocess.run(["git", "check-ignore", "-q", str(path)], cwd=REPO_DIR).returncode == 0, path
+    for path in (BACKEND_DIR / "data" / "cache" / "x.json", BACKEND_DIR / "data" / "audio" / "x.wav"):
+        assert subprocess.run(["git", "check-ignore", "-q", str(path)], cwd=REPO_DIR).returncode == 1, path
 
 
 @pytest.mark.parametrize("data, changes, status, words", [
@@ -319,7 +371,7 @@ def test_a_weak_exam_is_a_failed_run(web, use, uploads_on):
     use(same_fact=True)
     done = finished(web, upload(web))
     assert done.state == "failed" and done.report_id is None and "This page was not scored: exam too weak" in done.error
-    assert web.get("/api/reports").json() == [] and list(runs.UPLOADS_DIR.iterdir()) == []
+    assert db._do("SELECT id FROM reports") == [] and list(runs.UPLOADS_DIR.iterdir()) == []
 
 
 def test_a_failed_run_can_be_uploaded_again_without_paying_twice(web, use, uploads_on, monkeypatch):
@@ -389,7 +441,7 @@ def test_old_uploads_are_deleted_but_demos_stay(web, use, uploads_on):
         db._do(f"UPDATE {table} SET created = ? WHERE id = ?", time.time() - 7 * 86400 - 1, old)
     problem(web.get(f"/api/reports/{old}"), 404)
     problem(web.get(f"/files/{old}/page.png"), 404)
-    assert [row["id"] for row in web.get("/api/reports").json()] == ["fake-te", young]
+    assert listed(web) == ["fake-te", SAMPLE] and web.get(f"/api/reports/{young}").status_code == 200
     assert db._do("SELECT id FROM reports") == [(young,)] and db._do("SELECT id FROM runs") == [(young,)]
 
 
@@ -409,5 +461,5 @@ def test_a_restart_fails_the_unfinished_runs_and_deletes_their_files():
 def test_an_unexpected_problem_never_shows_details(web, monkeypatch):
     def broken():
         raise RuntimeError("private detail")
-    monkeypatch.setattr(reports, "all_reports", broken)
+    monkeypatch.setattr(reports, "list_reports", broken)
     assert "private" not in problem(web.get("/api/reports"), 500)

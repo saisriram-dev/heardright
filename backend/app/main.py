@@ -1,9 +1,10 @@
-"""All calls from contract/API_CONTRACT.md, except the /listen page. Start it from backend/:
+"""All calls from contract/API_CONTRACT.md. The /listen pages are in listening_pages.py. Start it from backend/:
 
     python -m uvicorn app.main:app --port 8000
 """
 import logging
 import re
+import secrets
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
@@ -15,9 +16,9 @@ from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app import db, reports, runs
+from app import db, listening, listening_pages, reports, runs
 from app.ai import speech
-from app.ai.cache import NotSaved
+from app.ai.cache import NotSaved, for_upload
 from app.ai.common import AIError, ServiceBusy
 from app.ai.languages import LANGUAGES
 from app.ai.spend import BudgetReached
@@ -29,6 +30,17 @@ from app.settings import settings
 from app.stats import read_stats
 
 log = logging.getLogger("heardright.api")
+
+
+def keep_log_private(record: logging.LogRecord) -> bool:
+    """The server writes one line for every request. Who asked, and what comes after the "?" (the admin key), stay out of it."""
+    if isinstance(record.args, tuple) and len(record.args) == 5:
+        _, method, path, version, status = record.args
+        record.args = ("visitor", method, str(path).split("?")[0], version, status)
+    return True
+
+
+logging.getLogger("uvicorn.access").addFilter(keep_log_private)
 CLASS_LEVELS = range(8, 11)
 LONGEST_TITLE = 200
 
@@ -46,6 +58,7 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+app.include_router(listening_pages.router)
 
 
 # Errors. The contract says they always look like { "error": "plain words" }.
@@ -113,7 +126,7 @@ def list_reports() -> list[dict]:
         "before": report.scores.before, "after": report.scores.after,
         "status_before": report.status_before, "status_after": report.status_after,
         "page_image_url": report.page_image_url, "is_sample": report.is_sample,
-    } for report in reports.all_reports()]
+    } for report in reports.list_reports()]
 
 
 @app.get("/api/reports/{id}")
@@ -128,13 +141,28 @@ def get_lesson(id: str) -> HTMLResponse:
 
 @app.get("/api/listening/{report_id}")
 def get_listening(report_id: str) -> HumanResult | None:
-    return _find(report_id).human
+    return listening.result(_find(report_id))
+
+
+@app.get("/admin/listening.csv")
+def download_listening(key: str = "") -> Response:
+    right = settings.admin_key.get_secret_value().strip() if settings.admin_key else ""
+    if not right:
+        raise HTTPException(403, "The download is switched off, because ADMIN_KEY is empty.")
+    if not secrets.compare_digest(key.encode(), right.encode()):
+        raise HTTPException(403, "The key is missing or wrong.")
+    return Response(listening.as_csv(), media_type="text/csv; charset=utf-8", headers={
+        "Content-Disposition": 'attachment; filename="listening.csv"', "Cache-Control": "no-store"})
 
 
 @app.post("/api/reports/{id}/retest")
 def try_description(id: str, wanted: RetestRequest) -> RetestResult:
+    if wanted.keep:
+        _stop_if_sample(id)
     try:
-        result = retest(_find(id), wanted.block_id, wanted.description)
+        report = _find(id)
+        with for_upload(reports.is_upload(id)):
+            result = retest(report, wanted.block_id, wanted.description)
         if wanted.keep:
             with reports.changing:  # load it again: somebody may have changed another figure while the Listener worked
                 reports.save_change(keep(_find(id), wanted.block_id, wanted.description, result))
@@ -145,6 +173,7 @@ def try_description(id: str, wanted: RetestRequest) -> RetestResult:
 
 @app.post("/api/reports/{id}/approve")
 def approve(id: str, wanted: ApproveRequest) -> Report:
+    _stop_if_sample(id)
     with reports.changing:
         report = _find(id)
         if all(fix.block_id != wanted.block_id for fix in report.fixes):
@@ -153,6 +182,11 @@ def approve(id: str, wanted: ApproveRequest) -> Report:
             fix.model_copy(update={"state": "approved"}) if fix.block_id == wanted.block_id else fix for fix in report.fixes]})
         reports.save_change(report)
     return reports.for_screen(report)
+
+
+def _stop_if_sample(id: str) -> None:
+    if id == reports.SAMPLE_ID:
+        raise HTTPException(400, "This is the sample report. It cannot be changed.")
 
 
 def _find(id: str) -> Report:
@@ -243,6 +277,7 @@ def get_lesson_file(id: str) -> HTMLResponse:
 
 @app.get("/audio/{name}")
 def get_audio(name: str) -> FileResponse:
-    if not re.fullmatch(r"[0-9a-f]{64}\.wav", name) or not (speech.AUDIO_DIR / name).is_file():
+    path = speech.find_sound(name) if re.fullmatch(r"[0-9a-f]{64}\.wav", name) else None
+    if path is None:
         raise HTTPException(404, "There is no such sound.")
-    return FileResponse(speech.AUDIO_DIR / name, media_type="audio/wav")
+    return FileResponse(path, media_type="audio/wav")

@@ -1,4 +1,4 @@
-"""Saves uploaded reports and runs. SQLite on a laptop, Postgres if DATABASE_URL is set.
+"""Saves uploaded reports, runs and the answers of the human listening test. SQLite on a laptop, Postgres if DATABASE_URL is set.
 
 Demo reports are not here: they are files in data/demo/ (see reports.py).
 The page picture is kept in the database too, because the disk of the online server is emptied when it restarts.
@@ -6,16 +6,24 @@ The page picture is kept in the database too, because the disk of the online ser
 import sqlite3
 import time
 from contextlib import contextmanager
+from typing import NamedTuple
 
 from app.models import Report, Run
 from app.settings import BACKEND_DIR, settings
 
 DB_FILE = BACKEND_DIR / "data" / "heardright.db"
 KEEP_DAYS = 7
+VISIT_SECONDS = 24 * 60 * 60
 
 TABLES = (
     "CREATE TABLE IF NOT EXISTS reports (id TEXT PRIMARY KEY, created DOUBLE PRECISION NOT NULL, report TEXT NOT NULL, page {bytes} NOT NULL)",
     "CREATE TABLE IF NOT EXISTS runs (id TEXT PRIMARY KEY, created DOUBLE PRECISION NOT NULL, run TEXT NOT NULL)",
+    # What a listener chose. No name and no address. Nothing links a person's first lesson to their second one.
+    'CREATE TABLE IF NOT EXISTS listening_answers ("group" TEXT NOT NULL, language TEXT NOT NULL, lesson TEXT NOT NULL, '
+    'version TEXT NOT NULL, question_id TEXT NOT NULL, choice INTEGER NOT NULL, "time" DOUBLE PRECISION NOT NULL, screen_reader TEXT NOT NULL)',
+    # Only remembers which page comes next, for one day. sent = how many lessons are answered.
+    'CREATE TABLE IF NOT EXISTS listening_visits (code TEXT PRIMARY KEY, created DOUBLE PRECISION NOT NULL, "group" TEXT NOT NULL, '
+    'language TEXT NOT NULL, screen_reader TEXT NOT NULL, sent INTEGER NOT NULL)',
 )
 _ready: set[str] = set()  # the databases whose tables exist
 
@@ -38,12 +46,6 @@ def load_page(id: str) -> bytes | None:
     return bytes(rows[0][0]) if rows else None
 
 
-def all_reports() -> list[Report]:
-    """The newest first."""
-    rows = _do("SELECT report FROM reports WHERE created > ? ORDER BY created DESC", _oldest())
-    return [Report.model_validate_json(row[0]) for row in rows]
-
-
 def save_run(run: Run) -> None:
     _do("INSERT INTO runs (id, created, run) VALUES (?, ?, ?) ON CONFLICT (id) DO UPDATE SET run = excluded.run",
         run.id, time.time(), run.model_dump_json())
@@ -62,6 +64,52 @@ def delete_old() -> None:
     """Uploaded reports, their pictures and their runs go after 7 days."""
     for table in ("reports", "runs"):
         _do(f"DELETE FROM {table} WHERE created <= ?", _oldest())
+
+
+# The listening test
+
+class Visit(NamedTuple):
+    code: str
+    group: str
+    language: str
+    screen_reader: str
+    sent: int
+
+
+def start_visit(code: str, group: str, language: str, screen_reader: str) -> None:
+    _do("DELETE FROM listening_visits WHERE created <= ?", time.time() - VISIT_SECONDS)
+    _do('INSERT INTO listening_visits (code, created, "group", language, screen_reader, sent) VALUES (?, ?, ?, ?, ?, 0)',
+        code, time.time(), group, language, screen_reader)
+
+
+def load_visit(code: str) -> Visit | None:
+    rows = _do('SELECT code, "group", language, screen_reader, sent FROM listening_visits WHERE code = ? AND created > ?',
+               code, time.time() - VISIT_SECONDS)
+    return Visit(*rows[0]) if rows else None
+
+
+def save_listening(visit: Visit, answers: list[tuple]) -> bool:
+    """All answers of one lesson or none. False = they were already sent."""
+    with _open() as (connection, postgres):
+        def do(sql, *values):
+            return connection.execute(sql.replace("?", "%s") if postgres else sql, values)
+        if do("UPDATE listening_visits SET sent = sent + 1 WHERE code = ? AND sent = ?", visit.code, visit.sent).rowcount != 1:
+            return False
+        now = time.time()
+        for answer in answers:
+            do('INSERT INTO listening_answers ("group", language, lesson, version, question_id, choice, "time", screen_reader) '
+               "VALUES (?, ?, ?, ?, ?, ?, ?, ?)", *answer, now, visit.screen_reader)
+        return True
+
+
+def listening_answers(lesson: str, language: str, since: float) -> list[tuple[str, str, int]]:
+    return _do('SELECT version, question_id, choice FROM listening_answers WHERE lesson = ? AND language = ? AND "time" >= ?',
+               lesson, language, since)
+
+
+def all_listening() -> list[tuple]:
+    return _do('SELECT "group", language, lesson, version, question_id, choice, "time", screen_reader FROM listening_answers '
+               'ORDER BY "time", lesson, question_id')
 
 
 def _oldest() -> float:

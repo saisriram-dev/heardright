@@ -1,8 +1,13 @@
-"""Every AI answer is saved in backend/data/cache/ as JSON. Same question again = no new call."""
+"""Every AI answer is saved in backend/data/cache/ as JSON. Same question again = no new call.
+
+What is made for an uploaded page goes to backend/data/uploads/ instead, which git ignores.
+"""
 import hashlib
 import json
 import os
 import threading
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -12,6 +17,24 @@ from app.ai.common import AIError, Answer, log
 from app.settings import BACKEND_DIR, settings
 
 CACHE_DIR = BACKEND_DIR / "data" / "cache"
+UPLOADS_CACHE_DIR = BACKEND_DIR / "data" / "uploads" / "cache"
+
+_for_upload: ContextVar[bool] = ContextVar("for_upload", default=False)
+
+
+@contextmanager
+def for_upload(yes: bool = True):
+    """Inside this, new answers and sounds are saved in the folder for uploads."""
+    token = _for_upload.set(yes)
+    try:
+        yield
+    finally:
+        _for_upload.reset(token)
+
+
+def folders(usual: Path, uploads: Path) -> list[Path]:
+    """Where to look, the first one is where new files go. Work on a book page never uses a file from an upload."""
+    return [uploads, usual] if _for_upload.get() else [usual]
 
 
 class NotSaved(AIError):
@@ -29,8 +52,11 @@ def make_key(model: str, prompt: str, image: bytes | None, schema_name: str, vot
 
 
 def load(key: str) -> dict | None:
-    path = CACHE_DIR / f"{key}.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    for folder in folders(CACHE_DIR, UPLOADS_CACHE_DIR):
+        path = folder / f"{key}.json"
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+    return None
 
 
 def load_answer(key: str, schema: type[Answer]) -> Answer | None:
@@ -51,7 +77,7 @@ def save(key: str, *, model: str, prompt: str, schema_name: str, vote: int, answ
         "model": model, "schema": schema_name, "vote": vote,
         "saved_at": datetime.now(timezone.utc).isoformat(), "prompt": prompt, "answer": answer,
     }
-    write_json(CACHE_DIR / f"{key}.json", record)
+    write_json(folders(CACHE_DIR, UPLOADS_CACHE_DIR)[0] / f"{key}.json", record)
 
 
 def stop_if_cache_only(what: str) -> None:
