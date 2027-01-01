@@ -1,0 +1,11 @@
+{
+  "model": "sarvam-105b",
+  "schema": "ListenerAnswer",
+  "vote": 2,
+  "saved_at": "2027-01-01T18:49:58.253085+00:00",
+  "prompt": "You are a student. A lesson in Telugu was read aloud to you. These are all the words you heard:\n\n<lesson>\nఈ గ్రాఫ్ కుందేలు, తాబేలు పరుగును చూపిస్తుంది. పందెం దూరం 100 మీటర్లు. కుందేలు మధ్యలో ఆగి విశ్రాంతి తీసుకుంది.\nగ్రాఫ్. అడ్డంగా సమయం, నిలువుగా దూరం మీటర్లలో ఉన్నాయి. రెండు గీతలు ఉన్నాయి. తాబేలు గీత ఆగకుండా నేరుగా పైకి వెళ్లి, E బిందువు దగ్గర 100 మీటర్లు చేరుతుంది. కుందేలు గీత B బిందువు వరకు వేగంగా వెళ్లి, 60 మీటర్ల దగ్గర ఆగుతుంది. B నుండి C వరకు గీత సమతలంగా ఉంది, అంటే కుందేలు కదలలేదు. తాబేలు 100 మీటర్లు చేరినప్పుడు కుందేలు ఇంకా 60 మీటర్ల దగ్గరే ఉంది. తర్వాత కుందేలు D బిందువు దగ్గర 100 మీటర్లు చేరుతుంది.\n</lesson>\n\nAnswer every question using only the words in the lesson above.\n- Do not use general knowledge, and do not guess.\n- If the words do not say the answer, choose E.\n\nq2. కుందేలు ఎంత దూరంలో ఆగింది?\nA. 60 మీటర్లు\nB. 80 మీటర్లు\nC. 40 మీటర్లు\nD. 50 మీటర్లు\nE. పాఠంలో చెప్పలేదు\n\nq5. ఏ రెండు బిందువుల మధ్య కుందేలు కదలలేదు?\nA. B, C\nB. A, B\nC. D, E\nD. C, D\nE. పాఠంలో చెప్పలేదు",
+  "answer": {
+    "q2": "A",
+    "q5": "A"
+  }
+}
