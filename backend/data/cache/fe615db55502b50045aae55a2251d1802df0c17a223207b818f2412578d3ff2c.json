@@ -1,0 +1,15 @@
+{
+  "model": "gemini-2.5-flash",
+  "schema": "SightedCheckerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-01T17:04:05.814169+00:00",
+  "prompt": "You are a careful student. You see one page of a Telugu school textbook. Answer every question using only this page.\nLook closely at the figure: read the labels, the key and the axes before you answer.\nFor each question give the letter of the right option. If the page does not clearly show one right option, answer \"unclear\".\n\nq12. గ్రాఫ్ లో కుందేలుకు సంబంధించిన వక్రరేఖ ఏది?\nA. ABCD\nB. రెండు కుందేలువే\nC. AED\nD. ఏదీ కాదు\n\nq13. గ్రాఫ్ లో t4 సమయంలో వస్తువు స్థితి ఏమిటి?\nA. కిందకు పడుతోంది\nB. వెనక్కి వస్తోంది\nC. విశ్రాంతి స్థితి\nD. వేగంగా కదులుతోంది\n\nq14. గ్రాఫ్ లో బిందువు B వద్ద దూరం ఎంత?\nA. 50 మీటర్లు\nB. 100 మీటర్లు\nC. 60 మీటర్లు\nD. 30 మీటర్లు\n\nq15. గ్రాఫ్ లో AED భాగం దేనికి సంబంధించింది?\nA. జింక\nB. కుందేలు\nC. తాబేలు\nD. కుక్క\n\nq16. గ్రాఫ్ లో X అక్షం పై ఒక డివిజన్ విలువ ఎంత?\nA. 1 నిమిషం\nB. 5 నిమిషాలు\nC. 10 మీటర్లు\nD. 2 మీటర్లు\n\nq17. ABCD భాగంలో సమయాసాపేక్షతలో మార్పు ఎందుకు లేదు?\nA. సమయం ఆగిపోయింది\nB. రెండు వేర్వేరు సమయాలకు దూరం ఒకేలా ఉంది\nC. వేగం సున్నా కాదు\nD. దూరం పెరుగుతోంది",
+  "answer": {
+    "q12": "C",
+    "q13": "C",
+    "q14": "A",
+    "q15": "C",
+    "q16": "A",
+    "q17": "B"
+  }
+}

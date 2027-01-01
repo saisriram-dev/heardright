@@ -26,10 +26,15 @@ Which questions:
 - {mix}
 - If the page itself prints multiple-choice questions with four options, use those first, word for word, with written_by "book".
   Every other question has written_by "ai".
+- Every question tests a different fact. Two questions test the same fact if a student who knows the answer to one
+  also knows the answer to the other, even if the words are different or the question is turned around.
+- A question needs a figure only if the printed text does not give the answer. Read all the text blocks above first.
+  If they give the answer, "about" is that text block and "kind" is "text".
 - Ask about what THIS figure shows, never about general science.
 - Ask what the figure MEANS. For a graph: the value at a point, who or what was ahead at a certain time, when something
   stopped or changed, and for how long.
-- Never ask how a line is drawn: not dashed, dotted, thick or thin, and not its colour.
+- Never ask how a line is drawn: not dashed, dotted, thick or thin, and not its colour. Do not use these words in the
+  options either, and do not ask which kind of line stands for whom. Such questions are thrown away.
 - At most one question in the whole exam may be about the scale of an axis.
 - {main_result}
 - Apart from that one, a student who has not seen this page must not be able to work out the answer from common sense,
@@ -50,8 +55,11 @@ How to write them:
 
 EARLIER = """
 
-These questions were already asked. Do not ask them again in other words. Some were dropped: "guessable" means a student
-got it right without the lesson, "unclear" means a person who sees the page did not reach your answer. Avoid both problems.
+These questions were already asked, with their right answers. Do not repeat any of them, not even in other words, turned
+around or with other options. Every new question must test a fact that is not in this list.
+Some were dropped: "guessable" means a student got it right without the lesson, "unclear" means a person who sees the page
+did not reach your answer, "repeat" means it tested the same fact as another question,
+"drawing" means it asked how a line is drawn. Avoid all of these problems.
 {questions}"""
 
 
@@ -78,7 +86,7 @@ class WrittenQuestion(BaseModel):
 
 
 def write_exam(image: bytes, blocks: list[Block], language: str, earlier: list[Question] | None = None) -> list[Question]:
-    """earlier = questions already asked. Then this is the extra round, and the new ids carry on from there."""
+    """earlier = all questions already asked, the dropped ones too. Then this is the extra round, and the ids carry on."""
     figures = {block.id for block in blocks if block.type == "figure"}
     if not figures:
         raise AIError("There is no figure on this page, so there is nothing to test. Choose a page with a figure.")
@@ -90,9 +98,9 @@ def write_exam(image: bytes, blocks: list[Block], language: str, earlier: list[Q
     prompt = PROMPT.format(
         main_result=main_result,
         language=get_language(language).english_name, fewest=fewest, most=most, mix=mix,
-        blocks="\n".join(_line(id=block.id, type=block.type, **block.content.model_dump()) for block in blocks),
+        blocks="\n".join(as_line(id=block.id, type=block.type, **block.content.model_dump()) for block in blocks),
         earlier=EARLIER.format(questions="\n".join(
-            _line(question=q.ask.en, dropped=q.dropped_because or "no") for q in earlier)) if earlier else "")
+            as_line(question=q.ask.en, answer=q.options[q.answer].en, dropped=q.dropped_because or "no") for q in earlier)) if earlier else "")
 
     written = gemini.ask(prompt, image, schema=_answer_schema(blocks, figures, fewest, most, bool(earlier)),
                          eyes_only=True).questions
@@ -141,5 +149,5 @@ def _to_question(new_id: str, written: WrittenQuestion) -> Question:
     )
 
 
-def _line(**parts) -> str:
+def as_line(**parts) -> str:
     return json.dumps(parts, ensure_ascii=False)

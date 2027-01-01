@@ -26,6 +26,8 @@ Errors always look like this, in plain words: `{ "error": "This PDF has no page 
 | `status_after: pass` | Lesson passed |
 | `dropped_because: guessable` | Dropped: you can guess it without the lesson |
 | `dropped_because: unclear` | Dropped: even a sighted reader can't answer it from this page |
+| `dropped_because: repeat` | Dropped: another question already asks this |
+| `dropped_because: drawing` | Dropped: it asks how a line is drawn, not what it means |
 | `choices: 4` | The lesson doesn't say |
 | `state: proposed` | Waiting for a teacher |
 

@@ -35,6 +35,7 @@ class FakeAI:
     def __init__(self):
         self.gemini, self.sarvam = [], []
         self.break_at, self.eyes_limit, self.guessed = None, None, False
+        self.needs, self.repeats = {}, {}  # what the Sighted checker says: question id -> block, or -> the question it repeats
         self.interactions = self
 
     def create(self, model, input, response_format, **_):
@@ -50,7 +51,9 @@ class FakeAI:
             assert not re.search(r"ask|right\d", prompt)
         reply = {"ReaderAnswer": lambda: READER,
                  "ExaminerAnswer": lambda: examiner(11, 6) if "already asked" in prompt else examiner(1, 10),
-                 "SightedCheckerAnswer": lambda: self.fill(prompt, "right"),
+                 "SightedCheckerAnswer": lambda: {
+                     id: {"answer": letter, "needs": self.needs.get(id, "figure"), "repeats": self.repeats.get(id, "none")}
+                     for id, letter in self.fill(prompt, "right").items()},
                  "DescriberAnswer": lambda: {"b2": {"text": "THE-FACTS", "en": "the facts"}}}[job]()
         return SimpleNamespace(output_text=json.dumps(reply))
 
@@ -150,7 +153,7 @@ def test_a_finished_page_is_shown_when_the_next_one_stops(ai, run):
 def test_no_kept_question_means_no_score_and_no_description(ai, run):
     ai.guessed = True
     _, shown = run(83)
-    assert "| 83 | 0 | Not measured | Not measured | Not measured |" in shown
+    assert "| 83 | 0 of 16, exam too weak | Not measured | Not measured | Not measured |" in shown
     assert "DescriberAnswer" not in ai.gemini
     assert "in total: 0" in run(83)[1]
 
@@ -167,15 +170,15 @@ def test_the_number_of_eyes_calls_is_right_at_every_point(ai):
     note()
     questions = write_exam.write_exam(page, blocks, "te")
     note()
-    check_exam.sighted_answers(page, questions, "te")
+    check_exam.sighted_answers(page, blocks, questions, "te")
     note()
     ai.guessed = True
     check_exam.guesses_right(questions, "te")
     note()
-    extra = write_exam.write_exam(page, blocks, "te", earlier=[
-        q.model_copy(update={"kept": False, "dropped_because": "guessable"}) for q in questions])
+    dropped = [q.model_copy(update={"kept": False, "dropped_because": "guessable"}) for q in questions]
+    extra = write_exam.write_exam(page, blocks, "te", earlier=dropped)
     note()
-    check_exam.sighted_answers(page, extra, "te")
+    check_exam.sighted_answers(page, blocks, extra, "te", dropped)
     note()
     ai.guessed = False
     check_exam.guesses_right(extra, "te")
@@ -186,7 +189,30 @@ def test_the_number_of_eyes_calls_is_right_at_every_point(ai):
     assert total == 6
     for (fewest, most), used in steps:
         assert fewest <= total - used <= most
-    assert [need for need, _ in steps] == [(4, 6), (3, 5), (2, 4), (1, 3), (3, 3), (2, 2), (1, 1), (1, 1), (0, 0)]
+    assert [need for need, _ in steps] == [(4, 6), (3, 5), (2, 4), (1, 3), (2, 3), (1, 2), (0, 1), (1, 1), (0, 0)]
+
+
+@pytest.mark.parametrize("needs, repeats, kept, words", [
+    ({}, {f"q{n}": "q2" for n in range(3, 17)}, "2 of 16", "Different facts kept: 2, at least 5 needed"),
+    ({f"q{n}": "b1" for n in range(4, 17)}, {}, "16 of 16", "Questions that need the figure: 2, at least 4 needed"),
+])
+def test_a_page_with_a_weak_exam_is_not_scored(ai, run, needs, repeats, kept, words):
+    ai.needs, ai.repeats = needs, repeats
+    code, shown = run(83)
+    assert code == 0
+    assert f"| 83 | {kept}, exam too weak | Not measured | Not measured | Not measured |" in shown
+    assert "Page 83: exam too weak." in shown and words in shown and "Average jump: Not measured" in shown
+    assert ai.gemini == ["ReaderAnswer"] + ["ExaminerAnswer", "SightedCheckerAnswer"] * 2  # 5 "eyes" calls, no Describer
+    assert {job for job, _ in ai.sarvam} == {"GuesserAnswer"}  # the Listener was never asked
+    assert "in total: 0" in run(83)[1]
+
+
+def test_a_weak_page_does_not_change_the_average(ai, run):
+    run(83)
+    ai.repeats = {f"q{n}": "q1" for n in range(2, 17)}
+    _, shown = run(83, 85)
+    assert "| 85 | 1 of 16, exam too weak |" in shown
+    assert "Average jump: +80.0 points, over 1 of 2 pages" in shown
 
 
 @pytest.mark.parametrize("before, choices, words", [

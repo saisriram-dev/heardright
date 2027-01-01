@@ -29,6 +29,12 @@ def exam(count=10, start=1):
     return {"questions": [written(n, "b1" if n == 1 else "b2") for n in range(start, start + count)]}
 
 
+def seen(answers, needs=None, repeats=None):
+    """Turn plain letters into the Sighted checker's full answer. needs and repeats: only the questions that differ."""
+    return {id: {"answer": letter, "needs": (needs or {}).get(id, "figure"), "repeats": (repeats or {}).get(id, "none")}
+            for id, letter in answers.items()}
+
+
 def sheet(prompt, pick):
     """Fill in an exam. pick(number) = the word of the option to choose, or None for "unclear"."""
     answers = {}
@@ -43,13 +49,13 @@ def sheet(prompt, pick):
 @pytest.fixture
 def fake_ai(monkeypatch):
     """exams = what the Examiner writes, in order. sees and guesses choose the answers."""
-    def use(*exams, sees=lambda n: "right", guesses=lambda n, vote: "x"):
+    def use(*exams, sees=lambda n: "right", guesses=lambda n, vote: "x", needs=None, repeats=None):
         log, exams = SimpleNamespace(gemini=[], sarvam=[]), list(exams)
 
         def ask_gemini(prompt, image=None, *, schema, eyes_only=False):
             assert eyes_only, "a real exam must never use the fast model"
             log.gemini.append((schema.__name__, prompt, image))
-            reply = exams.pop(0) if schema.__name__ == "ExaminerAnswer" else sheet(prompt, sees)
+            reply = exams.pop(0) if schema.__name__ == "ExaminerAnswer" else seen(sheet(prompt, sees), needs, repeats)
             return schema.model_validate(reply)
 
         def ask_sarvam(prompt, schema, vote=0):
@@ -175,9 +181,9 @@ def test_guesser_never_gets_the_lesson(fake_ai):
 def test_sighted_checker_gets_the_page_but_no_answer_key(fake_ai):
     log = fake_ai(exam())
     questions = write_exam.write_exam(IMAGE, BLOCKS, "te")
-    check_exam.sighted_answers(IMAGE, questions, "te")
+    check_exam.sighted_answers(IMAGE, BLOCKS, questions, "te")
     other_key = [q.model_copy(update={"answer": (q.answer + 1) % 4}) for q in questions]
-    check_exam.sighted_answers(IMAGE, other_key, "te")
+    check_exam.sighted_answers(IMAGE, BLOCKS, other_key, "te")
     (_, first, image), (_, second, _) = log.gemini[1:]
     assert image == IMAGE
     assert first == second  # a different key changes nothing, so the key is not in there
@@ -188,7 +194,7 @@ def test_examiner_is_asked_for_more_only_once(fake_ai):
     result = run()
     assert [name for name, *_ in log.gemini] == ["ExaminerAnswer", "SightedCheckerAnswer"] * 2
     assert [q.id for q in result] == [f"q{n}" for n in range(1, 17)]
-    assert json.dumps({"question": "english2", "dropped": "guessable"}) in log.gemini[2][1]
+    assert json.dumps({"question": "english2", "answer": "en-right2", "dropped": "guessable"}) in log.gemini[2][1]
 
 
 # Counting
@@ -225,7 +231,7 @@ BUSY = [(503, "service_unavailable", "too busy right now"),
 @pytest.mark.parametrize("job", [
     lambda: read_page.read_page(IMAGE, "te"),
     lambda: write_exam.write_exam(IMAGE, BLOCKS, "te"),
-    lambda: check_exam.sighted_answers(IMAGE, [], "te"),
+    lambda: check_exam.sighted_answers(IMAGE, BLOCKS, [], "te"),
 ], ids=["reader", "examiner", "sighted checker"])
 def test_no_seeing_job_ever_uses_fast(monkeypatch, waits, job, status, message, words):
     fake = BusyGemini(status, message)

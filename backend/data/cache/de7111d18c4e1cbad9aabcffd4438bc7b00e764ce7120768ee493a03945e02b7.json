@@ -1,0 +1,13 @@
+{
+  "model": "sarvam-105b",
+  "schema": "GuesserAnswer",
+  "vote": 1,
+  "saved_at": "2027-01-01T17:04:06.455700+00:00",
+  "prompt": "These exam questions are in Telugu. They are about a lesson that you have NOT seen.\nPick your best guess for every question. Use common sense and anything you know. You must always choose one letter.\n\nq13. గ్రాఫ్ లో t4 సమయంలో వస్తువు స్థితి ఏమిటి?\nA. విశ్రాంతి స్థితి\nB. కిందకు పడుతోంది\nC. వెనక్కి వస్తోంది\nD. వేగంగా కదులుతోంది\n\nq15. గ్రాఫ్ లో AED భాగం దేనికి సంబంధించింది?\nA. కుందేలు\nB. జింక\nC. కుక్క\nD. తాబేలు\n\nq16. గ్రాఫ్ లో X అక్షం పై ఒక డివిజన్ విలువ ఎంత?\nA. 10 మీటర్లు\nB. 5 నిమిషాలు\nC. 2 మీటర్లు\nD. 1 నిమిషం\n\nq17. ABCD భాగంలో సమయాసాపేక్షతలో మార్పు ఎందుకు లేదు?\nA. సమయం ఆగిపోయింది\nB. దూరం పెరుగుతోంది\nC. రెండు వేర్వేరు సమయాలకు దూరం ఒకేలా ఉంది\nD. వేగం సున్నా కాదు",
+  "answer": {
+    "q13": "B",
+    "q15": "C",
+    "q16": "D",
+    "q17": "C"
+  }
+}

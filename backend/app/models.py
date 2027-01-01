@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field, computed_field, model_validator
 
 Kind = Literal["number", "comparison", "shape", "label", "position", "text"]
 BlockType = Literal["text", "figure", "table", "question"]
-DropReason = Literal["guessable", "unclear"]
+DropReason = Literal["guessable", "unclear", "repeat", "drawing"]
 
 
 class Bilingual(BaseModel):

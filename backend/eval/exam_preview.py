@@ -11,6 +11,7 @@ from app.ai import calls, spend
 from app.ai.common import AIError
 from app.ai.languages import LANGUAGES, get_language
 from app.pipeline.check_exam import check_exam
+from app.pipeline.exam_rules import why_too_weak
 from app.pipeline.page_image import PageError, book_page
 from app.pipeline.read_page import read_page
 from app.pipeline.write_exam import LETTERS, write_exam
@@ -38,7 +39,11 @@ def show(book: str, page: int) -> None:
         print(f"| {q.id} | {q.ask.en} | {right} | {q.kind} | {types[q.about]} {q.about} | {q.written_by} | {result} |")
     dropped = [q.dropped_because for q in exam if not q.kept]
     print(f"\nAsked {len(exam)}, kept {len(exam) - len(dropped)}, "
-          f"dropped as guessable {dropped.count('guessable')}, dropped as unclear {dropped.count('unclear')}.")
+          f"dropped as guessable {dropped.count('guessable')}, dropped as unclear {dropped.count('unclear')}, "
+          f"dropped as repeats {dropped.count('repeat')}, "
+          f"dropped for asking how a line is drawn {dropped.count('drawing')}.")
+    weak = why_too_weak(exam, blocks)
+    print(f"Page {page}: {weak} This page must not be scored." if weak else "This exam is strong enough to score.")
 
 
 def show_calls() -> None:

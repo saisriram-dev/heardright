@@ -19,6 +19,7 @@ from app.ai.languages import LANGUAGES, get_language
 from app.models import Block, Fix, Question, Scores
 from app.pipeline.check_exam import GUESSES, check_exam
 from app.pipeline.describe import describe_figures
+from app.pipeline.exam_rules import why_too_weak
 from app.pipeline.grade import grade
 from app.pipeline.heard import build_heard
 from app.pipeline.listen import NOT_SAID, listen
@@ -37,15 +38,17 @@ class PageResult:
     blocks: list[Block]
     exam: list[Question]
     fixes: list[Fix]
-    scores: Scores | None  # None = no question was good enough to keep, so nothing was measured
+    scores: Scores | None  # None = the exam is too weak, so nothing was measured
+    weak: str | None = None  # why it is too weak
 
 
 def run_page(image: bytes, page: int, language: str) -> PageResult:
     blocks = read_page(image, language)
     exam = check_exam(image, blocks, write_exam(image, blocks, language), language)
     kept = [question for question in exam if question.kept]
-    if not kept:
-        return PageResult(page, blocks, exam, [], None)
+    weak = why_too_weak(exam, blocks)
+    if weak:
+        return PageResult(page, blocks, exam, [], None, weak)
     before = listen(build_heard(blocks, {}, language).content.text, kept, language)
     fixes = describe_figures(image, blocks, language)
     descriptions = {fix.block_id: fix.description for fix in fixes}
@@ -58,7 +61,8 @@ def run_page(image: bytes, page: int, language: str) -> PageResult:
 def eyes_calls_needed(image: bytes, language: str) -> tuple[int, int]:
     """The fewest and the most new "eyes" calls for this page. Looks only at saved answers and never calls an AI.
 
-    Reader 1, Examiner 1, Sighted checker 1, Describer 1. If too few questions survive, one more Examiner and Sighted checker.
+    Reader 1, Examiner 1, Sighted checker 1, Describer 1. If the exam is too weak, one more Examiner and Sighted checker.
+    If it is still too weak after that, the page is not scored and the Describer is not needed.
     """
     calls.reset()
     usual, settings.cache_only = settings.cache_only, True
@@ -74,7 +78,7 @@ def eyes_calls_needed(image: bytes, language: str) -> tuple[int, int]:
             describer = 1
         try:
             exam = check_exam(image, blocks, write_exam(image, blocks, language), language)
-            needed = describer if any(question.kept for question in exam) else 0
+            needed = 0 if why_too_weak(exam, blocks) else describer
             return needed, needed
         except NotSaved:
             saved = Counter(answer.schema for answer in calls.answers)
@@ -85,12 +89,12 @@ def eyes_calls_needed(image: bytes, language: str) -> tuple[int, int]:
     exams, checks = saved["ExaminerAnswer"], saved["SightedCheckerAnswer"]
     most = 4 - exams - checks
     if checks == 0:
-        fewest = 2 - exams
+        fewest = 2 - exams + describer
     elif exams == 2 or saved["GuesserAnswer"] >= GUESSES:
-        fewest = most   # the extra round has started, or we already know it is needed
+        fewest = most   # the extra round has started, or we already know it is needed. After it the exam may be too weak
     else:
-        fewest = 0      # the Guesser is not finished, so the extra round may or may not come
-    return fewest + describer, most + describer
+        fewest = describer  # the Guesser is not finished, so the extra round may or may not come
+    return fewest, most + describer
 
 
 def may_start(images: dict[int, bytes], language: str) -> bool:
@@ -119,12 +123,15 @@ def show_results(results: list[PageResult], pages: list[int]) -> None:
     for page in pages:
         result = done.get(page)
         if result is None or result.scores is None:
-            kept = "0" if result else NOT_MEASURED
+            kept = f"{sum(q.kept for q in result.exam)} of {len(result.exam)}, exam too weak" if result else NOT_MEASURED
             print(f"| {page} | {kept} | {NOT_MEASURED} | {NOT_MEASURED} | {NOT_MEASURED} |")
             continue
         scores = result.scores
         jumps.append(scores.after - scores.before)
         print(f"| {page} | {scores.kept} of {scores.asked} | {scores.before} | {scores.after} | {jumps[-1]:+d} |")
+    for result in results:
+        if result.weak:
+            print(f"\nPage {result.page}: {result.weak} This page is not scored.")
     if not jumps:
         print(f"\nAverage jump: {NOT_MEASURED}")
         return
