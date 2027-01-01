@@ -39,15 +39,17 @@ _eyes_back_at: datetime | None = None
 
 
 def ask(prompt: str, image: bytes | None = None, *, schema: type[Answer],
-        model: Literal["eyes", "fast"] = "eyes", vote: int = 0, eyes_only: bool = False) -> Answer:
+        model: Literal["eyes", "fast"] = "eyes", vote: int = 0, eyes_only: bool = False,
+        close_up: bytes | None = None) -> Answer:
     """Ask Gemini and get back a checked schema object. image = the bytes of a PNG, JPEG or WebP file.
+    close_up = a second picture, sent after the first.
 
     If "eyes" stays busy, "fast" answers this one call. If the daily limit of "eyes" is used up,
     "fast" answers until the limit resets.
     eyes_only = never use "fast": stop with EyesUnavailable instead. Every job that makes a real exam needs this.
     """
     global _eyes_back_at
-    question = (prompt, image, schema, vote)
+    question = (prompt, image, schema, vote, close_up)
     model_name = _model_name(model)
     saved = _saved(model_name, *question)
     if saved is not None:
@@ -77,11 +79,11 @@ def ask(prompt: str, image: bytes | None = None, *, schema: type[Answer],
     return saved if saved is not None else _ask_and_save(fast_name, *question)
 
 
-def _ask_eyes_or_stop(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], vote: int) -> Answer:
+def _ask_eyes_or_stop(model_name: str, *question) -> Answer:
     global _eyes_back_at
     if not (_eyes_back_at and datetime.now(timezone.utc) < _eyes_back_at):
         try:
-            return _ask_and_save(model_name, prompt, image, schema, vote)
+            return _ask_and_save(model_name, *question)
         except ServiceBusy as error:
             if not error.daily:
                 raise EyesUnavailable(f'Stopped: "eyes" ({model_name}) is too busy right now. Try again in a few minutes. '
@@ -92,18 +94,20 @@ def _ask_eyes_or_stop(model_name: str, prompt: str, image: bytes | None, schema:
                           'The weaker "fast" model was not used.')
 
 
-def _saved(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], vote: int) -> Answer | None:
-    answer = cache.load_answer(cache.make_key(model_name, prompt, image, schema.__name__, vote), schema)
+def _saved(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], vote: int,
+           close_up: bytes | None) -> Answer | None:
+    answer = cache.load_answer(cache.make_key(model_name, prompt, image, schema.__name__, vote, close_up), schema)
     if answer is not None:
         calls.answers.append(calls.Answered(schema.__name__, model_name, saved=True))
     return answer
 
 
-def _ask_and_save(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], vote: int) -> Answer:
+def _ask_and_save(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], vote: int,
+                  close_up: bytes | None) -> Answer:
     """The answer is always saved under the model that gave it."""
     cache.stop_if_cache_only(f"{model_name} ({schema.__name__})")
-    answer = _ask_model(model_name, prompt, image, schema)
-    cache.save(cache.make_key(model_name, prompt, image, schema.__name__, vote), model=model_name, prompt=prompt,
+    answer = _ask_model(model_name, prompt, image, schema, close_up)
+    cache.save(cache.make_key(model_name, prompt, image, schema.__name__, vote, close_up), model=model_name, prompt=prompt,
                schema_name=schema.__name__, vote=vote, answer=answer.model_dump(mode="json"))
     calls.answers.append(calls.Answered(schema.__name__, model_name, saved=False))
     return answer
@@ -125,16 +129,17 @@ def _model_name(model: str) -> str:
     return names[model]
 
 
-def _ask_model(model_name: str, prompt: str, image: bytes | None, schema: type[Answer]) -> Answer:
+def _ask_model(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], close_up: bytes | None) -> Answer:
     def send(text: str) -> str:
-        return wait_and_retry(lambda: _call(model_name, text, image, schema), "Gemini")
+        return wait_and_retry(lambda: _call(model_name, text, image, schema, close_up), "Gemini")
     return ask_until_it_fits(send, prompt, schema, "Gemini")
 
 
-def _call(model_name: str, prompt: str, image: bytes | None, schema: type[Answer]) -> str:
+def _call(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], close_up: bytes | None) -> str:
     parts = [{"type": "text", "text": prompt}]
-    if image is not None:
-        parts.append({"type": "image", "data": base64.b64encode(image).decode("ascii"), "mime_type": _mime_type(image)})
+    for picture in (image, close_up):
+        if picture is not None:
+            parts.append({"type": "image", "data": base64.b64encode(picture).decode("ascii"), "mime_type": _mime_type(picture)})
     client = make_client()
     calls.requests[model_name] += 1
     try:

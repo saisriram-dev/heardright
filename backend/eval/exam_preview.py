@@ -10,21 +10,21 @@ import sys
 from app.ai import calls, spend
 from app.ai.common import AIError
 from app.ai.languages import LANGUAGES, get_language
+from app.pipeline.books import get_book
 from app.pipeline.check_exam import check_exam
 from app.pipeline.exam_rules import why_too_weak
 from app.pipeline.page_image import PageError, book_page
 from app.pipeline.read_page import read_page
 from app.pipeline.write_exam import LETTERS, write_exam
-from app.settings import BACKEND_DIR, settings
+from app.settings import settings
 
-LESSONS = BACKEND_DIR / "data" / "lessons"
 JOBS = {"ReaderAnswer": "Reader", "ExaminerAnswer": "Examiner",
         "SightedCheckerAnswer": "Sighted checker", "GuesserAnswer": "Guesser",
         "ListenerAnswer": "Listener", "DescriberAnswer": "Describer"}
 
 
 def show(book: str, page: int) -> None:
-    image = book_page(LESSONS / f"clix_science_{book}.pdf", page)
+    image = book_page(get_book(book).path, page)
     blocks = read_page(image, book)
     print(f"\n{get_language(book).english_name} book, PDF page {page}\n\nBlocks the Reader found:")
     for block in blocks:

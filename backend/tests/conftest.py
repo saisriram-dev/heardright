@@ -1,14 +1,55 @@
+import socket
+
 import pytest
 from pydantic import SecretStr
 
 from app.ai import cache, common, gemini, sarvam, speech, spend
-from app.settings import settings
+from app.pipeline import run
+from app.settings import BACKEND_DIR, settings
+
+THIS_COMPUTER = ("127.0.0.1", "::1", "localhost")  # Windows itself needs this for the test web server
+REAL_FOLDERS = [BACKEND_DIR / "data" / name for name in ("cache", "demo", "audio")] + [BACKEND_DIR / "eval" / "results"]
+
+
+@pytest.fixture
+def tried() -> list[str]:
+    """Every try to reach the internet or a real AI in this test."""
+    return []
 
 
 @pytest.fixture(autouse=True)
-def safe_ai(monkeypatch, tmp_path):
+def no_network(monkeypatch, tried):
+    """Any try to leave this computer is stopped. The test also fails if its own code hides the error."""
+    def stop(host):
+        tried.append(str(host))
+        raise AssertionError(f"This test tried to use the network: {host}")
+
+    def guard(real):
+        def connect(self, address):
+            if isinstance(address, tuple) and address[0] not in THIS_COMPUTER:
+                stop(address[0])
+            return real(self, address)
+        return connect
+
+    real_lookup = socket.getaddrinfo
+
+    def lookup(host, *more, **named):
+        if host is not None and host not in THIS_COMPUTER:
+            stop(host)
+        return real_lookup(host, *more, **named)
+
+    monkeypatch.setattr(socket.socket, "connect", guard(socket.socket.connect))
+    monkeypatch.setattr(socket.socket, "connect_ex", guard(socket.socket.connect_ex))
+    monkeypatch.setattr(socket, "getaddrinfo", lookup)
+    yield
+    assert not tried, f"This test tried to use the network: {tried}"
+
+
+@pytest.fixture(autouse=True)
+def safe_ai(monkeypatch, tmp_path, tried):
     """No internet, no real keys, no real waiting, and nothing written into backend/data."""
     def no_internet():
+        tried.append("a real AI")
         raise AssertionError("This test tried to call a real AI")
 
     monkeypatch.setattr(gemini, "make_client", no_internet)
@@ -17,6 +58,7 @@ def safe_ai(monkeypatch, tmp_path):
     monkeypatch.setattr(cache, "CACHE_DIR", tmp_path / "cache")
     monkeypatch.setattr(speech, "AUDIO_DIR", tmp_path / "audio")
     monkeypatch.setattr(spend, "SPEND_FILE", tmp_path / "spend.json")
+    monkeypatch.setattr(run, "REPORTS_DIR", tmp_path / "reports")
     for name, value in {
         "gemini_api_key": SecretStr("gemini-secret"), "sarvam_api_key": SecretStr("sarvam-secret"),
         "gemini_eyes_model": "eyes-model", "gemini_fast_model": "fast-model",
@@ -24,6 +66,17 @@ def safe_ai(monkeypatch, tmp_path):
         "sarvam_budget_rupees": 220, "cache_only": False,
     }.items():
         monkeypatch.setattr(settings, name, value)
+
+
+@pytest.fixture(autouse=True, scope="session")
+def real_folders_stay_the_same():
+    """Fake answers, audio and reports must never land in the real folders."""
+    def look():
+        files = [file for folder in REAL_FOLDERS for file in folder.rglob("*") if file.is_file()]
+        return {file: file.stat().st_mtime_ns for file in [*files, BACKEND_DIR / "data" / "spend.json"] if file.exists()}
+    before = look()
+    yield
+    assert look() == before, "a test changed a real data folder"
 
 
 @pytest.fixture

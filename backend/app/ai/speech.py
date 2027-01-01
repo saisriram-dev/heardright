@@ -37,6 +37,12 @@ def speak(text: str, language: str) -> Sound:
     return Sound(path, _seconds(path))
 
 
+def pieces_to_pay(text: str, language: str) -> int:
+    """How many pieces of this text have no saved sound yet. Makes no sound and costs nothing."""
+    keys = {_key(piece, get_language(language)) for piece in split_text(text)}
+    return sum(not (cache.load(key) and (AUDIO_DIR / f"{key}.wav").exists()) for key in keys)
+
+
 def split_text(text: str, limit: int = MAX_CHARACTERS) -> list[str]:
     """Cut at sentence ends. A sentence that is too long by itself is cut between words."""
     sentences = re.split(rf"(?<=[{re.escape(SENTENCE_ENDS)}])\s+|\n+", text.strip())

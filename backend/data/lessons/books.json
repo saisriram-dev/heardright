@@ -1,0 +1,18 @@
+{
+  "te": {
+    "file": "clix_science_te.pdf",
+    "title": "CLIx Science Student Handbook, Telugu",
+    "class_level": 8,
+    "credit": "Connected Learning Initiative (CLIx), © TISS, 2018",
+    "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://www.clix.tiss.edu"
+  },
+  "hi": {
+    "file": "clix_science_hi.pdf",
+    "title": "CLIx Science Student Workbook, Hindi",
+    "class_level": 8,
+    "credit": "Connected Learning Initiative (CLIx), © TISS, 2018",
+    "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://www.clix.tiss.edu"
+  }
+}

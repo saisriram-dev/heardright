@@ -130,9 +130,9 @@ def page_picture():
 def describer(monkeypatch):
     seen = []
 
-    def ask(prompt, image=None, *, schema, eyes_only=False):
-        seen.append((prompt, image, eyes_only))
-        return schema.model_validate({id: {"text": "one two three", "en": "en"} for id in schema.model_fields})
+    def ask(prompt, image=None, *, schema, eyes_only=False, close_up=None):
+        seen.append((prompt, image, eyes_only, close_up))
+        return schema.model_validate({"text": "one two three", "en": "en"})
 
     monkeypatch.setattr(gemini, "ask", ask)
     return seen
@@ -140,30 +140,54 @@ def describer(monkeypatch):
 
 def test_the_describer_never_gets_questions_or_answers(describer):
     """Rule 2. Never delete this test."""
-    assert list(inspect.signature(describe.describe_figures).parameters) == ["image", "blocks", "language"]
-    blocks = [block(1, "question", box=(0, .5, 1, 1)), block(2, "figure", box=(0, 0, 1, .5))]
-    describe.describe_figures(page_picture(), blocks, "te")
-    (prompt, image, _), = describer
-    assert "english2" in prompt
-    assert "words1" not in prompt and "english1" not in prompt
-    picture = pymupdf.Pixmap(image)
-    assert picture.pixel(50, 75) == (255, 255, 255)  # the printed question is painted white
-    assert picture.pixel(50, 25) == (0, 0, 0)        # the figure is not
+    assert list(inspect.signature(describe.describe_figures).parameters) == ["image", "blocks", "language", "class_level"]
+    assert list(inspect.signature(describe.describe_again).parameters) == [
+        "image", "blocks", "language", "class_level", "last", "missing"]
+    blocks = [block(1, "question", box=(0, .5, 1, 1)), block(2, "figure", box=(0, 0, 1, .5)), block(3, box=(0, .9, 1, 1))]
+    first, = describe.describe_figures(page_picture(), blocks, "te", 8)
+    describe.describe_again(page_picture(), blocks, "te", 8, first, {"number", "shape"})
+    assert len(describer) == 2
+    for prompt, image, _, close_up in describer:
+        assert "english2" in prompt and "words3" in prompt
+        assert "words1" not in prompt and "english1" not in prompt
+        picture = pymupdf.Pixmap(image)
+        assert picture.pixel(50, 75) == (255, 255, 255)  # the printed question is painted white
+        assert picture.pixel(50, 25) == (0, 0, 0)        # the figure is not
+        near = pymupdf.Pixmap(close_up)
+        assert (near.width, near.height) != (picture.width, picture.height) and near.pixel(50, 50) == (0, 0, 0)
 
 
-def test_all_figures_cost_one_eyes_call_and_start_as_proposed(describer):
-    fixes = describe.describe_figures(page_picture(), [block(1), block(2, "figure"), block(3, "figure")], "te")
+def test_the_retry_only_learns_the_kind_of_thing_that_is_missing(describer):
+    blocks = [block(1, "figure")]
+    first, = describe.describe_figures(page_picture(), blocks, "te", 8)
+    again = describe.describe_again(page_picture(), blocks, "te", 8, first, {"number"})
+    assert (again.tries, again.state) == (2, "proposed")
+    plain, retry = describer[0][0], describer[1][0]
+    added = retry.removeprefix(plain)
+    assert retry.startswith(plain) and describe.MISSING["number"] in added and "one two three" in added
+    assert not any(words in added for kind, words in describe.MISSING.items() if kind != "number")
+
+
+@pytest.mark.parametrize("text, words", [("word " * 90, "90 words"), (" ", "empty"), ("a" * 1201, "1200")])
+def test_a_description_that_breaks_the_limits_is_sent_back(text, words):
+    with pytest.raises(ValueError, match=words):
+        describe.DescriberAnswer(text=text, en="en")
+    assert describe.DescriberAnswer(text="word " * 89, en="en")
+
+
+def test_every_figure_costs_one_eyes_call_and_starts_as_proposed(describer):
+    fixes = describe.describe_figures(page_picture(), [block(1), block(2, "figure"), block(3, "figure")], "te", 8)
     assert [(fix.block_id, fix.words, fix.state) for fix in fixes] == [("b2", 3, "proposed"), ("b3", 3, "proposed")]
-    assert len(describer) == 1 and describer[0][2] is True
+    assert len(describer) == 2 and all(eyes_only is True for _, _, eyes_only, _ in describer)
 
 
 def test_a_page_without_figures_costs_nothing(describer):
-    assert describe.describe_figures(page_picture(), [block(1)], "te") == [] and describer == []
+    assert describe.describe_figures(page_picture(), [block(1)], "te", 8) == [] and describer == []
 
 
 def test_a_question_on_top_of_a_figure_stops_the_describer(describer):
     with pytest.raises(AIError, match="lies on top of figure b2"):
-        describe.describe_figures(page_picture(), [block(1, "question"), block(2, "figure")], "te")
+        describe.describe_figures(page_picture(), [block(1, "question"), block(2, "figure")], "te", 8)
     assert describer == []
 
 
@@ -180,7 +204,7 @@ def test_the_describer_never_uses_fast(monkeypatch, waits):
     client = type("Client", (), {"interactions": Busy()})
     monkeypatch.setattr(gemini, "make_client", lambda: client)
     with pytest.raises(gemini.EyesUnavailable):
-        describe.describe_figures(page_picture(), [block(1, "figure")], "te")
+        describe.describe_figures(page_picture(), [block(1, "figure")], "te", 8)
     assert set(models) == {"eyes-model"}
 
 

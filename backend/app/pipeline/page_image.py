@@ -43,6 +43,21 @@ def hide_areas(image: bytes, boxes: list[tuple[float, float, float, float]]) -> 
     return picture.tobytes("png")
 
 
+def cut_out(image: bytes, box: tuple[float, float, float, float], longer_side: int = 0) -> bytes:
+    """One part of the page, with a small edge around it. longer_side = enlarge it to this many pixels if it is smaller."""
+    page = pymupdf.Pixmap(image)
+    x0, y0, x1, y1 = box
+    edge = 0.01
+    area = (pymupdf.Rect((x0 - edge) * page.width, (y0 - edge) * page.height,
+                         (x1 + edge) * page.width, (y1 + edge) * page.height).irect & page.irect)
+    part = pymupdf.Pixmap(page.colorspace, area, page.alpha)
+    part.copy(page, area)
+    bigger = longer_side / max(part.width, part.height)
+    if bigger > 1:
+        part = pymupdf.Pixmap(part, round(part.width * bigger), round(part.height * bigger), None)
+    return part.tobytes("png")
+
+
 def _draw(data: bytes, page: int) -> bytes:
     kind = next((kind for start, kind in STARTS.items() if data.startswith(start)), None)
     if kind is None:

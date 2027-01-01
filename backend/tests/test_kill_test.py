@@ -54,7 +54,7 @@ class FakeAI:
                  "SightedCheckerAnswer": lambda: {
                      id: {"answer": letter, "needs": self.needs.get(id, "figure"), "repeats": self.repeats.get(id, "none")}
                      for id, letter in self.fill(prompt, "right").items()},
-                 "DescriberAnswer": lambda: {"b2": {"text": "THE-FACTS", "en": "the facts"}}}[job]()
+                 "DescriberAnswer": lambda: {"text": "THE-FACTS", "en": "the facts"}}[job]()
         return SimpleNamespace(output_text=json.dumps(reply))
 
     def post(self, path, **sent):
@@ -183,7 +183,7 @@ def test_the_number_of_eyes_calls_is_right_at_every_point(ai):
     ai.guessed = False
     check_exam.guesses_right(extra, "te")
     note()
-    describe.describe_figures(page, blocks, "te")
+    describe.describe_figures(page, blocks, "te", 8)
     note()
     total = len(ai.gemini)
     assert total == 6

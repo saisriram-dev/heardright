@@ -17,9 +17,13 @@ class NotSaved(AIError):
     """CACHE_ONLY=1 and there is no saved answer."""
 
 
-def make_key(model: str, prompt: str, image: bytes | None, schema_name: str, vote: int) -> str:
+def make_key(model: str, prompt: str, image: bytes | None, schema_name: str, vote: int,
+             close_up: bytes | None = None) -> str:
     image_hash = hashlib.sha256(image).hexdigest() if image is not None else None
-    parts = json.dumps([model, prompt, image_hash, schema_name, vote], ensure_ascii=False)
+    parts = [model, prompt, image_hash, schema_name, vote]
+    if close_up is not None:  # only then, so that all older saved answers keep their keys
+        parts.append(hashlib.sha256(close_up).hexdigest())
+    parts = json.dumps(parts, ensure_ascii=False)
     return hashlib.sha256(parts.encode("utf-8")).hexdigest()
 
 

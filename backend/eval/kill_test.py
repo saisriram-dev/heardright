@@ -17,17 +17,19 @@ from app.ai.cache import NotSaved
 from app.ai.common import AIError
 from app.ai.languages import LANGUAGES, get_language
 from app.models import Block, Fix, Question, Scores
+from app.pipeline.books import get_book
 from app.pipeline.check_exam import GUESSES, check_exam
-from app.pipeline.describe import describe_figures
+from app.pipeline.describe import describe_figures, figures_of
 from app.pipeline.exam_rules import why_too_weak
 from app.pipeline.grade import grade
 from app.pipeline.heard import build_heard
 from app.pipeline.listen import NOT_SAID, listen
 from app.pipeline.page_image import PageError, book_page
+from app.pipeline.plan import only_saved
 from app.pipeline.read_page import read_page
 from app.pipeline.write_exam import write_exam
 from app.settings import settings
-from eval.exam_preview import LESSONS, show_calls
+from eval.exam_preview import show_calls
 
 NOT_MEASURED = "Not measured"
 
@@ -50,7 +52,8 @@ def run_page(image: bytes, page: int, language: str) -> PageResult:
     if weak:
         return PageResult(page, blocks, exam, [], None, weak)
     before = listen(build_heard(blocks, {}, language).content.text, kept, language)
-    fixes = describe_figures(image, blocks, language)
+    # The first try only, with no retry. app/pipeline/run.py asks with the same words, so the saved answer is shared.
+    fixes = describe_figures(image, blocks, language, get_book(language).class_level)
     descriptions = {fix.block_id: fix.description for fix in fixes}
     after = listen(build_heard(blocks, descriptions, language).content.text, kept, language)
     exam = [question.model_copy(update={"before": before.get(question.id), "after": after.get(question.id)})
@@ -61,30 +64,26 @@ def run_page(image: bytes, page: int, language: str) -> PageResult:
 def eyes_calls_needed(image: bytes, language: str) -> tuple[int, int]:
     """The fewest and the most new "eyes" calls for this page. Looks only at saved answers and never calls an AI.
 
-    Reader 1, Examiner 1, Sighted checker 1, Describer 1. If the exam is too weak, one more Examiner and Sighted checker.
-    If it is still too weak after that, the page is not scored and the Describer is not needed.
+    Reader 1, Examiner 1, Sighted checker 1, Describer 1 for each figure. If the exam is too weak, one more
+    Examiner and Sighted checker. If it is still too weak after that, the page is not scored and the Describer is not needed.
     """
-    calls.reset()
-    usual, settings.cache_only = settings.cache_only, True
-    try:
+    with only_saved():
+        calls.answers.clear()
         try:
             blocks = read_page(image, language)
         except NotSaved:
-            return 4, 6
+            return 4, 6  # with one figure. may_start says that more figures need more calls
         try:
-            describe_figures(image, blocks, language)
+            describe_figures(image, blocks, language, get_book(language).class_level)
             describer = 0
         except NotSaved:
-            describer = 1
+            describer = len(figures_of(blocks)) - sum(answer.schema == "DescriberAnswer" for answer in calls.answers)
         try:
             exam = check_exam(image, blocks, write_exam(image, blocks, language), language)
             needed = 0 if why_too_weak(exam, blocks) else describer
             return needed, needed
         except NotSaved:
             saved = Counter(answer.schema for answer in calls.answers)
-    finally:
-        settings.cache_only = usual
-        calls.reset()
 
     exams, checks = saved["ExaminerAnswer"], saved["SightedCheckerAnswer"]
     most = 4 - exams - checks
@@ -104,6 +103,7 @@ def may_start(images: dict[int, bytes], language: str) -> bool:
     for page, need in needs.items():
         print(f"  page {page}: {_range(*need)}")
     print(f"  in total: {_range(*map(sum, zip(*needs.values())))}")
+    print("A page that was never read before is counted with one figure. Each further figure needs one more call.")
     print("If Gemini is busy or answers in the wrong shape, we ask again, and that can use more calls.")
     try:
         return input("Type go to start, or anything else to stop: ").strip().lower() == "go"
@@ -185,7 +185,7 @@ def main() -> int:
 
     results: list[PageResult] = []
     try:
-        images = {page: book_page(LESSONS / f"clix_science_{chosen.book}.pdf", page) for page in pages}
+        images = {page: book_page(get_book(chosen.book).path, page) for page in pages}
         print(f"{get_language(chosen.book).english_name} book, PDF pages {', '.join(map(str, pages))}")
         if not may_start(images, chosen.book):
             print("Stopped. No AI was called.")
