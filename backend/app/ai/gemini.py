@@ -1,0 +1,142 @@
+"""Gemini: the model that can see the page. Uses the Interactions API.
+
+Docs: https://ai.google.dev/gemini-api/docs/structured-output
+"""
+import base64
+from datetime import datetime, timedelta, timezone
+from functools import lru_cache
+from typing import Literal
+
+from google import genai
+from google.genai import types
+
+from app.ai import cache
+from app.ai.common import AIError, Answer, ServiceBusy, ask_until_it_fits, hide_keys, log, wait_and_retry
+from app.settings import settings
+
+
+@lru_cache
+def make_client():
+    """Tests replace this with a fake."""
+    if settings.gemini_api_key is None:
+        raise AIError("GEMINI_API_KEY is missing. Add it to backend/.env.")
+    return genai.Client(
+        api_key=settings.gemini_api_key.get_secret_value(),
+        http_options=types.HttpOptions(
+            timeout=180_000,  # milliseconds
+            # The SDK retries a 429 by itself. Turned off, or its retries would multiply ours.
+            retry_options=types.HttpRetryOptions(attempts=1),
+        ),
+    )
+
+
+# When "eyes" has used up its daily limit: the moment we may try it again. None = not used up.
+_eyes_back_at: datetime | None = None
+
+
+def ask(prompt: str, image: bytes | None = None, *, schema: type[Answer],
+        model: Literal["eyes", "fast"] = "eyes", vote: int = 0) -> Answer:
+    """Ask Gemini and get back a checked schema object. image = the bytes of a PNG, JPEG or WebP file.
+
+    If "eyes" stays busy, "fast" answers this one call. If the daily limit of "eyes" is used up,
+    "fast" answers until the limit resets.
+    """
+    global _eyes_back_at
+    question = (prompt, image, schema, vote)
+    model_name = _model_name(model)
+    saved = _saved(model_name, *question)
+    if saved is not None:
+        return saved
+    if model == "fast":
+        return _ask_and_save(model_name, *question)
+
+    fast_name = _model_name("fast")
+    if settings.cache_only:
+        reason = "has no saved answer"
+    elif _eyes_back_at and datetime.now(timezone.utc) < _eyes_back_at:
+        reason = "has used up its daily limit"
+    else:
+        try:
+            return _ask_and_save(model_name, *question)
+        except ServiceBusy as error:
+            if error.daily:
+                _eyes_back_at = _next_daily_reset()
+            reason = f"could not answer ({error})"
+    saved = _saved(fast_name, *question)
+    if saved is None:
+        cache.stop_if_cache_only(f"{model_name} or {fast_name} ({schema.__name__})")
+    log.warning("%s %s. Using %s for this question.", model_name, reason, fast_name)
+    return saved if saved is not None else _ask_and_save(fast_name, *question)
+
+
+def _saved(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], vote: int) -> Answer | None:
+    return cache.load_answer(cache.make_key(model_name, prompt, image, schema.__name__, vote), schema)
+
+
+def _ask_and_save(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], vote: int) -> Answer:
+    """The answer is always saved under the model that gave it."""
+    cache.stop_if_cache_only(f"{model_name} ({schema.__name__})")
+    answer = _ask_model(model_name, prompt, image, schema)
+    cache.save(cache.make_key(model_name, prompt, image, schema.__name__, vote), model=model_name, prompt=prompt,
+               schema_name=schema.__name__, vote=vote, answer=answer.model_dump(mode="json"))
+    return answer
+
+
+def _next_daily_reset() -> datetime:
+    """Google resets at midnight Pacific time: 08:00 UTC in winter. In summer this is one hour late, which is safe."""
+    now = datetime.now(timezone.utc)
+    reset = now.replace(hour=8, minute=0, second=0, microsecond=0)
+    return reset if now < reset else reset + timedelta(days=1)
+
+
+def _model_name(model: str) -> str:
+    names = {"eyes": settings.gemini_eyes_model, "fast": settings.gemini_fast_model}
+    if model not in names:
+        raise AIError(f'model must be "eyes" or "fast", not {model!r}.')
+    if not names[model]:
+        raise AIError(f"GEMINI_{model.upper()}_MODEL is missing. Add it to backend/.env.")
+    return names[model]
+
+
+def _ask_model(model_name: str, prompt: str, image: bytes | None, schema: type[Answer]) -> Answer:
+    def send(text: str) -> str:
+        return wait_and_retry(lambda: _call(model_name, text, image, schema), "Gemini")
+    return ask_until_it_fits(send, prompt, schema, "Gemini")
+
+
+def _call(model_name: str, prompt: str, image: bytes | None, schema: type[Answer]) -> str:
+    parts = [{"type": "text", "text": prompt}]
+    if image is not None:
+        parts.append({"type": "image", "data": base64.b64encode(image).decode("ascii"), "mime_type": _mime_type(image)})
+    client = make_client()
+    try:
+        result = client.interactions.create(
+            model=model_name,
+            input=parts,
+            response_format={"type": "text", "mime_type": "application/json", "schema": schema.model_json_schema()},
+            store=False,  # do not keep our pages on Google's side
+        )
+    except Exception as error:
+        status = getattr(error, "status_code", None)
+        message = hide_keys(str(error))
+        if status == 429:
+            # Google's docs do not say how a daily limit looks. Its quota names contain "PerDay".
+            squashed = message.lower().replace(" ", "").replace("_", "")
+            raise ServiceBusy(f"Gemini limit reached: {message}", daily="perday" in squashed) from None
+        if status == 503:
+            raise ServiceBusy(f"Gemini is overloaded: {message}") from None
+        if type(error).__name__ == "APITimeoutError":
+            # We already waited for the full timeout, so do not wait 4 more times.
+            raise ServiceBusy("Gemini did not answer in time", try_again=False) from None
+        raise AIError(f"Gemini call to {model_name} failed ({status or type(error).__name__}): {message}") from None
+    return result.output_text or ""
+
+
+def _mime_type(image: bytes) -> str:
+    if image.startswith(b"\x89PNG"):
+        return "image/png"
+    if image.startswith(b"\xff\xd8"):
+        return "image/jpeg"
+    if image[:4] == b"RIFF" and image[8:12] == b"WEBP":
+        return "image/webp"
+    raise AIError("The image must be a PNG, JPEG or WebP file.")

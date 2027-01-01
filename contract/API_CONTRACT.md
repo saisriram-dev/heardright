@@ -5,7 +5,7 @@ Every shape below is defined in `contract/models.py`. `contract/sample_report.js
 
 | Call | Send | Get back |
 |---|---|---|
-| `GET /api/health` | nothing | `{ "ok": true, "gemini": true, "sarvam": true, "cache_only": false }` |
+| `GET /api/health` | nothing | `{ "ok": true, "gemini": true, "sarvam": true, "cache_only": false, "missing_keys": [] }` |
 | `GET /api/stats` | nothing | `Stats`. Any number not measured yet is `null` |
 | `GET /api/reports` | nothing | list of `{ id, title, language, class_level, before, after, status_before, status_after, page_image_url, is_sample }` |
 | `GET /api/reports/{id}` | nothing | `Report` |
