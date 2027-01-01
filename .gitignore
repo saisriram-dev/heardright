@@ -1,0 +1,15 @@
+# Files git must never upload
+.env
+.env.*
+*.env
+env.off
+__pycache__/
+.venv/
+*.db
+node_modules/
+dist/
+.vite/
+.DS_Store
+Thumbs.db
+backend/uploads/
+discovery-private/

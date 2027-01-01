@@ -1,0 +1,41 @@
+HEARDRIGHT CUSTOMER DISCOVERY: QUESTIONS AND NOTES
+Ask about what already happened. Don't pitch until question 6.
+
+START WITH THIS
+"Is it OK if I take notes? I won't use your name unless you say so."
+
+QUESTIONS
+1. Tell me about the last graph or diagram you had to study. What did you do?
+2. What does your screen reader say when it reaches a picture in your school books?
+3. Who describes pictures to you today? How long does that take?
+4. What happened in the exam when a question had a figure?
+5. What have you already tried? Apps, people, braille, tactile sheets? What was wrong with it?
+   Now play the 'before' audio, then the 'after' audio.
+6. What's missing? What's too long? What would you cut?
+7. Who else should I talk to?
+
+FOR TEACHERS AND PUBLISHERS, ALSO ASK
+8. Who checks whether a picture description is right? What does that cost in time or money?
+9. If a page failed this test, who would fix it?
+
+WRITE THIS DOWN WITHIN 5 MINUTES OF EACH CALL
+Call number:
+Date and time:
+Role (no name here):
+The last real problem they told me about:
+Their exact words, in quotes:
+What they said about the 'after' audio:
+What we should change today:
+Can we quote them? (yes / first name only / no):
+Who they sent me to:
+
+Keep names and phone numbers in a private note, never in GitHub. The folder discovery-private/ is blocked from GitHub for this.
+The part without names goes into discovery/NOTES.md, so the team can read it.
+
+LISTENING TEST: WHAT TO SAY
+"You'll hear two short lessons. Close your eyes while each one plays. You can play it twice. Then answer 6 questions.
+If the lesson didn't tell you, pick 'The lesson doesn't say'. That's a real answer, not a fail. We're testing the lesson, not you."
+
+Don't help. Don't hint. Don't react to answers.
+For Hindi listeners, add ?lang=hi to the end of the link.
+Give the GREEN link to person 1, the BLUE link to person 2, green to 3, blue to 4, and keep going.

@@ -1,0 +1,462 @@
+{
+  "id": "sample-hare-tortoise",
+  "is_sample": true,
+  "created_at": "2027-01-01T18:00:00+05:30",
+  "language": "te",
+  "same_page_in": {},
+  "class_level": 9,
+  "learner": {
+    "id": "blind_screen_reader",
+    "name": "Blind student using a screen reader",
+    "barrier": "Figures with no spoken description"
+  },
+  "source": {
+    "title": "Hand-made sample lesson (not from a real book)",
+    "url": "",
+    "licence": "Made for this kit",
+    "credit": "HeardRight starter kit",
+    "page": 1
+  },
+  "page_image_url": "/mock/sample-page.png",
+  "pass_mark": 80,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "text",
+      "order": 1,
+      "box": [
+        0.08,
+        0.06,
+        0.92,
+        0.18
+      ],
+      "content": {
+        "text": "ఈ గ్రాఫ్ కుందేలు, తాబేలు పరుగును చూపిస్తుంది. పందెం దూరం 100 మీటర్లు. కుందేలు మధ్యలో ఆగి విశ్రాంతి తీసుకుంది.",
+        "en": "This graph shows the hare and the tortoise running. The race is 100 metres. The hare stopped to rest on the way."
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b2",
+      "type": "figure",
+      "order": 2,
+      "box": [
+        0.15,
+        0.22,
+        0.85,
+        0.66
+      ],
+      "content": {
+        "text": "కుందేలు, తాబేలు దూరం-సమయం గ్రాఫ్",
+        "en": "Distance-time graph of the hare and the tortoise"
+      },
+      "existing_alt": null
+    }
+  ],
+  "exam": [
+    {
+      "id": "q1",
+      "ask": {
+        "text": "పందెంలో ఎవరు గెలిచారు?",
+        "en": "Who won the race?"
+      },
+      "options": [
+        {
+          "text": "కుందేలు",
+          "en": "The hare"
+        },
+        {
+          "text": "తాబేలు",
+          "en": "The tortoise"
+        },
+        {
+          "text": "ఇద్దరూ కలిసి",
+          "en": "Both together"
+        },
+        {
+          "text": "ఎవరూ కాదు",
+          "en": "Nobody"
+        }
+      ],
+      "answer": 1,
+      "about": "b2",
+      "kind": "comparison",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q2",
+      "ask": {
+        "text": "కుందేలు ఎంత దూరంలో ఆగింది?",
+        "en": "How far had the hare run when it stopped?"
+      },
+      "options": [
+        {
+          "text": "40 మీటర్లు",
+          "en": "40 metres"
+        },
+        {
+          "text": "50 మీటర్లు",
+          "en": "50 metres"
+        },
+        {
+          "text": "60 మీటర్లు",
+          "en": "60 metres"
+        },
+        {
+          "text": "80 మీటర్లు",
+          "en": "80 metres"
+        }
+      ],
+      "answer": 2,
+      "about": "b2",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "after": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "q3",
+      "ask": {
+        "text": "తాబేలు 100 మీటర్లు చేరినప్పుడు కుందేలు ఎంత దూరంలో ఉంది?",
+        "en": "When the tortoise reached 100 metres, how far along was the hare?"
+      },
+      "options": [
+        {
+          "text": "20 మీటర్లు",
+          "en": "20 metres"
+        },
+        {
+          "text": "60 మీటర్లు",
+          "en": "60 metres"
+        },
+        {
+          "text": "90 మీటర్లు",
+          "en": "90 metres"
+        },
+        {
+          "text": "100 మీటర్లు",
+          "en": "100 metres"
+        }
+      ],
+      "answer": 1,
+      "about": "b2",
+      "kind": "comparison",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          4,
+          4,
+          3
+        ],
+        "passed": false
+      },
+      "after": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "q4",
+      "ask": {
+        "text": "తాబేలు గీత ఎలా ఉంది?",
+        "en": "What does the tortoise's line look like?"
+      },
+      "options": [
+        {
+          "text": "ఆగకుండా నేరుగా పైకి వెళ్తుంది",
+          "en": "It climbs straight up without stopping"
+        },
+        {
+          "text": "మధ్యలో సమతలంగా ఉంటుంది",
+          "en": "It goes flat in the middle"
+        },
+        {
+          "text": "కిందికి దిగుతుంది",
+          "en": "It goes down"
+        },
+        {
+          "text": "వంకరగా ఉంటుంది",
+          "en": "It is curved"
+        }
+      ],
+      "answer": 0,
+      "about": "b2",
+      "kind": "shape",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "after": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "q5",
+      "ask": {
+        "text": "ఏ రెండు బిందువుల మధ్య కుందేలు కదలలేదు?",
+        "en": "Between which two points did the hare not move?"
+      },
+      "options": [
+        {
+          "text": "A, B",
+          "en": "A and B"
+        },
+        {
+          "text": "B, C",
+          "en": "B and C"
+        },
+        {
+          "text": "C, D",
+          "en": "C and D"
+        },
+        {
+          "text": "D, E",
+          "en": "D and E"
+        }
+      ],
+      "answer": 1,
+      "about": "b2",
+      "kind": "label",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "after": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "q6",
+      "ask": {
+        "text": "Y అక్షం దేనిని చూపిస్తుంది?",
+        "en": "What does the Y axis show?"
+      },
+      "options": [
+        {
+          "text": "సమయం, నిమిషాల్లో",
+          "en": "Time, in minutes"
+        },
+        {
+          "text": "వేగం",
+          "en": "Speed"
+        },
+        {
+          "text": "దూరం, మీటర్లలో",
+          "en": "Distance, in metres"
+        },
+        {
+          "text": "బరువు",
+          "en": "Weight"
+        }
+      ],
+      "answer": 2,
+      "about": "b2",
+      "kind": "label",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          4,
+          2,
+          4
+        ],
+        "passed": false
+      },
+      "after": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "q7",
+      "ask": {
+        "text": "విశ్రాంతి తర్వాత కుందేలు, తాబేలు కంటే ఎలా పరిగెత్తింది?",
+        "en": "After resting, how did the hare run compared to the tortoise?"
+      },
+      "options": [
+        {
+          "text": "నెమ్మదిగా",
+          "en": "Slower"
+        },
+        {
+          "text": "అదే వేగంతో",
+          "en": "At the same speed"
+        },
+        {
+          "text": "వేగంగా",
+          "en": "Faster"
+        },
+        {
+          "text": "పరిగెత్తలేదు",
+          "en": "It did not run"
+        }
+      ],
+      "answer": 2,
+      "about": "b2",
+      "kind": "comparison",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "after": {
+        "choices": [
+          4,
+          2,
+          4
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "q8",
+      "ask": {
+        "text": "పందెం దూరం ఎంత?",
+        "en": "How long is the race?"
+      },
+      "options": [
+        {
+          "text": "50 మీటర్లు",
+          "en": "50 metres"
+        },
+        {
+          "text": "100 మీటర్లు",
+          "en": "100 metres"
+        },
+        {
+          "text": "200 మీటర్లు",
+          "en": "200 metres"
+        },
+        {
+          "text": "400 మీటర్లు",
+          "en": "400 metres"
+        }
+      ],
+      "answer": 1,
+      "about": "b1",
+      "kind": "text",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "after": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      }
+    }
+  ],
+  "heard_before": {
+    "content": {
+      "text": "ఈ గ్రాఫ్ కుందేలు, తాబేలు పరుగును చూపిస్తుంది. పందెం దూరం 100 మీటర్లు. కుందేలు మధ్యలో ఆగి విశ్రాంతి తీసుకుంది. చిత్రం.",
+      "en": "This graph shows the hare and the tortoise running. The race is 100 metres. The hare stopped to rest on the way. Image."
+    },
+    "audio_url": null,
+    "seconds": null
+  },
+  "heard_after": {
+    "content": {
+      "text": "ఈ గ్రాఫ్ కుందేలు, తాబేలు పరుగును చూపిస్తుంది. పందెం దూరం 100 మీటర్లు. కుందేలు మధ్యలో ఆగి విశ్రాంతి తీసుకుంది. గ్రాఫ్. అడ్డంగా సమయం, నిలువుగా దూరం మీటర్లలో ఉన్నాయి. రెండు గీతలు ఉన్నాయి. తాబేలు గీత ఆగకుండా నేరుగా పైకి వెళ్లి, E బిందువు దగ్గర 100 మీటర్లు చేరుతుంది. కుందేలు గీత B బిందువు వరకు వేగంగా వెళ్లి, 60 మీటర్ల దగ్గర ఆగుతుంది. B నుండి C వరకు గీత సమతలంగా ఉంది, అంటే కుందేలు కదలలేదు. తాబేలు 100 మీటర్లు చేరినప్పుడు కుందేలు ఇంకా 60 మీటర్ల దగ్గరే ఉంది. తర్వాత కుందేలు D బిందువు దగ్గర 100 మీటర్లు చేరుతుంది.",
+      "en": "This graph shows the hare and the tortoise running. The race is 100 metres. The hare stopped to rest on the way. A graph. Time runs across, distance in metres runs up. There are two lines. The tortoise's line climbs straight up without stopping and reaches 100 metres at point E. The hare's line climbs fast to point B and stops at 60 metres. From B to C the line is flat, which means the hare did not move. When the tortoise reached 100 metres, the hare was still at 60. Later the hare reaches 100 metres at point D."
+    },
+    "audio_url": null,
+    "seconds": null
+  },
+  "fixes": [
+    {
+      "block_id": "b2",
+      "description": {
+        "text": "గ్రాఫ్. అడ్డంగా సమయం, నిలువుగా దూరం మీటర్లలో ఉన్నాయి. రెండు గీతలు ఉన్నాయి. తాబేలు గీత ఆగకుండా నేరుగా పైకి వెళ్లి, E బిందువు దగ్గర 100 మీటర్లు చేరుతుంది. కుందేలు గీత B బిందువు వరకు వేగంగా వెళ్లి, 60 మీటర్ల దగ్గర ఆగుతుంది. B నుండి C వరకు గీత సమతలంగా ఉంది, అంటే కుందేలు కదలలేదు. తాబేలు 100 మీటర్లు చేరినప్పుడు కుందేలు ఇంకా 60 మీటర్ల దగ్గరే ఉంది. తర్వాత కుందేలు D బిందువు దగ్గర 100 మీటర్లు చేరుతుంది.",
+        "en": "A graph. Time runs across, distance in metres runs up. There are two lines. The tortoise's line climbs straight up without stopping and reaches 100 metres at point E. The hare's line climbs fast to point B and stops at 60 metres. From B to C the line is flat, which means the hare did not move. When the tortoise reached 100 metres, the hare was still at 60. Later the hare reaches 100 metres at point D."
+      },
+      "words": 61,
+      "tries": 1,
+      "state": "proposed"
+    }
+  ],
+  "scores": {
+    "asked": 8,
+    "kept": 7,
+    "dropped_guessable": 1,
+    "dropped_unclear": 0,
+    "before": 14,
+    "after": 86
+  },
+  "human": null,
+  "models_used": {
+    "note": "Nothing here came from an AI run. Scores are made up to build the screen."
+  },
+  "status_before": "fail",
+  "status_after": "pass"
+}
