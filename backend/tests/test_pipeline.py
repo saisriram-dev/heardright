@@ -152,6 +152,25 @@ def test_a_page_without_a_figure_is_refused(fake_ai):
         write_exam.write_exam(IMAGE, BLOCKS[:1], "te")
 
 
+def test_the_examiner_is_told_how_to_write_a_fair_exam(fake_ai):
+    log = fake_ai(exam(), exam(6, start=11))
+    write_exam.write_exam(IMAGE, BLOCKS, "te", earlier=write_exam.write_exam(IMAGE, BLOCKS, "te"))
+    (_, first, _), (_, extra, _) = log.gemini
+    assert "Write 12 multiple-choice questions." in first and "never fewer than 10." in first
+    assert "Write 8 multiple-choice questions." in extra and "never fewer than 6." in extra
+    for prompt in (first, extra):
+        for rule in ("something that only this figure can tell", "which of two parts is steeper", "what an axis shows",
+                     "a story that many people know", "may give away the answer to another question",
+                     "close in size", "The right option must not stand out", "is hard to read, skip it", write_exam.MAIN_RESULT):
+            assert rule in prompt, rule
+
+
+def test_the_examiner_instructions_name_nothing_from_a_book_page():
+    words = (write_exam.PROMPT + write_exam.EARLIER + write_exam.MAIN_RESULT).lower()
+    assert not re.search(r"\b(rabbit|hare|tortoise|race|abcd|aed|minutes?|met(?:er|re)s?)\b", words)
+    assert set(re.findall(r"\d+", words)) == {"4", "8"}  # 4 options, Class 8
+
+
 # Sighted checker and Guesser
 
 def test_bad_questions_are_dropped_for_the_right_reason(fake_ai):

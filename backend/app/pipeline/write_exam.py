@@ -20,7 +20,8 @@ PROMPT = """You write an exam about one page of a school textbook for Class 8 st
 You see the page. These are its blocks:
 {blocks}
 
-Write {fewest} to {most} multiple-choice questions.
+Write {most} multiple-choice questions. Write fewer only if the page has no more facts that fit the rules below,
+but never fewer than {fewest}.
 
 Which questions:
 - {mix}
@@ -31,27 +32,41 @@ Which questions:
 - A question needs a figure only if the printed text does not give the answer. Read all the text blocks above first.
   If they give the answer, "about" is that text block and "kind" is "text".
 - Ask about what THIS figure shows, never about general science.
-- Ask what the figure MEANS. For a graph: the value at a point, who or what was ahead at a certain time, when something
-  stopped or changed, and for how long.
+- Most questions must ask for something that only this figure can tell. For a graph: the value at a labelled point,
+  the time when something happens, the distance between two points, how long something lasted, or which of two parts is steeper.
+  For any other figure: what exactly is at a labelled place, what is joined to what, how many there are, or what comes
+  before or after.
+- Never ask what a student can know from how such figures usually look: what an axis shows, its unit, or where it starts.
 - Never ask how a line is drawn: not dashed, dotted, thick or thin, and not its colour. Do not use these words in the
   options either, and do not ask which kind of line stands for whom. Such questions are thrown away.
 - At most one question in the whole exam may be about the scale of an axis.
 - {main_result}
-- Apart from that one, a student who has not seen this page must not be able to work out the answer from common sense,
-  from a well-known story, or from the other questions.
+- A student who has not seen this page must not be able to work out any answer from common sense or from a well-known story.
+  If the lesson tells a story that many people know, do not ask what happens in it or how it ends. Ask for the exact
+  details that only this page gives.
+- No question, and none of its options, may give away the answer to another question. Read the whole exam again before you
+  finish. If you ask for a difference or for how long something lasted, do not also ask for both values it is worked out from.
 - Every answer must be clearly readable from the figure or the text. Only ask for a number if the axis labels or the
   printed labels make it clear. If a point sits between two grid lines or two numbers on an axis, do not ask for its
-  exact value. Textbooks have printing mistakes: if a label or an axis looks wrong or is hard to read, do not ask about it.
+  exact value. For a distance or a length of time, both ends must be clear. Textbooks have printing mistakes: if a label,
+  a number or an axis looks wrong, does not fit the text or is hard to read, skip it and ask about something else.
 - Name the exact part you mean. If a line has several parts that behave differently, ask about one part, not the whole line.
 - Spread the kinds: "number" (read a value), "comparison" (compare two things), "shape" (what a part does: rises, falls, stays flat, gets steeper),
   "label" (what a label or sign stands for), "position" (where something is), "text" (answered by the printed text).
 
 How to write them:
 - Exactly 4 options, one clearly right, the other three wrong but believable. All four have a similar length.
+- All four options are the same kind of thing. Numbers have the same unit, are written in the same way and are close in size,
+  but far enough apart that a student who reads the figure carefully is sure. Good wrong options are other values from
+  the same figure, or what a student gets by reading the wrong point.
+- The right option must not stand out. It is not always the biggest, the smallest or the middle value, and it is not the
+  only exact, the only detailed or the only sensible one. Never use a silly option.
 - Never "all of the above" or "none of the above".
 - "text" is in {language}, with short sentences and words a Class 8 student knows. "en" says the same in simple English.
 - "answer" is the letter of the right option: A is the first option, D is the last.
 - "about" is the id of the one block the student needs for the answer.{earlier}"""
+
+MAIN_RESULT = "Ask for a detail of it that only this page gives, not for something a student could know or guess."
 
 EARLIER = """
 
@@ -93,8 +108,8 @@ def write_exam(image: bytes, blocks: list[Block], language: str, earlier: list[Q
     fewest, most = EXTRA_ROUND if earlier else FIRST_ROUND
     mix = ("Every question must need a figure." if earlier else
            f"At least {NEED_FIGURE} must need a figure. At least {NEED_TEXT} must be answerable from the printed text alone.")
-    main_result = ("If no earlier question asks about the main result of the lesson, include one that does." if earlier else
-                   "Include exactly one question about the main result of the lesson, for example how it ended.")
+    main_result = ("If no earlier question asks about the main result of the lesson, include one that does. " if earlier else
+                   "Include exactly one question about the main result of the lesson. ") + MAIN_RESULT
     prompt = PROMPT.format(
         main_result=main_result,
         language=get_language(language).english_name, fewest=fewest, most=most, mix=mix,
