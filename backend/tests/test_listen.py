@@ -168,11 +168,11 @@ def test_the_retry_only_learns_the_kind_of_thing_that_is_missing(describer):
     assert not any(words in added for kind, words in describe.MISSING.items() if kind != "number")
 
 
-@pytest.mark.parametrize("text, words", [("word " * 90, "90 words"), (" ", "empty"), ("a" * 1201, "1200")])
+@pytest.mark.parametrize("text, words", [("word " * 120, "120 words"), (" ", "empty"), ("a" * 1201, "1200")])
 def test_a_description_that_breaks_the_limits_is_sent_back(text, words):
     with pytest.raises(ValueError, match=words):
         describe.DescriberAnswer(text=text, en="en")
-    assert describe.DescriberAnswer(text="word " * 89, en="en")
+    assert describe.DescriberAnswer(text="word " * 119, en="en")
 
 
 def test_every_figure_costs_one_eyes_call_and_starts_as_proposed(describer):

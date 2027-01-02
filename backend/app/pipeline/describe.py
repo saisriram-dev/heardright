@@ -14,7 +14,7 @@ from app.ai.languages import get_language
 from app.models import Bilingual, Block, Fix, Kind
 from app.pipeline.page_image import cut_out, hide_areas
 
-WORD_LIMIT = 90         # a description must be shorter than this
+WORD_LIMIT = 120        # a description must be shorter than this
 MOST_CHARACTERS = 1200  # so we know the most that the voice can cost
 MOST_HIDDEN = 0.05      # how much of a figure may be painted over before we stop
 AROUND = 3              # text blocks before the figure, and as many after it
@@ -34,15 +34,20 @@ Say these things, in this order. Skip what this figure does not have:
 1. What kind of figure it is.
 2. What the axes or the parts are, with units.
 3. What each line or part does, from its start to its end. Finish one before you begin the next.
-4. Where they meet, or how they differ.
-5. The key values that are clearly marked, with their units.
+   For each part of a line, say where it starts and where it ends, and how long it lasts when that can be read.
+4. Every label printed in the figure and what it marks, with its value if it can be read.
+   Say a label when you come to the thing it marks, and do not repeat it later.
+5. Where they meet, or how they differ. If parts rise or fall at clearly different rates, say which is steepest.
+6. Any other key values that are clearly marked, with their units.
 
 How to say it:
 - Short sentences that are easy to follow by ear. Fewer than {words} words in all.
 - Say directions in words, such as up, down, left, right, flat.
 - Name a line or part by what it stands for, not by how it is drawn. Do not mention a colour unless the printed text above does.
 - Never say "as you can see", "look at" or anything like it.
-- Describe what is drawn. Do not teach, explain or draw conclusions, and add nothing that is not in the figure.
+- Describe what is drawn. Labels, starts, ends, how long a part lasts and which part is steepest are facts drawn in the
+  figure, so saying them is not teaching or drawing conclusions.
+- Apart from those facts, do not teach, explain or draw conclusions, and add nothing that is not in the figure.
 - Never guess. If a label cannot be read, or looks like a printing mistake, say so.
 - Empty white areas on the page mean nothing. Do not mention them.
 "text" is in {language}. "en" says exactly the same in simple English."""

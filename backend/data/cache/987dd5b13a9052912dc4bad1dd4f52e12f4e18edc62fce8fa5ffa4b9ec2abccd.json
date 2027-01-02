@@ -1,0 +1,69 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "SightedCheckerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T10:01:00.567776+00:00",
+  "prompt": "You are a careful student. You see one page of a Telugu school textbook. Answer every question using only this page.\nLook closely at the figure: read the labels, the key and the axes before you answer.\nFor each question give:\n- \"answer\": the letter of the right option. If the page does not clearly show one right option, answer \"unclear\".\n- \"needs\": what a student needs for the answer. Imagine that every figure is covered and only the printed text below is left.\n  If that text says the answer, or the answer follows from it, give the id of the text block that helps most.\n  If not, answer \"figure\".\n- \"repeats\": the id of another question that tests the same fact, or \"none\". Two questions test the same fact if a student\n  who knows the answer to one also knows the answer to the other, even if the words are different or the question is turned\n  around. If there are several, give the first one. For the first question about a fact, answer \"none\".\n\nThe printed text of the page:\n{\"id\": \"b2\", \"text\": \"సమయం t4 తో కూడా కలవడం జరుగుతోంది. రెండు వేర్వేరు సమయాల బిందువులకి, ప్రారంభబిందువు నుండీ\"}\n{\"id\": \"b3\", \"text\": \"దూరం ఒకేలా ఉంది. అందుకే గ్రాఫ్ యొక్క ఈ భాగంలోని స్థితి యొక్క సమయసాపేక్షతలో మార్పు లేదు. అంటే ఇది విశ్రాంతి స్థితిలో ఉంది. మీరు వక్రంగా ఉన్న - ABCD లు - మరియు AED లలో భేధాన్ని కనిపెట్టి, దీనిలో కుందేలుతో దేనికి సంబంధం ఉందో చెప్పగలరా?\"}\n{\"id\": \"b4\", \"text\": \"చలనం | 21\"}\n\nThe questions:\n\nq1. గ్రాఫ్‌లో B బిందువు ఎంత దూరాన్ని చూపుతుంది?\nA. 60 మీటర్లు\nB. 40 మీటర్లు\nC. 50 మీటర్లు\nD. 70 మీటర్లు\n\nq2. కుందేలు B బిందువును ఎన్ని నిమిషాల వద్ద చేరింది?\nA. 4 నిమిషాలు\nB. 5 నిమిషాలు\nC. 6 నిమిషాలు\nD. 3 నిమిషాలు\n\nq3. B, C ల మధ్య తాబేలు గీత కుందేలు గీతను ఏ సమయంలో దాటుతుంది?\nA. 6 నిమిషాలు\nB. 7 నిమిషాలు\nC. 5 నిమిషాలు\nD. 4 నిమిషాలు\n\nq4. t4 సమయానికి తాబేలు ఎంత దూరం వెళ్ళింది?\nA. 60 మీటర్లు\nB. 50 మీటర్లు\nC. 30 మీటర్లు\nD. 40 మీటర్లు\n\nq5. t2 సమయానికి కుందేలు ఎంత దూరం వెళ్ళింది?\nA. 30 మీటర్లు\nB. 40 మీటర్లు\nC. 20 మీటర్లు\nD. 10 మీటర్లు\n\nq6. ఈ భాగాలలో ఏది అన్నిటికంటే నిటారుగా పైకి వెళ్తుంది?\nA. B నుండి C వరకు\nB. A నుండి B వరకు\nC. A నుండి E వరకు\nD. C నుండి D వరకు\n\nq7. C బిందువు కంటే E బిందువు ఎంత ఎక్కువ దూరాన్ని చూపుతుంది?\nA. 30 మీటర్లు\nB. 20 మీటర్లు\nC. 40 మీటర్లు\nD. 50 మీటర్లు\n\nq8. E నుండి D వరకు ఉన్న గీత ఎలా వెళ్తుంది?\nA. నెమ్మదిగా పైకి వెళ్తుంది\nB. నెమ్మదిగా కిందికి దిగుతుంది\nC. ఒకే ఎత్తులో సాగుతుంది\nD. నిటారుగా పైకి వెళ్తుంది\n\nq9. సమయ అక్షం మీద 1 నిమిషాన్ని ఏ గుర్తు చూపుతుంది?\nA. t4\nB. t2\nC. t3\nD. t1\n\nq10. గ్రాఫ్ ప్రకారం కుందేలు B నుండి C వరకు ఎంతసేపు విశ్రాంతి స్థితిలో ఉంది?\nA. 5 నిమిషాలు\nB. 7 నిమిషాలు\nC. 6 నిమిషాలు\nD. 8 నిమిషాలు\n\nq11. C బిందువు చూపే సమయాన్నే చూపే మరో బిందువు ఏది?\nA. E బిందువు\nB. B బిందువు\nC. D బిందువు\nD. A బిందువు\n\nq12. పాఠం ఏ రెండు వక్రాల మధ్య భేదాన్ని కనిపెట్టమని అడుగుతుంది?\nA. ABED మరియు ACD\nB. ABCD మరియు AED\nC. BCD మరియు ABE\nD. ABC మరియు AECD",
+  "answer": {
+    "q1": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q2": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q3": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q4": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q5": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q6": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q7": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q8": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q9": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q10": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q11": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q12": {
+      "answer": "B",
+      "needs": "b3",
+      "repeats": "none"
+    }
+  }
+}
