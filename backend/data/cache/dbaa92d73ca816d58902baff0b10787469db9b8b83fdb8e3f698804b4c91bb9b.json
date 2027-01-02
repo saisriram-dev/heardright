@@ -1,0 +1,110 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ReaderAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T14:52:41.112250+00:00",
+  "prompt": "You copy one page of a school textbook so that it can be read aloud. The page is in Telugu.\n\nSplit the page into blocks, in the order a person would read them. Leave nothing out.\nEach block has a type:\n- \"text\": a heading, paragraph, caption, list or page footer\n- \"figure\": a graph, diagram, drawing, map or photo\n- \"table\": a table. Copy its cells row by row.\n- \"question\": only a real exercise or exam question that stands on its own, for example a numbered question or one with\n  options to choose from. Keep each question together with its options.\n  A paragraph that explains something is \"text\", even if it has a question in it or ends with one.\n\nFor text, table and question blocks:\n- \"text\" is exactly what is printed, in the language it is printed in. Do not shorten, explain or translate.\n- Copy the spelling letter by letter, with every vowel sign and every joined letter as printed. Textbooks have spelling\n  mistakes: keep them. Never change a word to the usual or correct spelling. Before you answer, compare each word with the page.\n- \"en\" is a simple English version.\n\nFor figure blocks:\n- Say only what KIND of thing it is, in a few words, for example \"distance-time graph\" or \"photo of a plant\".\n  \"text\" says it in Telugu, \"en\" says it in English.\n- Never say what the figure shows: no values, no results, no labels, no colours.\n- Words printed inside a figure belong to the figure. Do not copy them and do not make a block for them.\n\n\"box_2d\" is the place of the block on the page: [ymin, xmin, ymax, xmax], normalized to 0-1000.",
+  "answer": {
+    "blocks": [
+      {
+        "type": "question",
+        "text": "1. వస్తువు యొక్క స్థితి గురించి గ్రాఫ్ ఎటువంటి వ్యాఖ్యానం చేస్తుంది ?\na. వస్తువు విశ్రామంలో ఉంది .\nb. వస్తువు త్వరణంలో (కదులుతోంది) ఉంది\nc. వస్తువు ఒక స్థిరమైన వేగంతో నడుస్తోంది\nd. పైవేవీ కాదు",
+        "en": "1. What does the graph say about the state of the object?\na. The object is at rest.\nb. The object is in acceleration (moving)\nc. The object is moving at a constant speed\nd. None of the above",
+        "box_2d": [
+          74,
+          103,
+          220,
+          577
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "దూరం-కాలం గ్రాఫ్",
+        "en": "distance-time graph",
+        "box_2d": [
+          75,
+          630,
+          200,
+          866
+        ]
+      },
+      {
+        "type": "question",
+        "text": "2. ఇప్పుడు , మీరు ఈ గ్రాఫ్ లో వస్తువు స్థితి గురించి ఏం చెప్తారు ?\na. వస్తువు విశ్రాంతిలో ఉంది\nb. వస్తువు ఒక స్థిరమైన వేగంతో కదుల్తోంది\nc. వస్తువు త్వరణం (కదలికలో) ఉంది\nd. రెండూ లేదా b మరియు c",
+        "en": "2. Now, what will you say about the state of the object in this graph?\na. The object is at rest\nb. The object is moving at a constant speed\nc. The object is in acceleration (in motion)\nd. Both, or b and c",
+        "box_2d": [
+          262,
+          103,
+          408,
+          547
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "దూరం-కాలం గ్రాఫ్",
+        "en": "distance-time graph",
+        "box_2d": [
+          259,
+          644,
+          382,
+          854
+        ]
+      },
+      {
+        "type": "question",
+        "text": "3. గ్రాఫులో పల్లాలను పోల్చండి. సరైన ప్రత్యామ్నాయాన్ని ఎంచుకోండి.\na. 1. తక్కువ వేగంతో గతిశీలంగా ఉంది 2. ఎక్కువ వేగంతో గతిశీలంగా ఉంది\nb 1. త్వరణం తక్కువగా ఉంది . 2. త్వరణం తక్కువగా ఉంది\nc. 1. త్వరణం వేగంగా ఉంది . 2. త్వరణం ఎక్కువగా ఉంది\nd. 1. ఎక్కువ వేగంతో గతిశీలంగా ఉంది 2. తక్కువ వేగంతో గతిశీలంగా ఉంది .",
+        "en": "3. Compare the slopes in the graph. Choose the correct alternative.\na. 1. is moving with less speed 2. is moving with more speed\nb 1. acceleration is less. 2. acceleration is less\nc. 1. acceleration is fast. 2. acceleration is more\nd. 1. is moving with more speed 2. is moving with less speed.",
+        "box_2d": [
+          451,
+          103,
+          618,
+          632
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "దూరం-కాలం గ్రాఫ్",
+        "en": "distance-time graph",
+        "box_2d": [
+          443,
+          651,
+          582,
+          892
+        ]
+      },
+      {
+        "type": "question",
+        "text": "4. ఇప్పుడు ఈ వక్రాన్ని మీరెలా వ్యాఖ్యానిస్తారో చూపండి :\na. వస్తువు కొంత సమయంలో స్థిరంగా లేదు ఇంకా కొంత సమయం త్వరణంలో (ఉంది)\nb. పైన చెప్పినవేవీ కావు\nc. వస్తువు పూర్తి సమయం త్వరణంలో లేదు\nd, వస్తువు ఒక స్థిరమైన గతితో చలనాయమానంగా ఉంది .",
+        "en": "4. Now show how you interpret this curve:\na. The object is not steady for some time and (is) in acceleration for some time\nb. None of the above\nc. The object is not in acceleration the whole time\nd, The object is moving with a constant speed.",
+        "box_2d": [
+          662,
+          103,
+          830,
+          616
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "దూరం-కాలం గ్రాఫ్",
+        "en": "distance-time graph",
+        "box_2d": [
+          687,
+          629,
+          828,
+          859
+        ]
+      },
+      {
+        "type": "text",
+        "text": "28 | చలనం",
+        "en": "28 | Motion",
+        "box_2d": [
+          950,
+          112,
+          969,
+          203
+        ]
+      }
+    ]
+  }
+}

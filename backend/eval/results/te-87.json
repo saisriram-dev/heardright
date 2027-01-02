@@ -1,0 +1,1722 @@
+{
+  "name": "te-87",
+  "language": "te",
+  "page": 87,
+  "report": "clix-motorcycle",
+  "state": "scored",
+  "why": null,
+  "date": "2027-01-02T14:50:33.328079Z",
+  "models": {
+    "eyes": "claude-opus-5-6",
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "scores": {
+    "asked": 12,
+    "kept": 7,
+    "dropped_guessable": 5,
+    "dropped_unclear": 0,
+    "before": 14,
+    "after": 100
+  },
+  "steps": {
+    "page": "6dedff1009790a8ca53fa1a57cf67b15848ddf1c59c3daece20e619c5d0ed416",
+    "rules": "",
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "figure",
+        "order": 1,
+        "box": [
+          0.104,
+          0.066,
+          0.896,
+          0.383
+        ],
+        "content": {
+          "text": "ఖాళీ గ్రాఫ్ కాగితం",
+          "en": "blank graph paper"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b2",
+        "type": "question",
+        "order": 2,
+        "box": [
+          0.104,
+          0.394,
+          0.732,
+          0.51
+        ],
+        "content": {
+          "text": "1. కింద ఇవ్వబడిన గ్రాఫ్ ఒక మోటారు సైకిల్ ప్రయాణానికి సంబంధించినది.\n(i) గ్రాఫ్ లో మోటారు సైకిల్ విశ్రామ స్థితిలో ఉన్న బిందువు లేదా బిందువులను గుర్తించండి.\n(ii) గ్రాఫ్ లో నిరంతరంగా ఒకే వేగం చూపుతున్న బిందువు లేదా బిందువులను గుర్తించండి.\n(iii) గ్రాఫ్ ఆధారంగా కింద ఇవ్వబడిన పట్టికను పూరించండి.",
+          "en": "1. The graph given below is about the journey of a motorcycle.\n(i) Identify the point or points on the graph where the motorcycle is at rest.\n(ii) Identify the point or points on the graph that show the same speed continuously.\n(iii) Fill in the table given below based on the graph."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b3",
+        "type": "figure",
+        "order": 3,
+        "box": [
+          0.138,
+          0.532,
+          0.502,
+          0.844
+        ],
+        "content": {
+          "text": "వేగం-కాలం గ్రాఫ్",
+          "en": "velocity-time graph"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b4",
+        "type": "table",
+        "order": 4,
+        "box": [
+          0.538,
+          0.519,
+          0.832,
+          0.889
+        ],
+        "content": {
+          "text": "(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | ",
+          "en": "(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | "
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b5",
+        "type": "question",
+        "order": 5,
+        "box": [
+          0.104,
+          0.908,
+          0.896,
+          0.931
+        ],
+        "content": {
+          "text": "2. పోలీసు కంట్రోలు రూముకి సమాచారం అందింది: సందేహాస్పదంగా ఉన్న ఒక నల్లకారు అటువైపుగా వస్తుందనీ, దానిని",
+          "en": "2. The police control room received information: that a suspicious black car is coming that way, and it"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b6",
+        "type": "text",
+        "order": 6,
+        "box": [
+          0.792,
+          0.95,
+          0.888,
+          0.968
+        ],
+        "content": {
+          "text": "చలనం | 25",
+          "en": "Motion | 25"
+        },
+        "existing_alt": null
+      }
+    ],
+    "written": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "గ్రాఫ్‌లో మోటారు సైకిల్ చేరిన అత్యధిక వేగం ఎంత?",
+          "en": "What is the highest speed the motorcycle reaches in the graph?"
+        },
+        "options": [
+          {
+            "text": "45 మీ/సె",
+            "en": "45 m/s"
+          },
+          {
+            "text": "40 మీ/సె",
+            "en": "40 m/s"
+          },
+          {
+            "text": "30 మీ/సె",
+            "en": "30 m/s"
+          },
+          {
+            "text": "35 మీ/సె",
+            "en": "35 m/s"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "గీత పైకి వెళ్లిన తర్వాత మూడు సమతల భాగాలు ఉన్నాయి. వాటిలో రెండవ భాగం ఏ వేగాన్ని చూపుతుంది?",
+          "en": "After the line goes up, it has three level parts. What speed does the second of them show?"
+        },
+        "options": [
+          {
+            "text": "20 మీ/సె",
+            "en": "20 m/s"
+          },
+          {
+            "text": "35 మీ/సె",
+            "en": "35 m/s"
+          },
+          {
+            "text": "30 మీ/సె",
+            "en": "30 m/s"
+          },
+          {
+            "text": "25 మీ/సె",
+            "en": "25 m/s"
+          }
+        ],
+        "answer": 2,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "మోటారు సైకిల్ చివరగా ఆగడానికి ముందు కొంతసేపు ఒకే వేగంతో వెళ్లింది. ఆ వేగం ఎంత?",
+          "en": "Just before its final slowing to a stop, the motorcycle moved at one steady speed for a while. What was that speed?"
+        },
+        "options": [
+          {
+            "text": "15 మీ/సె",
+            "en": "15 m/s"
+          },
+          {
+            "text": "10 మీ/సె",
+            "en": "10 m/s"
+          },
+          {
+            "text": "20 మీ/సె",
+            "en": "20 m/s"
+          },
+          {
+            "text": "5 మీ/సె",
+            "en": "5 m/s"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "గ్రాఫ్‌లో ఏ సమతల భాగం ఎక్కువ సమయం కొనసాగింది?",
+          "en": "Which level part of the graph lasts for the longest time?"
+        },
+        "options": [
+          {
+            "text": "ప్రారంభంలో సున్నా వద్ద ఉన్న భాగం",
+            "en": "The part at zero at the start"
+          },
+          {
+            "text": "పైకి వెళ్లాక వచ్చే మూడవ భాగం",
+            "en": "The third part after going up"
+          },
+          {
+            "text": "పైకి వెళ్లాక వచ్చే మొదటి భాగం",
+            "en": "The first part after going up"
+          },
+          {
+            "text": "పైకి వెళ్లాక వచ్చే రెండవ భాగం",
+            "en": "The second part after going up"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "గ్రాఫ్‌లో అన్నిటికంటే ఎత్తున ఉన్న సమతల భాగంపై ఎన్ని బిందువులు గుర్తించారు?",
+          "en": "How many points are marked on the highest level part of the graph?"
+        },
+        "options": [
+          {
+            "text": "2 బిందువులు",
+            "en": "2 points"
+          },
+          {
+            "text": "5 బిందువులు",
+            "en": "5 points"
+          },
+          {
+            "text": "4 బిందువులు",
+            "en": "4 points"
+          },
+          {
+            "text": "3 బిందువులు",
+            "en": "3 points"
+          }
+        ],
+        "answer": 3,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "8 సెకన్ల సమయం వద్ద గ్రాఫ్ గీత ఎలా ఉంది?",
+          "en": "What is the graph line doing at 8 seconds?"
+        },
+        "options": [
+          {
+            "text": "సున్నా వద్ద ఉంది",
+            "en": "It is at zero"
+          },
+          {
+            "text": "సమతలంగా ఉంది",
+            "en": "It is staying level"
+          },
+          {
+            "text": "పైకి వెళ్తోంది",
+            "en": "It is going up"
+          },
+          {
+            "text": "కిందికి దిగుతోంది",
+            "en": "It is going down"
+          }
+        ],
+        "answer": 3,
+        "about": "b3",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "10 సెకన్ల సమయం వద్ద మోటారు సైకిల్ వేగం ఎలా ఉంది?",
+          "en": "What is happening to the motorcycle's speed at 10 seconds?"
+        },
+        "options": [
+          {
+            "text": "వేగం మారడం లేదు",
+            "en": "The speed is not changing"
+          },
+          {
+            "text": "వేగం తగ్గుతోంది",
+            "en": "The speed is decreasing"
+          },
+          {
+            "text": "వేగం సున్నాగా ఉంది",
+            "en": "The speed is zero"
+          },
+          {
+            "text": "వేగం పెరుగుతోంది",
+            "en": "The speed is increasing"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "ప్రయాణం చివర గీత మళ్లీ సున్నా వేగాన్ని ఏ సమయాల మధ్య చేరింది?",
+          "en": "Between which times does the line come back to zero speed at the end of the journey?"
+        },
+        "options": [
+          {
+            "text": "15 మరియు 20 సెకన్ల మధ్య",
+            "en": "Between 15 and 20 seconds"
+          },
+          {
+            "text": "0 మరియు 5 సెకన్ల మధ్య",
+            "en": "Between 0 and 5 seconds"
+          },
+          {
+            "text": "10 మరియు 15 సెకన్ల మధ్య",
+            "en": "Between 10 and 15 seconds"
+          },
+          {
+            "text": "5 మరియు 10 సెకన్ల మధ్య",
+            "en": "Between 5 and 10 seconds"
+          }
+        ],
+        "answer": 2,
+        "about": "b3",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "పైకి వెళ్లే గీతపై, సున్నాకు పైన రెండవ బిందువు ఏ వేగం వద్ద ఉంది?",
+          "en": "On the line going up, at what speed is the second marked point above zero?"
+        },
+        "options": [
+          {
+            "text": "25 మీ/సె",
+            "en": "25 m/s"
+          },
+          {
+            "text": "30 మీ/సె",
+            "en": "30 m/s"
+          },
+          {
+            "text": "20 మీ/సె",
+            "en": "20 m/s"
+          },
+          {
+            "text": "15 మీ/సె",
+            "en": "15 m/s"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "గ్రాఫ్‌లో గీత మూడుసార్లు కిందికి దిగింది. ఏ సారి వేగం ఎక్కువగా తగ్గింది?",
+          "en": "The line goes down three times in the graph. Which time does the speed drop the most?"
+        },
+        "options": [
+          {
+            "text": "రెండవ సారి",
+            "en": "The second time"
+          },
+          {
+            "text": "మొదటి సారి",
+            "en": "The first time"
+          },
+          {
+            "text": "మూడవ సారి",
+            "en": "The third time"
+          },
+          {
+            "text": "మూడుసార్లు సమానంగా",
+            "en": "Equally all three times"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "రెండవ ప్రశ్నలో సందేహాస్పదంగా ఉన్న కారు ఏ రంగులో ఉంది?",
+          "en": "In question 2, what colour is the suspicious car?"
+        },
+        "options": [
+          {
+            "text": "నీలం",
+            "en": "Blue"
+          },
+          {
+            "text": "తెలుపు",
+            "en": "White"
+          },
+          {
+            "text": "ఎరుపు",
+            "en": "Red"
+          },
+          {
+            "text": "నలుపు",
+            "en": "Black"
+          }
+        ],
+        "answer": 3,
+        "about": "b5",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "రెండవ ప్రశ్నలో కారు వస్తున్న సమాచారం ఎక్కడికి అందింది?",
+          "en": "In question 2, where was the information about the coming car received?"
+        },
+        "options": [
+          {
+            "text": "పోలీసు కంట్రోలు రూముకి",
+            "en": "At the police control room"
+          },
+          {
+            "text": "టోల్ గేటు కార్యాలయానికి",
+            "en": "At the toll gate office"
+          },
+          {
+            "text": "రైల్వే స్టేషన్ కార్యాలయానికి",
+            "en": "At the railway station office"
+          },
+          {
+            "text": "అగ్నిమాపక కేంద్రానికి",
+            "en": "At the fire station"
+          }
+        ],
+        "answer": 0,
+        "about": "b5",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      }
+    ],
+    "exam": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "గ్రాఫ్‌లో మోటారు సైకిల్ చేరిన అత్యధిక వేగం ఎంత?",
+          "en": "What is the highest speed the motorcycle reaches in the graph?"
+        },
+        "options": [
+          {
+            "text": "45 మీ/సె",
+            "en": "45 m/s"
+          },
+          {
+            "text": "40 మీ/సె",
+            "en": "40 m/s"
+          },
+          {
+            "text": "30 మీ/సె",
+            "en": "30 m/s"
+          },
+          {
+            "text": "35 మీ/సె",
+            "en": "35 m/s"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "గీత పైకి వెళ్లిన తర్వాత మూడు సమతల భాగాలు ఉన్నాయి. వాటిలో రెండవ భాగం ఏ వేగాన్ని చూపుతుంది?",
+          "en": "After the line goes up, it has three level parts. What speed does the second of them show?"
+        },
+        "options": [
+          {
+            "text": "20 మీ/సె",
+            "en": "20 m/s"
+          },
+          {
+            "text": "35 మీ/సె",
+            "en": "35 m/s"
+          },
+          {
+            "text": "30 మీ/సె",
+            "en": "30 m/s"
+          },
+          {
+            "text": "25 మీ/సె",
+            "en": "25 m/s"
+          }
+        ],
+        "answer": 2,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "మోటారు సైకిల్ చివరగా ఆగడానికి ముందు కొంతసేపు ఒకే వేగంతో వెళ్లింది. ఆ వేగం ఎంత?",
+          "en": "Just before its final slowing to a stop, the motorcycle moved at one steady speed for a while. What was that speed?"
+        },
+        "options": [
+          {
+            "text": "15 మీ/సె",
+            "en": "15 m/s"
+          },
+          {
+            "text": "10 మీ/సె",
+            "en": "10 m/s"
+          },
+          {
+            "text": "20 మీ/సె",
+            "en": "20 m/s"
+          },
+          {
+            "text": "5 మీ/సె",
+            "en": "5 m/s"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "గ్రాఫ్‌లో ఏ సమతల భాగం ఎక్కువ సమయం కొనసాగింది?",
+          "en": "Which level part of the graph lasts for the longest time?"
+        },
+        "options": [
+          {
+            "text": "ప్రారంభంలో సున్నా వద్ద ఉన్న భాగం",
+            "en": "The part at zero at the start"
+          },
+          {
+            "text": "పైకి వెళ్లాక వచ్చే మూడవ భాగం",
+            "en": "The third part after going up"
+          },
+          {
+            "text": "పైకి వెళ్లాక వచ్చే మొదటి భాగం",
+            "en": "The first part after going up"
+          },
+          {
+            "text": "పైకి వెళ్లాక వచ్చే రెండవ భాగం",
+            "en": "The second part after going up"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "గ్రాఫ్‌లో అన్నిటికంటే ఎత్తున ఉన్న సమతల భాగంపై ఎన్ని బిందువులు గుర్తించారు?",
+          "en": "How many points are marked on the highest level part of the graph?"
+        },
+        "options": [
+          {
+            "text": "2 బిందువులు",
+            "en": "2 points"
+          },
+          {
+            "text": "5 బిందువులు",
+            "en": "5 points"
+          },
+          {
+            "text": "4 బిందువులు",
+            "en": "4 points"
+          },
+          {
+            "text": "3 బిందువులు",
+            "en": "3 points"
+          }
+        ],
+        "answer": 3,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "8 సెకన్ల సమయం వద్ద గ్రాఫ్ గీత ఎలా ఉంది?",
+          "en": "What is the graph line doing at 8 seconds?"
+        },
+        "options": [
+          {
+            "text": "సున్నా వద్ద ఉంది",
+            "en": "It is at zero"
+          },
+          {
+            "text": "సమతలంగా ఉంది",
+            "en": "It is staying level"
+          },
+          {
+            "text": "పైకి వెళ్తోంది",
+            "en": "It is going up"
+          },
+          {
+            "text": "కిందికి దిగుతోంది",
+            "en": "It is going down"
+          }
+        ],
+        "answer": 3,
+        "about": "b3",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "10 సెకన్ల సమయం వద్ద మోటారు సైకిల్ వేగం ఎలా ఉంది?",
+          "en": "What is happening to the motorcycle's speed at 10 seconds?"
+        },
+        "options": [
+          {
+            "text": "వేగం మారడం లేదు",
+            "en": "The speed is not changing"
+          },
+          {
+            "text": "వేగం తగ్గుతోంది",
+            "en": "The speed is decreasing"
+          },
+          {
+            "text": "వేగం సున్నాగా ఉంది",
+            "en": "The speed is zero"
+          },
+          {
+            "text": "వేగం పెరుగుతోంది",
+            "en": "The speed is increasing"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "ప్రయాణం చివర గీత మళ్లీ సున్నా వేగాన్ని ఏ సమయాల మధ్య చేరింది?",
+          "en": "Between which times does the line come back to zero speed at the end of the journey?"
+        },
+        "options": [
+          {
+            "text": "15 మరియు 20 సెకన్ల మధ్య",
+            "en": "Between 15 and 20 seconds"
+          },
+          {
+            "text": "0 మరియు 5 సెకన్ల మధ్య",
+            "en": "Between 0 and 5 seconds"
+          },
+          {
+            "text": "10 మరియు 15 సెకన్ల మధ్య",
+            "en": "Between 10 and 15 seconds"
+          },
+          {
+            "text": "5 మరియు 10 సెకన్ల మధ్య",
+            "en": "Between 5 and 10 seconds"
+          }
+        ],
+        "answer": 2,
+        "about": "b3",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "పైకి వెళ్లే గీతపై, సున్నాకు పైన రెండవ బిందువు ఏ వేగం వద్ద ఉంది?",
+          "en": "On the line going up, at what speed is the second marked point above zero?"
+        },
+        "options": [
+          {
+            "text": "25 మీ/సె",
+            "en": "25 m/s"
+          },
+          {
+            "text": "30 మీ/సె",
+            "en": "30 m/s"
+          },
+          {
+            "text": "20 మీ/సె",
+            "en": "20 m/s"
+          },
+          {
+            "text": "15 మీ/సె",
+            "en": "15 m/s"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "గ్రాఫ్‌లో గీత మూడుసార్లు కిందికి దిగింది. ఏ సారి వేగం ఎక్కువగా తగ్గింది?",
+          "en": "The line goes down three times in the graph. Which time does the speed drop the most?"
+        },
+        "options": [
+          {
+            "text": "రెండవ సారి",
+            "en": "The second time"
+          },
+          {
+            "text": "మొదటి సారి",
+            "en": "The first time"
+          },
+          {
+            "text": "మూడవ సారి",
+            "en": "The third time"
+          },
+          {
+            "text": "మూడుసార్లు సమానంగా",
+            "en": "Equally all three times"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "రెండవ ప్రశ్నలో సందేహాస్పదంగా ఉన్న కారు ఏ రంగులో ఉంది?",
+          "en": "In question 2, what colour is the suspicious car?"
+        },
+        "options": [
+          {
+            "text": "నీలం",
+            "en": "Blue"
+          },
+          {
+            "text": "తెలుపు",
+            "en": "White"
+          },
+          {
+            "text": "ఎరుపు",
+            "en": "Red"
+          },
+          {
+            "text": "నలుపు",
+            "en": "Black"
+          }
+        ],
+        "answer": 3,
+        "about": "b5",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "రెండవ ప్రశ్నలో కారు వస్తున్న సమాచారం ఎక్కడికి అందింది?",
+          "en": "In question 2, where was the information about the coming car received?"
+        },
+        "options": [
+          {
+            "text": "పోలీసు కంట్రోలు రూముకి",
+            "en": "At the police control room"
+          },
+          {
+            "text": "టోల్ గేటు కార్యాలయానికి",
+            "en": "At the toll gate office"
+          },
+          {
+            "text": "రైల్వే స్టేషన్ కార్యాలయానికి",
+            "en": "At the railway station office"
+          },
+          {
+            "text": "అగ్నిమాపక కేంద్రానికి",
+            "en": "At the fire station"
+          }
+        ],
+        "answer": 0,
+        "about": "b5",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      }
+    ],
+    "before": {
+      "q2": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q4": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q6": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q8": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q9": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q10": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q11": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      }
+    },
+    "first_fixes": [
+      {
+        "block_id": "b1",
+        "description": {
+          "text": "ఇది ఖాళీ graph paper, అంటే ఖాళీ గ్రాఫ్ పేపర్. ఇందులో నిలువు లైన్లు, అడ్డం లైన్లు ఒకదాన్ని ఒకటి దాటుతూ గళ్ళలా ఉన్నాయి. మందంగా ఉన్న లైన్ల వల్ల పెద్ద గళ్ళు ఏర్పడ్డాయి. ఎడమ నుంచి కుడికి ఏడు పెద్ద గళ్ళు ఉన్నాయి. పై నుంచి కిందికి ఆరు పూర్తి వరుసలు ఉన్నాయి. వాటి కింద ఏడో వరుస పూర్తిగా లేదు, మధ్యలోనే ఆగిపోయింది. ప్రతి పెద్ద గడిలో సన్నని లైన్లతో చాలా చిన్న గళ్ళు ఉన్నాయి. ఈ పేపర్ మీద x axis, y axis గుర్తించలేదు. నంబర్లు, పేర్లు, యూనిట్లు ఏవీ రాసి లేవు. పాయింట్లు కానీ, గ్రాఫ్ లైన్ కానీ గీసి లేవు.",
+          "en": "This is a blank graph paper. In it, upright lines and sideways lines cross each other and make boxes. The thick lines form big boxes. From left to right there are seven big boxes. From top to bottom there are six full rows. Below them, the seventh row is not complete; it stops partway. Inside every big box there are many small boxes made by thin lines. The x axis and y axis are not marked on this paper. No numbers, names or units are written. No points and no graph line are drawn."
+        },
+        "words": 77,
+        "tries": 1,
+        "state": "proposed"
+      },
+      {
+        "block_id": "b3",
+        "description": {
+          "text": "ఇది velocity-time graph. అడ్డంగా ఉన్న X axis మీద టైమ్, 0 నుంచి 20 సెకన్ల వరకు ఉంది. X అక్షరం సగం కట్ అయింది. నిలువుగా ఉన్న Y axis మీద వెలాసిటీ, 0 నుంచి 45 వరకు, మీటర్ పర్ సెకండ్‌లో ఉంది.\n\nటైమ్‌లు సుమారుగా చెబుతున్నాను. లైన్ సున్నా దగ్గర మొదలై, అర సెకను ఫ్లాట్‌గా ఉంది. తర్వాత పైకి వెళ్ళి, 4 సెకన్ల దగ్గర 40కి చేరింది. ఈ మధ్యలో 10 దగ్గర, 25 దగ్గర పాయింట్లు ఉన్నాయి. 40 దగ్గర ఒక సెకను పైగా ఫ్లాట్‌గా ఉంది.\n\nఐదున్నర సెకన్ల నుంచి కిందికి దిగి, ఆరున్నర దగ్గర 30కి వచ్చింది. అక్కడ ఒక సెకను ఫ్లాట్‌గా ఉంది. ఏడున్నర నుంచి మళ్ళీ దిగి, 9 సెకన్ల దగ్గర 10కి వచ్చింది. అక్కడ రెండున్నర సెకన్లు ఫ్లాట్‌గా ఉంది. చివరికి కిందికి దిగి, పన్నెండున్నర సెకన్ల దగ్గర సున్నాకి చేరింది.",
+          "en": "This is a velocity-time graph. On the X axis, going across, is time, from 0 to 20 seconds. The letter X is half cut off. On the Y axis, going up, is velocity, from 0 to 45, in metres per second.\n\nI am giving the times approximately. The line starts at zero and stays flat for half a second. Then it goes up and reaches 40 at about 4 seconds. In between, there are points at 10 and at 25. At 40 it stays flat for a little over one second.\n\nFrom five and a half seconds it goes down, and comes to 30 at about six and a half. There it stays flat for one second. From seven and a half it goes down again, and comes to 10 at about 9 seconds. There it stays flat for two and a half seconds. Finally it goes down and reaches zero at about twelve and a half seconds."
+        },
+        "words": 104,
+        "tries": 1,
+        "state": "proposed"
+      }
+    ],
+    "first_after": {
+      "q2": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q4": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "q6": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q8": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q9": {
+        "choices": [
+          2,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q10": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q11": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      }
+    },
+    "second_fixes": null,
+    "second_after": null
+  },
+  "answers": {
+    "098b3b05d3c956174d5adf1fd86a1f2a898cecbc9201b81f02f914d821af24ab": {
+      "model": "claude-opus-5-6",
+      "schema": "ReaderAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T10:33:39.194956+00:00",
+      "answer": {
+        "blocks": [
+          {
+            "type": "figure",
+            "text": "ఖాళీ గ్రాఫ్ కాగితం",
+            "en": "blank graph paper",
+            "box_2d": [
+              66,
+              104,
+              383,
+              896
+            ]
+          },
+          {
+            "type": "question",
+            "text": "1. కింద ఇవ్వబడిన గ్రాఫ్ ఒక మోటారు సైకిల్ ప్రయాణానికి సంబంధించినది.\n(i) గ్రాఫ్ లో మోటారు సైకిల్ విశ్రామ స్థితిలో ఉన్న బిందువు లేదా బిందువులను గుర్తించండి.\n(ii) గ్రాఫ్ లో నిరంతరంగా ఒకే వేగం చూపుతున్న బిందువు లేదా బిందువులను గుర్తించండి.\n(iii) గ్రాఫ్ ఆధారంగా కింద ఇవ్వబడిన పట్టికను పూరించండి.",
+            "en": "1. The graph given below is about the journey of a motorcycle.\n(i) Identify the point or points on the graph where the motorcycle is at rest.\n(ii) Identify the point or points on the graph that show the same speed continuously.\n(iii) Fill in the table given below based on the graph.",
+            "box_2d": [
+              394,
+              104,
+              510,
+              732
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "వేగం-కాలం గ్రాఫ్",
+            "en": "velocity-time graph",
+            "box_2d": [
+              532,
+              138,
+              844,
+              502
+            ]
+          },
+          {
+            "type": "table",
+            "text": "(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | ",
+            "en": "(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | ",
+            "box_2d": [
+              519,
+              538,
+              889,
+              832
+            ]
+          },
+          {
+            "type": "question",
+            "text": "2. పోలీసు కంట్రోలు రూముకి సమాచారం అందింది: సందేహాస్పదంగా ఉన్న ఒక నల్లకారు అటువైపుగా వస్తుందనీ, దానిని",
+            "en": "2. The police control room received information: that a suspicious black car is coming that way, and it",
+            "box_2d": [
+              908,
+              104,
+              931,
+              896
+            ]
+          },
+          {
+            "type": "text",
+            "text": "చలనం | 25",
+            "en": "Motion | 25",
+            "box_2d": [
+              950,
+              792,
+              968,
+              888
+            ]
+          }
+        ]
+      }
+    },
+    "b7ba932fe2f64507b3df35856cf26392403b82e548233d00855dec3383782bc1": {
+      "model": "claude-opus-5-6",
+      "schema": "ExaminerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T10:34:16.099986+00:00",
+      "answer": {
+        "questions": [
+          {
+            "ask": {
+              "text": "గ్రాఫ్‌లో మోటారు సైకిల్ చేరిన అత్యధిక వేగం ఎంత?",
+              "en": "What is the highest speed the motorcycle reaches in the graph?"
+            },
+            "options": [
+              {
+                "text": "35 మీ/సె",
+                "en": "35 m/s"
+              },
+              {
+                "text": "45 మీ/సె",
+                "en": "45 m/s"
+              },
+              {
+                "text": "40 మీ/సె",
+                "en": "40 m/s"
+              },
+              {
+                "text": "30 మీ/సె",
+                "en": "30 m/s"
+              }
+            ],
+            "answer": "C",
+            "about": "b3",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గీత పైకి వెళ్లిన తర్వాత మూడు సమతల భాగాలు ఉన్నాయి. వాటిలో రెండవ భాగం ఏ వేగాన్ని చూపుతుంది?",
+              "en": "After the line goes up, it has three level parts. What speed does the second of them show?"
+            },
+            "options": [
+              {
+                "text": "30 మీ/సె",
+                "en": "30 m/s"
+              },
+              {
+                "text": "25 మీ/సె",
+                "en": "25 m/s"
+              },
+              {
+                "text": "20 మీ/సె",
+                "en": "20 m/s"
+              },
+              {
+                "text": "35 మీ/సె",
+                "en": "35 m/s"
+              }
+            ],
+            "answer": "A",
+            "about": "b3",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "మోటారు సైకిల్ చివరగా ఆగడానికి ముందు కొంతసేపు ఒకే వేగంతో వెళ్లింది. ఆ వేగం ఎంత?",
+              "en": "Just before its final slowing to a stop, the motorcycle moved at one steady speed for a while. What was that speed?"
+            },
+            "options": [
+              {
+                "text": "5 మీ/సె",
+                "en": "5 m/s"
+              },
+              {
+                "text": "15 మీ/సె",
+                "en": "15 m/s"
+              },
+              {
+                "text": "20 మీ/సె",
+                "en": "20 m/s"
+              },
+              {
+                "text": "10 మీ/సె",
+                "en": "10 m/s"
+              }
+            ],
+            "answer": "D",
+            "about": "b3",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్‌లో ఏ సమతల భాగం ఎక్కువ సమయం కొనసాగింది?",
+              "en": "Which level part of the graph lasts for the longest time?"
+            },
+            "options": [
+              {
+                "text": "ప్రారంభంలో సున్నా వద్ద ఉన్న భాగం",
+                "en": "The part at zero at the start"
+              },
+              {
+                "text": "పైకి వెళ్లాక వచ్చే మొదటి భాగం",
+                "en": "The first part after going up"
+              },
+              {
+                "text": "పైకి వెళ్లాక వచ్చే రెండవ భాగం",
+                "en": "The second part after going up"
+              },
+              {
+                "text": "పైకి వెళ్లాక వచ్చే మూడవ భాగం",
+                "en": "The third part after going up"
+              }
+            ],
+            "answer": "D",
+            "about": "b3",
+            "kind": "comparison",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్‌లో అన్నిటికంటే ఎత్తున ఉన్న సమతల భాగంపై ఎన్ని బిందువులు గుర్తించారు?",
+              "en": "How many points are marked on the highest level part of the graph?"
+            },
+            "options": [
+              {
+                "text": "2 బిందువులు",
+                "en": "2 points"
+              },
+              {
+                "text": "3 బిందువులు",
+                "en": "3 points"
+              },
+              {
+                "text": "4 బిందువులు",
+                "en": "4 points"
+              },
+              {
+                "text": "5 బిందువులు",
+                "en": "5 points"
+              }
+            ],
+            "answer": "B",
+            "about": "b3",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "8 సెకన్ల సమయం వద్ద గ్రాఫ్ గీత ఎలా ఉంది?",
+              "en": "What is the graph line doing at 8 seconds?"
+            },
+            "options": [
+              {
+                "text": "కిందికి దిగుతోంది",
+                "en": "It is going down"
+              },
+              {
+                "text": "పైకి వెళ్తోంది",
+                "en": "It is going up"
+              },
+              {
+                "text": "సమతలంగా ఉంది",
+                "en": "It is staying level"
+              },
+              {
+                "text": "సున్నా వద్ద ఉంది",
+                "en": "It is at zero"
+              }
+            ],
+            "answer": "A",
+            "about": "b3",
+            "kind": "shape",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "10 సెకన్ల సమయం వద్ద మోటారు సైకిల్ వేగం ఎలా ఉంది?",
+              "en": "What is happening to the motorcycle's speed at 10 seconds?"
+            },
+            "options": [
+              {
+                "text": "వేగం పెరుగుతోంది",
+                "en": "The speed is increasing"
+              },
+              {
+                "text": "వేగం తగ్గుతోంది",
+                "en": "The speed is decreasing"
+              },
+              {
+                "text": "వేగం మారడం లేదు",
+                "en": "The speed is not changing"
+              },
+              {
+                "text": "వేగం సున్నాగా ఉంది",
+                "en": "The speed is zero"
+              }
+            ],
+            "answer": "C",
+            "about": "b3",
+            "kind": "shape",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "ప్రయాణం చివర గీత మళ్లీ సున్నా వేగాన్ని ఏ సమయాల మధ్య చేరింది?",
+              "en": "Between which times does the line come back to zero speed at the end of the journey?"
+            },
+            "options": [
+              {
+                "text": "0 మరియు 5 సెకన్ల మధ్య",
+                "en": "Between 0 and 5 seconds"
+              },
+              {
+                "text": "5 మరియు 10 సెకన్ల మధ్య",
+                "en": "Between 5 and 10 seconds"
+              },
+              {
+                "text": "10 మరియు 15 సెకన్ల మధ్య",
+                "en": "Between 10 and 15 seconds"
+              },
+              {
+                "text": "15 మరియు 20 సెకన్ల మధ్య",
+                "en": "Between 15 and 20 seconds"
+              }
+            ],
+            "answer": "C",
+            "about": "b3",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "పైకి వెళ్లే గీతపై, సున్నాకు పైన రెండవ బిందువు ఏ వేగం వద్ద ఉంది?",
+              "en": "On the line going up, at what speed is the second marked point above zero?"
+            },
+            "options": [
+              {
+                "text": "20 మీ/సె",
+                "en": "20 m/s"
+              },
+              {
+                "text": "25 మీ/సె",
+                "en": "25 m/s"
+              },
+              {
+                "text": "30 మీ/సె",
+                "en": "30 m/s"
+              },
+              {
+                "text": "15 మీ/సె",
+                "en": "15 m/s"
+              }
+            ],
+            "answer": "B",
+            "about": "b3",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్‌లో గీత మూడుసార్లు కిందికి దిగింది. ఏ సారి వేగం ఎక్కువగా తగ్గింది?",
+              "en": "The line goes down three times in the graph. Which time does the speed drop the most?"
+            },
+            "options": [
+              {
+                "text": "మొదటి సారి",
+                "en": "The first time"
+              },
+              {
+                "text": "రెండవ సారి",
+                "en": "The second time"
+              },
+              {
+                "text": "మూడవ సారి",
+                "en": "The third time"
+              },
+              {
+                "text": "మూడుసార్లు సమానంగా",
+                "en": "Equally all three times"
+              }
+            ],
+            "answer": "B",
+            "about": "b3",
+            "kind": "comparison",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "రెండవ ప్రశ్నలో సందేహాస్పదంగా ఉన్న కారు ఏ రంగులో ఉంది?",
+              "en": "In question 2, what colour is the suspicious car?"
+            },
+            "options": [
+              {
+                "text": "నలుపు",
+                "en": "Black"
+              },
+              {
+                "text": "తెలుపు",
+                "en": "White"
+              },
+              {
+                "text": "ఎరుపు",
+                "en": "Red"
+              },
+              {
+                "text": "నీలం",
+                "en": "Blue"
+              }
+            ],
+            "answer": "A",
+            "about": "b5",
+            "kind": "text",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "రెండవ ప్రశ్నలో కారు వస్తున్న సమాచారం ఎక్కడికి అందింది?",
+              "en": "In question 2, where was the information about the coming car received?"
+            },
+            "options": [
+              {
+                "text": "రైల్వే స్టేషన్ కార్యాలయానికి",
+                "en": "At the railway station office"
+              },
+              {
+                "text": "అగ్నిమాపక కేంద్రానికి",
+                "en": "At the fire station"
+              },
+              {
+                "text": "టోల్ గేటు కార్యాలయానికి",
+                "en": "At the toll gate office"
+              },
+              {
+                "text": "పోలీసు కంట్రోలు రూముకి",
+                "en": "At the police control room"
+              }
+            ],
+            "answer": "D",
+            "about": "b5",
+            "kind": "text",
+            "written_by": "ai"
+          }
+        ]
+      }
+    },
+    "56d7aa8b4ffba02c0eed13edf97af30cd81115315bcd22096d67aad4175f59e5": {
+      "model": "claude-opus-5-6",
+      "schema": "SightedCheckerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T10:34:26.101104+00:00",
+      "answer": {
+        "q1": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q2": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q3": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q4": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q5": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q6": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q7": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q8": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q9": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q10": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q11": {
+          "answer": "D",
+          "needs": "b5",
+          "repeats": "none"
+        },
+        "q12": {
+          "answer": "A",
+          "needs": "b5",
+          "repeats": "none"
+        }
+      }
+    },
+    "73ed0f8402343bfc2eec3e07344bd4319d24210a185d490c0fc9a1b02478afbf": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T11:12:17.052180+00:00",
+      "answer": {
+        "q1": "B",
+        "q2": "C",
+        "q3": "A",
+        "q4": "D",
+        "q5": "B",
+        "q6": "C",
+        "q7": "D",
+        "q8": "B",
+        "q9": "D",
+        "q10": "C",
+        "q11": "C",
+        "q12": "C"
+      }
+    },
+    "895809bc433bbd9a8ec20031251dccb774e8f3b67a52ed2e3b94660c7b99831f": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T11:12:29.088359+00:00",
+      "answer": {
+        "q1": "D",
+        "q2": "A",
+        "q3": "B",
+        "q4": "A",
+        "q5": "A",
+        "q6": "B",
+        "q7": "C",
+        "q8": "A",
+        "q9": "A",
+        "q10": "D",
+        "q11": "B",
+        "q12": "B"
+      }
+    },
+    "827df2a521f091cb4b5528d95aa0a272d63aa3e4839b4a6005859788d7075067": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T11:12:44.057677+00:00",
+      "answer": {
+        "q1": "C",
+        "q2": "C",
+        "q3": "C",
+        "q4": "B",
+        "q5": "A",
+        "q6": "A",
+        "q7": "D",
+        "q8": "D",
+        "q9": "D",
+        "q10": "C",
+        "q11": "C",
+        "q12": "A"
+      }
+    },
+    "1a2cb068f476f259a9b10630e4fb51114631db10766c6d097c1fe65750b4a1f9": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T11:12:49.895019+00:00",
+      "answer": {
+        "q2": "E",
+        "q4": "E",
+        "q6": "E",
+        "q8": "E",
+        "q9": "E",
+        "q10": "E",
+        "q11": "A"
+      }
+    },
+    "9a988850a2989f5938c09f4b90fc1596681ddae85a3a6e1bc1f5fc3318816c86": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T11:13:00.954184+00:00",
+      "answer": {
+        "q2": "E",
+        "q4": "E",
+        "q6": "E",
+        "q8": "E",
+        "q9": "E",
+        "q10": "E",
+        "q11": "D"
+      }
+    },
+    "636c93926866bbd4b15534e352cfb705f2883bf5593c9f32338c49732784ac1c": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T11:13:04.377584+00:00",
+      "answer": {
+        "q2": "E",
+        "q4": "E",
+        "q6": "E",
+        "q8": "E",
+        "q9": "E",
+        "q10": "E",
+        "q11": "C"
+      }
+    },
+    "675064036c030046ae1ae7936e1368fee32e85043b6c291edd9f1fece5a10a62": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:47:26.741791+00:00",
+      "answer": {
+        "text": "ఇది ఖాళీ graph paper, అంటే ఖాళీ గ్రాఫ్ పేపర్. ఇందులో నిలువు లైన్లు, అడ్డం లైన్లు ఒకదాన్ని ఒకటి దాటుతూ గళ్ళలా ఉన్నాయి. మందంగా ఉన్న లైన్ల వల్ల పెద్ద గళ్ళు ఏర్పడ్డాయి. ఎడమ నుంచి కుడికి ఏడు పెద్ద గళ్ళు ఉన్నాయి. పై నుంచి కిందికి ఆరు పూర్తి వరుసలు ఉన్నాయి. వాటి కింద ఏడో వరుస పూర్తిగా లేదు, మధ్యలోనే ఆగిపోయింది. ప్రతి పెద్ద గడిలో సన్నని లైన్లతో చాలా చిన్న గళ్ళు ఉన్నాయి. ఈ పేపర్ మీద x axis, y axis గుర్తించలేదు. నంబర్లు, పేర్లు, యూనిట్లు ఏవీ రాసి లేవు. పాయింట్లు కానీ, గ్రాఫ్ లైన్ కానీ గీసి లేవు.",
+        "en": "This is a blank graph paper. In it, upright lines and sideways lines cross each other and make boxes. The thick lines form big boxes. From left to right there are seven big boxes. From top to bottom there are six full rows. Below them, the seventh row is not complete; it stops partway. Inside every big box there are many small boxes made by thin lines. The x axis and y axis are not marked on this paper. No numbers, names or units are written. No points and no graph line are drawn."
+      }
+    },
+    "d19b817575be3975f95d1db816bf00035a4f8e2e102d18ce5410b4bb70c53d51": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:49:30.602343+00:00",
+      "answer": {
+        "text": "ఇది velocity-time graph. అడ్డంగా ఉన్న X axis మీద టైమ్, 0 నుంచి 20 సెకన్ల వరకు ఉంది. X అక్షరం సగం కట్ అయింది. నిలువుగా ఉన్న Y axis మీద వెలాసిటీ, 0 నుంచి 45 వరకు, మీటర్ పర్ సెకండ్‌లో ఉంది.\n\nటైమ్‌లు సుమారుగా చెబుతున్నాను. లైన్ సున్నా దగ్గర మొదలై, అర సెకను ఫ్లాట్‌గా ఉంది. తర్వాత పైకి వెళ్ళి, 4 సెకన్ల దగ్గర 40కి చేరింది. ఈ మధ్యలో 10 దగ్గర, 25 దగ్గర పాయింట్లు ఉన్నాయి. 40 దగ్గర ఒక సెకను పైగా ఫ్లాట్‌గా ఉంది.\n\nఐదున్నర సెకన్ల నుంచి కిందికి దిగి, ఆరున్నర దగ్గర 30కి వచ్చింది. అక్కడ ఒక సెకను ఫ్లాట్‌గా ఉంది. ఏడున్నర నుంచి మళ్ళీ దిగి, 9 సెకన్ల దగ్గర 10కి వచ్చింది. అక్కడ రెండున్నర సెకన్లు ఫ్లాట్‌గా ఉంది. చివరికి కిందికి దిగి, పన్నెండున్నర సెకన్ల దగ్గర సున్నాకి చేరింది.",
+        "en": "This is a velocity-time graph. On the X axis, going across, is time, from 0 to 20 seconds. The letter X is half cut off. On the Y axis, going up, is velocity, from 0 to 45, in metres per second.\n\nI am giving the times approximately. The line starts at zero and stays flat for half a second. Then it goes up and reaches 40 at about 4 seconds. In between, there are points at 10 and at 25. At 40 it stays flat for a little over one second.\n\nFrom five and a half seconds it goes down, and comes to 30 at about six and a half. There it stays flat for one second. From seven and a half it goes down again, and comes to 10 at about 9 seconds. There it stays flat for two and a half seconds. Finally it goes down and reaches zero at about twelve and a half seconds."
+      }
+    },
+    "d2de4bdaaa4aeaa6c69bdfbce761738e50db4d80fd4be2e7f1944c265fbdef9e": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:49:51.356664+00:00",
+      "answer": {
+        "q2": "A",
+        "q4": "C",
+        "q6": "A",
+        "q8": "C",
+        "q9": "B",
+        "q10": "B",
+        "q11": "A"
+      }
+    },
+    "c6f28a3df5e61ee3ef30f78dfa65ec446195d0c30fd5d6e8a570378c9ab608b9": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:50:06.909438+00:00",
+      "answer": {
+        "q2": "D",
+        "q4": "B",
+        "q6": "D",
+        "q8": "B",
+        "q9": "B",
+        "q10": "A",
+        "q11": "D"
+      }
+    },
+    "4c0a994b35b386506a0ca2985be5b2616e8b03b15feccab4d93a34cff3afcd05": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:50:19.733707+00:00",
+      "answer": {
+        "q2": "C",
+        "q4": "A",
+        "q6": "C",
+        "q8": "A",
+        "q9": "A",
+        "q10": "D",
+        "q11": "C"
+      }
+    }
+  }
+}

@@ -1,0 +1,1933 @@
+{
+  "name": "te-90",
+  "language": "te",
+  "page": 90,
+  "report": null,
+  "state": "scored",
+  "why": null,
+  "date": "2027-01-02T15:27:19.775432Z",
+  "models": {
+    "eyes": "claude-opus-5-6",
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "scores": {
+    "asked": 12,
+    "kept": 6,
+    "dropped_guessable": 6,
+    "dropped_unclear": 0,
+    "before": 0,
+    "after": 50
+  },
+  "steps": {
+    "page": "73bd6e244668f162aeba107c4da556b55a3ba527e6081dabc1b621b336da78c5",
+    "rules": "",
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "question",
+        "order": 1,
+        "box": [
+          0.103,
+          0.074,
+          0.577,
+          0.22
+        ],
+        "content": {
+          "text": "1. వస్తువు యొక్క స్థితి గురించి గ్రాఫ్ ఎటువంటి వ్యాఖ్యానం చేస్తుంది ?\na. వస్తువు విశ్రామంలో ఉంది .\nb. వస్తువు త్వరణంలో (కదులుతోంది) ఉంది\nc. వస్తువు ఒక స్థిరమైన వేగంతో నడుస్తోంది\nd. పైవేవీ కాదు",
+          "en": "1. What does the graph say about the state of the object?\na. The object is at rest.\nb. The object is in acceleration (moving)\nc. The object is moving at a constant speed\nd. None of the above"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b2",
+        "type": "figure",
+        "order": 2,
+        "box": [
+          0.63,
+          0.075,
+          0.866,
+          0.2
+        ],
+        "content": {
+          "text": "దూరం-కాలం గ్రాఫ్",
+          "en": "distance-time graph"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b3",
+        "type": "question",
+        "order": 3,
+        "box": [
+          0.103,
+          0.262,
+          0.547,
+          0.408
+        ],
+        "content": {
+          "text": "2. ఇప్పుడు , మీరు ఈ గ్రాఫ్ లో వస్తువు స్థితి గురించి ఏం చెప్తారు ?\na. వస్తువు విశ్రాంతిలో ఉంది\nb. వస్తువు ఒక స్థిరమైన వేగంతో కదుల్తోంది\nc. వస్తువు త్వరణం (కదలికలో) ఉంది\nd. రెండూ లేదా b మరియు c",
+          "en": "2. Now, what will you say about the state of the object in this graph?\na. The object is at rest\nb. The object is moving at a constant speed\nc. The object is in acceleration (in motion)\nd. Both, or b and c"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b4",
+        "type": "figure",
+        "order": 4,
+        "box": [
+          0.644,
+          0.259,
+          0.854,
+          0.382
+        ],
+        "content": {
+          "text": "దూరం-కాలం గ్రాఫ్",
+          "en": "distance-time graph"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b5",
+        "type": "question",
+        "order": 5,
+        "box": [
+          0.103,
+          0.451,
+          0.632,
+          0.618
+        ],
+        "content": {
+          "text": "3. గ్రాఫులో పల్లాలను పోల్చండి. సరైన ప్రత్యామ్నాయాన్ని ఎంచుకోండి.\na. 1. తక్కువ వేగంతో గతిశీలంగా ఉంది 2. ఎక్కువ వేగంతో గతిశీలంగా ఉంది\nb 1. త్వరణం తక్కువగా ఉంది . 2. త్వరణం తక్కువగా ఉంది\nc. 1. త్వరణం వేగంగా ఉంది . 2. త్వరణం ఎక్కువగా ఉంది\nd. 1. ఎక్కువ వేగంతో గతిశీలంగా ఉంది 2. తక్కువ వేగంతో గతిశీలంగా ఉంది .",
+          "en": "3. Compare the slopes in the graph. Choose the correct alternative.\na. 1. is moving with less speed 2. is moving with more speed\nb 1. acceleration is less. 2. acceleration is less\nc. 1. acceleration is fast. 2. acceleration is more\nd. 1. is moving with more speed 2. is moving with less speed."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b6",
+        "type": "figure",
+        "order": 6,
+        "box": [
+          0.651,
+          0.443,
+          0.892,
+          0.582
+        ],
+        "content": {
+          "text": "దూరం-కాలం గ్రాఫ్",
+          "en": "distance-time graph"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b7",
+        "type": "question",
+        "order": 7,
+        "box": [
+          0.103,
+          0.662,
+          0.616,
+          0.83
+        ],
+        "content": {
+          "text": "4. ఇప్పుడు ఈ వక్రాన్ని మీరెలా వ్యాఖ్యానిస్తారో చూపండి :\na. వస్తువు కొంత సమయంలో స్థిరంగా లేదు ఇంకా కొంత సమయం త్వరణంలో (ఉంది)\nb. పైన చెప్పినవేవీ కావు\nc. వస్తువు పూర్తి సమయం త్వరణంలో లేదు\nd, వస్తువు ఒక స్థిరమైన గతితో చలనాయమానంగా ఉంది .",
+          "en": "4. Now show how you interpret this curve:\na. The object is not steady for some time and (is) in acceleration for some time\nb. None of the above\nc. The object is not in acceleration the whole time\nd, The object is moving with a constant speed."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b8",
+        "type": "figure",
+        "order": 8,
+        "box": [
+          0.629,
+          0.687,
+          0.859,
+          0.828
+        ],
+        "content": {
+          "text": "దూరం-కాలం గ్రాఫ్",
+          "en": "distance-time graph"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b9",
+        "type": "text",
+        "order": 9,
+        "box": [
+          0.112,
+          0.95,
+          0.203,
+          0.969
+        ],
+        "content": {
+          "text": "28 | చలనం",
+          "en": "28 | Motion"
+        },
+        "existing_alt": null
+      }
+    ],
+    "written": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "వస్తువు యొక్క స్థితి గురించి గ్రాఫ్ ఎటువంటి వ్యాఖ్యానం చేస్తుంది ?",
+          "en": "What does the graph say about the state of the object?"
+        },
+        "options": [
+          {
+            "text": "వస్తువు విశ్రామంలో ఉంది .",
+            "en": "The object is at rest."
+          },
+          {
+            "text": "వస్తువు త్వరణంలో (కదులుతోంది) ఉంది",
+            "en": "The object is in acceleration (moving)"
+          },
+          {
+            "text": "వస్తువు ఒక స్థిరమైన వేగంతో నడుస్తోంది",
+            "en": "The object is moving at a constant speed"
+          },
+          {
+            "text": "పైవేవీ కాదు",
+            "en": "None of the above"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "shape",
+        "written_by": "book",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "ఇప్పుడు , మీరు ఈ గ్రాఫ్ లో వస్తువు స్థితి గురించి ఏం చెప్తారు ?",
+          "en": "Now, what will you say about the state of the object in this graph?"
+        },
+        "options": [
+          {
+            "text": "వస్తువు విశ్రాంతిలో ఉంది",
+            "en": "The object is at rest"
+          },
+          {
+            "text": "వస్తువు ఒక స్థిరమైన వేగంతో కదుల్తోంది",
+            "en": "The object is moving at a constant speed"
+          },
+          {
+            "text": "వస్తువు త్వరణం (కదలికలో) ఉంది",
+            "en": "The object is in acceleration (in motion)"
+          },
+          {
+            "text": "రెండూ లేదా b మరియు c",
+            "en": "Both, or b and c"
+          }
+        ],
+        "answer": 1,
+        "about": "b4",
+        "kind": "shape",
+        "written_by": "book",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "గ్రాఫులో పల్లాలను పోల్చండి. సరైన ప్రత్యామ్నాయాన్ని ఎంచుకోండి.",
+          "en": "Compare the slopes in the graph. Choose the correct alternative."
+        },
+        "options": [
+          {
+            "text": "1. తక్కువ వేగంతో గతిశీలంగా ఉంది 2. ఎక్కువ వేగంతో గతిశీలంగా ఉంది",
+            "en": "1. is moving with less speed 2. is moving with more speed"
+          },
+          {
+            "text": "1. త్వరణం తక్కువగా ఉంది . 2. త్వరణం తక్కువగా ఉంది",
+            "en": "1. acceleration is less. 2. acceleration is less"
+          },
+          {
+            "text": "1. త్వరణం వేగంగా ఉంది . 2. త్వరణం ఎక్కువగా ఉంది",
+            "en": "1. acceleration is fast. 2. acceleration is more"
+          },
+          {
+            "text": "1. ఎక్కువ వేగంతో గతిశీలంగా ఉంది 2. తక్కువ వేగంతో గతిశీలంగా ఉంది .",
+            "en": "1. is moving with more speed 2. is moving with less speed."
+          }
+        ],
+        "answer": 3,
+        "about": "b6",
+        "kind": "comparison",
+        "written_by": "book",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "1వ ప్రశ్న గ్రాఫ్‌లో, వస్తువు రేఖ Distance అక్షాన్ని ఎక్కడ తాకుతుంది?",
+          "en": "In the graph of question 1, where does the object's line touch the Distance axis?"
+        },
+        "options": [
+          {
+            "text": "అక్షం పై చివర దగ్గర",
+            "en": "Near the top end of the axis"
+          },
+          {
+            "text": "అక్షం కింది మూల వద్ద",
+            "en": "At the bottom corner of the axis"
+          },
+          {
+            "text": "అక్షం సగం ఎత్తుకు పైన",
+            "en": "Above half the height of the axis"
+          },
+          {
+            "text": "అక్షం సగం ఎత్తుకు కింద",
+            "en": "Below half the height of the axis"
+          }
+        ],
+        "answer": 3,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "2వ ప్రశ్న గ్రాఫ్‌లో, రేఖ కుడి చివర Distance అక్షం ఎత్తులో సుమారు ఎంత వరకు ఉంది?",
+          "en": "In the graph of question 2, about how high is the right end of the line, compared with the height of the Distance axis?"
+        },
+        "options": [
+          {
+            "text": "సుమారు మూడింట రెండు వంతుల ఎత్తు",
+            "en": "About two thirds of the height"
+          },
+          {
+            "text": "సుమారు మూడింట ఒక వంతు ఎత్తు",
+            "en": "About one third of the height"
+          },
+          {
+            "text": "సుమారు అక్షం పూర్తి ఎత్తు",
+            "en": "About the full height of the axis"
+          },
+          {
+            "text": "సుమారు పావు వంతు ఎత్తు",
+            "en": "About one quarter of the height"
+          }
+        ],
+        "answer": 0,
+        "about": "b4",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "3వ ప్రశ్న గ్రాఫ్‌లో, 1 మరియు 2 రేఖల కుడి చివరలను పోల్చండి. ఏది సరైనది?",
+          "en": "In the graph of question 3, compare the right ends of lines 1 and 2. Which is correct?"
+        },
+        "options": [
+          {
+            "text": "1వ రేఖ ఎక్కువ కుడివైపుకు వెళ్తుంది",
+            "en": "Line 1 goes farther to the right"
+          },
+          {
+            "text": "2వ రేఖ ఎక్కువ కుడివైపుకు వెళ్తుంది",
+            "en": "Line 2 goes farther to the right"
+          },
+          {
+            "text": "రెండూ కుడివైపు ఒకే బిందువులో కలుస్తాయి",
+            "en": "Both meet at one point on the right"
+          },
+          {
+            "text": "రెండూ కుడివైపుకు సమానంగా వెళ్తాయి",
+            "en": "Both go equally far to the right"
+          }
+        ],
+        "answer": 1,
+        "about": "b6",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "3వ ప్రశ్న గ్రాఫ్‌లో, 1 మరియు 2 రేఖలు ఒకదానినొకటి ఎక్కడ కలుస్తాయి?",
+          "en": "In the graph of question 3, where do lines 1 and 2 meet each other?"
+        },
+        "options": [
+          {
+            "text": "Distance అక్షం మధ్య భాగంలో",
+            "en": "In the middle part of the Distance axis"
+          },
+          {
+            "text": "రెండు అక్షాలు కలిసే మూల వద్ద",
+            "en": "At the corner where the two axes meet"
+          },
+          {
+            "text": "రెండు రేఖల మధ్య భాగాల వద్ద",
+            "en": "At the middle parts of the two lines"
+          },
+          {
+            "text": "Time అక్షం మధ్య భాగంలో",
+            "en": "In the middle part of the Time axis"
+          }
+        ],
+        "answer": 1,
+        "about": "b6",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ చివరి భాగం దాని మొదటి భాగంతో పోలిస్తే ఎలా ఉంది?",
+          "en": "In the graph of question 4, how is the last part of the line compared with its first part?"
+        },
+        "options": [
+          {
+            "text": "మొదటి భాగం కంటే నెమ్మదిగా పైకి వెళ్తుంది",
+            "en": "It rises more gently than the first part"
+          },
+          {
+            "text": "మొదటి భాగం కంటే నిటారుగా పైకి వెళ్తుంది",
+            "en": "It rises more steeply than the first part"
+          },
+          {
+            "text": "మొదటి భాగం లాగే సమానంగా పైకి వెళ్తుంది",
+            "en": "It rises just as much as the first part"
+          },
+          {
+            "text": "మొదటి భాగం తర్వాత కిందికి దిగుతుంది",
+            "en": "It goes down after the first part"
+          }
+        ],
+        "answer": 1,
+        "about": "b8",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ మొదటి సూటి భాగం Time అక్షం పొడవులో సుమారు ఎక్కడ ముగుస్తుంది?",
+          "en": "In the graph of question 4, about where along the length of the Time axis does the first straight part of the line end?"
+        },
+        "options": [
+          {
+            "text": "సుమారు మూడింట ఒక వంతు దూరంలో",
+            "en": "About one third of the way along"
+          },
+          {
+            "text": "సుమారు ముప్పావు వంతు దూరంలో",
+            "en": "About three quarters of the way along"
+          },
+          {
+            "text": "సుమారు పావు వంతు దూరంలో",
+            "en": "About one quarter of the way along"
+          },
+          {
+            "text": "సుమారు సగం దూరంలో",
+            "en": "About half of the way along"
+          }
+        ],
+        "answer": 1,
+        "about": "b8",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ మొదటి సూటి భాగం ముగిసే చోట దాని ఎత్తు ఎంత?",
+          "en": "In the graph of question 4, how high is the line at the place where its first straight part ends?"
+        },
+        "options": [
+          {
+            "text": "Distance అక్షంలో పావు వంతు కంటే తక్కువ",
+            "en": "Less than a quarter of the Distance axis"
+          },
+          {
+            "text": "Distance అక్షంలో సుమారు సగం",
+            "en": "About half of the Distance axis"
+          },
+          {
+            "text": "Distance అక్షంలో సుమారు మూడింట రెండు వంతులు",
+            "en": "About two thirds of the Distance axis"
+          },
+          {
+            "text": "Distance అక్షంలో ముప్పావు వంతు కంటే ఎక్కువ",
+            "en": "More than three quarters of the Distance axis"
+          }
+        ],
+        "answer": 0,
+        "about": "b8",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ పై చివర Time అక్షం కుడి చివరతో పోలిస్తే ఎక్కడ ఉంది?",
+          "en": "In the graph of question 4, where is the top end of the line compared with the right end of the Time axis?"
+        },
+        "options": [
+          {
+            "text": "అక్షం చివర కంటే కొంచెం కుడివైపు",
+            "en": "A little to the right of the end of the axis"
+          },
+          {
+            "text": "అక్షం చివర కంటే కొంచెం ఎడమవైపు",
+            "en": "A little to the left of the end of the axis"
+          },
+          {
+            "text": "అక్షం చివరకు సరిగ్గా పైన",
+            "en": "Exactly above the end of the axis"
+          },
+          {
+            "text": "అక్షం మధ్య భాగానికి సరిగ్గా పైన",
+            "en": "Exactly above the middle of the axis"
+          }
+        ],
+        "answer": 0,
+        "about": "b8",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "పేజీలోని 4వ ప్రశ్న, వక్రంతో ఏం చేయమని విద్యార్థిని అడుగుతుంది?",
+          "en": "What does question 4 on the page ask the student to do with the curve?"
+        },
+        "options": [
+          {
+            "text": "దానిని మళ్లీ గీయమని",
+            "en": "To draw it again"
+          },
+          {
+            "text": "దానిని వ్యాఖ్యానించమని",
+            "en": "To interpret it"
+          },
+          {
+            "text": "దాని పొడవును కొలవమని",
+            "en": "To measure its length"
+          },
+          {
+            "text": "దానికి పేరు పెట్టమని",
+            "en": "To give it a name"
+          }
+        ],
+        "answer": 1,
+        "about": "b7",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      }
+    ],
+    "exam": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "వస్తువు యొక్క స్థితి గురించి గ్రాఫ్ ఎటువంటి వ్యాఖ్యానం చేస్తుంది ?",
+          "en": "What does the graph say about the state of the object?"
+        },
+        "options": [
+          {
+            "text": "వస్తువు విశ్రామంలో ఉంది .",
+            "en": "The object is at rest."
+          },
+          {
+            "text": "వస్తువు త్వరణంలో (కదులుతోంది) ఉంది",
+            "en": "The object is in acceleration (moving)"
+          },
+          {
+            "text": "వస్తువు ఒక స్థిరమైన వేగంతో నడుస్తోంది",
+            "en": "The object is moving at a constant speed"
+          },
+          {
+            "text": "పైవేవీ కాదు",
+            "en": "None of the above"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "shape",
+        "written_by": "book",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "ఇప్పుడు , మీరు ఈ గ్రాఫ్ లో వస్తువు స్థితి గురించి ఏం చెప్తారు ?",
+          "en": "Now, what will you say about the state of the object in this graph?"
+        },
+        "options": [
+          {
+            "text": "వస్తువు విశ్రాంతిలో ఉంది",
+            "en": "The object is at rest"
+          },
+          {
+            "text": "వస్తువు ఒక స్థిరమైన వేగంతో కదుల్తోంది",
+            "en": "The object is moving at a constant speed"
+          },
+          {
+            "text": "వస్తువు త్వరణం (కదలికలో) ఉంది",
+            "en": "The object is in acceleration (in motion)"
+          },
+          {
+            "text": "రెండూ లేదా b మరియు c",
+            "en": "Both, or b and c"
+          }
+        ],
+        "answer": 1,
+        "about": "b4",
+        "kind": "shape",
+        "written_by": "book",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "గ్రాఫులో పల్లాలను పోల్చండి. సరైన ప్రత్యామ్నాయాన్ని ఎంచుకోండి.",
+          "en": "Compare the slopes in the graph. Choose the correct alternative."
+        },
+        "options": [
+          {
+            "text": "1. తక్కువ వేగంతో గతిశీలంగా ఉంది 2. ఎక్కువ వేగంతో గతిశీలంగా ఉంది",
+            "en": "1. is moving with less speed 2. is moving with more speed"
+          },
+          {
+            "text": "1. త్వరణం తక్కువగా ఉంది . 2. త్వరణం తక్కువగా ఉంది",
+            "en": "1. acceleration is less. 2. acceleration is less"
+          },
+          {
+            "text": "1. త్వరణం వేగంగా ఉంది . 2. త్వరణం ఎక్కువగా ఉంది",
+            "en": "1. acceleration is fast. 2. acceleration is more"
+          },
+          {
+            "text": "1. ఎక్కువ వేగంతో గతిశీలంగా ఉంది 2. తక్కువ వేగంతో గతిశీలంగా ఉంది .",
+            "en": "1. is moving with more speed 2. is moving with less speed."
+          }
+        ],
+        "answer": 3,
+        "about": "b6",
+        "kind": "comparison",
+        "written_by": "book",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "1వ ప్రశ్న గ్రాఫ్‌లో, వస్తువు రేఖ Distance అక్షాన్ని ఎక్కడ తాకుతుంది?",
+          "en": "In the graph of question 1, where does the object's line touch the Distance axis?"
+        },
+        "options": [
+          {
+            "text": "అక్షం పై చివర దగ్గర",
+            "en": "Near the top end of the axis"
+          },
+          {
+            "text": "అక్షం కింది మూల వద్ద",
+            "en": "At the bottom corner of the axis"
+          },
+          {
+            "text": "అక్షం సగం ఎత్తుకు పైన",
+            "en": "Above half the height of the axis"
+          },
+          {
+            "text": "అక్షం సగం ఎత్తుకు కింద",
+            "en": "Below half the height of the axis"
+          }
+        ],
+        "answer": 3,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "2వ ప్రశ్న గ్రాఫ్‌లో, రేఖ కుడి చివర Distance అక్షం ఎత్తులో సుమారు ఎంత వరకు ఉంది?",
+          "en": "In the graph of question 2, about how high is the right end of the line, compared with the height of the Distance axis?"
+        },
+        "options": [
+          {
+            "text": "సుమారు మూడింట రెండు వంతుల ఎత్తు",
+            "en": "About two thirds of the height"
+          },
+          {
+            "text": "సుమారు మూడింట ఒక వంతు ఎత్తు",
+            "en": "About one third of the height"
+          },
+          {
+            "text": "సుమారు అక్షం పూర్తి ఎత్తు",
+            "en": "About the full height of the axis"
+          },
+          {
+            "text": "సుమారు పావు వంతు ఎత్తు",
+            "en": "About one quarter of the height"
+          }
+        ],
+        "answer": 0,
+        "about": "b4",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "3వ ప్రశ్న గ్రాఫ్‌లో, 1 మరియు 2 రేఖల కుడి చివరలను పోల్చండి. ఏది సరైనది?",
+          "en": "In the graph of question 3, compare the right ends of lines 1 and 2. Which is correct?"
+        },
+        "options": [
+          {
+            "text": "1వ రేఖ ఎక్కువ కుడివైపుకు వెళ్తుంది",
+            "en": "Line 1 goes farther to the right"
+          },
+          {
+            "text": "2వ రేఖ ఎక్కువ కుడివైపుకు వెళ్తుంది",
+            "en": "Line 2 goes farther to the right"
+          },
+          {
+            "text": "రెండూ కుడివైపు ఒకే బిందువులో కలుస్తాయి",
+            "en": "Both meet at one point on the right"
+          },
+          {
+            "text": "రెండూ కుడివైపుకు సమానంగా వెళ్తాయి",
+            "en": "Both go equally far to the right"
+          }
+        ],
+        "answer": 1,
+        "about": "b6",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "3వ ప్రశ్న గ్రాఫ్‌లో, 1 మరియు 2 రేఖలు ఒకదానినొకటి ఎక్కడ కలుస్తాయి?",
+          "en": "In the graph of question 3, where do lines 1 and 2 meet each other?"
+        },
+        "options": [
+          {
+            "text": "Distance అక్షం మధ్య భాగంలో",
+            "en": "In the middle part of the Distance axis"
+          },
+          {
+            "text": "రెండు అక్షాలు కలిసే మూల వద్ద",
+            "en": "At the corner where the two axes meet"
+          },
+          {
+            "text": "రెండు రేఖల మధ్య భాగాల వద్ద",
+            "en": "At the middle parts of the two lines"
+          },
+          {
+            "text": "Time అక్షం మధ్య భాగంలో",
+            "en": "In the middle part of the Time axis"
+          }
+        ],
+        "answer": 1,
+        "about": "b6",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ చివరి భాగం దాని మొదటి భాగంతో పోలిస్తే ఎలా ఉంది?",
+          "en": "In the graph of question 4, how is the last part of the line compared with its first part?"
+        },
+        "options": [
+          {
+            "text": "మొదటి భాగం కంటే నెమ్మదిగా పైకి వెళ్తుంది",
+            "en": "It rises more gently than the first part"
+          },
+          {
+            "text": "మొదటి భాగం కంటే నిటారుగా పైకి వెళ్తుంది",
+            "en": "It rises more steeply than the first part"
+          },
+          {
+            "text": "మొదటి భాగం లాగే సమానంగా పైకి వెళ్తుంది",
+            "en": "It rises just as much as the first part"
+          },
+          {
+            "text": "మొదటి భాగం తర్వాత కిందికి దిగుతుంది",
+            "en": "It goes down after the first part"
+          }
+        ],
+        "answer": 1,
+        "about": "b8",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ మొదటి సూటి భాగం Time అక్షం పొడవులో సుమారు ఎక్కడ ముగుస్తుంది?",
+          "en": "In the graph of question 4, about where along the length of the Time axis does the first straight part of the line end?"
+        },
+        "options": [
+          {
+            "text": "సుమారు మూడింట ఒక వంతు దూరంలో",
+            "en": "About one third of the way along"
+          },
+          {
+            "text": "సుమారు ముప్పావు వంతు దూరంలో",
+            "en": "About three quarters of the way along"
+          },
+          {
+            "text": "సుమారు పావు వంతు దూరంలో",
+            "en": "About one quarter of the way along"
+          },
+          {
+            "text": "సుమారు సగం దూరంలో",
+            "en": "About half of the way along"
+          }
+        ],
+        "answer": 1,
+        "about": "b8",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ మొదటి సూటి భాగం ముగిసే చోట దాని ఎత్తు ఎంత?",
+          "en": "In the graph of question 4, how high is the line at the place where its first straight part ends?"
+        },
+        "options": [
+          {
+            "text": "Distance అక్షంలో పావు వంతు కంటే తక్కువ",
+            "en": "Less than a quarter of the Distance axis"
+          },
+          {
+            "text": "Distance అక్షంలో సుమారు సగం",
+            "en": "About half of the Distance axis"
+          },
+          {
+            "text": "Distance అక్షంలో సుమారు మూడింట రెండు వంతులు",
+            "en": "About two thirds of the Distance axis"
+          },
+          {
+            "text": "Distance అక్షంలో ముప్పావు వంతు కంటే ఎక్కువ",
+            "en": "More than three quarters of the Distance axis"
+          }
+        ],
+        "answer": 0,
+        "about": "b8",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ పై చివర Time అక్షం కుడి చివరతో పోలిస్తే ఎక్కడ ఉంది?",
+          "en": "In the graph of question 4, where is the top end of the line compared with the right end of the Time axis?"
+        },
+        "options": [
+          {
+            "text": "అక్షం చివర కంటే కొంచెం కుడివైపు",
+            "en": "A little to the right of the end of the axis"
+          },
+          {
+            "text": "అక్షం చివర కంటే కొంచెం ఎడమవైపు",
+            "en": "A little to the left of the end of the axis"
+          },
+          {
+            "text": "అక్షం చివరకు సరిగ్గా పైన",
+            "en": "Exactly above the end of the axis"
+          },
+          {
+            "text": "అక్షం మధ్య భాగానికి సరిగ్గా పైన",
+            "en": "Exactly above the middle of the axis"
+          }
+        ],
+        "answer": 0,
+        "about": "b8",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "పేజీలోని 4వ ప్రశ్న, వక్రంతో ఏం చేయమని విద్యార్థిని అడుగుతుంది?",
+          "en": "What does question 4 on the page ask the student to do with the curve?"
+        },
+        "options": [
+          {
+            "text": "దానిని మళ్లీ గీయమని",
+            "en": "To draw it again"
+          },
+          {
+            "text": "దానిని వ్యాఖ్యానించమని",
+            "en": "To interpret it"
+          },
+          {
+            "text": "దాని పొడవును కొలవమని",
+            "en": "To measure its length"
+          },
+          {
+            "text": "దానికి పేరు పెట్టమని",
+            "en": "To give it a name"
+          }
+        ],
+        "answer": 1,
+        "about": "b7",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      }
+    ],
+    "before": {
+      "q1": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q4": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q6": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q9": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q10": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q11": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      }
+    },
+    "first_fixes": [
+      {
+        "block_id": "b2",
+        "description": {
+          "text": "ఇది ఒక డిస్టెన్స్-టైమ్ గ్రాఫ్. అడ్డంగా ఉన్న యాక్సిస్ కింద టైమ్ అని రాసి ఉంది. నిలువుగా ఉన్న యాక్సిస్ పక్కన డిస్టెన్స్ అని రాసి ఉంది. రెండు యాక్సిస్‌ల మీదా నంబర్లు, యూనిట్లు ఇవ్వలేదు.\n\nగ్రాఫ్‌లో ఒకటే లైన్ ఉంది. అది ఎడమ వైపు, డిస్టెన్స్ యాక్సిస్ మీద మొదలవుతుంది. మొదలయ్యే పాయింట్ సున్నా దగ్గర కాదు, దానికి కొంచెం పైన ఉంది. అక్కడి నుంచి లైన్ కుడి వైపుకి ఫ్లాట్‌గా, నేరుగా వెళ్తుంది. ఎక్కడా పైకి వెళ్లదు, కిందికి దిగదు. టైమ్ యాక్సిస్ కుడి వైపు ఎక్కడ ఆగుతుందో, ఈ లైన్ కూడా సరిగ్గా దాని పైనే ఆగుతుంది. చివరిలో కూడా లైన్ మొదట్లో ఉన్న ఎత్తులోనే ఉంటుంది.",
+          "en": "This is a distance-time graph. Under the axis that goes across, it says Time. Beside the axis that goes up, it says Distance. No numbers or units are given on either axis.\n\nThere is only one line in the graph. It starts on the left, on the distance axis. The starting point is not at zero; it is a little above it. From there the line goes to the right, flat and straight. It does not go up or come down anywhere. This line stops exactly above the place where the time axis stops on the right. At the end too, the line is at the same height as at the start."
+        },
+        "words": 79,
+        "tries": 1,
+        "state": "proposed"
+      },
+      {
+        "block_id": "b4",
+        "description": {
+          "text": "ఇది ఒక డిస్టెన్స్-టైమ్ గ్రాఫ్. అడ్డంగా, ఎడమ నుంచి కుడికి ఉన్న యాక్సిస్ మీద టైమ్ ఉంది. నిలువుగా, కింద నుంచి పైకి ఉన్న యాక్సిస్ మీద డిస్టెన్స్ ఉంది. రెండు యాక్సిస్‌ల మీదా నంబర్లు గానీ, యూనిట్లు గానీ ఇవ్వలేదు. గ్రాఫ్‌లో ఒకే ఒక లైన్ ఉంది. అది ఎడమ వైపు కింద, రెండు యాక్సిస్‌లు కలిసే మూల దగ్గర మొదలవుతుంది. అక్కడి నుంచి కుడి వైపుకు, పైకి స్ట్రెయిట్‌గా వెళ్తుంది. ఎక్కడా వంగదు, ఎక్కడా ఫ్లాట్‌గా ఉండదు. మొదటి నుంచి చివరి దాకా ఒకే వాలుతో పైకి వెళ్తుంది. టైమ్ యాక్సిస్ కుడి చివరకి కొంచెం ముందు, డిస్టెన్స్ యాక్సిస్‌లో సగం కంటే కొంచెం పై ఎత్తులో ఆగుతుంది.",
+          "en": "This is a distance-time graph. Time is on the axis that goes across, from left to right. Distance is on the upright axis, from bottom to top. Neither axis has any numbers or units. There is only one line in the graph. It starts at the bottom left, at the corner where the two axes meet. From there it goes straight, to the right and up. It does not bend anywhere, and it is not flat anywhere. It goes up with the same slope from start to end. It stops a little before the right end of the time axis, at a height a little above half of the distance axis."
+        },
+        "words": 79,
+        "tries": 1,
+        "state": "proposed"
+      },
+      {
+        "block_id": "b6",
+        "description": {
+          "text": "ఇది ఒక డిస్టెన్స్-టైమ్ గ్రాఫ్. ఇందులో రెండు లైన్లు ఉన్నాయి. అడ్డంగా ఉన్న యాక్సిస్ మీద టైమ్ ఉంది. నిలువుగా ఉన్న యాక్సిస్ మీద డిస్టెన్స్ ఉంది. వీటికి నంబర్లు, యూనిట్లు ఇవ్వలేదు.\n\nఒకటో లైన్, రెండు యాక్సిస్‌లు కలిసే మూల దగ్గర మొదలవుతుంది. అక్కడి నుంచి కుడివైపుకి, పైకి నేరుగా వెళ్తుంది. గ్రాఫ్ పైభాగం దగ్గర ఆగుతుంది.\n\nరెండో లైన్ కూడా అదే మూల దగ్గర మొదలవుతుంది. ఇది కూడా కుడివైపుకి, పైకి నేరుగా వెళ్తుంది. కానీ ఇది ఒకటో లైన్ కంటే ఎక్కువ కుడివైపుకి వెళ్లి, తక్కువ ఎత్తులో ఆగుతుంది.\n\nరెండు లైన్లు మొదలయ్యే మూల దగ్గర మాత్రమే కలుస్తాయి. తర్వాత వాటి మధ్య దూరం పెరుగుతూ ఉంటుంది. రెండింటిలో ఒకటో లైన్ ఎక్కువ స్టీప్‌గా ఉంది.",
+          "en": "This is a distance-time graph. It has two lines. Time is on the axis that goes across. Distance is on the axis that goes up. No numbers or units are given for them.\n\nLine one starts at the corner where the two axes meet. From there it goes straight, to the right and up. It stops near the top of the graph.\n\nLine two also starts at the same corner. It also goes straight, to the right and up. But it goes further right than line one, and stops at a lower height.\n\nThe two lines meet only at the corner where they start. After that, the gap between them keeps growing. Of the two, line one is steeper."
+        },
+        "words": 85,
+        "tries": 1,
+        "state": "proposed"
+      },
+      {
+        "block_id": "b8",
+        "description": {
+          "text": "ఇది ఒక డిస్టెన్స్-టైమ్ గ్రాఫ్. కింద అడ్డంగా ఉన్న యాక్సిస్ మీద టైమ్ ఉంది. ఎడమ వైపు నిలువుగా ఉన్న యాక్సిస్ మీద డిస్టెన్స్ ఉంది. రెండిటికీ యూనిట్లు, నంబర్లు ఇవ్వలేదు.\n\nగ్రాఫ్‌లో ఒకే లైన్ ఉంది. అది రెండు యాక్సిస్‌లు కలిసే మూల దగ్గర మొదలవుతుంది. మొదట కుడి వైపుకి వెళ్తూ, నెమ్మదిగా పైకి లేస్తుంది. ఈ భాగం దాదాపు స్ట్రెయిట్‌గా, చాలా దూరం ఉంటుంది. తర్వాత లైన్ పైకి వంపు తిరుగుతుంది. చివరి భాగం దాదాపు నిలువుగా పైకి వెళ్లి, కుడి వైపు పైన ఆగుతుంది.\n\nమొదటి భాగం తక్కువ ఏటవాలుగా ఉంది. చివరి భాగం అన్నిటికంటే ఎక్కువ ఏటవాలుగా ఉంది.",
+          "en": "This is a distance-time graph. Time is on the axis that runs across the bottom. Distance is on the axis that stands upright on the left side. No units or numbers are given for either one.\n\nThere is only one line in the graph. It starts at the corner where the two axes meet. At first it goes to the right and rises slowly. This part is almost straight and goes on for a long way. Then the line curves upward. The last part goes up almost vertically and stops at the top on the right side.\n\nThe first part has a gentle slope. The last part is the steepest of all."
+        },
+        "words": 74,
+        "tries": 1,
+        "state": "proposed"
+      }
+    ],
+    "first_after": {
+      "q1": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q4": {
+        "choices": [
+          4,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q6": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "q9": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q10": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q11": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      }
+    },
+    "second_fixes": [
+      {
+        "block_id": "b8",
+        "description": {
+          "text": "ఇది డిస్టెన్స్-టైమ్ గ్రాఫ్. పేజీలో కుడి వైపు, అన్నిటికంటే కింద ఉంది. అడ్డంగా ఉన్న కింది యాక్సిస్ టైమ్. ఎడమ వైపు నిలువుగా ఉన్న యాక్సిస్ డిస్టెన్స్. యూనిట్లు, నంబర్లు లేవు.\n\nగ్రాఫ్‌లో ఒకే లైన్ ఉంది. దానికి మూడు భాగాలు ఉన్నాయి.\n\nమొదటి భాగం రెండు యాక్సిస్‌లు కలిసే మూలలో మొదలవుతుంది. స్ట్రెయిట్‌గా కుడి వైపుకి వెళ్తూ, కొంచెమే పైకి లేస్తుంది. లైన్ మొత్తం వెడల్పులో ఇది దాదాపు మూడింట రెండు వంతులు. కానీ మొత్తం ఎత్తులో దాదాపు ఐదో వంతే లేస్తుంది.\n\nరెండో భాగం అక్కడి నుంచి పైకి వంపు తిరుగుతుంది. లైన్ మొత్తం ఎత్తులో దాదాపు సగం దగ్గర ముగుస్తుంది.\n\nమూడో భాగం అక్కడి నుంచి దాదాపు నిలువుగా పైకి వెళ్తుంది. కుడి వైపు పైన ఆగుతుంది. ఇది వెడల్పులో చాలా చిన్నది, కానీ మిగతా సగం ఎత్తు ఇదే లేస్తుంది.\n\nమొదటి భాగం స్లోప్ అన్నిటికంటే తక్కువ. రెండో దాని స్లోప్ మధ్యస్థం. మూడో దాని స్లోప్ అన్నిటికంటే ఎక్కువ.",
+          "en": "This is a distance-time graph. It is on the right side of the page, below all the others. The bottom axis, going across, is time. The upright axis on the left side is distance. There are no units or numbers.\n\nThere is only one line in the graph. It has three parts.\n\nThe first part starts at the corner where the two axes meet. It goes straight to the right, rising only a little. It takes up about two-thirds of the line's full width. But it rises only about one-fifth of the full height.\n\nThe second part curves upward from there. It ends at about half of the line's full height.\n\nThe third part goes up almost vertically from there. It stops at the top on the right side. It is very small in width, but it rises the whole remaining half of the height.\n\nThe first part has the least slope of all. The second one's slope is in between. The third one's slope is the greatest of all."
+        },
+        "words": 110,
+        "tries": 2,
+        "state": "proposed"
+      }
+    ],
+    "second_after": {
+      "q1": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q4": {
+        "choices": [
+          4,
+          4,
+          3
+        ],
+        "passed": false
+      },
+      "q6": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "q9": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q10": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q11": {
+        "choices": [
+          2,
+          4,
+          2
+        ],
+        "passed": false
+      }
+    }
+  },
+  "answers": {
+    "dbaa92d73ca816d58902baff0b10787469db9b8b83fdb8e3f698804b4c91bb9b": {
+      "model": "claude-opus-5-6",
+      "schema": "ReaderAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:52:41.112250+00:00",
+      "answer": {
+        "blocks": [
+          {
+            "type": "question",
+            "text": "1. వస్తువు యొక్క స్థితి గురించి గ్రాఫ్ ఎటువంటి వ్యాఖ్యానం చేస్తుంది ?\na. వస్తువు విశ్రామంలో ఉంది .\nb. వస్తువు త్వరణంలో (కదులుతోంది) ఉంది\nc. వస్తువు ఒక స్థిరమైన వేగంతో నడుస్తోంది\nd. పైవేవీ కాదు",
+            "en": "1. What does the graph say about the state of the object?\na. The object is at rest.\nb. The object is in acceleration (moving)\nc. The object is moving at a constant speed\nd. None of the above",
+            "box_2d": [
+              74,
+              103,
+              220,
+              577
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "దూరం-కాలం గ్రాఫ్",
+            "en": "distance-time graph",
+            "box_2d": [
+              75,
+              630,
+              200,
+              866
+            ]
+          },
+          {
+            "type": "question",
+            "text": "2. ఇప్పుడు , మీరు ఈ గ్రాఫ్ లో వస్తువు స్థితి గురించి ఏం చెప్తారు ?\na. వస్తువు విశ్రాంతిలో ఉంది\nb. వస్తువు ఒక స్థిరమైన వేగంతో కదుల్తోంది\nc. వస్తువు త్వరణం (కదలికలో) ఉంది\nd. రెండూ లేదా b మరియు c",
+            "en": "2. Now, what will you say about the state of the object in this graph?\na. The object is at rest\nb. The object is moving at a constant speed\nc. The object is in acceleration (in motion)\nd. Both, or b and c",
+            "box_2d": [
+              262,
+              103,
+              408,
+              547
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "దూరం-కాలం గ్రాఫ్",
+            "en": "distance-time graph",
+            "box_2d": [
+              259,
+              644,
+              382,
+              854
+            ]
+          },
+          {
+            "type": "question",
+            "text": "3. గ్రాఫులో పల్లాలను పోల్చండి. సరైన ప్రత్యామ్నాయాన్ని ఎంచుకోండి.\na. 1. తక్కువ వేగంతో గతిశీలంగా ఉంది 2. ఎక్కువ వేగంతో గతిశీలంగా ఉంది\nb 1. త్వరణం తక్కువగా ఉంది . 2. త్వరణం తక్కువగా ఉంది\nc. 1. త్వరణం వేగంగా ఉంది . 2. త్వరణం ఎక్కువగా ఉంది\nd. 1. ఎక్కువ వేగంతో గతిశీలంగా ఉంది 2. తక్కువ వేగంతో గతిశీలంగా ఉంది .",
+            "en": "3. Compare the slopes in the graph. Choose the correct alternative.\na. 1. is moving with less speed 2. is moving with more speed\nb 1. acceleration is less. 2. acceleration is less\nc. 1. acceleration is fast. 2. acceleration is more\nd. 1. is moving with more speed 2. is moving with less speed.",
+            "box_2d": [
+              451,
+              103,
+              618,
+              632
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "దూరం-కాలం గ్రాఫ్",
+            "en": "distance-time graph",
+            "box_2d": [
+              443,
+              651,
+              582,
+              892
+            ]
+          },
+          {
+            "type": "question",
+            "text": "4. ఇప్పుడు ఈ వక్రాన్ని మీరెలా వ్యాఖ్యానిస్తారో చూపండి :\na. వస్తువు కొంత సమయంలో స్థిరంగా లేదు ఇంకా కొంత సమయం త్వరణంలో (ఉంది)\nb. పైన చెప్పినవేవీ కావు\nc. వస్తువు పూర్తి సమయం త్వరణంలో లేదు\nd, వస్తువు ఒక స్థిరమైన గతితో చలనాయమానంగా ఉంది .",
+            "en": "4. Now show how you interpret this curve:\na. The object is not steady for some time and (is) in acceleration for some time\nb. None of the above\nc. The object is not in acceleration the whole time\nd, The object is moving with a constant speed.",
+            "box_2d": [
+              662,
+              103,
+              830,
+              616
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "దూరం-కాలం గ్రాఫ్",
+            "en": "distance-time graph",
+            "box_2d": [
+              687,
+              629,
+              828,
+              859
+            ]
+          },
+          {
+            "type": "text",
+            "text": "28 | చలనం",
+            "en": "28 | Motion",
+            "box_2d": [
+              950,
+              112,
+              969,
+              203
+            ]
+          }
+        ]
+      }
+    },
+    "ae799d160f143a80da0f63b1d75579efd2d52d448700361bfe47e17b1f5d84f0": {
+      "model": "claude-opus-5-6",
+      "schema": "ExaminerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:22:38.457171+00:00",
+      "answer": {
+        "questions": [
+          {
+            "ask": {
+              "text": "వస్తువు యొక్క స్థితి గురించి గ్రాఫ్ ఎటువంటి వ్యాఖ్యానం చేస్తుంది ?",
+              "en": "What does the graph say about the state of the object?"
+            },
+            "options": [
+              {
+                "text": "వస్తువు విశ్రామంలో ఉంది .",
+                "en": "The object is at rest."
+              },
+              {
+                "text": "వస్తువు త్వరణంలో (కదులుతోంది) ఉంది",
+                "en": "The object is in acceleration (moving)"
+              },
+              {
+                "text": "వస్తువు ఒక స్థిరమైన వేగంతో నడుస్తోంది",
+                "en": "The object is moving at a constant speed"
+              },
+              {
+                "text": "పైవేవీ కాదు",
+                "en": "None of the above"
+              }
+            ],
+            "answer": "A",
+            "about": "b2",
+            "kind": "shape",
+            "written_by": "book"
+          },
+          {
+            "ask": {
+              "text": "ఇప్పుడు , మీరు ఈ గ్రాఫ్ లో వస్తువు స్థితి గురించి ఏం చెప్తారు ?",
+              "en": "Now, what will you say about the state of the object in this graph?"
+            },
+            "options": [
+              {
+                "text": "వస్తువు విశ్రాంతిలో ఉంది",
+                "en": "The object is at rest"
+              },
+              {
+                "text": "వస్తువు ఒక స్థిరమైన వేగంతో కదుల్తోంది",
+                "en": "The object is moving at a constant speed"
+              },
+              {
+                "text": "వస్తువు త్వరణం (కదలికలో) ఉంది",
+                "en": "The object is in acceleration (in motion)"
+              },
+              {
+                "text": "రెండూ లేదా b మరియు c",
+                "en": "Both, or b and c"
+              }
+            ],
+            "answer": "B",
+            "about": "b4",
+            "kind": "shape",
+            "written_by": "book"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫులో పల్లాలను పోల్చండి. సరైన ప్రత్యామ్నాయాన్ని ఎంచుకోండి.",
+              "en": "Compare the slopes in the graph. Choose the correct alternative."
+            },
+            "options": [
+              {
+                "text": "1. తక్కువ వేగంతో గతిశీలంగా ఉంది 2. ఎక్కువ వేగంతో గతిశీలంగా ఉంది",
+                "en": "1. is moving with less speed 2. is moving with more speed"
+              },
+              {
+                "text": "1. త్వరణం తక్కువగా ఉంది . 2. త్వరణం తక్కువగా ఉంది",
+                "en": "1. acceleration is less. 2. acceleration is less"
+              },
+              {
+                "text": "1. త్వరణం వేగంగా ఉంది . 2. త్వరణం ఎక్కువగా ఉంది",
+                "en": "1. acceleration is fast. 2. acceleration is more"
+              },
+              {
+                "text": "1. ఎక్కువ వేగంతో గతిశీలంగా ఉంది 2. తక్కువ వేగంతో గతిశీలంగా ఉంది .",
+                "en": "1. is moving with more speed 2. is moving with less speed."
+              }
+            ],
+            "answer": "D",
+            "about": "b6",
+            "kind": "comparison",
+            "written_by": "book"
+          },
+          {
+            "ask": {
+              "text": "1వ ప్రశ్న గ్రాఫ్‌లో, వస్తువు రేఖ Distance అక్షాన్ని ఎక్కడ తాకుతుంది?",
+              "en": "In the graph of question 1, where does the object's line touch the Distance axis?"
+            },
+            "options": [
+              {
+                "text": "అక్షం పై చివర దగ్గర",
+                "en": "Near the top end of the axis"
+              },
+              {
+                "text": "అక్షం సగం ఎత్తుకు పైన",
+                "en": "Above half the height of the axis"
+              },
+              {
+                "text": "అక్షం సగం ఎత్తుకు కింద",
+                "en": "Below half the height of the axis"
+              },
+              {
+                "text": "అక్షం కింది మూల వద్ద",
+                "en": "At the bottom corner of the axis"
+              }
+            ],
+            "answer": "C",
+            "about": "b2",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "2వ ప్రశ్న గ్రాఫ్‌లో, రేఖ కుడి చివర Distance అక్షం ఎత్తులో సుమారు ఎంత వరకు ఉంది?",
+              "en": "In the graph of question 2, about how high is the right end of the line, compared with the height of the Distance axis?"
+            },
+            "options": [
+              {
+                "text": "సుమారు పావు వంతు ఎత్తు",
+                "en": "About one quarter of the height"
+              },
+              {
+                "text": "సుమారు మూడింట ఒక వంతు ఎత్తు",
+                "en": "About one third of the height"
+              },
+              {
+                "text": "సుమారు మూడింట రెండు వంతుల ఎత్తు",
+                "en": "About two thirds of the height"
+              },
+              {
+                "text": "సుమారు అక్షం పూర్తి ఎత్తు",
+                "en": "About the full height of the axis"
+              }
+            ],
+            "answer": "C",
+            "about": "b4",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "3వ ప్రశ్న గ్రాఫ్‌లో, 1 మరియు 2 రేఖల కుడి చివరలను పోల్చండి. ఏది సరైనది?",
+              "en": "In the graph of question 3, compare the right ends of lines 1 and 2. Which is correct?"
+            },
+            "options": [
+              {
+                "text": "1వ రేఖ ఎక్కువ కుడివైపుకు వెళ్తుంది",
+                "en": "Line 1 goes farther to the right"
+              },
+              {
+                "text": "2వ రేఖ ఎక్కువ కుడివైపుకు వెళ్తుంది",
+                "en": "Line 2 goes farther to the right"
+              },
+              {
+                "text": "రెండూ కుడివైపుకు సమానంగా వెళ్తాయి",
+                "en": "Both go equally far to the right"
+              },
+              {
+                "text": "రెండూ కుడివైపు ఒకే బిందువులో కలుస్తాయి",
+                "en": "Both meet at one point on the right"
+              }
+            ],
+            "answer": "B",
+            "about": "b6",
+            "kind": "comparison",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "3వ ప్రశ్న గ్రాఫ్‌లో, 1 మరియు 2 రేఖలు ఒకదానినొకటి ఎక్కడ కలుస్తాయి?",
+              "en": "In the graph of question 3, where do lines 1 and 2 meet each other?"
+            },
+            "options": [
+              {
+                "text": "రెండు అక్షాలు కలిసే మూల వద్ద",
+                "en": "At the corner where the two axes meet"
+              },
+              {
+                "text": "Distance అక్షం మధ్య భాగంలో",
+                "en": "In the middle part of the Distance axis"
+              },
+              {
+                "text": "Time అక్షం మధ్య భాగంలో",
+                "en": "In the middle part of the Time axis"
+              },
+              {
+                "text": "రెండు రేఖల మధ్య భాగాల వద్ద",
+                "en": "At the middle parts of the two lines"
+              }
+            ],
+            "answer": "A",
+            "about": "b6",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ చివరి భాగం దాని మొదటి భాగంతో పోలిస్తే ఎలా ఉంది?",
+              "en": "In the graph of question 4, how is the last part of the line compared with its first part?"
+            },
+            "options": [
+              {
+                "text": "మొదటి భాగం కంటే నెమ్మదిగా పైకి వెళ్తుంది",
+                "en": "It rises more gently than the first part"
+              },
+              {
+                "text": "మొదటి భాగం లాగే సమానంగా పైకి వెళ్తుంది",
+                "en": "It rises just as much as the first part"
+              },
+              {
+                "text": "మొదటి భాగం తర్వాత కిందికి దిగుతుంది",
+                "en": "It goes down after the first part"
+              },
+              {
+                "text": "మొదటి భాగం కంటే నిటారుగా పైకి వెళ్తుంది",
+                "en": "It rises more steeply than the first part"
+              }
+            ],
+            "answer": "D",
+            "about": "b8",
+            "kind": "shape",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ మొదటి సూటి భాగం Time అక్షం పొడవులో సుమారు ఎక్కడ ముగుస్తుంది?",
+              "en": "In the graph of question 4, about where along the length of the Time axis does the first straight part of the line end?"
+            },
+            "options": [
+              {
+                "text": "సుమారు పావు వంతు దూరంలో",
+                "en": "About one quarter of the way along"
+              },
+              {
+                "text": "సుమారు మూడింట ఒక వంతు దూరంలో",
+                "en": "About one third of the way along"
+              },
+              {
+                "text": "సుమారు సగం దూరంలో",
+                "en": "About half of the way along"
+              },
+              {
+                "text": "సుమారు ముప్పావు వంతు దూరంలో",
+                "en": "About three quarters of the way along"
+              }
+            ],
+            "answer": "D",
+            "about": "b8",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ మొదటి సూటి భాగం ముగిసే చోట దాని ఎత్తు ఎంత?",
+              "en": "In the graph of question 4, how high is the line at the place where its first straight part ends?"
+            },
+            "options": [
+              {
+                "text": "Distance అక్షంలో పావు వంతు కంటే తక్కువ",
+                "en": "Less than a quarter of the Distance axis"
+              },
+              {
+                "text": "Distance అక్షంలో సుమారు సగం",
+                "en": "About half of the Distance axis"
+              },
+              {
+                "text": "Distance అక్షంలో సుమారు మూడింట రెండు వంతులు",
+                "en": "About two thirds of the Distance axis"
+              },
+              {
+                "text": "Distance అక్షంలో ముప్పావు వంతు కంటే ఎక్కువ",
+                "en": "More than three quarters of the Distance axis"
+              }
+            ],
+            "answer": "A",
+            "about": "b8",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ పై చివర Time అక్షం కుడి చివరతో పోలిస్తే ఎక్కడ ఉంది?",
+              "en": "In the graph of question 4, where is the top end of the line compared with the right end of the Time axis?"
+            },
+            "options": [
+              {
+                "text": "అక్షం చివరకు సరిగ్గా పైన",
+                "en": "Exactly above the end of the axis"
+              },
+              {
+                "text": "అక్షం చివర కంటే కొంచెం కుడివైపు",
+                "en": "A little to the right of the end of the axis"
+              },
+              {
+                "text": "అక్షం చివర కంటే కొంచెం ఎడమవైపు",
+                "en": "A little to the left of the end of the axis"
+              },
+              {
+                "text": "అక్షం మధ్య భాగానికి సరిగ్గా పైన",
+                "en": "Exactly above the middle of the axis"
+              }
+            ],
+            "answer": "B",
+            "about": "b8",
+            "kind": "comparison",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "పేజీలోని 4వ ప్రశ్న, వక్రంతో ఏం చేయమని విద్యార్థిని అడుగుతుంది?",
+              "en": "What does question 4 on the page ask the student to do with the curve?"
+            },
+            "options": [
+              {
+                "text": "దాని పొడవును కొలవమని",
+                "en": "To measure its length"
+              },
+              {
+                "text": "దానిని మళ్లీ గీయమని",
+                "en": "To draw it again"
+              },
+              {
+                "text": "దానిని వ్యాఖ్యానించమని",
+                "en": "To interpret it"
+              },
+              {
+                "text": "దానికి పేరు పెట్టమని",
+                "en": "To give it a name"
+              }
+            ],
+            "answer": "C",
+            "about": "b7",
+            "kind": "text",
+            "written_by": "ai"
+          }
+        ]
+      }
+    },
+    "499b0255772ef70ff20f5dac906889364bca7ea955b205dda801a3c7a8f31f83": {
+      "model": "claude-opus-5-6",
+      "schema": "SightedCheckerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:22:47.632164+00:00",
+      "answer": {
+        "q1": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q2": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q3": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q4": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q5": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q6": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q7": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q8": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q9": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q10": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q11": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q12": {
+          "answer": "B",
+          "needs": "b7",
+          "repeats": "none"
+        }
+      }
+    },
+    "a654a722c995af9d290c4fc1b0aafe0367ed4e78988a1a5720b220a1a11abec4": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:23:04.215364+00:00",
+      "answer": {
+        "q1": "C",
+        "q2": "B",
+        "q3": "C",
+        "q4": "C",
+        "q5": "A",
+        "q6": "A",
+        "q7": "A",
+        "q8": "C",
+        "q9": "B",
+        "q10": "B",
+        "q11": "A",
+        "q12": "A"
+      }
+    },
+    "21eac953a30f721218973cae26c8b697de59aa34357f1082442237b654801623": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:23:23.594386+00:00",
+      "answer": {
+        "q1": "B",
+        "q2": "B",
+        "q3": "C",
+        "q4": "B",
+        "q5": "C",
+        "q6": "A",
+        "q7": "D",
+        "q8": "D",
+        "q9": "A",
+        "q10": "A",
+        "q11": "D",
+        "q12": "D"
+      }
+    },
+    "40026269643519fef0961732bdc5f2c7fa248c47957095fffa07ba88ada62b32": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:23:39.693669+00:00",
+      "answer": {
+        "q1": "D",
+        "q2": "D",
+        "q3": "A",
+        "q4": "A",
+        "q5": "B",
+        "q6": "B",
+        "q7": "C",
+        "q8": "A",
+        "q9": "D",
+        "q10": "D",
+        "q11": "D",
+        "q12": "C"
+      }
+    },
+    "69385fe0fe9fbdf1f4682c9ff91652896ac77fc9e836416abe19b99d2453006c": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:23:48.191299+00:00",
+      "answer": {
+        "q1": "E",
+        "q4": "E",
+        "q6": "E",
+        "q9": "E",
+        "q10": "E",
+        "q11": "E"
+      }
+    },
+    "535e719ebf46874a6f8347185eb17f241b808a00f8b688890b3adef2380cf5b3": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:23:57.591297+00:00",
+      "answer": {
+        "q1": "E",
+        "q4": "E",
+        "q6": "E",
+        "q9": "E",
+        "q10": "E",
+        "q11": "E"
+      }
+    },
+    "a3546bba2ec7df83ba2fd52208f035bb445ac8d596b5c51cb131779343759261": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:24:04.088910+00:00",
+      "answer": {
+        "q1": "E",
+        "q4": "E",
+        "q6": "E",
+        "q9": "E",
+        "q10": "E",
+        "q11": "E"
+      }
+    },
+    "b397219ed20875600989bb260496e42fec5e4bdbb51c1548337fd7570c42b658": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:24:16.020959+00:00",
+      "answer": {
+        "text": "ఇది ఒక డిస్టెన్స్-టైమ్ గ్రాఫ్. అడ్డంగా ఉన్న యాక్సిస్ కింద టైమ్ అని రాసి ఉంది. నిలువుగా ఉన్న యాక్సిస్ పక్కన డిస్టెన్స్ అని రాసి ఉంది. రెండు యాక్సిస్‌ల మీదా నంబర్లు, యూనిట్లు ఇవ్వలేదు.\n\nగ్రాఫ్‌లో ఒకటే లైన్ ఉంది. అది ఎడమ వైపు, డిస్టెన్స్ యాక్సిస్ మీద మొదలవుతుంది. మొదలయ్యే పాయింట్ సున్నా దగ్గర కాదు, దానికి కొంచెం పైన ఉంది. అక్కడి నుంచి లైన్ కుడి వైపుకి ఫ్లాట్‌గా, నేరుగా వెళ్తుంది. ఎక్కడా పైకి వెళ్లదు, కిందికి దిగదు. టైమ్ యాక్సిస్ కుడి వైపు ఎక్కడ ఆగుతుందో, ఈ లైన్ కూడా సరిగ్గా దాని పైనే ఆగుతుంది. చివరిలో కూడా లైన్ మొదట్లో ఉన్న ఎత్తులోనే ఉంటుంది.",
+        "en": "This is a distance-time graph. Under the axis that goes across, it says Time. Beside the axis that goes up, it says Distance. No numbers or units are given on either axis.\n\nThere is only one line in the graph. It starts on the left, on the distance axis. The starting point is not at zero; it is a little above it. From there the line goes to the right, flat and straight. It does not go up or come down anywhere. This line stops exactly above the place where the time axis stops on the right. At the end too, the line is at the same height as at the start."
+      }
+    },
+    "9e58a1325b2bee67bda70e240ba255227f355ba9f5bac3b7313e3dea8ef86b7a": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:24:28.614775+00:00",
+      "answer": {
+        "text": "ఇది ఒక డిస్టెన్స్-టైమ్ గ్రాఫ్. అడ్డంగా, ఎడమ నుంచి కుడికి ఉన్న యాక్సిస్ మీద టైమ్ ఉంది. నిలువుగా, కింద నుంచి పైకి ఉన్న యాక్సిస్ మీద డిస్టెన్స్ ఉంది. రెండు యాక్సిస్‌ల మీదా నంబర్లు గానీ, యూనిట్లు గానీ ఇవ్వలేదు. గ్రాఫ్‌లో ఒకే ఒక లైన్ ఉంది. అది ఎడమ వైపు కింద, రెండు యాక్సిస్‌లు కలిసే మూల దగ్గర మొదలవుతుంది. అక్కడి నుంచి కుడి వైపుకు, పైకి స్ట్రెయిట్‌గా వెళ్తుంది. ఎక్కడా వంగదు, ఎక్కడా ఫ్లాట్‌గా ఉండదు. మొదటి నుంచి చివరి దాకా ఒకే వాలుతో పైకి వెళ్తుంది. టైమ్ యాక్సిస్ కుడి చివరకి కొంచెం ముందు, డిస్టెన్స్ యాక్సిస్‌లో సగం కంటే కొంచెం పై ఎత్తులో ఆగుతుంది.",
+        "en": "This is a distance-time graph. Time is on the axis that goes across, from left to right. Distance is on the upright axis, from bottom to top. Neither axis has any numbers or units. There is only one line in the graph. It starts at the bottom left, at the corner where the two axes meet. From there it goes straight, to the right and up. It does not bend anywhere, and it is not flat anywhere. It goes up with the same slope from start to end. It stops a little before the right end of the time axis, at a height a little above half of the distance axis."
+      }
+    },
+    "361a3888cb0fb211a216914ac773c54262e25651299ec3288890a7ef3124abd7": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:24:42.562293+00:00",
+      "answer": {
+        "text": "ఇది ఒక డిస్టెన్స్-టైమ్ గ్రాఫ్. ఇందులో రెండు లైన్లు ఉన్నాయి. అడ్డంగా ఉన్న యాక్సిస్ మీద టైమ్ ఉంది. నిలువుగా ఉన్న యాక్సిస్ మీద డిస్టెన్స్ ఉంది. వీటికి నంబర్లు, యూనిట్లు ఇవ్వలేదు.\n\nఒకటో లైన్, రెండు యాక్సిస్‌లు కలిసే మూల దగ్గర మొదలవుతుంది. అక్కడి నుంచి కుడివైపుకి, పైకి నేరుగా వెళ్తుంది. గ్రాఫ్ పైభాగం దగ్గర ఆగుతుంది.\n\nరెండో లైన్ కూడా అదే మూల దగ్గర మొదలవుతుంది. ఇది కూడా కుడివైపుకి, పైకి నేరుగా వెళ్తుంది. కానీ ఇది ఒకటో లైన్ కంటే ఎక్కువ కుడివైపుకి వెళ్లి, తక్కువ ఎత్తులో ఆగుతుంది.\n\nరెండు లైన్లు మొదలయ్యే మూల దగ్గర మాత్రమే కలుస్తాయి. తర్వాత వాటి మధ్య దూరం పెరుగుతూ ఉంటుంది. రెండింటిలో ఒకటో లైన్ ఎక్కువ స్టీప్‌గా ఉంది.",
+        "en": "This is a distance-time graph. It has two lines. Time is on the axis that goes across. Distance is on the axis that goes up. No numbers or units are given for them.\n\nLine one starts at the corner where the two axes meet. From there it goes straight, to the right and up. It stops near the top of the graph.\n\nLine two also starts at the same corner. It also goes straight, to the right and up. But it goes further right than line one, and stops at a lower height.\n\nThe two lines meet only at the corner where they start. After that, the gap between them keeps growing. Of the two, line one is steeper."
+      }
+    },
+    "d8408b1d2e140cb4961e3bbe84868a3a466631fadb860c173f9cb50e2df136bd": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:24:54.396864+00:00",
+      "answer": {
+        "text": "ఇది ఒక డిస్టెన్స్-టైమ్ గ్రాఫ్. కింద అడ్డంగా ఉన్న యాక్సిస్ మీద టైమ్ ఉంది. ఎడమ వైపు నిలువుగా ఉన్న యాక్సిస్ మీద డిస్టెన్స్ ఉంది. రెండిటికీ యూనిట్లు, నంబర్లు ఇవ్వలేదు.\n\nగ్రాఫ్‌లో ఒకే లైన్ ఉంది. అది రెండు యాక్సిస్‌లు కలిసే మూల దగ్గర మొదలవుతుంది. మొదట కుడి వైపుకి వెళ్తూ, నెమ్మదిగా పైకి లేస్తుంది. ఈ భాగం దాదాపు స్ట్రెయిట్‌గా, చాలా దూరం ఉంటుంది. తర్వాత లైన్ పైకి వంపు తిరుగుతుంది. చివరి భాగం దాదాపు నిలువుగా పైకి వెళ్లి, కుడి వైపు పైన ఆగుతుంది.\n\nమొదటి భాగం తక్కువ ఏటవాలుగా ఉంది. చివరి భాగం అన్నిటికంటే ఎక్కువ ఏటవాలుగా ఉంది.",
+        "en": "This is a distance-time graph. Time is on the axis that runs across the bottom. Distance is on the axis that stands upright on the left side. No units or numbers are given for either one.\n\nThere is only one line in the graph. It starts at the corner where the two axes meet. At first it goes to the right and rises slowly. This part is almost straight and goes on for a long way. Then the line curves upward. The last part goes up almost vertically and stops at the top on the right side.\n\nThe first part has a gentle slope. The last part is the steepest of all."
+      }
+    },
+    "1b147dae689039fd4e581a8cbfcbcf0acc6a8c5f3a2369ebc5495bc06a1f17e4": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:25:10.525690+00:00",
+      "answer": {
+        "q1": "B",
+        "q4": "E",
+        "q6": "B",
+        "q9": "E",
+        "q10": "E",
+        "q11": "E"
+      }
+    },
+    "0d22ad9e10dcb4f1a13ad7177c55c90e01d944e829bc95cbd0243c0ac330c61a": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:25:26.900675+00:00",
+      "answer": {
+        "q1": "A",
+        "q4": "A",
+        "q6": "A",
+        "q9": "E",
+        "q10": "E",
+        "q11": "E"
+      }
+    },
+    "1692187acfee917677f751dcf2b55ec7f52114f0c595908f98b1dbf1f4665681": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:25:45.033075+00:00",
+      "answer": {
+        "q1": "D",
+        "q4": "D",
+        "q6": "D",
+        "q9": "E",
+        "q10": "E",
+        "q11": "E"
+      }
+    },
+    "ab217e8816e62760936211be94f7816868f94fcb77c26fb3eb858d541574d563": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:26:00.832582+00:00",
+      "answer": {
+        "text": "ఇది డిస్టెన్స్-టైమ్ గ్రాఫ్. పేజీలో కుడి వైపు, అన్నిటికంటే కింద ఉంది. అడ్డంగా ఉన్న కింది యాక్సిస్ టైమ్. ఎడమ వైపు నిలువుగా ఉన్న యాక్సిస్ డిస్టెన్స్. యూనిట్లు, నంబర్లు లేవు.\n\nగ్రాఫ్‌లో ఒకే లైన్ ఉంది. దానికి మూడు భాగాలు ఉన్నాయి.\n\nమొదటి భాగం రెండు యాక్సిస్‌లు కలిసే మూలలో మొదలవుతుంది. స్ట్రెయిట్‌గా కుడి వైపుకి వెళ్తూ, కొంచెమే పైకి లేస్తుంది. లైన్ మొత్తం వెడల్పులో ఇది దాదాపు మూడింట రెండు వంతులు. కానీ మొత్తం ఎత్తులో దాదాపు ఐదో వంతే లేస్తుంది.\n\nరెండో భాగం అక్కడి నుంచి పైకి వంపు తిరుగుతుంది. లైన్ మొత్తం ఎత్తులో దాదాపు సగం దగ్గర ముగుస్తుంది.\n\nమూడో భాగం అక్కడి నుంచి దాదాపు నిలువుగా పైకి వెళ్తుంది. కుడి వైపు పైన ఆగుతుంది. ఇది వెడల్పులో చాలా చిన్నది, కానీ మిగతా సగం ఎత్తు ఇదే లేస్తుంది.\n\nమొదటి భాగం స్లోప్ అన్నిటికంటే తక్కువ. రెండో దాని స్లోప్ మధ్యస్థం. మూడో దాని స్లోప్ అన్నిటికంటే ఎక్కువ.",
+        "en": "This is a distance-time graph. It is on the right side of the page, below all the others. The bottom axis, going across, is time. The upright axis on the left side is distance. There are no units or numbers.\n\nThere is only one line in the graph. It has three parts.\n\nThe first part starts at the corner where the two axes meet. It goes straight to the right, rising only a little. It takes up about two-thirds of the line's full width. But it rises only about one-fifth of the full height.\n\nThe second part curves upward from there. It ends at about half of the line's full height.\n\nThe third part goes up almost vertically from there. It stops at the top on the right side. It is very small in width, but it rises the whole remaining half of the height.\n\nThe first part has the least slope of all. The second one's slope is in between. The third one's slope is the greatest of all."
+      }
+    },
+    "2515f0b511d78b70f4a05b98c5f60568ed6fdd1be8ee843de4da1c01d970a34e": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:26:26.118743+00:00",
+      "answer": {
+        "q1": "B",
+        "q4": "E",
+        "q6": "B",
+        "q9": "E",
+        "q10": "A",
+        "q11": "B"
+      }
+    },
+    "cc84fbaaf3a4dc6c1ab2efe30238b69b9ac60a7ce1f5be379509543e56774dc4": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:26:48.614675+00:00",
+      "answer": {
+        "q1": "A",
+        "q4": "E",
+        "q6": "A",
+        "q9": "E",
+        "q10": "D",
+        "q11": "E"
+      }
+    },
+    "ecf59bf5f0aafe37746b16de7beeb610e20d6d827580a53b2e1b5597da2b0da0": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:27:19.754566+00:00",
+      "answer": {
+        "q1": "D",
+        "q4": "D",
+        "q6": "D",
+        "q9": "E",
+        "q10": "C",
+        "q11": "D"
+      }
+    }
+  }
+}

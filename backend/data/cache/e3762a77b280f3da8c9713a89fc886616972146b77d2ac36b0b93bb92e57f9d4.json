@@ -1,0 +1,347 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ExaminerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T14:55:37.100144+00:00",
+  "prompt": "You write an exam about one page of a school textbook for Class 8 students. The page is in Telugu.\nYou see the page. These are its blocks:\n{\"id\": \"b1\", \"type\": \"question\", \"text\": \"5. ఇక్కడ ఇవ్వబడిన గ్రాఫును చూడండి. అవి ఒకేలాంటి గతిశీలతను చూపుతున్నాయా? అవి ఏ విధంగా ఒకదానితో మరొకటి వేరుగా ఉన్నాయి?\", \"en\": \"5. Look at the graph given here. Do they show the same kind of motion? In what way are they different from each other?\"}\n{\"id\": \"b2\", \"type\": \"figure\", \"text\": \"దూరం-సమయం గ్రాఫ్\", \"en\": \"distance-time graph\"}\n{\"id\": \"b3\", \"type\": \"figure\", \"text\": \"వేగం-సమయం గ్రాఫ్\", \"en\": \"speed-time graph\"}\n{\"id\": \"b4\", \"type\": \"text\", \"text\": \"సమాధానాలను సూచించండి:\", \"en\": \"Suggest the answers:\"}\n{\"id\": \"b5\", \"type\": \"text\", \"text\": \"ఒక గతిమాన వస్తువు యొక్క వేగము-సమయము గ్రాఫ్ ను శ్రద్ధగా చూడండి.\", \"en\": \"Look carefully at the speed-time graph of a moving object.\"}\n{\"id\": \"b6\", \"type\": \"text\", \"text\": \"ఏ ప్రాంతమైతే వేగం-సమయం చక్రం ద్వారా ఆక్రమించబడి ఉందో - సమయం యొక్క అక్షం మీకు చలిస్తున్న వస్తువు ద్వారా నిర్ణయించబడిన దూరాన్ని తెలుపుతోంది. దీనిని మీరు గతి సమీకరణంతో నేర్చుకుంటారు. కింద ఇవ్వబడిన గ్రాఫు నుండి దూరాన్ని తెలుసుకుంటూ, ఖాళీ స్థానాలను భర్తీ చెయ్యండి:\", \"en\": \"The area that is covered by the speed-time curve and the time axis tells you the distance determined by the moving object. You will learn this with the equation of motion. Find the distance from the graph given below and fill in the blanks:\"}\n{\"id\": \"b7\", \"type\": \"figure\", \"text\": \"దూరం-సమయం గ్రాఫ్\", \"en\": \"distance-time graph\"}\n{\"id\": \"b8\", \"type\": \"text\", \"text\": \"త్రిభుజం యొక్క క్షేత్రఫలం = ½ x a x b\\n= ½ x......x.......\\n= 36 units\", \"en\": \"Area of the triangle = ½ x a x b\\n= ½ x ...... x .......\\n= 36 units\"}\n{\"id\": \"b9\", \"type\": \"text\", \"text\": \"మీరు ఈ పద్ధతిని గతి యొక్క సమీకరణంలో దూరాన్ని లెక్కించే భాగాల్లో ఉపయోగించవచ్చును. గతికి చెందిన జటిలమైన ప్రశ్నలకు నాలుగు మాత్రల యొక్క పరస్పర సంబంధాన్ని గుర్తించి, సమీకరణాన్ని తయారుచెయ్యవచ్చు.\", \"en\": \"You can use this method in the parts where distance is calculated in the equation of motion. For difficult questions about motion, you can find how the four quantities are related to each other and make an equation.\"}\n{\"id\": \"b10\", \"type\": \"text\", \"text\": \"కిందటి తరగతుల్లో మీరు వివిధ అభ్యాసాలలో గ్రాఫునుపయోగించారు. మీరు వాటిని మరొక్కసారి గుర్తు తెచ్చుకోదల్చుకుంటే - క్లిక్స్ ప్లాట్ ఫార్మ్ లో ఒక వీడియో ఉంది. అందులో గ్రాఫ్ పేపరు ఎలా ఉంటుందో కనబడుతుంది. అలాగే క్షితిజ మరియు ఊర్ద్వాధర రేఖల ప్రాముఖ్యమేంటి?\", \"en\": \"In earlier classes you used graphs in different exercises. If you want to remember them once more, there is a video on the CLIx platform. It shows what graph paper looks like. Also, what is the importance of horizontal and vertical lines?\"}\n{\"id\": \"b11\", \"type\": \"text\", \"text\": \"5.6 పునశ్చరణ (మరోసారి) చేసుకుందాం\", \"en\": \"5.6 Let us revise (once more)\"}\n{\"id\": \"b12\", \"type\": \"text\", \"text\": \"మీరు నేర్చుకున్నదాని పైన ఇక్కడ కొన్ని ప్రశ్నలున్నాయి. మీరే మాత్రం అర్ధం చేసుకున్నారో చూడండి. వీటికి జవాబులివ్వడానికి ప్రయత్నించండి.\", \"en\": \"Here are some questions on what you have learned. See how much you have understood. Try to answer them.\"}\n{\"id\": \"b13\", \"type\": \"text\", \"text\": \"చలనం | 27\", \"en\": \"Motion | 27\"}\n\nWrite 12 multiple-choice questions. Write fewer only if the page has no more facts that fit the rules below,\nbut never fewer than 10.\n\nWhich questions:\n- At least 7 must need a figure. At least 1 must be answerable from the printed text alone.\n- If the page itself prints multiple-choice questions with four options, use those first, word for word, with written_by \"book\".\n  Every other question has written_by \"ai\".\n- Every question tests a different fact. Two questions test the same fact if a student who knows the answer to one\n  also knows the answer to the other, even if the words are different or the question is turned around.\n- A question needs a figure only if the printed text does not give the answer. Read all the text blocks above first.\n  If they give the answer, \"about\" is that text block and \"kind\" is \"text\".\n- Ask about what THIS figure shows, never about general science.\n- Most questions must ask for something that only this figure can tell. For a graph: the value at a labelled point,\n  the time when something happens, the distance between two points, how long something lasted, or which of two parts is steeper.\n  For any other figure: what exactly is at a labelled place, what is joined to what, how many there are, or what comes\n  before or after.\n- Never ask what a student can know from how such figures usually look: what an axis shows, its unit, or where it starts.\n- Never ask how a line is drawn: not dashed, dotted, thick or thin, and not its colour. Do not use these words in the\n  options either, and do not ask which kind of line stands for whom. Such questions are thrown away.\n- At most one question in the whole exam may be about the scale of an axis.\n- Include exactly one question about the main result of the lesson. Ask for a detail of it that only this page gives, not for something a student could know or guess.\n- A student who has not seen this page must not be able to work out any answer from common sense or from a well-known story.\n  If the lesson tells a story that many people know, do not ask what happens in it or how it ends. Ask for the exact\n  details that only this page gives.\n- No question, and none of its options, may give away the answer to another question. Read the whole exam again before you\n  finish. If you ask for a difference or for how long something lasted, do not also ask for both values it is worked out from.\n- Every answer must be clearly readable from the figure or the text. Only ask for a number if the axis labels or the\n  printed labels make it clear. If a point sits between two grid lines or two numbers on an axis, do not ask for its\n  exact value. For a distance or a length of time, both ends must be clear. Textbooks have printing mistakes: if a label,\n  a number or an axis looks wrong, does not fit the text or is hard to read, skip it and ask about something else.\n- Name the exact part you mean. If a line has several parts that behave differently, ask about one part, not the whole line.\n- Spread the kinds: \"number\" (read a value), \"comparison\" (compare two things), \"shape\" (what a part does: rises, falls, stays flat, gets steeper),\n  \"label\" (what a label or sign stands for), \"position\" (where something is), \"text\" (answered by the printed text).\n\nHow to write them:\n- Exactly 4 options, one clearly right, the other three wrong but believable. All four have a similar length.\n- All four options are the same kind of thing. Numbers have the same unit, are written in the same way and are close in size,\n  but far enough apart that a student who reads the figure carefully is sure. Good wrong options are other values from\n  the same figure, or what a student gets by reading the wrong point.\n- The right option must not stand out. It is not always the biggest, the smallest or the middle value, and it is not the\n  only exact, the only detailed or the only sensible one. Never use a silly option.\n- Never \"all of the above\" or \"none of the above\".\n- \"text\" is in Telugu, with short sentences and words a Class 8 student knows. \"en\" says the same in simple English.\n- \"answer\" is the letter of the right option: A is the first option, D is the last.\n- \"about\" is the id of the one block the student needs for the answer.",
+  "answer": {
+    "questions": [
+      {
+        "ask": {
+          "text": "పేజీ పైభాగంలో ఎడమ వైపు ఉన్న దూరం-సమయం గ్రాఫును చూడండి. 4 సెకన్ల వద్ద దూరం ఎంత?",
+          "en": "Look at the distance-time graph at the top left of the page. What is the distance at 4 seconds?"
+        },
+        "options": [
+          {
+            "text": "4 మీటర్లు",
+            "en": "4 metres"
+          },
+          {
+            "text": "6 మీటర్లు",
+            "en": "6 metres"
+          },
+          {
+            "text": "8 మీటర్లు",
+            "en": "8 metres"
+          },
+          {
+            "text": "10 మీటర్లు",
+            "en": "10 metres"
+          }
+        ],
+        "answer": "C",
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "పేజీ పైభాగంలో ఎడమ వైపు ఉన్న దూరం-సమయం గ్రాఫులో గీత ఏ సమయం వద్ద ముగుస్తుంది?",
+          "en": "In the distance-time graph at the top left of the page, at what time does the line end?"
+        },
+        "options": [
+          {
+            "text": "5 సెకన్లు",
+            "en": "5 seconds"
+          },
+          {
+            "text": "6 సెకన్లు",
+            "en": "6 seconds"
+          },
+          {
+            "text": "7 సెకన్లు",
+            "en": "7 seconds"
+          },
+          {
+            "text": "8 సెకన్లు",
+            "en": "8 seconds"
+          }
+        ],
+        "answer": "B",
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "వేగం-సమయం గ్రాఫులో 2 సెకన్ల వద్ద వేగం ఎంత?",
+          "en": "In the speed-time graph, what is the speed at 2 seconds?"
+        },
+        "options": [
+          {
+            "text": "సెకనుకు 4 మీటర్లు",
+            "en": "4 metres per second"
+          },
+          {
+            "text": "సెకనుకు 6 మీటర్లు",
+            "en": "6 metres per second"
+          },
+          {
+            "text": "సెకనుకు 8 మీటర్లు",
+            "en": "8 metres per second"
+          },
+          {
+            "text": "సెకనుకు 10 మీటర్లు",
+            "en": "10 metres per second"
+          }
+        ],
+        "answer": "A",
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "వేగం-సమయం గ్రాఫులో 2 నుండి 4 సెకన్ల మధ్య గీత ఎలా ఉంది?",
+          "en": "In the speed-time graph, how does the line go between 2 and 4 seconds?"
+        },
+        "options": [
+          {
+            "text": "సమానంగా కిందికి దిగుతుంది",
+            "en": "It falls evenly"
+          },
+          {
+            "text": "ఒకే ఎత్తులో అడ్డంగా ఉంటుంది",
+            "en": "It stays flat at one height"
+          },
+          {
+            "text": "ముందు పెరిగి, తర్వాత తగ్గుతుంది",
+            "en": "It first rises, then falls"
+          },
+          {
+            "text": "సమానంగా పైకి పెరుగుతుంది",
+            "en": "It rises evenly"
+          }
+        ],
+        "answer": "D",
+        "about": "b3",
+        "kind": "shape",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "వేగం-సమయం గ్రాఫులో గీత పై చివర వద్ద వేగం సుమారు ఎంత?",
+          "en": "In the speed-time graph, about how much is the speed at the top end of the line?"
+        },
+        "options": [
+          {
+            "text": "సెకనుకు 8 మీటర్లు",
+            "en": "8 metres per second"
+          },
+          {
+            "text": "సెకనుకు 10 మీటర్లు",
+            "en": "10 metres per second"
+          },
+          {
+            "text": "సెకనుకు 12 మీటర్లు",
+            "en": "12 metres per second"
+          },
+          {
+            "text": "సెకనుకు 14 మీటర్లు",
+            "en": "14 metres per second"
+          }
+        ],
+        "answer": "C",
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "రెండు గీతలు ఉన్న గ్రాఫును చూడండి. 4 సెకన్ల వద్ద కింది గీత సుమారు ఎంత దూరాన్ని చూపుతుంది?",
+          "en": "Look at the graph with two lines. About what distance does the lower line show at 4 seconds?"
+        },
+        "options": [
+          {
+            "text": "2 మీటర్లు",
+            "en": "2 metres"
+          },
+          {
+            "text": "4 మీటర్లు",
+            "en": "4 metres"
+          },
+          {
+            "text": "6 మీటర్లు",
+            "en": "6 metres"
+          },
+          {
+            "text": "8 మీటర్లు",
+            "en": "8 metres"
+          }
+        ],
+        "answer": "B",
+        "about": "b7",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "రెండు గీతలు ఉన్న గ్రాఫులో పై గీత సుమారు ఏ సమయం వద్ద 4 మీటర్ల దూరాన్ని చేరుతుంది?",
+          "en": "In the graph with two lines, at about what time does the upper line reach a distance of 4 metres?"
+        },
+        "options": [
+          {
+            "text": "2 సెకన్లు",
+            "en": "2 seconds"
+          },
+          {
+            "text": "3 సెకన్లు",
+            "en": "3 seconds"
+          },
+          {
+            "text": "4 సెకన్లు",
+            "en": "4 seconds"
+          },
+          {
+            "text": "5 సెకన్లు",
+            "en": "5 seconds"
+          }
+        ],
+        "answer": "A",
+        "about": "b7",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "రెండు గీతలు ఉన్న గ్రాఫులో, గీతల పై చివరల వద్ద రెండు దూరాల మధ్య తేడా సుమారు ఎంత?",
+          "en": "In the graph with two lines, about how much is the difference between the two distances at the top ends of the lines?"
+        },
+        "options": [
+          {
+            "text": "2 మీటర్లు",
+            "en": "2 metres"
+          },
+          {
+            "text": "3 మీటర్లు",
+            "en": "3 metres"
+          },
+          {
+            "text": "4 మీటర్లు",
+            "en": "4 metres"
+          },
+          {
+            "text": "6 మీటర్లు",
+            "en": "6 metres"
+          }
+        ],
+        "answer": "D",
+        "about": "b7",
+        "kind": "comparison",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "రెండు గీతలు ఉన్న గ్రాఫులో, సమయం పెరిగే కొద్దీ గీతల మధ్య ఖాళీ ఏమవుతుంది?",
+          "en": "In the graph with two lines, what happens to the gap between the lines as time goes on?"
+        },
+        "options": [
+          {
+            "text": "ఖాళీ పెరుగుతూ ఉంటుంది",
+            "en": "The gap keeps growing"
+          },
+          {
+            "text": "ఖాళీ తగ్గుతూ ఉంటుంది",
+            "en": "The gap keeps shrinking"
+          },
+          {
+            "text": "ఖాళీ ఎప్పుడూ ఒకేలా ఉంటుంది",
+            "en": "The gap always stays the same"
+          },
+          {
+            "text": "ఖాళీ పెరిగి, తర్వాత తగ్గుతుంది",
+            "en": "The gap grows, then shrinks"
+          }
+        ],
+        "answer": "A",
+        "about": "b7",
+        "kind": "shape",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "గ్రాఫు నుండి దూరాన్ని తెలుసుకోవడానికి పేజీలో త్రిభుజం క్షేత్రఫలం లెక్కించారు. దాని విలువ ఎంత?",
+          "en": "To find the distance from the graph, the page works out the area of a triangle. What is its value?"
+        },
+        "options": [
+          {
+            "text": "18 యూనిట్లు",
+            "en": "18 units"
+          },
+          {
+            "text": "24 యూనిట్లు",
+            "en": "24 units"
+          },
+          {
+            "text": "36 యూనిట్లు",
+            "en": "36 units"
+          },
+          {
+            "text": "72 యూనిట్లు",
+            "en": "72 units"
+          }
+        ],
+        "answer": "C",
+        "about": "b8",
+        "kind": "text",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "పేజీ ప్రకారం, గతి గురించిన జటిలమైన ప్రశ్నలకు ఎన్ని మాత్రల మధ్య సంబంధాన్ని గుర్తించాలి?",
+          "en": "According to the page, for difficult questions about motion, how many quantities must we find the relation between?"
+        },
+        "options": [
+          {
+            "text": "మూడు మాత్రలు",
+            "en": "Three quantities"
+          },
+          {
+            "text": "నాలుగు మాత్రలు",
+            "en": "Four quantities"
+          },
+          {
+            "text": "ఐదు మాత్రలు",
+            "en": "Five quantities"
+          },
+          {
+            "text": "ఆరు మాత్రలు",
+            "en": "Six quantities"
+          }
+        ],
+        "answer": "B",
+        "about": "b9",
+        "kind": "text",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "గ్రాఫులను మళ్లీ గుర్తు తెచ్చుకోవడానికి వీడియో ఎక్కడ ఉందని పేజీ చెబుతుంది?",
+          "en": "Where does the page say there is a video to help you remember graphs again?"
+        },
+        "options": [
+          {
+            "text": "దీక్షా ప్లాట్ ఫార్మ్",
+            "en": "DIKSHA platform"
+          },
+          {
+            "text": "స్వయం ప్లాట్ ఫార్మ్",
+            "en": "SWAYAM platform"
+          },
+          {
+            "text": "యూట్యూబ్ ప్లాట్ ఫార్మ్",
+            "en": "YouTube platform"
+          },
+          {
+            "text": "క్లిక్స్ ప్లాట్ ఫార్మ్",
+            "en": "CLIx platform"
+          }
+        ],
+        "answer": "D",
+        "about": "b10",
+        "kind": "text",
+        "written_by": "ai"
+      }
+    ]
+  }
+}

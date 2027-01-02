@@ -1,0 +1,1917 @@
+{
+  "name": "te-85",
+  "language": "te",
+  "page": 85,
+  "report": null,
+  "state": "scored",
+  "why": null,
+  "date": "2027-01-02T15:04:01.917532Z",
+  "models": {
+    "eyes": "claude-opus-5-6",
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "scores": {
+    "asked": 12,
+    "kept": 10,
+    "dropped_guessable": 2,
+    "dropped_unclear": 0,
+    "before": 10,
+    "after": 90
+  },
+  "steps": {
+    "page": "b799823c400dd0456536621e552f5390da8e8fc92fafa8a09aba1c1d7feec425",
+    "rules": "",
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "figure",
+        "order": 1,
+        "box": [
+          0.26,
+          0.07,
+          0.736,
+          0.292
+        ],
+        "content": {
+          "text": "దూరం-కాలం గ్రాఫ్",
+          "en": "distance-time graph"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b2",
+        "type": "question",
+        "order": 2,
+        "box": [
+          0.104,
+          0.303,
+          0.896,
+          0.386
+        ],
+        "content": {
+          "text": "3. కింద ఇవ్వబడిన గ్రాఫ్...ఇద్దరు అక్కాచెల్లెళ్ళు - కిమి, జికి తమ ఇంటి నుండి స్కూలుకి వెళ్ళే ప్రయాణ దూరాన్ని చూపుతోంది. కిమి పుస్తకాల దుకాణం వద్ద కొద్దిసేపు ఆగింది. కొద్దిసేపట్లో జికి కూడా అక్కడికి చేరుకుంది. పుస్తకాల దుకాణం నుండి వాళ్ళిద్దరూ స్కూలుకి వెళ్ళారు. గ్రాఫ్ లో ఇచ్చిన సమాచారాన్ని ఉపయోగిస్తూ, ఈ పట్టికను పూర్తి చెయ్యండి.",
+          "en": "3. The graph given below shows the distance travelled by two sisters, Kimi and Jiki, from their home to school. Kimi stopped at the book shop for a little while. In a short time Jiki also reached there. From the book shop both of them went to school. Using the information given in the graph, complete this table."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b3",
+        "type": "table",
+        "order": 3,
+        "box": [
+          0.104,
+          0.395,
+          0.895,
+          0.536
+        ],
+        "content": {
+          "text": "పుస్తకాల దుకాణం చేరుకోవడానికి ఎవరు తక్కువ సమయం తీసుకున్నారు?\nకిమి ఎంతసేపు పుస్తకాల దుకాణం వద్ద ఆగింది?\nకిమి దుకాణం వద్ద ఆగిన దూరాన్ని గ్రాఫ్ లో చూపినట్లుగా మీరు గుర్తు పట్టగలిగారా?\nస్కూలు-దుకాణాల మధ్య దూరం, ఇంటి నుండి దుకాణం మధ్యన ఎంత దూరం ఉంటుందో అంచనా వెయ్యగలరా?",
+          "en": "Who took less time to reach the book shop?\nHow long did Kimi stop at the book shop?\nCould you identify the distance at which Kimi stopped at the shop, as shown in the graph?\nCan you estimate the distance between the school and the shop, and the distance from home to the shop?"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b4",
+        "type": "figure",
+        "order": 4,
+        "box": [
+          0.318,
+          0.55,
+          0.686,
+          0.756
+        ],
+        "content": {
+          "text": "దూరం-కాలం గ్రాఫ్",
+          "en": "distance-time graph"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b5",
+        "type": "text",
+        "order": 5,
+        "box": [
+          0.792,
+          0.949,
+          0.887,
+          0.968
+        ],
+        "content": {
+          "text": "చలనం | 23",
+          "en": "Motion | 23"
+        },
+        "existing_alt": null
+      }
+    ],
+    "written": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "పై గ్రాఫ్‌లో అడ్డంగా ఉన్న గీత ఎంత దూరం వద్ద ఉంది?",
+          "en": "In the upper graph, at what distance is the flat line?"
+        },
+        "options": [
+          {
+            "text": "20 కి.మీ.",
+            "en": "20 km"
+          },
+          {
+            "text": "15 కి.మీ.",
+            "en": "15 km"
+          },
+          {
+            "text": "5 కి.మీ.",
+            "en": "5 km"
+          },
+          {
+            "text": "10 కి.మీ.",
+            "en": "10 km"
+          }
+        ],
+        "answer": 3,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "పై గ్రాఫ్‌లో అడ్డంగా ఉన్న గీత మొదటి చుక్క నుండి చివరి చుక్క వరకు ఎంత సమయాన్ని చూపుతుంది?",
+          "en": "In the upper graph, how much time does the flat line cover from its first dot to its last dot?"
+        },
+        "options": [
+          {
+            "text": "25 నిమిషాలు",
+            "en": "25 minutes"
+          },
+          {
+            "text": "20 నిమిషాలు",
+            "en": "20 minutes"
+          },
+          {
+            "text": "40 నిమిషాలు",
+            "en": "40 minutes"
+          },
+          {
+            "text": "15 నిమిషాలు",
+            "en": "15 minutes"
+          }
+        ],
+        "answer": 1,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "పై గ్రాఫ్‌లో 1 గంట సమయం వద్ద ఉన్న చుక్క ఎంత దూరాన్ని చూపుతుంది?",
+          "en": "In the upper graph, what distance does the dot at 1 o'clock show?"
+        },
+        "options": [
+          {
+            "text": "20 కి.మీ.",
+            "en": "20 km"
+          },
+          {
+            "text": "10 కి.మీ.",
+            "en": "10 km"
+          },
+          {
+            "text": "15 కి.మీ.",
+            "en": "15 km"
+          },
+          {
+            "text": "30 కి.మీ.",
+            "en": "30 km"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "పై గ్రాఫ్‌లో 12 గంటల వద్ద మొదలైన ఏటవాలు గీత ఎన్ని నిమిషాల వద్ద ముగుస్తుంది?",
+          "en": "In the upper graph, at how many minutes does the sloping line that starts at 12 o'clock end?"
+        },
+        "options": [
+          {
+            "text": "20 నిమిషాలు",
+            "en": "20 minutes"
+          },
+          {
+            "text": "15 నిమిషాలు",
+            "en": "15 minutes"
+          },
+          {
+            "text": "10 నిమిషాలు",
+            "en": "10 minutes"
+          },
+          {
+            "text": "25 నిమిషాలు",
+            "en": "25 minutes"
+          }
+        ],
+        "answer": 1,
+        "about": "b1",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "కిమి, జికి గ్రాఫ్ ప్రకారం ఇంటి నుండి పుస్తకాల దుకాణం ఎంత దూరంలో ఉంది?",
+          "en": "According to the graph of Kimi and Jiki, how far is the book shop from home?"
+        },
+        "options": [
+          {
+            "text": "800 మీటర్లు",
+            "en": "800 metres"
+          },
+          {
+            "text": "600 మీటర్లు",
+            "en": "600 metres"
+          },
+          {
+            "text": "400 మీటర్లు",
+            "en": "400 metres"
+          },
+          {
+            "text": "1000 మీటర్లు",
+            "en": "1000 metres"
+          }
+        ],
+        "answer": 1,
+        "about": "b4",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "కిమి, జికి గ్రాఫ్ ప్రకారం పుస్తకాల దుకాణం నుండి స్కూలుకి ఎంత దూరం?",
+          "en": "According to the graph of Kimi and Jiki, how far is the school from the book shop?"
+        },
+        "options": [
+          {
+            "text": "1000 మీటర్లు",
+            "en": "1000 metres"
+          },
+          {
+            "text": "400 మీటర్లు",
+            "en": "400 metres"
+          },
+          {
+            "text": "600 మీటర్లు",
+            "en": "600 metres"
+          },
+          {
+            "text": "200 మీటర్లు",
+            "en": "200 metres"
+          }
+        ],
+        "answer": 1,
+        "about": "b4",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "కింది గ్రాఫ్‌లో ఏ భాగం అన్నిటికంటే ఎక్కువ నిటారుగా ఉంది?",
+          "en": "In the lower graph, which part is the steepest of all?"
+        },
+        "options": [
+          {
+            "text": "B నుండి C వరకు",
+            "en": "From B to C"
+          },
+          {
+            "text": "0 నుండి B వరకు",
+            "en": "From 0 to B"
+          },
+          {
+            "text": "C నుండి D వరకు",
+            "en": "From C to D"
+          },
+          {
+            "text": "0 నుండి A వరకు",
+            "en": "From 0 to A"
+          }
+        ],
+        "answer": 3,
+        "about": "b4",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "కింది గ్రాఫ్‌లో B బిందువు వద్ద ఏం జరిగింది?",
+          "en": "In the lower graph, what happened at point B?"
+        },
+        "options": [
+          {
+            "text": "కిమి స్కూలుకి చేరింది",
+            "en": "Kimi reached the school"
+          },
+          {
+            "text": "కిమి దుకాణానికి చేరింది",
+            "en": "Kimi reached the shop"
+          },
+          {
+            "text": "జికి స్కూలుకి చేరింది",
+            "en": "Jiki reached the school"
+          },
+          {
+            "text": "జికి దుకాణానికి చేరింది",
+            "en": "Jiki reached the shop"
+          }
+        ],
+        "answer": 3,
+        "about": "b4",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "కింది గ్రాఫ్‌లో ఏ భాగం దుకాణం నుండి స్కూలుకి నడిచిన ప్రయాణాన్ని చూపుతుంది?",
+          "en": "In the lower graph, which part shows the trip from the shop to the school?"
+        },
+        "options": [
+          {
+            "text": "B నుండి C వరకు",
+            "en": "From B to C"
+          },
+          {
+            "text": "A నుండి B వరకు",
+            "en": "From A to B"
+          },
+          {
+            "text": "C నుండి D వరకు",
+            "en": "From C to D"
+          },
+          {
+            "text": "D నుండి E వరకు",
+            "en": "From D to E"
+          }
+        ],
+        "answer": 2,
+        "about": "b4",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "కింది గ్రాఫ్‌లో D నుండి E వరకు గీత ఎలా ఉంది?",
+          "en": "In the lower graph, how does the line go from D to E?"
+        },
+        "options": [
+          {
+            "text": "కిందికి దిగుతుంది",
+            "en": "It goes down"
+          },
+          {
+            "text": "సమతలంగా ఉంటుంది",
+            "en": "It stays flat"
+          },
+          {
+            "text": "పైకి వెళ్తుంది",
+            "en": "It goes up"
+          },
+          {
+            "text": "పైకి వెళ్ళి దిగుతుంది",
+            "en": "It goes up and then down"
+          }
+        ],
+        "answer": 1,
+        "about": "b4",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "కింది గ్రాఫ్ స్కేలు ప్రకారం Y అక్షంపై 10 విభాగాలు ఎంత దూరానికి సమానం?",
+          "en": "By the scale of the lower graph, what distance do 10 divisions on the Y axis equal?"
+        },
+        "options": [
+          {
+            "text": "400 మీటర్లు",
+            "en": "400 metres"
+          },
+          {
+            "text": "500 మీటర్లు",
+            "en": "500 metres"
+          },
+          {
+            "text": "200 మీటర్లు",
+            "en": "200 metres"
+          },
+          {
+            "text": "100 మీటర్లు",
+            "en": "100 metres"
+          }
+        ],
+        "answer": 2,
+        "about": "b4",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "పాఠం ప్రకారం కిమి, జికి ఒకరికొకరు ఏమవుతారు?",
+          "en": "According to the lesson, how are Kimi and Jiki related to each other?"
+        },
+        "options": [
+          {
+            "text": "అక్కాచెల్లెళ్ళు",
+            "en": "Sisters"
+          },
+          {
+            "text": "తల్లీ కూతుళ్ళు",
+            "en": "Mother and daughter"
+          },
+          {
+            "text": "తరగతి స్నేహితులు",
+            "en": "Class friends"
+          },
+          {
+            "text": "పక్కింటి పిల్లలు",
+            "en": "Neighbours' children"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      }
+    ],
+    "exam": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "పై గ్రాఫ్‌లో అడ్డంగా ఉన్న గీత ఎంత దూరం వద్ద ఉంది?",
+          "en": "In the upper graph, at what distance is the flat line?"
+        },
+        "options": [
+          {
+            "text": "20 కి.మీ.",
+            "en": "20 km"
+          },
+          {
+            "text": "15 కి.మీ.",
+            "en": "15 km"
+          },
+          {
+            "text": "5 కి.మీ.",
+            "en": "5 km"
+          },
+          {
+            "text": "10 కి.మీ.",
+            "en": "10 km"
+          }
+        ],
+        "answer": 3,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "పై గ్రాఫ్‌లో అడ్డంగా ఉన్న గీత మొదటి చుక్క నుండి చివరి చుక్క వరకు ఎంత సమయాన్ని చూపుతుంది?",
+          "en": "In the upper graph, how much time does the flat line cover from its first dot to its last dot?"
+        },
+        "options": [
+          {
+            "text": "25 నిమిషాలు",
+            "en": "25 minutes"
+          },
+          {
+            "text": "20 నిమిషాలు",
+            "en": "20 minutes"
+          },
+          {
+            "text": "40 నిమిషాలు",
+            "en": "40 minutes"
+          },
+          {
+            "text": "15 నిమిషాలు",
+            "en": "15 minutes"
+          }
+        ],
+        "answer": 1,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "పై గ్రాఫ్‌లో 1 గంట సమయం వద్ద ఉన్న చుక్క ఎంత దూరాన్ని చూపుతుంది?",
+          "en": "In the upper graph, what distance does the dot at 1 o'clock show?"
+        },
+        "options": [
+          {
+            "text": "20 కి.మీ.",
+            "en": "20 km"
+          },
+          {
+            "text": "10 కి.మీ.",
+            "en": "10 km"
+          },
+          {
+            "text": "15 కి.మీ.",
+            "en": "15 km"
+          },
+          {
+            "text": "30 కి.మీ.",
+            "en": "30 km"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "పై గ్రాఫ్‌లో 12 గంటల వద్ద మొదలైన ఏటవాలు గీత ఎన్ని నిమిషాల వద్ద ముగుస్తుంది?",
+          "en": "In the upper graph, at how many minutes does the sloping line that starts at 12 o'clock end?"
+        },
+        "options": [
+          {
+            "text": "20 నిమిషాలు",
+            "en": "20 minutes"
+          },
+          {
+            "text": "15 నిమిషాలు",
+            "en": "15 minutes"
+          },
+          {
+            "text": "10 నిమిషాలు",
+            "en": "10 minutes"
+          },
+          {
+            "text": "25 నిమిషాలు",
+            "en": "25 minutes"
+          }
+        ],
+        "answer": 1,
+        "about": "b1",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "కిమి, జికి గ్రాఫ్ ప్రకారం ఇంటి నుండి పుస్తకాల దుకాణం ఎంత దూరంలో ఉంది?",
+          "en": "According to the graph of Kimi and Jiki, how far is the book shop from home?"
+        },
+        "options": [
+          {
+            "text": "800 మీటర్లు",
+            "en": "800 metres"
+          },
+          {
+            "text": "600 మీటర్లు",
+            "en": "600 metres"
+          },
+          {
+            "text": "400 మీటర్లు",
+            "en": "400 metres"
+          },
+          {
+            "text": "1000 మీటర్లు",
+            "en": "1000 metres"
+          }
+        ],
+        "answer": 1,
+        "about": "b4",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "కిమి, జికి గ్రాఫ్ ప్రకారం పుస్తకాల దుకాణం నుండి స్కూలుకి ఎంత దూరం?",
+          "en": "According to the graph of Kimi and Jiki, how far is the school from the book shop?"
+        },
+        "options": [
+          {
+            "text": "1000 మీటర్లు",
+            "en": "1000 metres"
+          },
+          {
+            "text": "400 మీటర్లు",
+            "en": "400 metres"
+          },
+          {
+            "text": "600 మీటర్లు",
+            "en": "600 metres"
+          },
+          {
+            "text": "200 మీటర్లు",
+            "en": "200 metres"
+          }
+        ],
+        "answer": 1,
+        "about": "b4",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "కింది గ్రాఫ్‌లో ఏ భాగం అన్నిటికంటే ఎక్కువ నిటారుగా ఉంది?",
+          "en": "In the lower graph, which part is the steepest of all?"
+        },
+        "options": [
+          {
+            "text": "B నుండి C వరకు",
+            "en": "From B to C"
+          },
+          {
+            "text": "0 నుండి B వరకు",
+            "en": "From 0 to B"
+          },
+          {
+            "text": "C నుండి D వరకు",
+            "en": "From C to D"
+          },
+          {
+            "text": "0 నుండి A వరకు",
+            "en": "From 0 to A"
+          }
+        ],
+        "answer": 3,
+        "about": "b4",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "కింది గ్రాఫ్‌లో B బిందువు వద్ద ఏం జరిగింది?",
+          "en": "In the lower graph, what happened at point B?"
+        },
+        "options": [
+          {
+            "text": "కిమి స్కూలుకి చేరింది",
+            "en": "Kimi reached the school"
+          },
+          {
+            "text": "కిమి దుకాణానికి చేరింది",
+            "en": "Kimi reached the shop"
+          },
+          {
+            "text": "జికి స్కూలుకి చేరింది",
+            "en": "Jiki reached the school"
+          },
+          {
+            "text": "జికి దుకాణానికి చేరింది",
+            "en": "Jiki reached the shop"
+          }
+        ],
+        "answer": 3,
+        "about": "b4",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "కింది గ్రాఫ్‌లో ఏ భాగం దుకాణం నుండి స్కూలుకి నడిచిన ప్రయాణాన్ని చూపుతుంది?",
+          "en": "In the lower graph, which part shows the trip from the shop to the school?"
+        },
+        "options": [
+          {
+            "text": "B నుండి C వరకు",
+            "en": "From B to C"
+          },
+          {
+            "text": "A నుండి B వరకు",
+            "en": "From A to B"
+          },
+          {
+            "text": "C నుండి D వరకు",
+            "en": "From C to D"
+          },
+          {
+            "text": "D నుండి E వరకు",
+            "en": "From D to E"
+          }
+        ],
+        "answer": 2,
+        "about": "b4",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "కింది గ్రాఫ్‌లో D నుండి E వరకు గీత ఎలా ఉంది?",
+          "en": "In the lower graph, how does the line go from D to E?"
+        },
+        "options": [
+          {
+            "text": "కిందికి దిగుతుంది",
+            "en": "It goes down"
+          },
+          {
+            "text": "సమతలంగా ఉంటుంది",
+            "en": "It stays flat"
+          },
+          {
+            "text": "పైకి వెళ్తుంది",
+            "en": "It goes up"
+          },
+          {
+            "text": "పైకి వెళ్ళి దిగుతుంది",
+            "en": "It goes up and then down"
+          }
+        ],
+        "answer": 1,
+        "about": "b4",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "కింది గ్రాఫ్ స్కేలు ప్రకారం Y అక్షంపై 10 విభాగాలు ఎంత దూరానికి సమానం?",
+          "en": "By the scale of the lower graph, what distance do 10 divisions on the Y axis equal?"
+        },
+        "options": [
+          {
+            "text": "400 మీటర్లు",
+            "en": "400 metres"
+          },
+          {
+            "text": "500 మీటర్లు",
+            "en": "500 metres"
+          },
+          {
+            "text": "200 మీటర్లు",
+            "en": "200 metres"
+          },
+          {
+            "text": "100 మీటర్లు",
+            "en": "100 metres"
+          }
+        ],
+        "answer": 2,
+        "about": "b4",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "పాఠం ప్రకారం కిమి, జికి ఒకరికొకరు ఏమవుతారు?",
+          "en": "According to the lesson, how are Kimi and Jiki related to each other?"
+        },
+        "options": [
+          {
+            "text": "అక్కాచెల్లెళ్ళు",
+            "en": "Sisters"
+          },
+          {
+            "text": "తల్లీ కూతుళ్ళు",
+            "en": "Mother and daughter"
+          },
+          {
+            "text": "తరగతి స్నేహితులు",
+            "en": "Class friends"
+          },
+          {
+            "text": "పక్కింటి పిల్లలు",
+            "en": "Neighbours' children"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      }
+    ],
+    "before": {
+      "q3": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q4": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q5": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q6": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q7": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q8": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q9": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q10": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q11": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q12": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      }
+    },
+    "first_fixes": [
+      {
+        "block_id": "b1",
+        "description": {
+          "text": "ఇది డిస్టెన్స్-టైమ్ గ్రాఫ్, అంటే దూరం, సమయం చూపే గ్రాఫ్. అడ్డంగా ఉన్న X యాక్సిస్ మీద టైమ్, నిమిషాల్లో ఉంది. అది 12 గంటల నుండి 1 గంట వరకు ఉంది. నిలువుగా ఉన్న Y యాక్సిస్ మీద దూరం, 0 నుండి 30 కిలోమీటర్ల వరకు ఉంది. స్కేల్ ఇలా ఉంది: X యాక్సిస్ మీద 10 గడులకు 5 నిమిషాలు, Y యాక్సిస్ మీద 10 గడులకు 10 కిలోమీటర్లు.\n\nమొదటి లైన్ 12 గంటల దగ్గర, 0 కిలోమీటర్ల నుండి మొదలవుతుంది. అది నేరుగా కుడివైపు పైకి వెళ్తుంది. 15 నిమిషాల దగ్గర, 15 కిలోమీటర్ల వద్ద ఆగుతుంది.\n\nరెండో లైన్ 20 నిమిషాల దగ్గర, 10 కిలోమీటర్ల వద్ద మొదలవుతుంది. అది ఫ్లాట్‌గా 40 నిమిషాల వరకు, అంటే 20 నిమిషాల పాటు ఉంటుంది.\n\nచివర్లో 1 గంట దగ్గర, 20 కిలోమీటర్ల వద్ద ఒక పాయింట్ మాత్రమే ఉంది.\n\nఈ రెండు లైన్లు, ఆ పాయింట్ ఒకదానితో ఒకటి కలవవు.",
+          "en": "This is a distance-time graph, that is, a graph showing distance and time. On the X axis, which goes across, is time in minutes. It runs from 12 o'clock to 1 o'clock. On the Y axis, which goes up, is distance, from 0 to 30 kilometres. The scale is: on the X axis 10 divisions are 5 minutes, on the Y axis 10 divisions are 10 kilometres.\n\nThe first line starts at 12 o'clock, at 0 kilometres. It goes straight up to the right. It stops at 15 minutes, at 15 kilometres.\n\nThe second line starts at 20 minutes, at 10 kilometres. It stays flat until 40 minutes, that is, for 20 minutes.\n\nAt the end, at 1 o'clock, there is only a single point, at 20 kilometres.\n\nThe two lines and the point do not join each other."
+        },
+        "words": 112,
+        "tries": 1,
+        "state": "proposed"
+      },
+      {
+        "block_id": "b4",
+        "description": {
+          "text": "ఇది దూరం-టైమ్ గ్రాఫ్. అడ్డంగా X axis మీద టైమ్, అంటే సమయం ఉంది. నిలువుగా Y axis మీద దూరం మీటర్లలో ఉంది. టైమ్‌కి axis దగ్గర సెకన్లు అని, స్కేల్‌లో నిమిషాలు అని ఉంది. 5 తర్వాత 10 లేకుండా 15 ఉంది. ఇవి ప్రింటింగ్ తప్పుల్లా ఉన్నాయి.\n\nకిమి లైన్ సున్నా నుండి పైకి, A వరకు వెళ్తుంది. A టైమ్ 5, దూరం 600 మీటర్లు. తర్వాత టైమ్ 30 దగ్గర C వరకు ఫ్లాట్‌గా ఉంటుంది. మళ్లీ పైకి, D వరకు వెళ్తుంది. D టైమ్ 40, దూరం 1000 మీటర్లు. తర్వాత E వరకు ఫ్లాట్. E టైమ్ ప్రింట్ కాలేదు.\n\nజికి లైన్ సున్నా నుండి పైకి, B వరకు వెళ్తుంది. B టైమ్ 25, దూరం 600 మీటర్లు. B నుండి E వరకు రెండు లైన్లు కలిసే ఉంటాయి. సున్నా నుండి A వరకు కిమి లైన్ అన్నిటికంటే నిటారుగా ఉంది.",
+          "en": "This is a distance-time graph. Time is across, on the X axis. Distance is upward, on the Y axis, in meters. For time, the axis says seconds, but the scale says minutes. After 5 comes 15, without 10. These look like printing mistakes.\n\nKimi's line goes up from zero to A. A is time 5, distance 600 meters. Then it is flat up to C, at time 30. It goes up again to D. D is time 40, distance 1000 meters. Then flat up to E. E's time is not printed.\n\nZiki's line goes up from zero to B. B is time 25, distance 600 meters. From B to E, both lines are together. Kimi's line from zero to A is steepest."
+        },
+        "words": 109,
+        "tries": 1,
+        "state": "proposed"
+      }
+    ],
+    "first_after": {
+      "q3": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q4": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "q5": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "q6": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "q7": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q8": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q9": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q10": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "q11": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q12": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      }
+    },
+    "second_fixes": [
+      {
+        "block_id": "b4",
+        "description": {
+          "text": "ఇది కిమి, జికిల దూరం-టైమ్ గ్రాఫ్. అడ్డంగా X axis: టైమ్, అంటే సమయం. నిలువుగా Y axis: దూరం, మీటర్లలో. టైమ్‌కి axis దగ్గర సెకన్లు, స్కేల్‌లో నిమిషాలు అని ఉంది. 5 తర్వాత 10 లేకుండా 15 ఉంది. ఇవి ప్రింటింగ్ తప్పుల్లా ఉన్నాయి.\n\nకిమి లైన్ సున్నా నుండి పైకి A వరకు వెళ్తుంది. A దగ్గర ఫ్లాట్ అవుతుంది. A టైమ్ 5, దూరం 600 మీటర్లు. C దగ్గర, టైమ్ 30కి, మళ్లీ పైకి లేస్తుంది. D దగ్గర మళ్లీ ఫ్లాట్ అవుతుంది. D టైమ్ 40, దూరం 1000 మీటర్లు. E లైన్ చివరి పాయింట్. E టైమ్ ప్రింట్ కాలేదు.\n\nజికి లైన్ సున్నా నుండి పైకి B వరకు వెళ్తుంది. B రెండు లైన్లు కలిసే పాయింట్. B టైమ్ 25, దూరం 600 మీటర్లు. B నుండి E వరకు కలిసే ఉంటాయి. సున్నా నుండి A వరకు కిమి లైన్ అన్నిటికంటే నిటారుగా ఉంది.",
+          "en": "This is Kimi and Ziki's distance-time graph. Across, X axis: time. Upward, Y axis: distance, in meters. For time, the axis says seconds, the scale says minutes. After 5 comes 15, without 10. These look like printing mistakes.\n\nKimi's line goes up from zero to A. At A it becomes flat. A is time 5, distance 600 meters. At C, at time 30, it rises again. At D it becomes flat again. D is time 40, distance 1000 meters. E is the line's last point. E's time is not printed.\n\nZiki's line goes up from zero to B. B is the point where both lines meet. B is time 25, distance 600 meters. From B to E they stay together. Kimi's line from zero to A is steepest."
+        },
+        "words": 112,
+        "tries": 2,
+        "state": "proposed"
+      }
+    ],
+    "second_after": {
+      "q3": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q4": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "q5": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "q6": {
+        "choices": [
+          1,
+          0,
+          1
+        ],
+        "passed": true
+      },
+      "q7": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q8": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q9": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q10": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "q11": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q12": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      }
+    }
+  },
+  "answers": {
+    "fecf7c0d65c4be22f751c8e0921d869a4c663ae865019de9ba0cf1b123c0a58f": {
+      "model": "claude-opus-5-6",
+      "schema": "ReaderAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:58:27.120741+00:00",
+      "answer": {
+        "blocks": [
+          {
+            "type": "figure",
+            "text": "దూరం-కాలం గ్రాఫ్",
+            "en": "distance-time graph",
+            "box_2d": [
+              70,
+              260,
+              292,
+              736
+            ]
+          },
+          {
+            "type": "question",
+            "text": "3. కింద ఇవ్వబడిన గ్రాఫ్...ఇద్దరు అక్కాచెల్లెళ్ళు - కిమి, జికి తమ ఇంటి నుండి స్కూలుకి వెళ్ళే ప్రయాణ దూరాన్ని చూపుతోంది. కిమి పుస్తకాల దుకాణం వద్ద కొద్దిసేపు ఆగింది. కొద్దిసేపట్లో జికి కూడా అక్కడికి చేరుకుంది. పుస్తకాల దుకాణం నుండి వాళ్ళిద్దరూ స్కూలుకి వెళ్ళారు. గ్రాఫ్ లో ఇచ్చిన సమాచారాన్ని ఉపయోగిస్తూ, ఈ పట్టికను పూర్తి చెయ్యండి.",
+            "en": "3. The graph given below shows the distance travelled by two sisters, Kimi and Jiki, from their home to school. Kimi stopped at the book shop for a little while. In a short time Jiki also reached there. From the book shop both of them went to school. Using the information given in the graph, complete this table.",
+            "box_2d": [
+              303,
+              104,
+              386,
+              896
+            ]
+          },
+          {
+            "type": "table",
+            "text": "పుస్తకాల దుకాణం చేరుకోవడానికి ఎవరు తక్కువ సమయం తీసుకున్నారు?\nకిమి ఎంతసేపు పుస్తకాల దుకాణం వద్ద ఆగింది?\nకిమి దుకాణం వద్ద ఆగిన దూరాన్ని గ్రాఫ్ లో చూపినట్లుగా మీరు గుర్తు పట్టగలిగారా?\nస్కూలు-దుకాణాల మధ్య దూరం, ఇంటి నుండి దుకాణం మధ్యన ఎంత దూరం ఉంటుందో అంచనా వెయ్యగలరా?",
+            "en": "Who took less time to reach the book shop?\nHow long did Kimi stop at the book shop?\nCould you identify the distance at which Kimi stopped at the shop, as shown in the graph?\nCan you estimate the distance between the school and the shop, and the distance from home to the shop?",
+            "box_2d": [
+              395,
+              104,
+              536,
+              895
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "దూరం-కాలం గ్రాఫ్",
+            "en": "distance-time graph",
+            "box_2d": [
+              550,
+              318,
+              756,
+              686
+            ]
+          },
+          {
+            "type": "text",
+            "text": "చలనం | 23",
+            "en": "Motion | 23",
+            "box_2d": [
+              949,
+              792,
+              968,
+              887
+            ]
+          }
+        ]
+      }
+    },
+    "8284b9bfbc6a7be86e1de0513c7d89f292c4a6d7604d286766d1dd3e33c029fe": {
+      "model": "claude-opus-5-6",
+      "schema": "ExaminerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:59:10.114327+00:00",
+      "answer": {
+        "questions": [
+          {
+            "ask": {
+              "text": "పై గ్రాఫ్‌లో అడ్డంగా ఉన్న గీత ఎంత దూరం వద్ద ఉంది?",
+              "en": "In the upper graph, at what distance is the flat line?"
+            },
+            "options": [
+              {
+                "text": "5 కి.మీ.",
+                "en": "5 km"
+              },
+              {
+                "text": "10 కి.మీ.",
+                "en": "10 km"
+              },
+              {
+                "text": "15 కి.మీ.",
+                "en": "15 km"
+              },
+              {
+                "text": "20 కి.మీ.",
+                "en": "20 km"
+              }
+            ],
+            "answer": "B",
+            "about": "b1",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "పై గ్రాఫ్‌లో అడ్డంగా ఉన్న గీత మొదటి చుక్క నుండి చివరి చుక్క వరకు ఎంత సమయాన్ని చూపుతుంది?",
+              "en": "In the upper graph, how much time does the flat line cover from its first dot to its last dot?"
+            },
+            "options": [
+              {
+                "text": "15 నిమిషాలు",
+                "en": "15 minutes"
+              },
+              {
+                "text": "25 నిమిషాలు",
+                "en": "25 minutes"
+              },
+              {
+                "text": "40 నిమిషాలు",
+                "en": "40 minutes"
+              },
+              {
+                "text": "20 నిమిషాలు",
+                "en": "20 minutes"
+              }
+            ],
+            "answer": "D",
+            "about": "b1",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "పై గ్రాఫ్‌లో 1 గంట సమయం వద్ద ఉన్న చుక్క ఎంత దూరాన్ని చూపుతుంది?",
+              "en": "In the upper graph, what distance does the dot at 1 o'clock show?"
+            },
+            "options": [
+              {
+                "text": "20 కి.మీ.",
+                "en": "20 km"
+              },
+              {
+                "text": "10 కి.మీ.",
+                "en": "10 km"
+              },
+              {
+                "text": "30 కి.మీ.",
+                "en": "30 km"
+              },
+              {
+                "text": "15 కి.మీ.",
+                "en": "15 km"
+              }
+            ],
+            "answer": "A",
+            "about": "b1",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "పై గ్రాఫ్‌లో 12 గంటల వద్ద మొదలైన ఏటవాలు గీత ఎన్ని నిమిషాల వద్ద ముగుస్తుంది?",
+              "en": "In the upper graph, at how many minutes does the sloping line that starts at 12 o'clock end?"
+            },
+            "options": [
+              {
+                "text": "10 నిమిషాలు",
+                "en": "10 minutes"
+              },
+              {
+                "text": "20 నిమిషాలు",
+                "en": "20 minutes"
+              },
+              {
+                "text": "15 నిమిషాలు",
+                "en": "15 minutes"
+              },
+              {
+                "text": "25 నిమిషాలు",
+                "en": "25 minutes"
+              }
+            ],
+            "answer": "C",
+            "about": "b1",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "కిమి, జికి గ్రాఫ్ ప్రకారం ఇంటి నుండి పుస్తకాల దుకాణం ఎంత దూరంలో ఉంది?",
+              "en": "According to the graph of Kimi and Jiki, how far is the book shop from home?"
+            },
+            "options": [
+              {
+                "text": "400 మీటర్లు",
+                "en": "400 metres"
+              },
+              {
+                "text": "800 మీటర్లు",
+                "en": "800 metres"
+              },
+              {
+                "text": "1000 మీటర్లు",
+                "en": "1000 metres"
+              },
+              {
+                "text": "600 మీటర్లు",
+                "en": "600 metres"
+              }
+            ],
+            "answer": "D",
+            "about": "b4",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "కిమి, జికి గ్రాఫ్ ప్రకారం పుస్తకాల దుకాణం నుండి స్కూలుకి ఎంత దూరం?",
+              "en": "According to the graph of Kimi and Jiki, how far is the school from the book shop?"
+            },
+            "options": [
+              {
+                "text": "200 మీటర్లు",
+                "en": "200 metres"
+              },
+              {
+                "text": "400 మీటర్లు",
+                "en": "400 metres"
+              },
+              {
+                "text": "600 మీటర్లు",
+                "en": "600 metres"
+              },
+              {
+                "text": "1000 మీటర్లు",
+                "en": "1000 metres"
+              }
+            ],
+            "answer": "B",
+            "about": "b4",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "కింది గ్రాఫ్‌లో ఏ భాగం అన్నిటికంటే ఎక్కువ నిటారుగా ఉంది?",
+              "en": "In the lower graph, which part is the steepest of all?"
+            },
+            "options": [
+              {
+                "text": "0 నుండి A వరకు",
+                "en": "From 0 to A"
+              },
+              {
+                "text": "0 నుండి B వరకు",
+                "en": "From 0 to B"
+              },
+              {
+                "text": "B నుండి C వరకు",
+                "en": "From B to C"
+              },
+              {
+                "text": "C నుండి D వరకు",
+                "en": "From C to D"
+              }
+            ],
+            "answer": "A",
+            "about": "b4",
+            "kind": "comparison",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "కింది గ్రాఫ్‌లో B బిందువు వద్ద ఏం జరిగింది?",
+              "en": "In the lower graph, what happened at point B?"
+            },
+            "options": [
+              {
+                "text": "కిమి దుకాణానికి చేరింది",
+                "en": "Kimi reached the shop"
+              },
+              {
+                "text": "కిమి స్కూలుకి చేరింది",
+                "en": "Kimi reached the school"
+              },
+              {
+                "text": "జికి దుకాణానికి చేరింది",
+                "en": "Jiki reached the shop"
+              },
+              {
+                "text": "జికి స్కూలుకి చేరింది",
+                "en": "Jiki reached the school"
+              }
+            ],
+            "answer": "C",
+            "about": "b4",
+            "kind": "label",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "కింది గ్రాఫ్‌లో ఏ భాగం దుకాణం నుండి స్కూలుకి నడిచిన ప్రయాణాన్ని చూపుతుంది?",
+              "en": "In the lower graph, which part shows the trip from the shop to the school?"
+            },
+            "options": [
+              {
+                "text": "A నుండి B వరకు",
+                "en": "From A to B"
+              },
+              {
+                "text": "B నుండి C వరకు",
+                "en": "From B to C"
+              },
+              {
+                "text": "C నుండి D వరకు",
+                "en": "From C to D"
+              },
+              {
+                "text": "D నుండి E వరకు",
+                "en": "From D to E"
+              }
+            ],
+            "answer": "C",
+            "about": "b4",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "కింది గ్రాఫ్‌లో D నుండి E వరకు గీత ఎలా ఉంది?",
+              "en": "In the lower graph, how does the line go from D to E?"
+            },
+            "options": [
+              {
+                "text": "పైకి వెళ్తుంది",
+                "en": "It goes up"
+              },
+              {
+                "text": "సమతలంగా ఉంటుంది",
+                "en": "It stays flat"
+              },
+              {
+                "text": "కిందికి దిగుతుంది",
+                "en": "It goes down"
+              },
+              {
+                "text": "పైకి వెళ్ళి దిగుతుంది",
+                "en": "It goes up and then down"
+              }
+            ],
+            "answer": "B",
+            "about": "b4",
+            "kind": "shape",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "కింది గ్రాఫ్ స్కేలు ప్రకారం Y అక్షంపై 10 విభాగాలు ఎంత దూరానికి సమానం?",
+              "en": "By the scale of the lower graph, what distance do 10 divisions on the Y axis equal?"
+            },
+            "options": [
+              {
+                "text": "200 మీటర్లు",
+                "en": "200 metres"
+              },
+              {
+                "text": "100 మీటర్లు",
+                "en": "100 metres"
+              },
+              {
+                "text": "500 మీటర్లు",
+                "en": "500 metres"
+              },
+              {
+                "text": "400 మీటర్లు",
+                "en": "400 metres"
+              }
+            ],
+            "answer": "A",
+            "about": "b4",
+            "kind": "label",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "పాఠం ప్రకారం కిమి, జికి ఒకరికొకరు ఏమవుతారు?",
+              "en": "According to the lesson, how are Kimi and Jiki related to each other?"
+            },
+            "options": [
+              {
+                "text": "తరగతి స్నేహితులు",
+                "en": "Class friends"
+              },
+              {
+                "text": "పక్కింటి పిల్లలు",
+                "en": "Neighbours' children"
+              },
+              {
+                "text": "తల్లీ కూతుళ్ళు",
+                "en": "Mother and daughter"
+              },
+              {
+                "text": "అక్కాచెల్లెళ్ళు",
+                "en": "Sisters"
+              }
+            ],
+            "answer": "D",
+            "about": "b2",
+            "kind": "text",
+            "written_by": "ai"
+          }
+        ]
+      }
+    },
+    "796453cdbd450324bf9366b996871a9977c183024dfa6bcbe7fef2a0e810c3fe": {
+      "model": "claude-opus-5-6",
+      "schema": "SightedCheckerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:59:18.427419+00:00",
+      "answer": {
+        "q1": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q2": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q3": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q4": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q5": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q6": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q7": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q8": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q9": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q10": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q11": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q12": {
+          "answer": "A",
+          "needs": "b2",
+          "repeats": "none"
+        }
+      }
+    },
+    "5320c7beae9c4afd02e43cacc977f9cda0169ce52aa3e57210a145360095ddfe": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:59:26.319286+00:00",
+      "answer": {
+        "q1": "A",
+        "q2": "A",
+        "q3": "B",
+        "q4": "C",
+        "q5": "B",
+        "q6": "C",
+        "q7": "A",
+        "q8": "A",
+        "q9": "B",
+        "q10": "C",
+        "q11": "B",
+        "q12": "B"
+      }
+    },
+    "03a1cba1eaef0c8a7b1cbe668858e1a7d88341a6bd0cd3c5e744f9b80d4fa497": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:59:34.026744+00:00",
+      "answer": {
+        "q1": "D",
+        "q2": "D",
+        "q3": "A",
+        "q4": "B",
+        "q5": "C",
+        "q6": "B",
+        "q7": "A",
+        "q8": "D",
+        "q9": "A",
+        "q10": "B",
+        "q11": "C",
+        "q12": "B"
+      }
+    },
+    "7f853985bfc0216c93973de893fc8a4b389fc57edc906014e45792efe364a1aa": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:59:40.369331+00:00",
+      "answer": {
+        "q1": "C",
+        "q2": "C",
+        "q3": "B",
+        "q4": "A",
+        "q5": "B",
+        "q6": "A",
+        "q7": "B",
+        "q8": "A",
+        "q9": "D",
+        "q10": "A",
+        "q11": "B",
+        "q12": "D"
+      }
+    },
+    "04a82ea7abb7ee7db9a9d08d93b2470e246076b22d2a62fbad1a857cc648f8d3": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:59:44.984299+00:00",
+      "answer": {
+        "q3": "E",
+        "q4": "E",
+        "q5": "E",
+        "q6": "E",
+        "q7": "E",
+        "q8": "E",
+        "q9": "E",
+        "q10": "E",
+        "q11": "E",
+        "q12": "C"
+      }
+    },
+    "67f04a661b55005e35078bf783f3d115bb212facc9231aeff3157fc85eaee9cd": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:59:49.772380+00:00",
+      "answer": {
+        "q3": "E",
+        "q4": "E",
+        "q5": "E",
+        "q6": "E",
+        "q7": "E",
+        "q8": "E",
+        "q9": "E",
+        "q10": "E",
+        "q11": "E",
+        "q12": "B"
+      }
+    },
+    "a6979a792c631c06569f6812a55c4a0a36db856dca8c76cb88cccbf31786ac16": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:59:55.067284+00:00",
+      "answer": {
+        "q3": "E",
+        "q4": "E",
+        "q5": "E",
+        "q6": "E",
+        "q7": "E",
+        "q8": "E",
+        "q9": "E",
+        "q10": "E",
+        "q11": "E",
+        "q12": "A"
+      }
+    },
+    "14d2751648e047846dc7e9cee11bb6361abc6a109ed076da1a80a66ee4bce59a": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:00:07.315491+00:00",
+      "answer": {
+        "text": "ఇది డిస్టెన్స్-టైమ్ గ్రాఫ్, అంటే దూరం, సమయం చూపే గ్రాఫ్. అడ్డంగా ఉన్న X యాక్సిస్ మీద టైమ్, నిమిషాల్లో ఉంది. అది 12 గంటల నుండి 1 గంట వరకు ఉంది. నిలువుగా ఉన్న Y యాక్సిస్ మీద దూరం, 0 నుండి 30 కిలోమీటర్ల వరకు ఉంది. స్కేల్ ఇలా ఉంది: X యాక్సిస్ మీద 10 గడులకు 5 నిమిషాలు, Y యాక్సిస్ మీద 10 గడులకు 10 కిలోమీటర్లు.\n\nమొదటి లైన్ 12 గంటల దగ్గర, 0 కిలోమీటర్ల నుండి మొదలవుతుంది. అది నేరుగా కుడివైపు పైకి వెళ్తుంది. 15 నిమిషాల దగ్గర, 15 కిలోమీటర్ల వద్ద ఆగుతుంది.\n\nరెండో లైన్ 20 నిమిషాల దగ్గర, 10 కిలోమీటర్ల వద్ద మొదలవుతుంది. అది ఫ్లాట్‌గా 40 నిమిషాల వరకు, అంటే 20 నిమిషాల పాటు ఉంటుంది.\n\nచివర్లో 1 గంట దగ్గర, 20 కిలోమీటర్ల వద్ద ఒక పాయింట్ మాత్రమే ఉంది.\n\nఈ రెండు లైన్లు, ఆ పాయింట్ ఒకదానితో ఒకటి కలవవు.",
+        "en": "This is a distance-time graph, that is, a graph showing distance and time. On the X axis, which goes across, is time in minutes. It runs from 12 o'clock to 1 o'clock. On the Y axis, which goes up, is distance, from 0 to 30 kilometres. The scale is: on the X axis 10 divisions are 5 minutes, on the Y axis 10 divisions are 10 kilometres.\n\nThe first line starts at 12 o'clock, at 0 kilometres. It goes straight up to the right. It stops at 15 minutes, at 15 kilometres.\n\nThe second line starts at 20 minutes, at 10 kilometres. It stays flat until 40 minutes, that is, for 20 minutes.\n\nAt the end, at 1 o'clock, there is only a single point, at 20 kilometres.\n\nThe two lines and the point do not join each other."
+      }
+    },
+    "b97893eaacca200855ba05132cec318ec41f66c97d17ec84f7b1d5bd367cd97e": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:00:46.182532+00:00",
+      "answer": {
+        "text": "ఇది దూరం-టైమ్ గ్రాఫ్. అడ్డంగా X axis మీద టైమ్, అంటే సమయం ఉంది. నిలువుగా Y axis మీద దూరం మీటర్లలో ఉంది. టైమ్‌కి axis దగ్గర సెకన్లు అని, స్కేల్‌లో నిమిషాలు అని ఉంది. 5 తర్వాత 10 లేకుండా 15 ఉంది. ఇవి ప్రింటింగ్ తప్పుల్లా ఉన్నాయి.\n\nకిమి లైన్ సున్నా నుండి పైకి, A వరకు వెళ్తుంది. A టైమ్ 5, దూరం 600 మీటర్లు. తర్వాత టైమ్ 30 దగ్గర C వరకు ఫ్లాట్‌గా ఉంటుంది. మళ్లీ పైకి, D వరకు వెళ్తుంది. D టైమ్ 40, దూరం 1000 మీటర్లు. తర్వాత E వరకు ఫ్లాట్. E టైమ్ ప్రింట్ కాలేదు.\n\nజికి లైన్ సున్నా నుండి పైకి, B వరకు వెళ్తుంది. B టైమ్ 25, దూరం 600 మీటర్లు. B నుండి E వరకు రెండు లైన్లు కలిసే ఉంటాయి. సున్నా నుండి A వరకు కిమి లైన్ అన్నిటికంటే నిటారుగా ఉంది.",
+        "en": "This is a distance-time graph. Time is across, on the X axis. Distance is upward, on the Y axis, in meters. For time, the axis says seconds, but the scale says minutes. After 5 comes 15, without 10. These look like printing mistakes.\n\nKimi's line goes up from zero to A. A is time 5, distance 600 meters. Then it is flat up to C, at time 30. It goes up again to D. D is time 40, distance 1000 meters. Then flat up to E. E's time is not printed.\n\nZiki's line goes up from zero to B. B is time 25, distance 600 meters. From B to E, both lines are together. Kimi's line from zero to A is steepest."
+      }
+    },
+    "319608f7dab1156bd0ebbe1b2d53128adfb842d09e76123a42abf5dec4acf62f": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:01:12.216410+00:00",
+      "answer": {
+        "q3": "A",
+        "q4": "A",
+        "q5": "A",
+        "q6": "B",
+        "q7": "C",
+        "q8": "C",
+        "q9": "C",
+        "q10": "B",
+        "q11": "E",
+        "q12": "C"
+      }
+    },
+    "21e21e3276d304d5eeba7523d6cc0420a2bedd577af230b1c60f29a2a9a5db5c": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:01:34.218896+00:00",
+      "answer": {
+        "q3": "D",
+        "q4": "D",
+        "q5": "D",
+        "q6": "A",
+        "q7": "B",
+        "q8": "B",
+        "q9": "B",
+        "q10": "A",
+        "q11": "E",
+        "q12": "B"
+      }
+    },
+    "c47d85dcbe1bf0e22b2f5734ff746b07a2a8a14a7e6a7b7b15fc0352d64acd34": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:01:47.939476+00:00",
+      "answer": {
+        "q3": "C",
+        "q4": "C",
+        "q5": "C",
+        "q6": "D",
+        "q7": "A",
+        "q8": "A",
+        "q9": "A",
+        "q10": "D",
+        "q11": "E",
+        "q12": "A"
+      }
+    },
+    "445fd20561fb1f9b718d729ae7c105f80dc85ca5453bd2561c533992840fbdd7": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:02:28.386858+00:00",
+      "answer": {
+        "text": "ఇది కిమి, జికిల దూరం-టైమ్ గ్రాఫ్. అడ్డంగా X axis: టైమ్, అంటే సమయం. నిలువుగా Y axis: దూరం, మీటర్లలో. టైమ్‌కి axis దగ్గర సెకన్లు, స్కేల్‌లో నిమిషాలు అని ఉంది. 5 తర్వాత 10 లేకుండా 15 ఉంది. ఇవి ప్రింటింగ్ తప్పుల్లా ఉన్నాయి.\n\nకిమి లైన్ సున్నా నుండి పైకి A వరకు వెళ్తుంది. A దగ్గర ఫ్లాట్ అవుతుంది. A టైమ్ 5, దూరం 600 మీటర్లు. C దగ్గర, టైమ్ 30కి, మళ్లీ పైకి లేస్తుంది. D దగ్గర మళ్లీ ఫ్లాట్ అవుతుంది. D టైమ్ 40, దూరం 1000 మీటర్లు. E లైన్ చివరి పాయింట్. E టైమ్ ప్రింట్ కాలేదు.\n\nజికి లైన్ సున్నా నుండి పైకి B వరకు వెళ్తుంది. B రెండు లైన్లు కలిసే పాయింట్. B టైమ్ 25, దూరం 600 మీటర్లు. B నుండి E వరకు కలిసే ఉంటాయి. సున్నా నుండి A వరకు కిమి లైన్ అన్నిటికంటే నిటారుగా ఉంది.",
+        "en": "This is Kimi and Ziki's distance-time graph. Across, X axis: time. Upward, Y axis: distance, in meters. For time, the axis says seconds, the scale says minutes. After 5 comes 15, without 10. These look like printing mistakes.\n\nKimi's line goes up from zero to A. At A it becomes flat. A is time 5, distance 600 meters. At C, at time 30, it rises again. At D it becomes flat again. D is time 40, distance 1000 meters. E is the line's last point. E's time is not printed.\n\nZiki's line goes up from zero to B. B is the point where both lines meet. B is time 25, distance 600 meters. From B to E they stay together. Kimi's line from zero to A is steepest."
+      }
+    },
+    "14e5a5973fb0f4ec44b6c808d81c0d7112cadb30f39cba7e2b0205f1a546d99e": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:02:58.081250+00:00",
+      "answer": {
+        "q3": "A",
+        "q4": "A",
+        "q5": "A",
+        "q6": "B",
+        "q7": "C",
+        "q8": "C",
+        "q9": "C",
+        "q10": "B",
+        "q11": "E",
+        "q12": "C"
+      }
+    },
+    "0ecc679413372f7fdaa11586ad087fc5b14a66d9666138b752a58fe97ba07464": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:03:27.907753+00:00",
+      "answer": {
+        "q3": "D",
+        "q4": "D",
+        "q5": "D",
+        "q6": "C",
+        "q7": "B",
+        "q8": "B",
+        "q9": "B",
+        "q10": "A",
+        "q11": "E",
+        "q12": "B"
+      }
+    },
+    "4caeb7d7497229d3eb524d8ffcc87e1ac818422e41b7581231e70a50827b98a8": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:04:01.900619+00:00",
+      "answer": {
+        "q3": "C",
+        "q4": "C",
+        "q5": "C",
+        "q6": "D",
+        "q7": "A",
+        "q8": "A",
+        "q9": "A",
+        "q10": "D",
+        "q11": "E",
+        "q12": "A"
+      }
+    }
+  }
+}

@@ -1,0 +1,2001 @@
+{
+  "name": "te-82",
+  "language": "te",
+  "page": 82,
+  "report": null,
+  "state": "scored",
+  "why": null,
+  "date": "2027-01-02T14:54:33.576370Z",
+  "models": {
+    "eyes": "claude-opus-5-6",
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "scores": {
+    "asked": 12,
+    "kept": 6,
+    "dropped_guessable": 6,
+    "dropped_unclear": 0,
+    "before": 33,
+    "after": 83
+  },
+  "steps": {
+    "page": "8b40d709c4d0e6149c3b265e998275c5b60932c98f39ab7786db7827657b8813",
+    "rules": "",
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "question",
+        "order": 1,
+        "box": [
+          0.131,
+          0.074,
+          0.608,
+          0.232
+        ],
+        "content": {
+          "text": "2. ABCD ఆకృతి 18 చదరాలను కలుపుతోంది. ఒక వర్గం (చదరం) ఎత్తు ఒక యూనిట్, వెడల్పు 2 యూనిట్లు ఉంది అనుకోండి. మరి ఆకృతి ABCD ఎత్తు మరియు వెడల్పు...\na. ఎత్తు 3 యూనిట్లు, వెడల్పు 6 యూనిట్లు\nb. ఎత్తు 6 యూనిట్లు, వెడల్పు 6 యూనిట్లు\nc. ఎత్తు 6 యూనిట్లు, వెడల్పు 3 యూనిట్లు",
+          "en": "2. Shape ABCD joins 18 squares. Suppose one square is one unit high and 2 units wide. Then the height and width of shape ABCD are...\na. Height 3 units, width 6 units\nb. Height 6 units, width 6 units\nc. Height 6 units, width 3 units"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b2",
+        "type": "figure",
+        "order": 2,
+        "box": [
+          0.631,
+          0.066,
+          0.874,
+          0.246
+        ],
+        "content": {
+          "text": "గ్రాఫ్ కాగితంపై ఆకృతి పటం",
+          "en": "diagram of a shape on graph paper"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b3",
+        "type": "question",
+        "order": 3,
+        "box": [
+          0.131,
+          0.274,
+          0.508,
+          0.411
+        ],
+        "content": {
+          "text": "3. ABCD ఆకృతిలో ఎత్తు 2 యూనిట్లు మరియు వెడల్పు 3 యూనిట్లు అయితే ఈ ఆకృతి వైశాల్యం\na. 6 యూనిట్లు\nb. 6 చదరపు యూనిట్లు\nc. 10 చదరపు యూనిట్లు",
+          "en": "3. If the height of shape ABCD is 2 units and the width is 3 units, the area of this shape is\na. 6 units\nb. 6 square units\nc. 10 square units"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b4",
+        "type": "figure",
+        "order": 4,
+        "box": [
+          0.631,
+          0.28,
+          0.872,
+          0.408
+        ],
+        "content": {
+          "text": "గ్రాఫ్ కాగితంపై ఆకృతి పటం",
+          "en": "diagram of a shape on graph paper"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b5",
+        "type": "text",
+        "order": 5,
+        "box": [
+          0.103,
+          0.502,
+          0.228,
+          0.523
+        ],
+        "content": {
+          "text": "5.3 గ్రాఫ్ వ్యవస్థ",
+          "en": "5.3 Graph system"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b6",
+        "type": "text",
+        "order": 6,
+        "box": [
+          0.103,
+          0.535,
+          0.297,
+          0.554
+        ],
+        "content": {
+          "text": "తాబేలు-కుందేలు పరుగు",
+          "en": "The tortoise and hare race"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b7",
+        "type": "text",
+        "order": 7,
+        "box": [
+          0.103,
+          0.568,
+          0.52,
+          0.589
+        ],
+        "content": {
+          "text": "అందరికీ తెలిసిన ప్రసిద్ధ కధ తాబేలు-కుందేళ్ళతో ప్రారంభిద్దాం .",
+          "en": "Let us begin with the famous story everyone knows, the tortoise and the hare."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b8",
+        "type": "text",
+        "order": 8,
+        "box": [
+          0.103,
+          0.599,
+          0.844,
+          0.682
+        ],
+        "content": {
+          "text": "ఈ కధలో కుందేలు కావాలనే వేగంగా పరిగెడుతుంది. మధ్య దారిలో విశ్రాంతి తీసుకోవడం మొదలు పెడ్తుంది. మరి తాబేలు మెల్లగా పరుగు మొదలెడుతుంది. కానీ, చివరివరకూ అదే వేగంతో వెళుతుంది. చివర్లో మెల్లగానే అయినా నియమితమైన పరుగుతో గెలుస్తుంది.",
+          "en": "In this story the hare runs fast on purpose. It starts to rest midway. The tortoise starts running slowly. But it goes at the same speed until the end. In the end it wins with a slow but steady run."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b9",
+        "type": "text",
+        "order": 9,
+        "box": [
+          0.103,
+          0.693,
+          0.69,
+          0.714
+        ],
+        "content": {
+          "text": "కింద ఇవ్వబడిన గ్రాఫ్ లో -కుందేలు-తాబేళ్ళ పరుగును గ్రాఫ్ రూపంలో చూపడం జరిగింది.",
+          "en": "In the graph given below, the race of the hare and the tortoise is shown in graph form."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b10",
+        "type": "text",
+        "order": 10,
+        "box": [
+          0.103,
+          0.756,
+          0.887,
+          0.777
+        ],
+        "content": {
+          "text": "ఒకదానితో మరొకదాన్ని పోలిస్తే - కుందేలు, తాబేలు పూర్తి సమయం ఎలా గతిశీలంగా ఉన్నాయో మీ మిత్రులకు తెలపండి.",
+          "en": "Comparing one with the other, tell your friends how the hare and the tortoise were in motion for the whole time."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b11",
+        "type": "text",
+        "order": 11,
+        "box": [
+          0.103,
+          0.787,
+          0.897,
+          0.852
+        ],
+        "content": {
+          "text": "ఈ గ్రాఫ్ గురించి ఎలా వ్యాఖ్యానించాలో మీకు తెలిసి ఉండడం తప్పనిసరి. గ్రాఫ్ యొక్క A-B రేఖాఖండంపైన దూరం d1 మరియు d2 ఇంక కలిసిన సమయం t1 మరియు t2 తో జరుగుతోంది. ఇది సమయంతో పాటుగా మారుతున్న స్థితిని కూడా చూపుతోంది. అంటే, దీని అర్ధం గ్రాఫ్ లో రేఖాఖండం A-B ల గతిశీలత్వానికి ప్రాతినిధ్యం వహిస్తోందన్న మాట.",
+          "en": "You must know how to interpret this graph. On line segment A-B of the graph, the distances d1 and d2 go with the times t1 and t2. It also shows position changing with time. That means line segment A-B in the graph represents motion."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b12",
+        "type": "text",
+        "order": 12,
+        "box": [
+          0.103,
+          0.861,
+          0.852,
+          0.914
+        ],
+        "content": {
+          "text": "ఇదే విధంగా రేఖాఖండం C-D మరియు A-E లు కూడా గతిశీలత్వాన్ని చూపుతున్నాయి. ఇప్పుడు మీరు రేఖా ఖండం B-C లను చూడండి. తొలి బిందువు నుండీ దూరం d3ని కలుస్తోంది, సమయం t3తో ముందుకెళ్తే - దూరం d3",
+          "en": "In the same way, line segments C-D and A-E also show motion. Now look at line segment B-C. From the first point it meets distance d3; going forward with time t3 - distance d3"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b13",
+        "type": "text",
+        "order": 13,
+        "box": [
+          0.112,
+          0.951,
+          0.202,
+          0.969
+        ],
+        "content": {
+          "text": "20 | చలనం",
+          "en": "20 | Motion"
+        },
+        "existing_alt": null
+      }
+    ],
+    "written": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "2వ ప్రశ్న పటం చూడండి. పక్కన ఉన్న చిన్న చదరం లాంటివి AB భుజం పొడవునా ఒక వరుసలో ఎన్ని పడతాయి?",
+          "en": "Look at the figure of question 2. How many squares like the small one at the side fit in one row along side AB?"
+        },
+        "options": [
+          {
+            "text": "3 చదరాలు",
+            "en": "3 squares"
+          },
+          {
+            "text": "4 చదరాలు",
+            "en": "4 squares"
+          },
+          {
+            "text": "6 చదరాలు",
+            "en": "6 squares"
+          },
+          {
+            "text": "2 చదరాలు",
+            "en": "2 squares"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో A మూలకు నేరుగా కింద ఏ అక్షరం ఉంది?",
+          "en": "In the figure of question 2, which letter is directly below corner A?"
+        },
+        "options": [
+          {
+            "text": "C అక్షరం",
+            "en": "Letter C"
+          },
+          {
+            "text": "B అక్షరం",
+            "en": "Letter B"
+          },
+          {
+            "text": "D అక్షరం",
+            "en": "Letter D"
+          },
+          {
+            "text": "E అక్షరం",
+            "en": "Letter E"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో చిన్న చదరం పై అంచు ఏ స్థానంతో సమాన ఎత్తులో ఉంది?",
+          "en": "In the figure of question 2, the top edge of the small square is at the same height as which place?"
+        },
+        "options": [
+          {
+            "text": "B మూలతో",
+            "en": "Corner B"
+          },
+          {
+            "text": "BC మధ్య బిందువుతో",
+            "en": "The midpoint of BC"
+          },
+          {
+            "text": "C మూలతో",
+            "en": "Corner C"
+          },
+          {
+            "text": "C కి ఒక చదరం పైన",
+            "en": "One square above C"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో BC భుజానికి, చిన్న చదరానికి మధ్య ఖాళీ ఉంది. ఆ ఖాళీ వెడల్పును AB పొడవుతో పోల్చండి.",
+          "en": "In the figure of question 2 there is a gap between side BC and the small square. Compare the width of the gap with the length of AB."
+        },
+        "options": [
+          {
+            "text": "AB లో సగం ఉంది",
+            "en": "It is half of AB"
+          },
+          {
+            "text": "AB కి సమానంగా ఉంది",
+            "en": "It is equal to AB"
+          },
+          {
+            "text": "AB కి రెట్టింపు ఉంది",
+            "en": "It is double AB"
+          },
+          {
+            "text": "AB కి మూడు రెట్లు ఉంది",
+            "en": "It is three times AB"
+          }
+        ],
+        "answer": 1,
+        "about": "b2",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో ABCD ఆకృతికి ఏ రెండు భుజాలు ఎక్కువ పొడవుగా ఉన్నాయి?",
+          "en": "In the figure of question 2, which two sides of shape ABCD are longer?"
+        },
+        "options": [
+          {
+            "text": "AB మరియు BC",
+            "en": "AB and BC"
+          },
+          {
+            "text": "AB మరియు DC",
+            "en": "AB and DC"
+          },
+          {
+            "text": "AD మరియు BC",
+            "en": "AD and BC"
+          },
+          {
+            "text": "AD మరియు DC",
+            "en": "AD and DC"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో చిన్న చదరం ఎత్తును చూపే బాణం గుర్తు ఆ చదరానికి ఏ వైపు ఉంది?",
+          "en": "In the figure of question 2, on which side of the small square is the arrow that shows its height?"
+        },
+        "options": [
+          {
+            "text": "కుడి వైపు",
+            "en": "On the right"
+          },
+          {
+            "text": "చదరం లోపల",
+            "en": "Inside the square"
+          },
+          {
+            "text": "రెండు వైపులా",
+            "en": "On both sides"
+          },
+          {
+            "text": "ఎడమ వైపు",
+            "en": "On the left"
+          }
+        ],
+        "answer": 3,
+        "about": "b2",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో చిన్న చదరం వెడల్పును చూపే బాణం గుర్తు ఎక్కడ ఉంది?",
+          "en": "In the figure of question 2, where is the arrow that shows the width of the small square?"
+        },
+        "options": [
+          {
+            "text": "చదరం మధ్యలో",
+            "en": "In the middle of the square"
+          },
+          {
+            "text": "చదరం పైన, కింద",
+            "en": "Above and below the square"
+          },
+          {
+            "text": "చదరానికి కింద",
+            "en": "Below the square"
+          },
+          {
+            "text": "చదరానికి పైన",
+            "en": "Above the square"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "3వ ప్రశ్న పటంలో \"3 Units\" అని రాసిన బాణం ఏ భుజం పక్కన ఉంది?",
+          "en": "In the figure of question 3, the arrow marked \"3 Units\" is next to which side?"
+        },
+        "options": [
+          {
+            "text": "AD భుజం",
+            "en": "Side AD"
+          },
+          {
+            "text": "DC భుజం",
+            "en": "Side DC"
+          },
+          {
+            "text": "AB భుజం",
+            "en": "Side AB"
+          },
+          {
+            "text": "BC భుజం",
+            "en": "Side BC"
+          }
+        ],
+        "answer": 2,
+        "about": "b4",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "3వ ప్రశ్న పటంలో \"2 Units\" అని రాసిన బాణం ఏ భుజం పక్కన ఉంది?",
+          "en": "In the figure of question 3, the arrow marked \"2 Units\" is next to which side?"
+        },
+        "options": [
+          {
+            "text": "AD భుజం",
+            "en": "Side AD"
+          },
+          {
+            "text": "BC భుజం",
+            "en": "Side BC"
+          },
+          {
+            "text": "DC భుజం",
+            "en": "Side DC"
+          },
+          {
+            "text": "AB భుజం",
+            "en": "Side AB"
+          }
+        ],
+        "answer": 0,
+        "about": "b4",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "పాఠం ప్రకారం, d1 మరియు d2 దూరాలు గ్రాఫ్ లోని ఏ రేఖాఖండానికి చెందినవి?",
+          "en": "According to the lesson, distances d1 and d2 belong to which line segment of the graph?"
+        },
+        "options": [
+          {
+            "text": "రేఖాఖండం A-E",
+            "en": "Line segment A-E"
+          },
+          {
+            "text": "రేఖాఖండం C-D",
+            "en": "Line segment C-D"
+          },
+          {
+            "text": "రేఖాఖండం A-B",
+            "en": "Line segment A-B"
+          },
+          {
+            "text": "రేఖాఖండం B-C",
+            "en": "Line segment B-C"
+          }
+        ],
+        "answer": 2,
+        "about": "b11",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "పాఠం ప్రకారం, రేఖాఖండం C-D లాగానే గతిశీలత్వాన్ని చూపే మరో రేఖాఖండం ఏది?",
+          "en": "According to the lesson, which other line segment shows motion just like line segment C-D?"
+        },
+        "options": [
+          {
+            "text": "రేఖాఖండం C-E",
+            "en": "Line segment C-E"
+          },
+          {
+            "text": "రేఖాఖండం B-C",
+            "en": "Line segment B-C"
+          },
+          {
+            "text": "రేఖాఖండం B-D",
+            "en": "Line segment B-D"
+          },
+          {
+            "text": "రేఖాఖండం A-E",
+            "en": "Line segment A-E"
+          }
+        ],
+        "answer": 3,
+        "about": "b12",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "పాఠంలో రేఖాఖండం B-C గురించి చెప్పేటప్పుడు, తొలి బిందువు నుండి ఏ దూరాన్ని పేర్కొన్నారు?",
+          "en": "When the lesson talks about line segment B-C, which distance from the first point does it name?"
+        },
+        "options": [
+          {
+            "text": "దూరం d3",
+            "en": "Distance d3"
+          },
+          {
+            "text": "దూరం d4",
+            "en": "Distance d4"
+          },
+          {
+            "text": "దూరం d1",
+            "en": "Distance d1"
+          },
+          {
+            "text": "దూరం d2",
+            "en": "Distance d2"
+          }
+        ],
+        "answer": 0,
+        "about": "b12",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      }
+    ],
+    "exam": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "2వ ప్రశ్న పటం చూడండి. పక్కన ఉన్న చిన్న చదరం లాంటివి AB భుజం పొడవునా ఒక వరుసలో ఎన్ని పడతాయి?",
+          "en": "Look at the figure of question 2. How many squares like the small one at the side fit in one row along side AB?"
+        },
+        "options": [
+          {
+            "text": "3 చదరాలు",
+            "en": "3 squares"
+          },
+          {
+            "text": "4 చదరాలు",
+            "en": "4 squares"
+          },
+          {
+            "text": "6 చదరాలు",
+            "en": "6 squares"
+          },
+          {
+            "text": "2 చదరాలు",
+            "en": "2 squares"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో A మూలకు నేరుగా కింద ఏ అక్షరం ఉంది?",
+          "en": "In the figure of question 2, which letter is directly below corner A?"
+        },
+        "options": [
+          {
+            "text": "C అక్షరం",
+            "en": "Letter C"
+          },
+          {
+            "text": "B అక్షరం",
+            "en": "Letter B"
+          },
+          {
+            "text": "D అక్షరం",
+            "en": "Letter D"
+          },
+          {
+            "text": "E అక్షరం",
+            "en": "Letter E"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో చిన్న చదరం పై అంచు ఏ స్థానంతో సమాన ఎత్తులో ఉంది?",
+          "en": "In the figure of question 2, the top edge of the small square is at the same height as which place?"
+        },
+        "options": [
+          {
+            "text": "B మూలతో",
+            "en": "Corner B"
+          },
+          {
+            "text": "BC మధ్య బిందువుతో",
+            "en": "The midpoint of BC"
+          },
+          {
+            "text": "C మూలతో",
+            "en": "Corner C"
+          },
+          {
+            "text": "C కి ఒక చదరం పైన",
+            "en": "One square above C"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో BC భుజానికి, చిన్న చదరానికి మధ్య ఖాళీ ఉంది. ఆ ఖాళీ వెడల్పును AB పొడవుతో పోల్చండి.",
+          "en": "In the figure of question 2 there is a gap between side BC and the small square. Compare the width of the gap with the length of AB."
+        },
+        "options": [
+          {
+            "text": "AB లో సగం ఉంది",
+            "en": "It is half of AB"
+          },
+          {
+            "text": "AB కి సమానంగా ఉంది",
+            "en": "It is equal to AB"
+          },
+          {
+            "text": "AB కి రెట్టింపు ఉంది",
+            "en": "It is double AB"
+          },
+          {
+            "text": "AB కి మూడు రెట్లు ఉంది",
+            "en": "It is three times AB"
+          }
+        ],
+        "answer": 1,
+        "about": "b2",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో ABCD ఆకృతికి ఏ రెండు భుజాలు ఎక్కువ పొడవుగా ఉన్నాయి?",
+          "en": "In the figure of question 2, which two sides of shape ABCD are longer?"
+        },
+        "options": [
+          {
+            "text": "AB మరియు BC",
+            "en": "AB and BC"
+          },
+          {
+            "text": "AB మరియు DC",
+            "en": "AB and DC"
+          },
+          {
+            "text": "AD మరియు BC",
+            "en": "AD and BC"
+          },
+          {
+            "text": "AD మరియు DC",
+            "en": "AD and DC"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో చిన్న చదరం ఎత్తును చూపే బాణం గుర్తు ఆ చదరానికి ఏ వైపు ఉంది?",
+          "en": "In the figure of question 2, on which side of the small square is the arrow that shows its height?"
+        },
+        "options": [
+          {
+            "text": "కుడి వైపు",
+            "en": "On the right"
+          },
+          {
+            "text": "చదరం లోపల",
+            "en": "Inside the square"
+          },
+          {
+            "text": "రెండు వైపులా",
+            "en": "On both sides"
+          },
+          {
+            "text": "ఎడమ వైపు",
+            "en": "On the left"
+          }
+        ],
+        "answer": 3,
+        "about": "b2",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో చిన్న చదరం వెడల్పును చూపే బాణం గుర్తు ఎక్కడ ఉంది?",
+          "en": "In the figure of question 2, where is the arrow that shows the width of the small square?"
+        },
+        "options": [
+          {
+            "text": "చదరం మధ్యలో",
+            "en": "In the middle of the square"
+          },
+          {
+            "text": "చదరం పైన, కింద",
+            "en": "Above and below the square"
+          },
+          {
+            "text": "చదరానికి కింద",
+            "en": "Below the square"
+          },
+          {
+            "text": "చదరానికి పైన",
+            "en": "Above the square"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "3వ ప్రశ్న పటంలో \"3 Units\" అని రాసిన బాణం ఏ భుజం పక్కన ఉంది?",
+          "en": "In the figure of question 3, the arrow marked \"3 Units\" is next to which side?"
+        },
+        "options": [
+          {
+            "text": "AD భుజం",
+            "en": "Side AD"
+          },
+          {
+            "text": "DC భుజం",
+            "en": "Side DC"
+          },
+          {
+            "text": "AB భుజం",
+            "en": "Side AB"
+          },
+          {
+            "text": "BC భుజం",
+            "en": "Side BC"
+          }
+        ],
+        "answer": 2,
+        "about": "b4",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "3వ ప్రశ్న పటంలో \"2 Units\" అని రాసిన బాణం ఏ భుజం పక్కన ఉంది?",
+          "en": "In the figure of question 3, the arrow marked \"2 Units\" is next to which side?"
+        },
+        "options": [
+          {
+            "text": "AD భుజం",
+            "en": "Side AD"
+          },
+          {
+            "text": "BC భుజం",
+            "en": "Side BC"
+          },
+          {
+            "text": "DC భుజం",
+            "en": "Side DC"
+          },
+          {
+            "text": "AB భుజం",
+            "en": "Side AB"
+          }
+        ],
+        "answer": 0,
+        "about": "b4",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "పాఠం ప్రకారం, d1 మరియు d2 దూరాలు గ్రాఫ్ లోని ఏ రేఖాఖండానికి చెందినవి?",
+          "en": "According to the lesson, distances d1 and d2 belong to which line segment of the graph?"
+        },
+        "options": [
+          {
+            "text": "రేఖాఖండం A-E",
+            "en": "Line segment A-E"
+          },
+          {
+            "text": "రేఖాఖండం C-D",
+            "en": "Line segment C-D"
+          },
+          {
+            "text": "రేఖాఖండం A-B",
+            "en": "Line segment A-B"
+          },
+          {
+            "text": "రేఖాఖండం B-C",
+            "en": "Line segment B-C"
+          }
+        ],
+        "answer": 2,
+        "about": "b11",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "పాఠం ప్రకారం, రేఖాఖండం C-D లాగానే గతిశీలత్వాన్ని చూపే మరో రేఖాఖండం ఏది?",
+          "en": "According to the lesson, which other line segment shows motion just like line segment C-D?"
+        },
+        "options": [
+          {
+            "text": "రేఖాఖండం C-E",
+            "en": "Line segment C-E"
+          },
+          {
+            "text": "రేఖాఖండం B-C",
+            "en": "Line segment B-C"
+          },
+          {
+            "text": "రేఖాఖండం B-D",
+            "en": "Line segment B-D"
+          },
+          {
+            "text": "రేఖాఖండం A-E",
+            "en": "Line segment A-E"
+          }
+        ],
+        "answer": 3,
+        "about": "b12",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "పాఠంలో రేఖాఖండం B-C గురించి చెప్పేటప్పుడు, తొలి బిందువు నుండి ఏ దూరాన్ని పేర్కొన్నారు?",
+          "en": "When the lesson talks about line segment B-C, which distance from the first point does it name?"
+        },
+        "options": [
+          {
+            "text": "దూరం d3",
+            "en": "Distance d3"
+          },
+          {
+            "text": "దూరం d4",
+            "en": "Distance d4"
+          },
+          {
+            "text": "దూరం d1",
+            "en": "Distance d1"
+          },
+          {
+            "text": "దూరం d2",
+            "en": "Distance d2"
+          }
+        ],
+        "answer": 0,
+        "about": "b12",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      }
+    ],
+    "before": {
+      "q3": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q4": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q5": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q7": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q11": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q12": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      }
+    },
+    "first_fixes": [
+      {
+        "block_id": "b2",
+        "description": {
+          "text": "ఇది గ్రాఫ్ పేపర్ మీద గీసిన బొమ్మ. ఇందులో ఒక పెద్ద రెక్టాంగిల్, ఒక చిన్న స్క్వేర్ ఉన్నాయి. x, y యాక్సిస్‌లు లేవు.\n\nరెక్టాంగిల్ ఎడమ వైపు ఉంది. దాని పై ఎడమ మూల A. అక్కడి నుంచి లైన్ కుడికి B వరకు వెళ్తుంది. B నుంచి కిందకి C వరకు వెళ్తుంది. C నుంచి ఎడమకి D వరకు వెళ్తుంది. D నుంచి పైకి మళ్ళీ A కి చేరుతుంది.\n\nచిన్న స్క్వేర్ కుడి వైపు, పైన ఉంది. దాని ఎడమ పక్కన పైకీ కిందకీ చూపే బాణాలు ఉన్నాయి. అక్కడి లేబుల్ మసకగా ఉంది, \"1 Unit\" లా కనిపిస్తుంది. స్క్వేర్ కింద ఎడమకీ కుడికీ చూపే బాణం ఉంది. అక్కడ \"Units\" అని ఉంది, కానీ దాని ముందున్న నంబర్ స్పష్టంగా లేదు.\n\nరెక్టాంగిల్ వెడల్పు మూడు చిన్న స్క్వేర్‌లంత, ఎత్తు ఆరు చిన్న స్క్వేర్‌లంత ఉంది.",
+          "en": "This is a figure drawn on graph paper. It has one big rectangle and one small square. There are no x and y axes.\n\nThe rectangle is on the left side. Its top left corner is A. From there the line goes right to B. From B it goes down to C. From C it goes left to D. From D it goes up and reaches A again.\n\nThe small square is on the right side, near the top. Beside its left side are arrows pointing up and down. The label there is blurry; it looks like \"1 Unit\". Below the square is an arrow pointing left and right. It says \"Units\" there, but the number before it is not clear.\n\nThe rectangle is as wide as three small squares and as tall as six small squares."
+        },
+        "words": 102,
+        "tries": 1,
+        "state": "proposed"
+      },
+      {
+        "block_id": "b4",
+        "description": {
+          "text": "ఇది గ్రాఫ్ పేపర్ మీద గీసిన ఒక రెక్టాంగిల్ బొమ్మ. గ్రాఫ్ పేపర్ అంతా చిన్న చిన్న గళ్ళు ఉన్నాయి. రెక్టాంగిల్ నాలుగు మూలలకు A, B, C, D అని పేర్లు ఉన్నాయి. A పైన ఎడమ వైపు, B పైన కుడి వైపు ఉన్నాయి. C కింద కుడి వైపు, D కింద ఎడమ వైపు ఉన్నాయి.\n\nపై లైన్ A నుంచి B వరకు అడ్డంగా ఉంది. దాని పైన రెండు వైపులా బాణం గుర్తు, యూనిట్స్ అనే లేబుల్ ఉన్నాయి. కానీ అందులోని నంబర్ మసకగా ఉంది, సరిగ్గా చదవలేం. ఎడమ లైన్ A నుంచి కిందకి D వరకు నిలువుగా ఉంది. దాని పక్కన కూడా బాణం గుర్తు ఉంది. అక్కడి లేబుల్ కొంచెం మసకగా ఉంది, 2 యూనిట్స్ అని కనిపిస్తోంది. కుడి లైన్ B నుంచి కిందకి C వరకు ఉంది. కింది లైన్ D నుంచి C వరకు అడ్డంగా ఉంది.\n\nగళ్ళ ప్రకారం, అడ్డం లైన్ పొడవు నిలువు లైన్‌కి రెండు రెట్లు ఉంది.",
+          "en": "This is a drawing of a rectangle on graph paper. The graph paper is full of small squares. The four corners of the rectangle are named A, B, C and D. A is at the top left, and B is at the top right. C is at the bottom right, and D is at the bottom left.\n\nThe top line goes across from A to B. Above it there is a two-way arrow and a label that says units. But the number in it is blurred and cannot be read properly. The left line goes straight down from A to D. Beside it too there is an arrow. The label there is a little blurred, and it appears to say 2 units. The right line goes down from B to C. The bottom line goes across from D to C.\n\nGoing by the squares, the line across is two times as long as the upright line."
+        },
+        "words": 118,
+        "tries": 1,
+        "state": "proposed"
+      }
+    ],
+    "first_after": {
+      "q3": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q4": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q5": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q7": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q11": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q12": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      }
+    },
+    "second_fixes": [
+      {
+        "block_id": "b2",
+        "description": {
+          "text": "ఇది గ్రాఫ్ పేపర్ మీద గీసిన బొమ్మ. ఎడమ వైపు ఒక పెద్ద రెక్టాంగిల్, కుడి వైపు ఒక చిన్న స్క్వేర్ ఉన్నాయి. యాక్సిస్‌లు లేవు.\n\nరెక్టాంగిల్ నిలువుగా, పొడవుగా ఉంది. దాని పైన ఎడమ మూల A, పైన కుడి మూల B. కింద కుడి మూల C, కింద ఎడమ మూల D.\n\nచిన్న స్క్వేర్ B కి కుడి వైపు, కొంచెం దూరంలో ఉంది. రెండింటి పై అంచులు ఒకే ఎత్తులో ఉన్నాయి. స్క్వేర్ ఎడమ పక్కన దాని ఎత్తు చూపే బాణాలు ఉన్నాయి. అక్కడి లేబుల్ మసకగా ఉంది, \"1 Unit\" లా కనిపిస్తుంది. స్క్వేర్ కింద దాని వెడల్పు చూపే బాణం ఉంది. అక్కడ \"Units\" అని ఉంది, కానీ నంబర్ స్పష్టంగా లేదు.\n\nఇప్పుడు రెండింటినీ పోలిస్తే, A నుంచి B వరకు వెడల్పు మూడు చిన్న స్క్వేర్‌లంత ఉంది. A నుంచి D వరకు ఎత్తు ఆరు చిన్న స్క్వేర్‌లంత ఉంది. అంటే రెక్టాంగిల్ ఎత్తు దాని వెడల్పుకి రెండింతలు.",
+          "en": "This is a figure drawn on graph paper. There is a big rectangle on the left side and a small square on the right side. There are no axes.\n\nThe rectangle is upright and tall. Its top left corner is A, and its top right corner is B. Its bottom right corner is C, and its bottom left corner is D.\n\nThe small square is to the right of B, a little distance away. The top edges of both are at the same height. Beside the left of the square are arrows showing its height. The label there is blurry; it looks like \"1 Unit\". Below the square is an arrow showing its width. It says \"Units\" there, but the number is not clear.\n\nNow, comparing the two, the width from A to B is as much as three small squares. The height from A to D is as much as six small squares. That means the rectangle's height is two times its width."
+        },
+        "words": 113,
+        "tries": 2,
+        "state": "proposed"
+      }
+    ],
+    "second_after": {
+      "q3": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q4": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q5": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q7": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q11": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q12": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      }
+    }
+  },
+  "answers": {
+    "f35e4c68651d5ed0454b0795b52d65fa9ad45e6bcc17b75dd5f67d6d3087e98d": {
+      "model": "claude-opus-5-6",
+      "schema": "ReaderAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:50:56.748137+00:00",
+      "answer": {
+        "blocks": [
+          {
+            "type": "question",
+            "text": "2. ABCD ఆకృతి 18 చదరాలను కలుపుతోంది. ఒక వర్గం (చదరం) ఎత్తు ఒక యూనిట్, వెడల్పు 2 యూనిట్లు ఉంది అనుకోండి. మరి ఆకృతి ABCD ఎత్తు మరియు వెడల్పు...\na. ఎత్తు 3 యూనిట్లు, వెడల్పు 6 యూనిట్లు\nb. ఎత్తు 6 యూనిట్లు, వెడల్పు 6 యూనిట్లు\nc. ఎత్తు 6 యూనిట్లు, వెడల్పు 3 యూనిట్లు",
+            "en": "2. Shape ABCD joins 18 squares. Suppose one square is one unit high and 2 units wide. Then the height and width of shape ABCD are...\na. Height 3 units, width 6 units\nb. Height 6 units, width 6 units\nc. Height 6 units, width 3 units",
+            "box_2d": [
+              74,
+              131,
+              232,
+              608
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "గ్రాఫ్ కాగితంపై ఆకృతి పటం",
+            "en": "diagram of a shape on graph paper",
+            "box_2d": [
+              66,
+              631,
+              246,
+              874
+            ]
+          },
+          {
+            "type": "question",
+            "text": "3. ABCD ఆకృతిలో ఎత్తు 2 యూనిట్లు మరియు వెడల్పు 3 యూనిట్లు అయితే ఈ ఆకృతి వైశాల్యం\na. 6 యూనిట్లు\nb. 6 చదరపు యూనిట్లు\nc. 10 చదరపు యూనిట్లు",
+            "en": "3. If the height of shape ABCD is 2 units and the width is 3 units, the area of this shape is\na. 6 units\nb. 6 square units\nc. 10 square units",
+            "box_2d": [
+              274,
+              131,
+              411,
+              508
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "గ్రాఫ్ కాగితంపై ఆకృతి పటం",
+            "en": "diagram of a shape on graph paper",
+            "box_2d": [
+              280,
+              631,
+              408,
+              872
+            ]
+          },
+          {
+            "type": "text",
+            "text": "5.3 గ్రాఫ్ వ్యవస్థ",
+            "en": "5.3 Graph system",
+            "box_2d": [
+              502,
+              103,
+              523,
+              228
+            ]
+          },
+          {
+            "type": "text",
+            "text": "తాబేలు-కుందేలు పరుగు",
+            "en": "The tortoise and hare race",
+            "box_2d": [
+              535,
+              103,
+              554,
+              297
+            ]
+          },
+          {
+            "type": "text",
+            "text": "అందరికీ తెలిసిన ప్రసిద్ధ కధ తాబేలు-కుందేళ్ళతో ప్రారంభిద్దాం .",
+            "en": "Let us begin with the famous story everyone knows, the tortoise and the hare.",
+            "box_2d": [
+              568,
+              103,
+              589,
+              520
+            ]
+          },
+          {
+            "type": "text",
+            "text": "ఈ కధలో కుందేలు కావాలనే వేగంగా పరిగెడుతుంది. మధ్య దారిలో విశ్రాంతి తీసుకోవడం మొదలు పెడ్తుంది. మరి తాబేలు మెల్లగా పరుగు మొదలెడుతుంది. కానీ, చివరివరకూ అదే వేగంతో వెళుతుంది. చివర్లో మెల్లగానే అయినా నియమితమైన పరుగుతో గెలుస్తుంది.",
+            "en": "In this story the hare runs fast on purpose. It starts to rest midway. The tortoise starts running slowly. But it goes at the same speed until the end. In the end it wins with a slow but steady run.",
+            "box_2d": [
+              599,
+              103,
+              682,
+              844
+            ]
+          },
+          {
+            "type": "text",
+            "text": "కింద ఇవ్వబడిన గ్రాఫ్ లో -కుందేలు-తాబేళ్ళ పరుగును గ్రాఫ్ రూపంలో చూపడం జరిగింది.",
+            "en": "In the graph given below, the race of the hare and the tortoise is shown in graph form.",
+            "box_2d": [
+              693,
+              103,
+              714,
+              690
+            ]
+          },
+          {
+            "type": "text",
+            "text": "ఒకదానితో మరొకదాన్ని పోలిస్తే - కుందేలు, తాబేలు పూర్తి సమయం ఎలా గతిశీలంగా ఉన్నాయో మీ మిత్రులకు తెలపండి.",
+            "en": "Comparing one with the other, tell your friends how the hare and the tortoise were in motion for the whole time.",
+            "box_2d": [
+              756,
+              103,
+              777,
+              887
+            ]
+          },
+          {
+            "type": "text",
+            "text": "ఈ గ్రాఫ్ గురించి ఎలా వ్యాఖ్యానించాలో మీకు తెలిసి ఉండడం తప్పనిసరి. గ్రాఫ్ యొక్క A-B రేఖాఖండంపైన దూరం d1 మరియు d2 ఇంక కలిసిన సమయం t1 మరియు t2 తో జరుగుతోంది. ఇది సమయంతో పాటుగా మారుతున్న స్థితిని కూడా చూపుతోంది. అంటే, దీని అర్ధం గ్రాఫ్ లో రేఖాఖండం A-B ల గతిశీలత్వానికి ప్రాతినిధ్యం వహిస్తోందన్న మాట.",
+            "en": "You must know how to interpret this graph. On line segment A-B of the graph, the distances d1 and d2 go with the times t1 and t2. It also shows position changing with time. That means line segment A-B in the graph represents motion.",
+            "box_2d": [
+              787,
+              103,
+              852,
+              897
+            ]
+          },
+          {
+            "type": "text",
+            "text": "ఇదే విధంగా రేఖాఖండం C-D మరియు A-E లు కూడా గతిశీలత్వాన్ని చూపుతున్నాయి. ఇప్పుడు మీరు రేఖా ఖండం B-C లను చూడండి. తొలి బిందువు నుండీ దూరం d3ని కలుస్తోంది, సమయం t3తో ముందుకెళ్తే - దూరం d3",
+            "en": "In the same way, line segments C-D and A-E also show motion. Now look at line segment B-C. From the first point it meets distance d3; going forward with time t3 - distance d3",
+            "box_2d": [
+              861,
+              103,
+              914,
+              852
+            ]
+          },
+          {
+            "type": "text",
+            "text": "20 | చలనం",
+            "en": "20 | Motion",
+            "box_2d": [
+              951,
+              112,
+              969,
+              202
+            ]
+          }
+        ]
+      }
+    },
+    "dddace992273f2de037afc42c097a575732c29a6d1875e0be0f939dba95a034c": {
+      "model": "claude-opus-5-6",
+      "schema": "ExaminerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:51:43.194229+00:00",
+      "answer": {
+        "questions": [
+          {
+            "ask": {
+              "text": "2వ ప్రశ్న పటం చూడండి. పక్కన ఉన్న చిన్న చదరం లాంటివి AB భుజం పొడవునా ఒక వరుసలో ఎన్ని పడతాయి?",
+              "en": "Look at the figure of question 2. How many squares like the small one at the side fit in one row along side AB?"
+            },
+            "options": [
+              {
+                "text": "2 చదరాలు",
+                "en": "2 squares"
+              },
+              {
+                "text": "3 చదరాలు",
+                "en": "3 squares"
+              },
+              {
+                "text": "4 చదరాలు",
+                "en": "4 squares"
+              },
+              {
+                "text": "6 చదరాలు",
+                "en": "6 squares"
+              }
+            ],
+            "answer": "B",
+            "about": "b2",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "2వ ప్రశ్న పటంలో A మూలకు నేరుగా కింద ఏ అక్షరం ఉంది?",
+              "en": "In the figure of question 2, which letter is directly below corner A?"
+            },
+            "options": [
+              {
+                "text": "B అక్షరం",
+                "en": "Letter B"
+              },
+              {
+                "text": "C అక్షరం",
+                "en": "Letter C"
+              },
+              {
+                "text": "E అక్షరం",
+                "en": "Letter E"
+              },
+              {
+                "text": "D అక్షరం",
+                "en": "Letter D"
+              }
+            ],
+            "answer": "D",
+            "about": "b2",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "2వ ప్రశ్న పటంలో చిన్న చదరం పై అంచు ఏ స్థానంతో సమాన ఎత్తులో ఉంది?",
+              "en": "In the figure of question 2, the top edge of the small square is at the same height as which place?"
+            },
+            "options": [
+              {
+                "text": "B మూలతో",
+                "en": "Corner B"
+              },
+              {
+                "text": "C మూలతో",
+                "en": "Corner C"
+              },
+              {
+                "text": "BC మధ్య బిందువుతో",
+                "en": "The midpoint of BC"
+              },
+              {
+                "text": "C కి ఒక చదరం పైన",
+                "en": "One square above C"
+              }
+            ],
+            "answer": "A",
+            "about": "b2",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "2వ ప్రశ్న పటంలో BC భుజానికి, చిన్న చదరానికి మధ్య ఖాళీ ఉంది. ఆ ఖాళీ వెడల్పును AB పొడవుతో పోల్చండి.",
+              "en": "In the figure of question 2 there is a gap between side BC and the small square. Compare the width of the gap with the length of AB."
+            },
+            "options": [
+              {
+                "text": "AB లో సగం ఉంది",
+                "en": "It is half of AB"
+              },
+              {
+                "text": "AB కి రెట్టింపు ఉంది",
+                "en": "It is double AB"
+              },
+              {
+                "text": "AB కి సమానంగా ఉంది",
+                "en": "It is equal to AB"
+              },
+              {
+                "text": "AB కి మూడు రెట్లు ఉంది",
+                "en": "It is three times AB"
+              }
+            ],
+            "answer": "C",
+            "about": "b2",
+            "kind": "comparison",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "2వ ప్రశ్న పటంలో ABCD ఆకృతికి ఏ రెండు భుజాలు ఎక్కువ పొడవుగా ఉన్నాయి?",
+              "en": "In the figure of question 2, which two sides of shape ABCD are longer?"
+            },
+            "options": [
+              {
+                "text": "AB మరియు DC",
+                "en": "AB and DC"
+              },
+              {
+                "text": "AD మరియు BC",
+                "en": "AD and BC"
+              },
+              {
+                "text": "AB మరియు BC",
+                "en": "AB and BC"
+              },
+              {
+                "text": "AD మరియు DC",
+                "en": "AD and DC"
+              }
+            ],
+            "answer": "B",
+            "about": "b2",
+            "kind": "comparison",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "2వ ప్రశ్న పటంలో చిన్న చదరం ఎత్తును చూపే బాణం గుర్తు ఆ చదరానికి ఏ వైపు ఉంది?",
+              "en": "In the figure of question 2, on which side of the small square is the arrow that shows its height?"
+            },
+            "options": [
+              {
+                "text": "ఎడమ వైపు",
+                "en": "On the left"
+              },
+              {
+                "text": "కుడి వైపు",
+                "en": "On the right"
+              },
+              {
+                "text": "చదరం లోపల",
+                "en": "Inside the square"
+              },
+              {
+                "text": "రెండు వైపులా",
+                "en": "On both sides"
+              }
+            ],
+            "answer": "A",
+            "about": "b2",
+            "kind": "label",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "2వ ప్రశ్న పటంలో చిన్న చదరం వెడల్పును చూపే బాణం గుర్తు ఎక్కడ ఉంది?",
+              "en": "In the figure of question 2, where is the arrow that shows the width of the small square?"
+            },
+            "options": [
+              {
+                "text": "చదరానికి పైన",
+                "en": "Above the square"
+              },
+              {
+                "text": "చదరం మధ్యలో",
+                "en": "In the middle of the square"
+              },
+              {
+                "text": "చదరం పైన, కింద",
+                "en": "Above and below the square"
+              },
+              {
+                "text": "చదరానికి కింద",
+                "en": "Below the square"
+              }
+            ],
+            "answer": "D",
+            "about": "b2",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "3వ ప్రశ్న పటంలో \"3 Units\" అని రాసిన బాణం ఏ భుజం పక్కన ఉంది?",
+              "en": "In the figure of question 3, the arrow marked \"3 Units\" is next to which side?"
+            },
+            "options": [
+              {
+                "text": "DC భుజం",
+                "en": "Side DC"
+              },
+              {
+                "text": "BC భుజం",
+                "en": "Side BC"
+              },
+              {
+                "text": "AB భుజం",
+                "en": "Side AB"
+              },
+              {
+                "text": "AD భుజం",
+                "en": "Side AD"
+              }
+            ],
+            "answer": "C",
+            "about": "b4",
+            "kind": "label",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "3వ ప్రశ్న పటంలో \"2 Units\" అని రాసిన బాణం ఏ భుజం పక్కన ఉంది?",
+              "en": "In the figure of question 3, the arrow marked \"2 Units\" is next to which side?"
+            },
+            "options": [
+              {
+                "text": "AD భుజం",
+                "en": "Side AD"
+              },
+              {
+                "text": "BC భుజం",
+                "en": "Side BC"
+              },
+              {
+                "text": "AB భుజం",
+                "en": "Side AB"
+              },
+              {
+                "text": "DC భుజం",
+                "en": "Side DC"
+              }
+            ],
+            "answer": "A",
+            "about": "b4",
+            "kind": "label",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "పాఠం ప్రకారం, d1 మరియు d2 దూరాలు గ్రాఫ్ లోని ఏ రేఖాఖండానికి చెందినవి?",
+              "en": "According to the lesson, distances d1 and d2 belong to which line segment of the graph?"
+            },
+            "options": [
+              {
+                "text": "రేఖాఖండం B-C",
+                "en": "Line segment B-C"
+              },
+              {
+                "text": "రేఖాఖండం A-B",
+                "en": "Line segment A-B"
+              },
+              {
+                "text": "రేఖాఖండం C-D",
+                "en": "Line segment C-D"
+              },
+              {
+                "text": "రేఖాఖండం A-E",
+                "en": "Line segment A-E"
+              }
+            ],
+            "answer": "B",
+            "about": "b11",
+            "kind": "text",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "పాఠం ప్రకారం, రేఖాఖండం C-D లాగానే గతిశీలత్వాన్ని చూపే మరో రేఖాఖండం ఏది?",
+              "en": "According to the lesson, which other line segment shows motion just like line segment C-D?"
+            },
+            "options": [
+              {
+                "text": "రేఖాఖండం B-C",
+                "en": "Line segment B-C"
+              },
+              {
+                "text": "రేఖాఖండం B-D",
+                "en": "Line segment B-D"
+              },
+              {
+                "text": "రేఖాఖండం C-E",
+                "en": "Line segment C-E"
+              },
+              {
+                "text": "రేఖాఖండం A-E",
+                "en": "Line segment A-E"
+              }
+            ],
+            "answer": "D",
+            "about": "b12",
+            "kind": "text",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "పాఠంలో రేఖాఖండం B-C గురించి చెప్పేటప్పుడు, తొలి బిందువు నుండి ఏ దూరాన్ని పేర్కొన్నారు?",
+              "en": "When the lesson talks about line segment B-C, which distance from the first point does it name?"
+            },
+            "options": [
+              {
+                "text": "దూరం d1",
+                "en": "Distance d1"
+              },
+              {
+                "text": "దూరం d2",
+                "en": "Distance d2"
+              },
+              {
+                "text": "దూరం d3",
+                "en": "Distance d3"
+              },
+              {
+                "text": "దూరం d4",
+                "en": "Distance d4"
+              }
+            ],
+            "answer": "C",
+            "about": "b12",
+            "kind": "text",
+            "written_by": "ai"
+          }
+        ]
+      }
+    },
+    "78b1c9628974cafe528ad613de2631c5591a2433e8755dd8da0c4e546bd7d83f": {
+      "model": "claude-opus-5-6",
+      "schema": "SightedCheckerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:51:52.569414+00:00",
+      "answer": {
+        "q1": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q2": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q3": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q4": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q5": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q6": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q7": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q8": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q9": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q10": {
+          "answer": "C",
+          "needs": "b11",
+          "repeats": "none"
+        },
+        "q11": {
+          "answer": "D",
+          "needs": "b12",
+          "repeats": "none"
+        },
+        "q12": {
+          "answer": "A",
+          "needs": "b12",
+          "repeats": "none"
+        }
+      }
+    },
+    "66b7bcebf6d207aae7b79101cef69c045d8083467c32a9b43dc5df074accd823": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:52:05.798474+00:00",
+      "answer": {
+        "q1": "D",
+        "q2": "D",
+        "q3": "C",
+        "q4": "A",
+        "q5": "C",
+        "q6": "C",
+        "q7": "A",
+        "q8": "C",
+        "q9": "A",
+        "q10": "B",
+        "q11": "C",
+        "q12": "A"
+      }
+    },
+    "83e8d668ad8b3809f57db781d4e3664f60ea638bbb82ad96b62b946277e9e693": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:52:14.905321+00:00",
+      "answer": {
+        "q1": "C",
+        "q2": "C",
+        "q3": "D",
+        "q4": "D",
+        "q5": "B",
+        "q6": "B",
+        "q7": "B",
+        "q8": "B",
+        "q9": "D",
+        "q10": "C",
+        "q11": "D",
+        "q12": "A"
+      }
+    },
+    "f90016c5a3bcf779300eeed31b07f451862bbee8626357b21a97ff1b41917628": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:52:21.361462+00:00",
+      "answer": {
+        "q1": "C",
+        "q2": "B",
+        "q3": "A",
+        "q4": "C",
+        "q5": "A",
+        "q6": "B",
+        "q7": "D",
+        "q8": "A",
+        "q9": "D",
+        "q10": "D",
+        "q11": "A",
+        "q12": "C"
+      }
+    },
+    "4385cdc3da323ff10c40a6257d9bedb0415f5e5e55d906b2442221f2d8edea9c": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:52:27.375390+00:00",
+      "answer": {
+        "q3": "E",
+        "q4": "E",
+        "q5": "E",
+        "q7": "E",
+        "q11": "D",
+        "q12": "C"
+      }
+    },
+    "fcb67903f69b5166e80e78b47412eedda31b809234020138f3f49a6d62e2d03d": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:52:34.539457+00:00",
+      "answer": {
+        "q3": "E",
+        "q4": "E",
+        "q5": "E",
+        "q7": "E",
+        "q11": "C",
+        "q12": "B"
+      }
+    },
+    "8a0ea752b84cafc026c315819847c649c3c06f72e280b242ad7a6c6ce5160051": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:52:41.740171+00:00",
+      "answer": {
+        "q3": "E",
+        "q4": "E",
+        "q5": "E",
+        "q7": "E",
+        "q11": "B",
+        "q12": "A"
+      }
+    },
+    "cf47afebd7bb985b1b30880db459505de25fb3dc76d225080900c0e245bb3bb3": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:52:55.458560+00:00",
+      "answer": {
+        "text": "ఇది గ్రాఫ్ పేపర్ మీద గీసిన బొమ్మ. ఇందులో ఒక పెద్ద రెక్టాంగిల్, ఒక చిన్న స్క్వేర్ ఉన్నాయి. x, y యాక్సిస్‌లు లేవు.\n\nరెక్టాంగిల్ ఎడమ వైపు ఉంది. దాని పై ఎడమ మూల A. అక్కడి నుంచి లైన్ కుడికి B వరకు వెళ్తుంది. B నుంచి కిందకి C వరకు వెళ్తుంది. C నుంచి ఎడమకి D వరకు వెళ్తుంది. D నుంచి పైకి మళ్ళీ A కి చేరుతుంది.\n\nచిన్న స్క్వేర్ కుడి వైపు, పైన ఉంది. దాని ఎడమ పక్కన పైకీ కిందకీ చూపే బాణాలు ఉన్నాయి. అక్కడి లేబుల్ మసకగా ఉంది, \"1 Unit\" లా కనిపిస్తుంది. స్క్వేర్ కింద ఎడమకీ కుడికీ చూపే బాణం ఉంది. అక్కడ \"Units\" అని ఉంది, కానీ దాని ముందున్న నంబర్ స్పష్టంగా లేదు.\n\nరెక్టాంగిల్ వెడల్పు మూడు చిన్న స్క్వేర్‌లంత, ఎత్తు ఆరు చిన్న స్క్వేర్‌లంత ఉంది.",
+        "en": "This is a figure drawn on graph paper. It has one big rectangle and one small square. There are no x and y axes.\n\nThe rectangle is on the left side. Its top left corner is A. From there the line goes right to B. From B it goes down to C. From C it goes left to D. From D it goes up and reaches A again.\n\nThe small square is on the right side, near the top. Beside its left side are arrows pointing up and down. The label there is blurry; it looks like \"1 Unit\". Below the square is an arrow pointing left and right. It says \"Units\" there, but the number before it is not clear.\n\nThe rectangle is as wide as three small squares and as tall as six small squares."
+      }
+    },
+    "1948adb68feaa23c2eb1f7a50845a4104b435f4875ac9b8777a4fd17c476860d": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:53:08.820470+00:00",
+      "answer": {
+        "text": "ఇది గ్రాఫ్ పేపర్ మీద గీసిన ఒక రెక్టాంగిల్ బొమ్మ. గ్రాఫ్ పేపర్ అంతా చిన్న చిన్న గళ్ళు ఉన్నాయి. రెక్టాంగిల్ నాలుగు మూలలకు A, B, C, D అని పేర్లు ఉన్నాయి. A పైన ఎడమ వైపు, B పైన కుడి వైపు ఉన్నాయి. C కింద కుడి వైపు, D కింద ఎడమ వైపు ఉన్నాయి.\n\nపై లైన్ A నుంచి B వరకు అడ్డంగా ఉంది. దాని పైన రెండు వైపులా బాణం గుర్తు, యూనిట్స్ అనే లేబుల్ ఉన్నాయి. కానీ అందులోని నంబర్ మసకగా ఉంది, సరిగ్గా చదవలేం. ఎడమ లైన్ A నుంచి కిందకి D వరకు నిలువుగా ఉంది. దాని పక్కన కూడా బాణం గుర్తు ఉంది. అక్కడి లేబుల్ కొంచెం మసకగా ఉంది, 2 యూనిట్స్ అని కనిపిస్తోంది. కుడి లైన్ B నుంచి కిందకి C వరకు ఉంది. కింది లైన్ D నుంచి C వరకు అడ్డంగా ఉంది.\n\nగళ్ళ ప్రకారం, అడ్డం లైన్ పొడవు నిలువు లైన్‌కి రెండు రెట్లు ఉంది.",
+        "en": "This is a drawing of a rectangle on graph paper. The graph paper is full of small squares. The four corners of the rectangle are named A, B, C and D. A is at the top left, and B is at the top right. C is at the bottom right, and D is at the bottom left.\n\nThe top line goes across from A to B. Above it there is a two-way arrow and a label that says units. But the number in it is blurred and cannot be read properly. The left line goes straight down from A to D. Beside it too there is an arrow. The label there is a little blurred, and it appears to say 2 units. The right line goes down from B to C. The bottom line goes across from D to C.\n\nGoing by the squares, the line across is two times as long as the upright line."
+      }
+    },
+    "88ff6703e49c9316b6fc001507d77809f21fe2eebf1e85056f684c6c6e4ac146": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:53:17.377549+00:00",
+      "answer": {
+        "q3": "E",
+        "q4": "E",
+        "q5": "A",
+        "q7": "B",
+        "q11": "D",
+        "q12": "C"
+      }
+    },
+    "ea7fb416dd1154c4c84b6f4a7f55cdbb1aea238d3f5c6a688022eb4282a25c0b": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:53:35.698858+00:00",
+      "answer": {
+        "q3": "E",
+        "q4": "E",
+        "q5": "D",
+        "q7": "A",
+        "q11": "C",
+        "q12": "B"
+      }
+    },
+    "718635ddb4c0970c87c6ad382e722db54793e3c18cb69e94676b1e443773b9a9": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:53:50.156233+00:00",
+      "answer": {
+        "q3": "E",
+        "q4": "E",
+        "q5": "C",
+        "q7": "D",
+        "q11": "B",
+        "q12": "A"
+      }
+    },
+    "cfc8d8455d7daaf984f2ca175e39e3e3e89503f0b2ec74423d33ea07452e31cf": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:54:05.536661+00:00",
+      "answer": {
+        "text": "ఇది గ్రాఫ్ పేపర్ మీద గీసిన బొమ్మ. ఎడమ వైపు ఒక పెద్ద రెక్టాంగిల్, కుడి వైపు ఒక చిన్న స్క్వేర్ ఉన్నాయి. యాక్సిస్‌లు లేవు.\n\nరెక్టాంగిల్ నిలువుగా, పొడవుగా ఉంది. దాని పైన ఎడమ మూల A, పైన కుడి మూల B. కింద కుడి మూల C, కింద ఎడమ మూల D.\n\nచిన్న స్క్వేర్ B కి కుడి వైపు, కొంచెం దూరంలో ఉంది. రెండింటి పై అంచులు ఒకే ఎత్తులో ఉన్నాయి. స్క్వేర్ ఎడమ పక్కన దాని ఎత్తు చూపే బాణాలు ఉన్నాయి. అక్కడి లేబుల్ మసకగా ఉంది, \"1 Unit\" లా కనిపిస్తుంది. స్క్వేర్ కింద దాని వెడల్పు చూపే బాణం ఉంది. అక్కడ \"Units\" అని ఉంది, కానీ నంబర్ స్పష్టంగా లేదు.\n\nఇప్పుడు రెండింటినీ పోలిస్తే, A నుంచి B వరకు వెడల్పు మూడు చిన్న స్క్వేర్‌లంత ఉంది. A నుంచి D వరకు ఎత్తు ఆరు చిన్న స్క్వేర్‌లంత ఉంది. అంటే రెక్టాంగిల్ ఎత్తు దాని వెడల్పుకి రెండింతలు.",
+        "en": "This is a figure drawn on graph paper. There is a big rectangle on the left side and a small square on the right side. There are no axes.\n\nThe rectangle is upright and tall. Its top left corner is A, and its top right corner is B. Its bottom right corner is C, and its bottom left corner is D.\n\nThe small square is to the right of B, a little distance away. The top edges of both are at the same height. Beside the left of the square are arrows showing its height. The label there is blurry; it looks like \"1 Unit\". Below the square is an arrow showing its width. It says \"Units\" there, but the number is not clear.\n\nNow, comparing the two, the width from A to B is as much as three small squares. The height from A to D is as much as six small squares. That means the rectangle's height is two times its width."
+      }
+    },
+    "b07b72e7f374b6cead9ed3f1da2e67194ad549878bb5f3fbad27e522dae95b84": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:54:13.231470+00:00",
+      "answer": {
+        "q3": "A",
+        "q4": "E",
+        "q5": "A",
+        "q7": "B",
+        "q11": "D",
+        "q12": "C"
+      }
+    },
+    "c68f00854a15fa643186b87018d46af79c3fe92130e6cea389bae58535877323": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:54:21.247742+00:00",
+      "answer": {
+        "q3": "D",
+        "q4": "E",
+        "q5": "D",
+        "q7": "A",
+        "q11": "C",
+        "q12": "B"
+      }
+    },
+    "3ce40223d6decb0ccec3ed2926c8aac453ece90f713c293efb381bc09ab7ffef": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:54:33.554141+00:00",
+      "answer": {
+        "q3": "C",
+        "q4": "E",
+        "q5": "C",
+        "q7": "D",
+        "q11": "B",
+        "q12": "A"
+      }
+    }
+  }
+}

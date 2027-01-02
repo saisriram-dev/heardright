@@ -1,0 +1,69 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "SightedCheckerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T15:35:31.216305+00:00",
+  "prompt": "You are a careful student. You see one page of a Telugu school textbook. Answer every question using only this page.\nLook closely at the figure: read the labels, the key and the axes before you answer.\nFor each question give:\n- \"answer\": the letter of the right option. If the page does not clearly show one right option, answer \"unclear\".\n- \"needs\": what a student needs for the answer. Imagine that every figure is covered and only the printed text below is left.\n  If that text says the answer, or the answer follows from it, give the id of the text block that helps most.\n  If not, answer \"figure\".\n- \"repeats\": the id of another question that tests the same fact, or \"none\". Two questions test the same fact if a student\n  who knows the answer to one also knows the answer to the other, even if the words are different or the question is turned\n  around. If there are several, give the first one. For the first question about a fact, answer \"none\".\n\nThe printed text of the page:\n{\"id\": \"b2\", \"text\": \"సమయం t4 తో కూడా కలవడం జరుగుతోంది. రెండు వేర్వేరు సమయాల బిందువులకి, ప్రారంభబిందువు నుండీ\"}\n{\"id\": \"b3\", \"text\": \"దూరం ఒకేలా ఉంది. అందుకే గ్రాఫ్ యొక్క ఈ భాగంలోని స్థితి యొక్క సమయసాపేక్షతలో మార్పు లేదు. అంటే ఇది విశ్రాంతి స్థితిలో ఉంది. మీరు వక్రంగా ఉన్న - ABCD లు - మరియు AED లలో భేధాన్ని కనిపెట్టి, దీనిలో కుందేలుతో దేనికి సంబంధం ఉందో చెప్పగలరా?\"}\n{\"id\": \"b4\", \"text\": \"చలనం | 21\"}\n\nThe questions:\n\nq1. గ్రాఫ్‌లో B బిందువు దగ్గర దూరం ఎంత?\nA. 60 మీటర్లు\nB. 40 మీటర్లు\nC. 80 మీటర్లు\nD. 50 మీటర్లు\n\nq2. గ్రాఫ్‌లో కుందేలు B నుండి C వరకు విశ్రాంతిగా ఉంది. ఈ విశ్రాంతి ఎంతసేపు ఉంది?\nA. 6 నిమిషాలు\nB. 10 నిమిషాలు\nC. 7 నిమిషాలు\nD. 3 నిమిషాలు\n\nq3. AE గీత, BC గీతను ఏ సమయం దగ్గర దాటుతుంది?\nA. 5వ నిమిషం\nB. 8వ నిమిషం\nC. 6వ నిమిషం\nD. 4వ నిమిషం\n\nq4. t2 సమయానికి కుందేలు ఎంత దూరం వెళ్ళింది?\nA. 30 మీటర్లు\nB. 40 మీటర్లు\nC. 20 మీటర్లు\nD. 10 మీటర్లు\n\nq5. C నుండి D వరకు దూరం ఎంత పెరిగింది?\nA. 30 మీటర్లు\nB. 100 మీటర్లు\nC. 60 మీటర్లు\nD. 40 మీటర్లు\n\nq6. గ్రాఫ్‌లోని ఈ భాగాలలో ఏది అన్నిటికంటే నిటారుగా ఉంది?\nA. AB భాగం\nB. BC భాగం\nC. CD భాగం\nD. AE భాగం\n\nq7. t4 సమయానికి తాబేలు ఎంత దూరం వెళ్ళింది?\nA. 40 మీటర్లు\nB. 60 మీటర్లు\nC. 20 మీటర్లు\nD. 30 మీటర్లు\n\nq8. t3 సమయం దగ్గర కుందేలు, తాబేలు మధ్య దూరం ఎంత?\nA. 60 మీటర్లు\nB. 20 మీటర్లు\nC. 40 మీటర్లు\nD. 30 మీటర్లు\n\nq9. E నుండి D వైపు వెళ్ళే గీత ఎలా ఉంది?\nA. నెమ్మదిగా కిందికి దిగుతుంది\nB. నెమ్మదిగా పైకి వెళ్తుంది\nC. వేగంగా పైకి వెళ్తుంది\nD. ఒకే ఎత్తులో అడ్డంగా ఉంది\n\nq10. గ్రాఫ్‌లో d1 గుర్తు ఎంత దూరాన్ని చూపుతుంది?\nA. 10 మీటర్లు\nB. 30 మీటర్లు\nC. 20 మీటర్లు\nD. 60 మీటర్లు\n\nq11. గ్రాఫ్‌లో C బిందువుకు నేరుగా పైన ఏ బిందువు ఉంది?\nA. E బిందువు\nB. D బిందువు\nC. A బిందువు\nD. B బిందువు\n\nq12. పాఠంలోని మొదటి వాక్యం ప్రకారం, ఏ సమయంతో కూడా కలవడం జరుగుతోంది?\nA. సమయం t2\nB. సమయం t4\nC. సమయం t5\nD. సమయం t1",
+  "answer": {
+    "q1": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q2": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q3": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q4": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q5": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q6": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q7": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q8": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q9": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q10": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q11": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q12": {
+      "answer": "B",
+      "needs": "b2",
+      "repeats": "none"
+    }
+  }
+}

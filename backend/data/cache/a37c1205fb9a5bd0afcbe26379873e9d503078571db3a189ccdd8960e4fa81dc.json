@@ -1,0 +1,154 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ReaderAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T14:54:52.804496+00:00",
+  "prompt": "You copy one page of a school textbook so that it can be read aloud. The page is in Telugu.\n\nSplit the page into blocks, in the order a person would read them. Leave nothing out.\nEach block has a type:\n- \"text\": a heading, paragraph, caption, list or page footer\n- \"figure\": a graph, diagram, drawing, map or photo\n- \"table\": a table. Copy its cells row by row.\n- \"question\": only a real exercise or exam question that stands on its own, for example a numbered question or one with\n  options to choose from. Keep each question together with its options.\n  A paragraph that explains something is \"text\", even if it has a question in it or ends with one.\n\nFor text, table and question blocks:\n- \"text\" is exactly what is printed, in the language it is printed in. Do not shorten, explain or translate.\n- Copy the spelling letter by letter, with every vowel sign and every joined letter as printed. Textbooks have spelling\n  mistakes: keep them. Never change a word to the usual or correct spelling. Before you answer, compare each word with the page.\n- \"en\" is a simple English version.\n\nFor figure blocks:\n- Say only what KIND of thing it is, in a few words, for example \"distance-time graph\" or \"photo of a plant\".\n  \"text\" says it in Telugu, \"en\" says it in English.\n- Never say what the figure shows: no values, no results, no labels, no colours.\n- Words printed inside a figure belong to the figure. Do not copy them and do not make a block for them.\n\n\"box_2d\" is the place of the block on the page: [ymin, xmin, ymax, xmax], normalized to 0-1000.",
+  "answer": {
+    "blocks": [
+      {
+        "type": "question",
+        "text": "5. ఇక్కడ ఇవ్వబడిన గ్రాఫును చూడండి. అవి ఒకేలాంటి గతిశీలతను చూపుతున్నాయా? అవి ఏ విధంగా ఒకదానితో మరొకటి వేరుగా ఉన్నాయి?",
+        "en": "5. Look at the graph given here. Do they show the same kind of motion? In what way are they different from each other?",
+        "box_2d": [
+          75,
+          104,
+          108,
+          888
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "దూరం-సమయం గ్రాఫ్",
+        "en": "distance-time graph",
+        "box_2d": [
+          132,
+          304,
+          282,
+          482
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "వేగం-సమయం గ్రాఫ్",
+        "en": "speed-time graph",
+        "box_2d": [
+          130,
+          505,
+          286,
+          693
+        ]
+      },
+      {
+        "type": "text",
+        "text": "సమాధానాలను సూచించండి:",
+        "en": "Suggest the answers:",
+        "box_2d": [
+          316,
+          104,
+          340,
+          303
+        ]
+      },
+      {
+        "type": "text",
+        "text": "ఒక గతిమాన వస్తువు యొక్క వేగము-సమయము గ్రాఫ్ ను శ్రద్ధగా చూడండి.",
+        "en": "Look carefully at the speed-time graph of a moving object.",
+        "box_2d": [
+          346,
+          104,
+          366,
+          594
+        ]
+      },
+      {
+        "type": "text",
+        "text": "ఏ ప్రాంతమైతే వేగం-సమయం చక్రం ద్వారా ఆక్రమించబడి ఉందో - సమయం యొక్క అక్షం మీకు చలిస్తున్న వస్తువు ద్వారా నిర్ణయించబడిన దూరాన్ని తెలుపుతోంది. దీనిని మీరు గతి సమీకరణంతో నేర్చుకుంటారు. కింద ఇవ్వబడిన గ్రాఫు నుండి దూరాన్ని తెలుసుకుంటూ, ఖాళీ స్థానాలను భర్తీ చెయ్యండి:",
+        "en": "The area that is covered by the speed-time curve and the time axis tells you the distance determined by the moving object. You will learn this with the equation of motion. Find the distance from the graph given below and fill in the blanks:",
+        "box_2d": [
+          377,
+          104,
+          481,
+          594
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "దూరం-సమయం గ్రాఫ్",
+        "en": "distance-time graph",
+        "box_2d": [
+          343,
+          624,
+          570,
+          876
+        ]
+      },
+      {
+        "type": "text",
+        "text": "త్రిభుజం యొక్క క్షేత్రఫలం = ½ x a x b\n= ½ x......x.......\n= 36 units",
+        "en": "Area of the triangle = ½ x a x b\n= ½ x ...... x .......\n= 36 units",
+        "box_2d": [
+          526,
+          104,
+          606,
+          393
+        ]
+      },
+      {
+        "type": "text",
+        "text": "మీరు ఈ పద్ధతిని గతి యొక్క సమీకరణంలో దూరాన్ని లెక్కించే భాగాల్లో ఉపయోగించవచ్చును. గతికి చెందిన జటిలమైన ప్రశ్నలకు నాలుగు మాత్రల యొక్క పరస్పర సంబంధాన్ని గుర్తించి, సమీకరణాన్ని తయారుచెయ్యవచ్చు.",
+        "en": "You can use this method in the parts where distance is calculated in the equation of motion. For difficult questions about motion, you can find how the four quantities are related to each other and make an equation.",
+        "box_2d": [
+          651,
+          104,
+          691,
+          896
+        ]
+      },
+      {
+        "type": "text",
+        "text": "కిందటి తరగతుల్లో మీరు వివిధ అభ్యాసాలలో గ్రాఫునుపయోగించారు. మీరు వాటిని మరొక్కసారి గుర్తు తెచ్చుకోదల్చుకుంటే - క్లిక్స్ ప్లాట్ ఫార్మ్ లో ఒక వీడియో ఉంది. అందులో గ్రాఫ్ పేపరు ఎలా ఉంటుందో కనబడుతుంది. అలాగే క్షితిజ మరియు ఊర్ద్వాధర రేఖల ప్రాముఖ్యమేంటి?",
+        "en": "In earlier classes you used graphs in different exercises. If you want to remember them once more, there is a video on the CLIx platform. It shows what graph paper looks like. Also, what is the importance of horizontal and vertical lines?",
+        "box_2d": [
+          704,
+          104,
+          766,
+          896
+        ]
+      },
+      {
+        "type": "text",
+        "text": "5.6 పునశ్చరణ (మరోసారి) చేసుకుందాం",
+        "en": "5.6 Let us revise (once more)",
+        "box_2d": [
+          828,
+          104,
+          848,
+          416
+        ]
+      },
+      {
+        "type": "text",
+        "text": "మీరు నేర్చుకున్నదాని పైన ఇక్కడ కొన్ని ప్రశ్నలున్నాయి. మీరే మాత్రం అర్ధం చేసుకున్నారో చూడండి. వీటికి జవాబులివ్వడానికి ప్రయత్నించండి.",
+        "en": "Here are some questions on what you have learned. See how much you have understood. Try to answer them.",
+        "box_2d": [
+          864,
+          104,
+          905,
+          896
+        ]
+      },
+      {
+        "type": "text",
+        "text": "చలనం | 27",
+        "en": "Motion | 27",
+        "box_2d": [
+          951,
+          794,
+          968,
+          888
+        ]
+      }
+    ]
+  }
+}

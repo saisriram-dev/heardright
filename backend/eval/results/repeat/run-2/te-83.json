@@ -1,0 +1,1670 @@
+{
+  "name": "te-83",
+  "language": "te",
+  "page": 83,
+  "report": null,
+  "state": "scored",
+  "why": null,
+  "date": "2027-01-02T15:34:36.614481Z",
+  "models": {
+    "eyes": "claude-opus-5-6",
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "scores": {
+    "asked": 12,
+    "kept": 8,
+    "dropped_guessable": 4,
+    "dropped_unclear": 0,
+    "before": 0,
+    "after": 100
+  },
+  "steps": {
+    "page": "4dff08b867fc3bbebfdd5db48dc009ae52e64e1c1540caf38eda9302022a386c",
+    "rules": "",
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "figure",
+        "order": 1,
+        "box": [
+          0.254,
+          0.066,
+          0.753,
+          0.348
+        ],
+        "content": {
+          "text": "దూరం-సమయం గ్రాఫ్",
+          "en": "distance-time graph"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b2",
+        "type": "text",
+        "order": 2,
+        "box": [
+          0.103,
+          0.36,
+          0.838,
+          0.381
+        ],
+        "content": {
+          "text": "సమయం t4 తో కూడా కలవడం జరుగుతోంది. రెండు వేర్వేరు సమయాల బిందువులకి, ప్రారంభబిందువు నుండీ",
+          "en": "It also meets with time t4. For two different points of time, from the starting point"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b3",
+        "type": "text",
+        "order": 3,
+        "box": [
+          0.103,
+          0.391,
+          0.897,
+          0.455
+        ],
+        "content": {
+          "text": "దూరం ఒకేలా ఉంది. అందుకే గ్రాఫ్ యొక్క ఈ భాగంలోని స్థితి యొక్క సమయసాపేక్షతలో మార్పు లేదు. అంటే ఇది విశ్రాంతి స్థితిలో ఉంది. మీరు వక్రంగా ఉన్న - ABCD లు - మరియు AED లలో భేధాన్ని కనిపెట్టి, దీనిలో కుందేలుతో దేనికి సంబంధం ఉందో చెప్పగలరా?",
+          "en": "the distance is the same. That is why, in this part of the graph, the position does not change with time. That means it is at rest. Can you find the difference between the curves ABCD and AED, and say which of them is related to the rabbit?"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b4",
+        "type": "text",
+        "order": 4,
+        "box": [
+          0.793,
+          0.95,
+          0.888,
+          0.969
+        ],
+        "content": {
+          "text": "చలనం | 21",
+          "en": "Motion | 21"
+        },
+        "existing_alt": null
+      }
+    ],
+    "written": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "గ్రాఫ్‌లో B బిందువు దగ్గర దూరం ఎంత?",
+          "en": "What is the distance at point B on the graph?"
+        },
+        "options": [
+          {
+            "text": "60 మీటర్లు",
+            "en": "60 metres"
+          },
+          {
+            "text": "40 మీటర్లు",
+            "en": "40 metres"
+          },
+          {
+            "text": "70 మీటర్లు",
+            "en": "70 metres"
+          },
+          {
+            "text": "50 మీటర్లు",
+            "en": "50 metres"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "గ్రాఫ్‌లో t3 గుర్తు ఏ సమయాన్ని చూపుతుంది?",
+          "en": "Which time does the mark t3 show on the graph?"
+        },
+        "options": [
+          {
+            "text": "5 నిమిషాలు",
+            "en": "5 minutes"
+          },
+          {
+            "text": "6 నిమిషాలు",
+            "en": "6 minutes"
+          },
+          {
+            "text": "3 నిమిషాలు",
+            "en": "3 minutes"
+          },
+          {
+            "text": "2 నిమిషాలు",
+            "en": "2 minutes"
+          }
+        ],
+        "answer": 2,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "గ్రాఫ్‌లో d2 గుర్తు ఎంత దూరాన్ని చూపుతుంది?",
+          "en": "How much distance does the mark d2 show on the graph?"
+        },
+        "options": [
+          {
+            "text": "40 మీటర్లు",
+            "en": "40 metres"
+          },
+          {
+            "text": "30 మీటర్లు",
+            "en": "30 metres"
+          },
+          {
+            "text": "10 మీటర్లు",
+            "en": "10 metres"
+          },
+          {
+            "text": "20 మీటర్లు",
+            "en": "20 metres"
+          }
+        ],
+        "answer": 3,
+        "about": "b1",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "AE గీత, BC గీతను ఏ సమయంలో దాటుతుంది?",
+          "en": "At what time does line AE cross line BC?"
+        },
+        "options": [
+          {
+            "text": "6 నిమిషాలు",
+            "en": "6 minutes"
+          },
+          {
+            "text": "5 నిమిషాలు",
+            "en": "5 minutes"
+          },
+          {
+            "text": "4 నిమిషాలు",
+            "en": "4 minutes"
+          },
+          {
+            "text": "8 నిమిషాలు",
+            "en": "8 minutes"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "సమయం t4 దగ్గర AE గీత ఎంత దూరాన్ని చూపుతుంది?",
+          "en": "What distance does line AE show at time t4?"
+        },
+        "options": [
+          {
+            "text": "50 మీటర్లు",
+            "en": "50 metres"
+          },
+          {
+            "text": "40 మీటర్లు",
+            "en": "40 metres"
+          },
+          {
+            "text": "60 మీటర్లు",
+            "en": "60 metres"
+          },
+          {
+            "text": "30 మీటర్లు",
+            "en": "30 metres"
+          }
+        ],
+        "answer": 1,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "గ్రాఫ్‌లో ఈ భాగాలలో ఏది అన్నిటికంటే నిటారుగా ఉంది?",
+          "en": "Which of these parts of the graph is the steepest?"
+        },
+        "options": [
+          {
+            "text": "C నుండి D వరకు",
+            "en": "From C to D"
+          },
+          {
+            "text": "B నుండి C వరకు",
+            "en": "From B to C"
+          },
+          {
+            "text": "A నుండి E వరకు",
+            "en": "From A to E"
+          },
+          {
+            "text": "A నుండి B వరకు",
+            "en": "From A to B"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "గ్రాఫ్‌లో B నుండి C వరకు ఎంత సమయం గడిచింది?",
+          "en": "How much time passes from B to C on the graph?"
+        },
+        "options": [
+          {
+            "text": "4 నిమిషాలు",
+            "en": "4 minutes"
+          },
+          {
+            "text": "10 నిమిషాలు",
+            "en": "10 minutes"
+          },
+          {
+            "text": "6 నిమిషాలు",
+            "en": "6 minutes"
+          },
+          {
+            "text": "7 నిమిషాలు",
+            "en": "7 minutes"
+          }
+        ],
+        "answer": 3,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "గ్రాఫ్‌లో C నుండి D వరకు దూరం ఎంత మారింది?",
+          "en": "By how much does the distance change from C to D on the graph?"
+        },
+        "options": [
+          {
+            "text": "30 మీటర్లు",
+            "en": "30 metres"
+          },
+          {
+            "text": "60 మీటర్లు",
+            "en": "60 metres"
+          },
+          {
+            "text": "20 మీటర్లు",
+            "en": "20 metres"
+          },
+          {
+            "text": "40 మీటర్లు",
+            "en": "40 metres"
+          }
+        ],
+        "answer": 3,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "గ్రాఫ్‌లో C కి సరిగ్గా నేరుగా పైన ఏ బిందువు ఉంది?",
+          "en": "Which point is exactly straight above C on the graph?"
+        },
+        "options": [
+          {
+            "text": "E బిందువు",
+            "en": "Point E"
+          },
+          {
+            "text": "A బిందువు",
+            "en": "Point A"
+          },
+          {
+            "text": "D బిందువు",
+            "en": "Point D"
+          },
+          {
+            "text": "B బిందువు",
+            "en": "Point B"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "గ్రాఫ్‌లో E నుండి D వరకు గీత ఎలా ఉంది?",
+          "en": "What does the line do from E to D on the graph?"
+        },
+        "options": [
+          {
+            "text": "ఒకే ఎత్తులో ఉంటుంది",
+            "en": "It stays at the same height"
+          },
+          {
+            "text": "నెమ్మదిగా పైకి వెళ్తుంది",
+            "en": "It goes up slowly"
+          },
+          {
+            "text": "నెమ్మదిగా కిందికి వస్తుంది",
+            "en": "It comes down slowly"
+          },
+          {
+            "text": "పైకి వెళ్లి కిందికి వస్తుంది",
+            "en": "It goes up and then comes down"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "గ్రాఫ్‌లో 1 నిమిషం దగ్గర ఏ గుర్తు ఉంది?",
+          "en": "Which mark is at 1 minute on the graph?"
+        },
+        "options": [
+          {
+            "text": "t3 గుర్తు",
+            "en": "The mark t3"
+          },
+          {
+            "text": "t1 గుర్తు",
+            "en": "The mark t1"
+          },
+          {
+            "text": "t5 గుర్తు",
+            "en": "The mark t5"
+          },
+          {
+            "text": "t2 గుర్తు",
+            "en": "The mark t2"
+          }
+        ],
+        "answer": 3,
+        "about": "b1",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "పాఠం ప్రకారం, రెండు వేర్వేరు సమయాల బిందువులకి ఏది ఒకేలా ఉంది?",
+          "en": "According to the text, what is the same for the two different points of time?"
+        },
+        "options": [
+          {
+            "text": "రెండు జంతువుల సగటు వేగం",
+            "en": "The average speed of the two animals"
+          },
+          {
+            "text": "ప్రారంభబిందువు నుండి దూరం",
+            "en": "The distance from the starting point"
+          },
+          {
+            "text": "ప్రారంభబిందువు నుండి సమయం",
+            "en": "The time from the starting point"
+          },
+          {
+            "text": "రెండు జంతువుల మధ్య దూరం",
+            "en": "The distance between the two animals"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      }
+    ],
+    "exam": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "గ్రాఫ్‌లో B బిందువు దగ్గర దూరం ఎంత?",
+          "en": "What is the distance at point B on the graph?"
+        },
+        "options": [
+          {
+            "text": "60 మీటర్లు",
+            "en": "60 metres"
+          },
+          {
+            "text": "40 మీటర్లు",
+            "en": "40 metres"
+          },
+          {
+            "text": "70 మీటర్లు",
+            "en": "70 metres"
+          },
+          {
+            "text": "50 మీటర్లు",
+            "en": "50 metres"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "గ్రాఫ్‌లో t3 గుర్తు ఏ సమయాన్ని చూపుతుంది?",
+          "en": "Which time does the mark t3 show on the graph?"
+        },
+        "options": [
+          {
+            "text": "5 నిమిషాలు",
+            "en": "5 minutes"
+          },
+          {
+            "text": "6 నిమిషాలు",
+            "en": "6 minutes"
+          },
+          {
+            "text": "3 నిమిషాలు",
+            "en": "3 minutes"
+          },
+          {
+            "text": "2 నిమిషాలు",
+            "en": "2 minutes"
+          }
+        ],
+        "answer": 2,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "గ్రాఫ్‌లో d2 గుర్తు ఎంత దూరాన్ని చూపుతుంది?",
+          "en": "How much distance does the mark d2 show on the graph?"
+        },
+        "options": [
+          {
+            "text": "40 మీటర్లు",
+            "en": "40 metres"
+          },
+          {
+            "text": "30 మీటర్లు",
+            "en": "30 metres"
+          },
+          {
+            "text": "10 మీటర్లు",
+            "en": "10 metres"
+          },
+          {
+            "text": "20 మీటర్లు",
+            "en": "20 metres"
+          }
+        ],
+        "answer": 3,
+        "about": "b1",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "AE గీత, BC గీతను ఏ సమయంలో దాటుతుంది?",
+          "en": "At what time does line AE cross line BC?"
+        },
+        "options": [
+          {
+            "text": "6 నిమిషాలు",
+            "en": "6 minutes"
+          },
+          {
+            "text": "5 నిమిషాలు",
+            "en": "5 minutes"
+          },
+          {
+            "text": "4 నిమిషాలు",
+            "en": "4 minutes"
+          },
+          {
+            "text": "8 నిమిషాలు",
+            "en": "8 minutes"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "సమయం t4 దగ్గర AE గీత ఎంత దూరాన్ని చూపుతుంది?",
+          "en": "What distance does line AE show at time t4?"
+        },
+        "options": [
+          {
+            "text": "50 మీటర్లు",
+            "en": "50 metres"
+          },
+          {
+            "text": "40 మీటర్లు",
+            "en": "40 metres"
+          },
+          {
+            "text": "60 మీటర్లు",
+            "en": "60 metres"
+          },
+          {
+            "text": "30 మీటర్లు",
+            "en": "30 metres"
+          }
+        ],
+        "answer": 1,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "గ్రాఫ్‌లో ఈ భాగాలలో ఏది అన్నిటికంటే నిటారుగా ఉంది?",
+          "en": "Which of these parts of the graph is the steepest?"
+        },
+        "options": [
+          {
+            "text": "C నుండి D వరకు",
+            "en": "From C to D"
+          },
+          {
+            "text": "B నుండి C వరకు",
+            "en": "From B to C"
+          },
+          {
+            "text": "A నుండి E వరకు",
+            "en": "From A to E"
+          },
+          {
+            "text": "A నుండి B వరకు",
+            "en": "From A to B"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "గ్రాఫ్‌లో B నుండి C వరకు ఎంత సమయం గడిచింది?",
+          "en": "How much time passes from B to C on the graph?"
+        },
+        "options": [
+          {
+            "text": "4 నిమిషాలు",
+            "en": "4 minutes"
+          },
+          {
+            "text": "10 నిమిషాలు",
+            "en": "10 minutes"
+          },
+          {
+            "text": "6 నిమిషాలు",
+            "en": "6 minutes"
+          },
+          {
+            "text": "7 నిమిషాలు",
+            "en": "7 minutes"
+          }
+        ],
+        "answer": 3,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "గ్రాఫ్‌లో C నుండి D వరకు దూరం ఎంత మారింది?",
+          "en": "By how much does the distance change from C to D on the graph?"
+        },
+        "options": [
+          {
+            "text": "30 మీటర్లు",
+            "en": "30 metres"
+          },
+          {
+            "text": "60 మీటర్లు",
+            "en": "60 metres"
+          },
+          {
+            "text": "20 మీటర్లు",
+            "en": "20 metres"
+          },
+          {
+            "text": "40 మీటర్లు",
+            "en": "40 metres"
+          }
+        ],
+        "answer": 3,
+        "about": "b1",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "గ్రాఫ్‌లో C కి సరిగ్గా నేరుగా పైన ఏ బిందువు ఉంది?",
+          "en": "Which point is exactly straight above C on the graph?"
+        },
+        "options": [
+          {
+            "text": "E బిందువు",
+            "en": "Point E"
+          },
+          {
+            "text": "A బిందువు",
+            "en": "Point A"
+          },
+          {
+            "text": "D బిందువు",
+            "en": "Point D"
+          },
+          {
+            "text": "B బిందువు",
+            "en": "Point B"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "గ్రాఫ్‌లో E నుండి D వరకు గీత ఎలా ఉంది?",
+          "en": "What does the line do from E to D on the graph?"
+        },
+        "options": [
+          {
+            "text": "ఒకే ఎత్తులో ఉంటుంది",
+            "en": "It stays at the same height"
+          },
+          {
+            "text": "నెమ్మదిగా పైకి వెళ్తుంది",
+            "en": "It goes up slowly"
+          },
+          {
+            "text": "నెమ్మదిగా కిందికి వస్తుంది",
+            "en": "It comes down slowly"
+          },
+          {
+            "text": "పైకి వెళ్లి కిందికి వస్తుంది",
+            "en": "It goes up and then comes down"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "గ్రాఫ్‌లో 1 నిమిషం దగ్గర ఏ గుర్తు ఉంది?",
+          "en": "Which mark is at 1 minute on the graph?"
+        },
+        "options": [
+          {
+            "text": "t3 గుర్తు",
+            "en": "The mark t3"
+          },
+          {
+            "text": "t1 గుర్తు",
+            "en": "The mark t1"
+          },
+          {
+            "text": "t5 గుర్తు",
+            "en": "The mark t5"
+          },
+          {
+            "text": "t2 గుర్తు",
+            "en": "The mark t2"
+          }
+        ],
+        "answer": 3,
+        "about": "b1",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "పాఠం ప్రకారం, రెండు వేర్వేరు సమయాల బిందువులకి ఏది ఒకేలా ఉంది?",
+          "en": "According to the text, what is the same for the two different points of time?"
+        },
+        "options": [
+          {
+            "text": "రెండు జంతువుల సగటు వేగం",
+            "en": "The average speed of the two animals"
+          },
+          {
+            "text": "ప్రారంభబిందువు నుండి దూరం",
+            "en": "The distance from the starting point"
+          },
+          {
+            "text": "ప్రారంభబిందువు నుండి సమయం",
+            "en": "The time from the starting point"
+          },
+          {
+            "text": "రెండు జంతువుల మధ్య దూరం",
+            "en": "The distance between the two animals"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      }
+    ],
+    "before": {
+      "q1": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q4": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q5": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q6": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q7": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q8": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q10": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q11": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      }
+    },
+    "first_fixes": [
+      {
+        "block_id": "b1",
+        "description": {
+          "text": "ఇది కుందేలు, తాబేలు డిస్టెన్స్-టైమ్ గ్రాఫ్. అడ్డంగా X యాక్సిస్ టైమ్, అంటే సమయం, 0 నుంచి 13 నిమిషాలు. అక్కడ \"మినిట్\" స్పెల్లింగ్ తప్పుగా ఉంది. నిలువుగా Y యాక్సిస్ దూరం, 0 నుంచి 100 మీటర్లు. స్కేల్‌లో 10 గడులు 1 నిమిషం, లేదా 10 మీటర్లు.\n\nకుందేలు లైన్ A దగ్గర, సున్నాలో మొదలవుతుంది. t1, అర నిమిషానికి d1, 10 మీటర్లు. t2, 1 నిమిషానికి d2, 20 మీటర్లు. t3, 3 నిమిషాలకు B దగ్గర d3, 60 మీటర్లు. తర్వాత C వరకు 7 నిమిషాలు ఫ్లాట్. మధ్యలో t4, 4 నిమిషాలు. C దగ్గర t5, 10 నిమిషాలు. తర్వాత ఒకటిన్నర నిమిషంలో పైకి, D దగ్గర 100 మీటర్లకు వెళ్తుంది. ఈ భాగమే అన్నిటికంటే నిటారు.\n\nతాబేలు లైన్ A నుంచి 10 నిమిషాలు నేరుగా పైకెళ్లి, E దగ్గర 100 మీటర్లు చేరుతుంది. తర్వాత 12 వరకు ఫ్లాట్.\n\nరెండూ 6 నిమిషాలకు, 60 మీటర్ల దగ్గర కలుస్తాయి.",
+          "en": "This is a distance-time graph of a rabbit and a tortoise. Going across, the X axis is time, from 0 to 13 minutes. The spelling of \"minute\" there is wrong. Going up, the Y axis is distance, from 0 to 100 meters. In the scale, 10 divisions are 1 minute, or 10 meters.\n\nThe rabbit line starts at A, at zero. At t1, half a minute, it is at d1, 10 meters. At t2, 1 minute, it is at d2, 20 meters. At t3, 3 minutes, it is at B, at d3, 60 meters. Then it is flat for 7 minutes, up to C. In between is t4, 4 minutes. At C is t5, 10 minutes. Then in one and a half minutes it goes up to 100 meters at D. This part is the steepest of all.\n\nThe tortoise line goes straight up from A for 10 minutes and reaches 100 meters at E. Then it is flat up to 12.\n\nThe two meet at 6 minutes, at 60 meters."
+        },
+        "words": 114,
+        "tries": 1,
+        "state": "proposed"
+      }
+    ],
+    "first_after": {
+      "q1": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q4": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q5": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "q6": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q7": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q8": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q10": {
+        "choices": [
+          4,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q11": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      }
+    },
+    "second_fixes": null,
+    "second_after": null
+  },
+  "answers": {
+    "e0dc74eb3c99288632b42b6cf10bcbb6a693b139241ea60f832dc003fee9ed56": {
+      "model": "claude-opus-5-6",
+      "schema": "ReaderAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:31:21.415037+00:00",
+      "answer": {
+        "blocks": [
+          {
+            "type": "figure",
+            "text": "దూరం-సమయం గ్రాఫ్",
+            "en": "distance-time graph",
+            "box_2d": [
+              66,
+              254,
+              348,
+              753
+            ]
+          },
+          {
+            "type": "text",
+            "text": "సమయం t4 తో కూడా కలవడం జరుగుతోంది. రెండు వేర్వేరు సమయాల బిందువులకి, ప్రారంభబిందువు నుండీ",
+            "en": "It also meets with time t4. For two different points of time, from the starting point",
+            "box_2d": [
+              360,
+              103,
+              381,
+              838
+            ]
+          },
+          {
+            "type": "text",
+            "text": "దూరం ఒకేలా ఉంది. అందుకే గ్రాఫ్ యొక్క ఈ భాగంలోని స్థితి యొక్క సమయసాపేక్షతలో మార్పు లేదు. అంటే ఇది విశ్రాంతి స్థితిలో ఉంది. మీరు వక్రంగా ఉన్న - ABCD లు - మరియు AED లలో భేధాన్ని కనిపెట్టి, దీనిలో కుందేలుతో దేనికి సంబంధం ఉందో చెప్పగలరా?",
+            "en": "the distance is the same. That is why, in this part of the graph, the position does not change with time. That means it is at rest. Can you find the difference between the curves ABCD and AED, and say which of them is related to the rabbit?",
+            "box_2d": [
+              391,
+              103,
+              455,
+              897
+            ]
+          },
+          {
+            "type": "text",
+            "text": "చలనం | 21",
+            "en": "Motion | 21",
+            "box_2d": [
+              950,
+              793,
+              969,
+              888
+            ]
+          }
+        ]
+      }
+    },
+    "c2f3bb546cece99dde32ff5ef977901b67b19edb7010e0d23d9875157deb2664": {
+      "model": "claude-opus-5-6",
+      "schema": "ExaminerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:31:57.996129+00:00",
+      "answer": {
+        "questions": [
+          {
+            "ask": {
+              "text": "గ్రాఫ్‌లో B బిందువు దగ్గర దూరం ఎంత?",
+              "en": "What is the distance at point B on the graph?"
+            },
+            "options": [
+              {
+                "text": "40 మీటర్లు",
+                "en": "40 metres"
+              },
+              {
+                "text": "50 మీటర్లు",
+                "en": "50 metres"
+              },
+              {
+                "text": "60 మీటర్లు",
+                "en": "60 metres"
+              },
+              {
+                "text": "70 మీటర్లు",
+                "en": "70 metres"
+              }
+            ],
+            "answer": "C",
+            "about": "b1",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్‌లో t3 గుర్తు ఏ సమయాన్ని చూపుతుంది?",
+              "en": "Which time does the mark t3 show on the graph?"
+            },
+            "options": [
+              {
+                "text": "2 నిమిషాలు",
+                "en": "2 minutes"
+              },
+              {
+                "text": "3 నిమిషాలు",
+                "en": "3 minutes"
+              },
+              {
+                "text": "5 నిమిషాలు",
+                "en": "5 minutes"
+              },
+              {
+                "text": "6 నిమిషాలు",
+                "en": "6 minutes"
+              }
+            ],
+            "answer": "B",
+            "about": "b1",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్‌లో d2 గుర్తు ఎంత దూరాన్ని చూపుతుంది?",
+              "en": "How much distance does the mark d2 show on the graph?"
+            },
+            "options": [
+              {
+                "text": "20 మీటర్లు",
+                "en": "20 metres"
+              },
+              {
+                "text": "10 మీటర్లు",
+                "en": "10 metres"
+              },
+              {
+                "text": "30 మీటర్లు",
+                "en": "30 metres"
+              },
+              {
+                "text": "40 మీటర్లు",
+                "en": "40 metres"
+              }
+            ],
+            "answer": "A",
+            "about": "b1",
+            "kind": "label",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "AE గీత, BC గీతను ఏ సమయంలో దాటుతుంది?",
+              "en": "At what time does line AE cross line BC?"
+            },
+            "options": [
+              {
+                "text": "4 నిమిషాలు",
+                "en": "4 minutes"
+              },
+              {
+                "text": "5 నిమిషాలు",
+                "en": "5 minutes"
+              },
+              {
+                "text": "8 నిమిషాలు",
+                "en": "8 minutes"
+              },
+              {
+                "text": "6 నిమిషాలు",
+                "en": "6 minutes"
+              }
+            ],
+            "answer": "D",
+            "about": "b1",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "సమయం t4 దగ్గర AE గీత ఎంత దూరాన్ని చూపుతుంది?",
+              "en": "What distance does line AE show at time t4?"
+            },
+            "options": [
+              {
+                "text": "30 మీటర్లు",
+                "en": "30 metres"
+              },
+              {
+                "text": "40 మీటర్లు",
+                "en": "40 metres"
+              },
+              {
+                "text": "50 మీటర్లు",
+                "en": "50 metres"
+              },
+              {
+                "text": "60 మీటర్లు",
+                "en": "60 metres"
+              }
+            ],
+            "answer": "B",
+            "about": "b1",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్‌లో ఈ భాగాలలో ఏది అన్నిటికంటే నిటారుగా ఉంది?",
+              "en": "Which of these parts of the graph is the steepest?"
+            },
+            "options": [
+              {
+                "text": "A నుండి B వరకు",
+                "en": "From A to B"
+              },
+              {
+                "text": "B నుండి C వరకు",
+                "en": "From B to C"
+              },
+              {
+                "text": "C నుండి D వరకు",
+                "en": "From C to D"
+              },
+              {
+                "text": "A నుండి E వరకు",
+                "en": "From A to E"
+              }
+            ],
+            "answer": "C",
+            "about": "b1",
+            "kind": "comparison",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్‌లో B నుండి C వరకు ఎంత సమయం గడిచింది?",
+              "en": "How much time passes from B to C on the graph?"
+            },
+            "options": [
+              {
+                "text": "7 నిమిషాలు",
+                "en": "7 minutes"
+              },
+              {
+                "text": "4 నిమిషాలు",
+                "en": "4 minutes"
+              },
+              {
+                "text": "6 నిమిషాలు",
+                "en": "6 minutes"
+              },
+              {
+                "text": "10 నిమిషాలు",
+                "en": "10 minutes"
+              }
+            ],
+            "answer": "A",
+            "about": "b1",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్‌లో C నుండి D వరకు దూరం ఎంత మారింది?",
+              "en": "By how much does the distance change from C to D on the graph?"
+            },
+            "options": [
+              {
+                "text": "20 మీటర్లు",
+                "en": "20 metres"
+              },
+              {
+                "text": "30 మీటర్లు",
+                "en": "30 metres"
+              },
+              {
+                "text": "60 మీటర్లు",
+                "en": "60 metres"
+              },
+              {
+                "text": "40 మీటర్లు",
+                "en": "40 metres"
+              }
+            ],
+            "answer": "D",
+            "about": "b1",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్‌లో C కి సరిగ్గా నేరుగా పైన ఏ బిందువు ఉంది?",
+              "en": "Which point is exactly straight above C on the graph?"
+            },
+            "options": [
+              {
+                "text": "A బిందువు",
+                "en": "Point A"
+              },
+              {
+                "text": "B బిందువు",
+                "en": "Point B"
+              },
+              {
+                "text": "D బిందువు",
+                "en": "Point D"
+              },
+              {
+                "text": "E బిందువు",
+                "en": "Point E"
+              }
+            ],
+            "answer": "D",
+            "about": "b1",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్‌లో E నుండి D వరకు గీత ఎలా ఉంది?",
+              "en": "What does the line do from E to D on the graph?"
+            },
+            "options": [
+              {
+                "text": "నెమ్మదిగా పైకి వెళ్తుంది",
+                "en": "It goes up slowly"
+              },
+              {
+                "text": "ఒకే ఎత్తులో ఉంటుంది",
+                "en": "It stays at the same height"
+              },
+              {
+                "text": "నెమ్మదిగా కిందికి వస్తుంది",
+                "en": "It comes down slowly"
+              },
+              {
+                "text": "పైకి వెళ్లి కిందికి వస్తుంది",
+                "en": "It goes up and then comes down"
+              }
+            ],
+            "answer": "B",
+            "about": "b1",
+            "kind": "shape",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్‌లో 1 నిమిషం దగ్గర ఏ గుర్తు ఉంది?",
+              "en": "Which mark is at 1 minute on the graph?"
+            },
+            "options": [
+              {
+                "text": "t1 గుర్తు",
+                "en": "The mark t1"
+              },
+              {
+                "text": "t3 గుర్తు",
+                "en": "The mark t3"
+              },
+              {
+                "text": "t2 గుర్తు",
+                "en": "The mark t2"
+              },
+              {
+                "text": "t5 గుర్తు",
+                "en": "The mark t5"
+              }
+            ],
+            "answer": "C",
+            "about": "b1",
+            "kind": "label",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "పాఠం ప్రకారం, రెండు వేర్వేరు సమయాల బిందువులకి ఏది ఒకేలా ఉంది?",
+              "en": "According to the text, what is the same for the two different points of time?"
+            },
+            "options": [
+              {
+                "text": "ప్రారంభబిందువు నుండి దూరం",
+                "en": "The distance from the starting point"
+              },
+              {
+                "text": "ప్రారంభబిందువు నుండి సమయం",
+                "en": "The time from the starting point"
+              },
+              {
+                "text": "రెండు జంతువుల మధ్య దూరం",
+                "en": "The distance between the two animals"
+              },
+              {
+                "text": "రెండు జంతువుల సగటు వేగం",
+                "en": "The average speed of the two animals"
+              }
+            ],
+            "answer": "A",
+            "about": "b3",
+            "kind": "text",
+            "written_by": "ai"
+          }
+        ]
+      }
+    },
+    "75bcc02e7ad7bccae49ba61368011562187988c433b37c12d8e843a4c53f7e4f": {
+      "model": "claude-opus-5-6",
+      "schema": "SightedCheckerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:32:07.798730+00:00",
+      "answer": {
+        "q1": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q2": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q3": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q4": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q5": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q6": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q7": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q8": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q9": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q10": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q11": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q12": {
+          "answer": "B",
+          "needs": "b3",
+          "repeats": "none"
+        }
+      }
+    },
+    "068486901b758ee8a74345e7edbdeadb78572c176cfde713cc512757b8e4f213": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:32:17.097589+00:00",
+      "answer": {
+        "q1": "B",
+        "q2": "A",
+        "q3": "A",
+        "q4": "B",
+        "q5": "D",
+        "q6": "C",
+        "q7": "D",
+        "q8": "B",
+        "q9": "B",
+        "q10": "C",
+        "q11": "A",
+        "q12": "C"
+      }
+    },
+    "8b8585f7bda364a0bab188fbb5c6f0c625b4181256f451fa22c5ed0fd07a83f2": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:32:32.813787+00:00",
+      "answer": {
+        "q1": "B",
+        "q2": "D",
+        "q3": "D",
+        "q4": "A",
+        "q5": "A",
+        "q6": "C",
+        "q7": "C",
+        "q8": "C",
+        "q9": "A",
+        "q10": "B",
+        "q11": "D",
+        "q12": "A"
+      }
+    },
+    "c5cda45bd38e7dbebd4dae29005053d7c99da44b816312592340d521542b937c": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:32:41.599149+00:00",
+      "answer": {
+        "q1": "B",
+        "q2": "C",
+        "q3": "D",
+        "q4": "B",
+        "q5": "B",
+        "q6": "D",
+        "q7": "B",
+        "q8": "D",
+        "q9": "A",
+        "q10": "A",
+        "q11": "C",
+        "q12": "A"
+      }
+    },
+    "655c7ba929d5fb27ed69c937f96d0f7fa7a516c08fbdfa4b694905f2434582fc": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:32:45.799042+00:00",
+      "answer": {
+        "q1": "E",
+        "q4": "E",
+        "q5": "E",
+        "q6": "E",
+        "q7": "E",
+        "q8": "E",
+        "q10": "E",
+        "q11": "E"
+      }
+    },
+    "a3ebc085b8aabcf369685de2e108701260edb8850d1b9f6e8dfcd48859d445c2": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:32:51.053201+00:00",
+      "answer": {
+        "q1": "E",
+        "q4": "E",
+        "q5": "E",
+        "q6": "E",
+        "q7": "E",
+        "q8": "E",
+        "q10": "E",
+        "q11": "E"
+      }
+    },
+    "8da8bc889493924eeb871c14182aa330fa7fee79cc890581efa1a9329bfe1ade": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:32:54.009591+00:00",
+      "answer": {
+        "q1": "E",
+        "q4": "E",
+        "q5": "E",
+        "q6": "E",
+        "q7": "E",
+        "q8": "E",
+        "q10": "E",
+        "q11": "E"
+      }
+    },
+    "04e890fba7647fea0a30cfb4aeed92d4c1c5c8b49076a6c28f2e9d162333b9a6": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:33:29.586164+00:00",
+      "answer": {
+        "text": "ఇది కుందేలు, తాబేలు డిస్టెన్స్-టైమ్ గ్రాఫ్. అడ్డంగా X యాక్సిస్ టైమ్, అంటే సమయం, 0 నుంచి 13 నిమిషాలు. అక్కడ \"మినిట్\" స్పెల్లింగ్ తప్పుగా ఉంది. నిలువుగా Y యాక్సిస్ దూరం, 0 నుంచి 100 మీటర్లు. స్కేల్‌లో 10 గడులు 1 నిమిషం, లేదా 10 మీటర్లు.\n\nకుందేలు లైన్ A దగ్గర, సున్నాలో మొదలవుతుంది. t1, అర నిమిషానికి d1, 10 మీటర్లు. t2, 1 నిమిషానికి d2, 20 మీటర్లు. t3, 3 నిమిషాలకు B దగ్గర d3, 60 మీటర్లు. తర్వాత C వరకు 7 నిమిషాలు ఫ్లాట్. మధ్యలో t4, 4 నిమిషాలు. C దగ్గర t5, 10 నిమిషాలు. తర్వాత ఒకటిన్నర నిమిషంలో పైకి, D దగ్గర 100 మీటర్లకు వెళ్తుంది. ఈ భాగమే అన్నిటికంటే నిటారు.\n\nతాబేలు లైన్ A నుంచి 10 నిమిషాలు నేరుగా పైకెళ్లి, E దగ్గర 100 మీటర్లు చేరుతుంది. తర్వాత 12 వరకు ఫ్లాట్.\n\nరెండూ 6 నిమిషాలకు, 60 మీటర్ల దగ్గర కలుస్తాయి.",
+        "en": "This is a distance-time graph of a rabbit and a tortoise. Going across, the X axis is time, from 0 to 13 minutes. The spelling of \"minute\" there is wrong. Going up, the Y axis is distance, from 0 to 100 meters. In the scale, 10 divisions are 1 minute, or 10 meters.\n\nThe rabbit line starts at A, at zero. At t1, half a minute, it is at d1, 10 meters. At t2, 1 minute, it is at d2, 20 meters. At t3, 3 minutes, it is at B, at d3, 60 meters. Then it is flat for 7 minutes, up to C. In between is t4, 4 minutes. At C is t5, 10 minutes. Then in one and a half minutes it goes up to 100 meters at D. This part is the steepest of all.\n\nThe tortoise line goes straight up from A for 10 minutes and reaches 100 meters at E. Then it is flat up to 12.\n\nThe two meet at 6 minutes, at 60 meters."
+      }
+    },
+    "bcb21988cfd0b5eea4ae71612e0fe630db7fd3853ebfe4005ec785a925dda4d5": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:34:00.036019+00:00",
+      "answer": {
+        "q1": "B",
+        "q4": "C",
+        "q5": "B",
+        "q6": "D",
+        "q7": "B",
+        "q8": "D",
+        "q10": "E",
+        "q11": "C"
+      }
+    },
+    "302afa6dd8a1d7dccd65e4eb0f71e9d0785e2d71af7d98e322c1fd3c8bd6a71d": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:34:18.709787+00:00",
+      "answer": {
+        "q1": "A",
+        "q4": "B",
+        "q5": "A",
+        "q6": "C",
+        "q7": "A",
+        "q8": "C",
+        "q10": "A",
+        "q11": "B"
+      }
+    },
+    "434cf4ac06c6bd0e5f8445beb066362af3d09c816945b6e674497ae9636cd485": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:34:36.595170+00:00",
+      "answer": {
+        "q1": "D",
+        "q4": "A",
+        "q5": "D",
+        "q6": "B",
+        "q7": "D",
+        "q8": "B",
+        "q10": "D",
+        "q11": "A"
+      }
+    }
+  }
+}

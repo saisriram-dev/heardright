@@ -1,0 +1,143 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ReaderAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T14:52:23.291036+00:00",
+  "prompt": "You copy one page of a school textbook so that it can be read aloud. The page is in Telugu.\n\nSplit the page into blocks, in the order a person would read them. Leave nothing out.\nEach block has a type:\n- \"text\": a heading, paragraph, caption, list or page footer\n- \"figure\": a graph, diagram, drawing, map or photo\n- \"table\": a table. Copy its cells row by row.\n- \"question\": only a real exercise or exam question that stands on its own, for example a numbered question or one with\n  options to choose from. Keep each question together with its options.\n  A paragraph that explains something is \"text\", even if it has a question in it or ends with one.\n\nFor text, table and question blocks:\n- \"text\" is exactly what is printed, in the language it is printed in. Do not shorten, explain or translate.\n- Copy the spelling letter by letter, with every vowel sign and every joined letter as printed. Textbooks have spelling\n  mistakes: keep them. Never change a word to the usual or correct spelling. Before you answer, compare each word with the page.\n- \"en\" is a simple English version.\n\nFor figure blocks:\n- Say only what KIND of thing it is, in a few words, for example \"distance-time graph\" or \"photo of a plant\".\n  \"text\" says it in Telugu, \"en\" says it in English.\n- Never say what the figure shows: no values, no results, no labels, no colours.\n- Words printed inside a figure belong to the figure. Do not copy them and do not make a block for them.\n\n\"box_2d\" is the place of the block on the page: [ymin, xmin, ymax, xmax], normalized to 0-1000.",
+  "answer": {
+    "blocks": [
+      {
+        "type": "text",
+        "text": "ఆపి చెక్ చెయ్యమనీ సారాంశం. సరిగ్గా 12 గంటలకి కారు స్టేషను ముందు నుండి వెళ్ళింది. పోలీసులు కూడా పెట్రోలింగ్ జీప్ ను సరిగ్గా 12 గంటలకు ప్రారంభించారు. అయితే రెండు నిముషాలపాటు ఇంజనుకి సంబంధించిన ఇబ్బంది వలన బండి ముందుకు కదలలేదు. దయచేసి జవాబులివ్వండి:",
+        "en": "The gist was to stop and check it. At exactly 12 o'clock the car passed in front of the station. The police also started the patrolling jeep at exactly 12 o'clock. But because of engine trouble the vehicle did not move forward for two minutes. Please answer:",
+        "box_2d": [
+          74,
+          131,
+          136,
+          897
+        ]
+      },
+      {
+        "type": "question",
+        "text": "(i) ఒకవేళ కారు ఆగకుండా నడుస్తూ ఉండి ఉంటే - మరి రేఖ x అక్షానికి సమాంతరంగా ఎందుకుంది?",
+        "en": "(i) If the car had kept moving without stopping, then why is the line parallel to the x axis?",
+        "box_2d": [
+          162,
+          131,
+          181,
+          772
+        ]
+      },
+      {
+        "type": "question",
+        "text": "(ii) పోలీసు జీపుకి రెండు నిముషాల ముందు కోసం గ్రాఫ్ గియ్యండి. అప్పుడు పోలీసు జీపు నడిచే స్థితిలో లేదు. గ్రాఫ్ మీద",
+        "en": "(ii) Draw a graph for the police jeep for the first two minutes. At that time the police jeep was not in a condition to move. On the graph,",
+        "box_2d": [
+          189,
+          131,
+          211,
+          883
+        ]
+      },
+      {
+        "type": "question",
+        "text": "గీత గీసి చూపండి.",
+        "en": "show it by drawing a line.",
+        "box_2d": [
+          380,
+          160,
+          396,
+          277
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "వేగం-కాలం గ్రాఫ్",
+        "en": "speed-time graph",
+        "box_2d": [
+          215,
+          335,
+          359,
+          665
+        ]
+      },
+      {
+        "type": "question",
+        "text": "3. పక్కనున్న గ్రాఫును చూడండి. కింది ప్రశ్నలకు జవాబులివ్వండి.\n(i) ఏ రైలు బండి నడుస్తోంది? ఏది ఆగి ఉంది?\n(ii) ఈ గ్రాఫు ఎందుకు వేరుగా ఉంది?",
+        "en": "3. Look at the graph alongside. Answer the questions below.\n(i) Which train is moving? Which one is stopped?\n(ii) Why is this graph different?",
+        "box_2d": [
+          411,
+          103,
+          534,
+          381
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "వేగం-కాలం గ్రాఫ్",
+        "en": "speed-time graph",
+        "box_2d": [
+          381,
+          404,
+          557,
+          643
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "దూరం-కాలం గ్రాఫ్",
+        "en": "distance-time graph",
+        "box_2d": [
+          381,
+          655,
+          557,
+          886
+        ]
+      },
+      {
+        "type": "question",
+        "text": "4. కింద ఇవ్వబడిన పట్టికలో వేరు వేరు వేగాలతో నడుస్తున్న వస్తువులకి సంబంధించిన గణాంకాలు ఇవ్వబడ్డాయి. గణాంకాలను వాడుకుంటూ గ్రాఫు తయరుచెయ్యండి.",
+        "en": "4. The table below gives data about objects moving at different speeds. Use the data to make a graph.",
+        "box_2d": [
+          571,
+          103,
+          605,
+          894
+        ]
+      },
+      {
+        "type": "table",
+        "text": "Time (sec) | 0 | 1 | 2 | 3 | 4 | 5 | 6\nObject 1 speed (m/s) | 0 | 2 | 4 | 6 | 8 | 10 | 12\nObject 2 speed (m/s) | 0 | 1 | 2 | 3 | 4 | 5 | 6",
+        "en": "Time (sec) | 0 | 1 | 2 | 3 | 4 | 5 | 6\nObject 1 speed (m/s) | 0 | 2 | 4 | 6 | 8 | 10 | 12\nObject 2 speed (m/s) | 0 | 1 | 2 | 3 | 4 | 5 | 6",
+        "box_2d": [
+          615,
+          104,
+          685,
+          897
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "ఖాళీ గ్రాఫ్ కాగితం",
+        "en": "blank graph paper",
+        "box_2d": [
+          690,
+          105,
+          927,
+          897
+        ]
+      },
+      {
+        "type": "text",
+        "text": "26 | చలనం",
+        "en": "26 | Motion",
+        "box_2d": [
+          951,
+          112,
+          969,
+          202
+        ]
+      }
+    ]
+  }
+}

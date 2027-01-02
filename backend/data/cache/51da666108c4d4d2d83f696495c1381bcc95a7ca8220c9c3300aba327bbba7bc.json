@@ -1,0 +1,99 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ReaderAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T14:52:54.617370+00:00",
+  "prompt": "You copy one page of a school textbook so that it can be read aloud. The page is in Telugu.\n\nSplit the page into blocks, in the order a person would read them. Leave nothing out.\nEach block has a type:\n- \"text\": a heading, paragraph, caption, list or page footer\n- \"figure\": a graph, diagram, drawing, map or photo\n- \"table\": a table. Copy its cells row by row.\n- \"question\": only a real exercise or exam question that stands on its own, for example a numbered question or one with\n  options to choose from. Keep each question together with its options.\n  A paragraph that explains something is \"text\", even if it has a question in it or ends with one.\n\nFor text, table and question blocks:\n- \"text\" is exactly what is printed, in the language it is printed in. Do not shorten, explain or translate.\n- Copy the spelling letter by letter, with every vowel sign and every joined letter as printed. Textbooks have spelling\n  mistakes: keep them. Never change a word to the usual or correct spelling. Before you answer, compare each word with the page.\n- \"en\" is a simple English version.\n\nFor figure blocks:\n- Say only what KIND of thing it is, in a few words, for example \"distance-time graph\" or \"photo of a plant\".\n  \"text\" says it in Telugu, \"en\" says it in English.\n- Never say what the figure shows: no values, no results, no labels, no colours.\n- Words printed inside a figure belong to the figure. Do not copy them and do not make a block for them.\n\n\"box_2d\" is the place of the block on the page: [ymin, xmin, ymax, xmax], normalized to 0-1000.",
+  "answer": {
+    "blocks": [
+      {
+        "type": "text",
+        "text": "యూనిట్ 6",
+        "en": "Unit 6",
+        "box_2d": [
+          27,
+          748,
+          46,
+          1000
+        ]
+      },
+      {
+        "type": "text",
+        "text": "రన్ కిట్టి రన్",
+        "en": "Run Kitty Run",
+        "box_2d": [
+          196,
+          104,
+          242,
+          336
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "కంప్యూటర్ ఆట తెర చిత్రం",
+        "en": "screenshot of a computer game",
+        "box_2d": [
+          343,
+          104,
+          673,
+          895
+        ]
+      },
+      {
+        "type": "text",
+        "text": "ఇప్పుడు మనం ఒక ఆట ఆడదాం. మీరు ఆటను ఎలా ఆడాలో తెలుసుకోవడానికి మొదట సూచనలు తెలుసుకోవడం అవసరం.",
+        "en": "Now let us play a game. To know how to play the game, you first need to know the instructions.",
+        "box_2d": [
+          708,
+          104,
+          746,
+          895
+        ]
+      },
+      {
+        "type": "text",
+        "text": "ఇది ఇద్దరు ఆటగాళ్ల ఆట, మొదటి మీరు ఒక భాగస్వామిని ఎంచుకోవాలి. ప్రతి భాగస్వామి ఆడవలసిన ఆట కూడా మీరు అర్థం చేసుకోవాలి.",
+        "en": "This is a two-player game. First you must choose a partner. You must also understand the game each partner has to play.",
+        "box_2d": [
+          760,
+          104,
+          802,
+          895
+        ]
+      },
+      {
+        "type": "text",
+        "text": "ఆడేటప్పుడు మీ భాగస్వామితో ఏదైనా చర్చించడానికి మీకు స్వేఛ్చ ఉంది.",
+        "en": "While playing, you are free to discuss anything with your partner.",
+        "box_2d": [
+          813,
+          104,
+          833,
+          576
+        ]
+      },
+      {
+        "type": "text",
+        "text": "సంతోషంగా ఆడండి.",
+        "en": "Play happily.",
+        "box_2d": [
+          844,
+          104,
+          862,
+          247
+        ]
+      },
+      {
+        "type": "text",
+        "text": "చలనం | 29",
+        "en": "Motion | 29",
+        "box_2d": [
+          950,
+          792,
+          968,
+          887
+        ]
+      }
+    ]
+  }
+}

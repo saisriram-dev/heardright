@@ -1,0 +1,1901 @@
+{
+  "name": "hi-159",
+  "language": "hi",
+  "page": 159,
+  "report": null,
+  "state": "scored",
+  "why": null,
+  "date": "2027-01-02T15:05:58.738693Z",
+  "models": {
+    "eyes": "claude-opus-5-6",
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "scores": {
+    "asked": 12,
+    "kept": 9,
+    "dropped_guessable": 3,
+    "dropped_unclear": 0,
+    "before": 11,
+    "after": 100
+  },
+  "steps": {
+    "page": "96212a6b323d8d51075ac950be2614caead405e7508a0a4b3cdeaa00cd695797",
+    "rules": "",
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "table",
+        "order": 1,
+        "box": [
+          0.104,
+          0.067,
+          0.897,
+          0.114
+        ],
+        "content": {
+          "text": "समय (min) | 12.00 | 12.15 | | 12.40 |\nदूरी (km) | 0.0 | | 10 | | 20",
+          "en": "Time (min) | 12.00 | 12.15 | | 12.40 |\nDistance (km) | 0.0 | | 10 | | 20"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b2",
+        "type": "figure",
+        "order": 2,
+        "box": [
+          0.262,
+          0.184,
+          0.762,
+          0.411
+        ],
+        "content": {
+          "text": "दूरी-समय ग्राफ",
+          "en": "distance-time graph"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b3",
+        "type": "question",
+        "order": 3,
+        "box": [
+          0.104,
+          0.125,
+          0.872,
+          0.164
+        ],
+        "content": {
+          "text": "3. नीचे दिया गया ग्राफ दो बहनों किमि और जिकि की उनके घर से स्कूल की यात्रा को दिखा रहा है। किमि किताबों की दुकान पर थोड़ी देर के लिए रुकी। कुछ ही देर में जिकि भी वहां पहुंची। किताबों के दुकान से",
+          "en": "3. The graph given below shows the journey of two sisters, Kimi and Ziki, from their home to school. Kimi stopped at the book shop for a little while. Soon Ziki also reached there. From the book shop"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b4",
+        "type": "question",
+        "order": 4,
+        "box": [
+          0.127,
+          0.428,
+          0.799,
+          0.448
+        ],
+        "content": {
+          "text": "दोनों साथ में स्कूल गई। ग्राफ में दी गई जानकारी का उपयोग करते हुए तालिका को पूरा करो।",
+          "en": "both went to school together. Complete the table using the information given in the graph."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b5",
+        "type": "question",
+        "order": 5,
+        "box": [
+          0.104,
+          0.458,
+          0.546,
+          0.478
+        ],
+        "content": {
+          "text": "1. किताबों की दुकान तक पहुंचने में किसने कम समय लिया?",
+          "en": "1. Who took less time to reach the book shop?"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b6",
+        "type": "question",
+        "order": 6,
+        "box": [
+          0.104,
+          0.489,
+          0.425,
+          0.508
+        ],
+        "content": {
+          "text": "2. किमि कितनी देर तक दुकान में रुकी रही?",
+          "en": "2. For how long did Kimi stay at the shop?"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b7",
+        "type": "question",
+        "order": 7,
+        "box": [
+          0.104,
+          0.519,
+          0.801,
+          0.539
+        ],
+        "content": {
+          "text": "3. क्या आप ग्राफ में उस हिस्से को पहचान सकते है जो किमि के दुकान में रुकने को दर्शा रहा है?",
+          "en": "3. Can you identify the part of the graph that shows Kimi stopping at the shop?"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b8",
+        "type": "question",
+        "order": 8,
+        "box": [
+          0.104,
+          0.549,
+          0.71,
+          0.569
+        ],
+        "content": {
+          "text": "4. स्कूल और दुकान के बीच की दूरी और घर और दुकान के बीच की दूरी क्या होगी?",
+          "en": "4. What will be the distance between the school and the shop, and the distance between the home and the shop?"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b9",
+        "type": "figure",
+        "order": 9,
+        "box": [
+          0.104,
+          0.602,
+          0.584,
+          0.858
+        ],
+        "content": {
+          "text": "दूरी-समय ग्राफ",
+          "en": "distance-time graph"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b10",
+        "type": "table",
+        "order": 10,
+        "box": [
+          0.59,
+          0.618,
+          0.896,
+          0.826
+        ],
+        "content": {
+          "text": "समय (sec) | किमि (m) | जिकि (m)\n0 | |\n5 | |\n15 | |\n20 | |\n25 | |\n30 | |\n35 | |\n40 | |",
+          "en": "Time (sec) | Kimi (m) | Ziki (m)\n0 | |\n5 | |\n15 | |\n20 | |\n25 | |\n30 | |\n35 | |\n40 | |"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b11",
+        "type": "text",
+        "order": 11,
+        "box": [
+          0.831,
+          0.956,
+          0.906,
+          0.974
+        ],
+        "content": {
+          "text": "गति | 151",
+          "en": "Motion | 151"
+        },
+        "existing_alt": null
+      }
+    ],
+    "written": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "ऊपर वाले ग्राफ में समतल (सीधी लेटी) रेखा कितनी दूरी पर बनी है?",
+          "en": "In the upper graph, at what distance is the flat line drawn?"
+        },
+        "options": [
+          {
+            "text": "20 km",
+            "en": "20 km"
+          },
+          {
+            "text": "30 km",
+            "en": "30 km"
+          },
+          {
+            "text": "5 km",
+            "en": "5 km"
+          },
+          {
+            "text": "10 km",
+            "en": "10 km"
+          }
+        ],
+        "answer": 3,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "ऊपर वाले ग्राफ में समतल रेखा कुल कितने समय तक चलती है?",
+          "en": "In the upper graph, how long does the flat line last in all?"
+        },
+        "options": [
+          {
+            "text": "10 मिनट",
+            "en": "10 minutes"
+          },
+          {
+            "text": "15 मिनट",
+            "en": "15 minutes"
+          },
+          {
+            "text": "30 मिनट",
+            "en": "30 minutes"
+          },
+          {
+            "text": "20 मिनट",
+            "en": "20 minutes"
+          }
+        ],
+        "answer": 3,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "ऊपर वाले ग्राफ में 20 km की दूरी वाला अकेला बिंदु किस समय पर है?",
+          "en": "In the upper graph, at what time is the single point at 20 km?"
+        },
+        "options": [
+          {
+            "text": "12:50 बजे",
+            "en": "12:50"
+          },
+          {
+            "text": "1:00 बजे",
+            "en": "1:00"
+          },
+          {
+            "text": "12:55 बजे",
+            "en": "12:55"
+          },
+          {
+            "text": "12:45 बजे",
+            "en": "12:45"
+          }
+        ],
+        "answer": 1,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "ऊपर वाले ग्राफ में 12:15 बजे का बिंदु समतल रेखा की तुलना में कहाँ है?",
+          "en": "In the upper graph, where is the 12:15 point compared with the flat line?"
+        },
+        "options": [
+          {
+            "text": "समतल रेखा के बराबर",
+            "en": "Level with the flat line"
+          },
+          {
+            "text": "समतल रेखा से नीचे",
+            "en": "Below the flat line"
+          },
+          {
+            "text": "समतल रेखा से ऊपर",
+            "en": "Above the flat line"
+          },
+          {
+            "text": "समय के अक्ष के ऊपर ही",
+            "en": "Right on the time axis"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में बिंदु A कितनी दूरी पर है?",
+          "en": "In the graph of Kimi and Ziki, at what distance is point A?"
+        },
+        "options": [
+          {
+            "text": "200 मीटर",
+            "en": "200 metres"
+          },
+          {
+            "text": "800 मीटर",
+            "en": "800 metres"
+          },
+          {
+            "text": "600 मीटर",
+            "en": "600 metres"
+          },
+          {
+            "text": "400 मीटर",
+            "en": "400 metres"
+          }
+        ],
+        "answer": 2,
+        "about": "b9",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में बिंदु D कितनी दूरी पर है?",
+          "en": "In the graph of Kimi and Ziki, at what distance is point D?"
+        },
+        "options": [
+          {
+            "text": "1200 मीटर",
+            "en": "1200 metres"
+          },
+          {
+            "text": "400 मीटर",
+            "en": "400 metres"
+          },
+          {
+            "text": "1000 मीटर",
+            "en": "1000 metres"
+          },
+          {
+            "text": "800 मीटर",
+            "en": "800 metres"
+          }
+        ],
+        "answer": 2,
+        "about": "b9",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में बिंदु B समय के अक्ष की किस संख्या के ठीक ऊपर है?",
+          "en": "In the graph of Kimi and Ziki, point B is right above which number on the time axis?"
+        },
+        "options": [
+          {
+            "text": "15",
+            "en": "15"
+          },
+          {
+            "text": "25",
+            "en": "25"
+          },
+          {
+            "text": "20",
+            "en": "20"
+          },
+          {
+            "text": "35",
+            "en": "35"
+          }
+        ],
+        "answer": 1,
+        "about": "b9",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में बिंदु D समय के अक्ष की किस संख्या के ठीक ऊपर है?",
+          "en": "In the graph of Kimi and Ziki, point D is right above which number on the time axis?"
+        },
+        "options": [
+          {
+            "text": "20",
+            "en": "20"
+          },
+          {
+            "text": "35",
+            "en": "35"
+          },
+          {
+            "text": "30",
+            "en": "30"
+          },
+          {
+            "text": "40",
+            "en": "40"
+          }
+        ],
+        "answer": 3,
+        "about": "b9",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में इनमें से कौन-सा भाग सबसे ज़्यादा खड़ी चढ़ाई वाला है?",
+          "en": "In the graph of Kimi and Ziki, which of these parts is the steepest?"
+        },
+        "options": [
+          {
+            "text": "0 से B तक",
+            "en": "From 0 to B"
+          },
+          {
+            "text": "C से D तक",
+            "en": "From C to D"
+          },
+          {
+            "text": "0 से A तक",
+            "en": "From 0 to A"
+          },
+          {
+            "text": "B से C तक",
+            "en": "From B to C"
+          }
+        ],
+        "answer": 2,
+        "about": "b9",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में D से E तक रेखा कैसी चलती है?",
+          "en": "In the graph of Kimi and Ziki, how does the line go from D to E?"
+        },
+        "options": [
+          {
+            "text": "लगातार ऊपर जाती है",
+            "en": "It keeps going up"
+          },
+          {
+            "text": "एक ही ऊँचाई पर रहती है",
+            "en": "It stays at the same height"
+          },
+          {
+            "text": "लगातार नीचे आती है",
+            "en": "It keeps coming down"
+          },
+          {
+            "text": "पहले ऊपर, फिर नीचे जाती है",
+            "en": "It goes up first, then down"
+          }
+        ],
+        "answer": 1,
+        "about": "b9",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "पाठ के अनुसार किमि और जिकि का आपस में क्या रिश्ता है?",
+          "en": "According to the text, how are Kimi and Ziki related?"
+        },
+        "options": [
+          {
+            "text": "वे सहेलियाँ हैं",
+            "en": "They are friends"
+          },
+          {
+            "text": "वे बहनें हैं",
+            "en": "They are sisters"
+          },
+          {
+            "text": "वे पड़ोसी हैं",
+            "en": "They are neighbours"
+          },
+          {
+            "text": "वे माँ और बेटी हैं",
+            "en": "They are mother and daughter"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "पाठ के अनुसार किताबों की दुकान से किमि और जिकि स्कूल कैसे गईं?",
+          "en": "According to the text, how did Kimi and Ziki go to school from the book shop?"
+        },
+        "options": [
+          {
+            "text": "जिकि पहले, किमि बाद में",
+            "en": "Ziki first, Kimi later"
+          },
+          {
+            "text": "दोनों एक साथ गईं",
+            "en": "Both went together"
+          },
+          {
+            "text": "किमि पहले, जिकि बाद में",
+            "en": "Kimi first, Ziki later"
+          },
+          {
+            "text": "दोनों अलग रास्तों से गईं",
+            "en": "Both went by different ways"
+          }
+        ],
+        "answer": 1,
+        "about": "b4",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      }
+    ],
+    "exam": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "ऊपर वाले ग्राफ में समतल (सीधी लेटी) रेखा कितनी दूरी पर बनी है?",
+          "en": "In the upper graph, at what distance is the flat line drawn?"
+        },
+        "options": [
+          {
+            "text": "20 km",
+            "en": "20 km"
+          },
+          {
+            "text": "30 km",
+            "en": "30 km"
+          },
+          {
+            "text": "5 km",
+            "en": "5 km"
+          },
+          {
+            "text": "10 km",
+            "en": "10 km"
+          }
+        ],
+        "answer": 3,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "ऊपर वाले ग्राफ में समतल रेखा कुल कितने समय तक चलती है?",
+          "en": "In the upper graph, how long does the flat line last in all?"
+        },
+        "options": [
+          {
+            "text": "10 मिनट",
+            "en": "10 minutes"
+          },
+          {
+            "text": "15 मिनट",
+            "en": "15 minutes"
+          },
+          {
+            "text": "30 मिनट",
+            "en": "30 minutes"
+          },
+          {
+            "text": "20 मिनट",
+            "en": "20 minutes"
+          }
+        ],
+        "answer": 3,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "ऊपर वाले ग्राफ में 20 km की दूरी वाला अकेला बिंदु किस समय पर है?",
+          "en": "In the upper graph, at what time is the single point at 20 km?"
+        },
+        "options": [
+          {
+            "text": "12:50 बजे",
+            "en": "12:50"
+          },
+          {
+            "text": "1:00 बजे",
+            "en": "1:00"
+          },
+          {
+            "text": "12:55 बजे",
+            "en": "12:55"
+          },
+          {
+            "text": "12:45 बजे",
+            "en": "12:45"
+          }
+        ],
+        "answer": 1,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "ऊपर वाले ग्राफ में 12:15 बजे का बिंदु समतल रेखा की तुलना में कहाँ है?",
+          "en": "In the upper graph, where is the 12:15 point compared with the flat line?"
+        },
+        "options": [
+          {
+            "text": "समतल रेखा के बराबर",
+            "en": "Level with the flat line"
+          },
+          {
+            "text": "समतल रेखा से नीचे",
+            "en": "Below the flat line"
+          },
+          {
+            "text": "समतल रेखा से ऊपर",
+            "en": "Above the flat line"
+          },
+          {
+            "text": "समय के अक्ष के ऊपर ही",
+            "en": "Right on the time axis"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में बिंदु A कितनी दूरी पर है?",
+          "en": "In the graph of Kimi and Ziki, at what distance is point A?"
+        },
+        "options": [
+          {
+            "text": "200 मीटर",
+            "en": "200 metres"
+          },
+          {
+            "text": "800 मीटर",
+            "en": "800 metres"
+          },
+          {
+            "text": "600 मीटर",
+            "en": "600 metres"
+          },
+          {
+            "text": "400 मीटर",
+            "en": "400 metres"
+          }
+        ],
+        "answer": 2,
+        "about": "b9",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में बिंदु D कितनी दूरी पर है?",
+          "en": "In the graph of Kimi and Ziki, at what distance is point D?"
+        },
+        "options": [
+          {
+            "text": "1200 मीटर",
+            "en": "1200 metres"
+          },
+          {
+            "text": "400 मीटर",
+            "en": "400 metres"
+          },
+          {
+            "text": "1000 मीटर",
+            "en": "1000 metres"
+          },
+          {
+            "text": "800 मीटर",
+            "en": "800 metres"
+          }
+        ],
+        "answer": 2,
+        "about": "b9",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में बिंदु B समय के अक्ष की किस संख्या के ठीक ऊपर है?",
+          "en": "In the graph of Kimi and Ziki, point B is right above which number on the time axis?"
+        },
+        "options": [
+          {
+            "text": "15",
+            "en": "15"
+          },
+          {
+            "text": "25",
+            "en": "25"
+          },
+          {
+            "text": "20",
+            "en": "20"
+          },
+          {
+            "text": "35",
+            "en": "35"
+          }
+        ],
+        "answer": 1,
+        "about": "b9",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में बिंदु D समय के अक्ष की किस संख्या के ठीक ऊपर है?",
+          "en": "In the graph of Kimi and Ziki, point D is right above which number on the time axis?"
+        },
+        "options": [
+          {
+            "text": "20",
+            "en": "20"
+          },
+          {
+            "text": "35",
+            "en": "35"
+          },
+          {
+            "text": "30",
+            "en": "30"
+          },
+          {
+            "text": "40",
+            "en": "40"
+          }
+        ],
+        "answer": 3,
+        "about": "b9",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में इनमें से कौन-सा भाग सबसे ज़्यादा खड़ी चढ़ाई वाला है?",
+          "en": "In the graph of Kimi and Ziki, which of these parts is the steepest?"
+        },
+        "options": [
+          {
+            "text": "0 से B तक",
+            "en": "From 0 to B"
+          },
+          {
+            "text": "C से D तक",
+            "en": "From C to D"
+          },
+          {
+            "text": "0 से A तक",
+            "en": "From 0 to A"
+          },
+          {
+            "text": "B से C तक",
+            "en": "From B to C"
+          }
+        ],
+        "answer": 2,
+        "about": "b9",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में D से E तक रेखा कैसी चलती है?",
+          "en": "In the graph of Kimi and Ziki, how does the line go from D to E?"
+        },
+        "options": [
+          {
+            "text": "लगातार ऊपर जाती है",
+            "en": "It keeps going up"
+          },
+          {
+            "text": "एक ही ऊँचाई पर रहती है",
+            "en": "It stays at the same height"
+          },
+          {
+            "text": "लगातार नीचे आती है",
+            "en": "It keeps coming down"
+          },
+          {
+            "text": "पहले ऊपर, फिर नीचे जाती है",
+            "en": "It goes up first, then down"
+          }
+        ],
+        "answer": 1,
+        "about": "b9",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "पाठ के अनुसार किमि और जिकि का आपस में क्या रिश्ता है?",
+          "en": "According to the text, how are Kimi and Ziki related?"
+        },
+        "options": [
+          {
+            "text": "वे सहेलियाँ हैं",
+            "en": "They are friends"
+          },
+          {
+            "text": "वे बहनें हैं",
+            "en": "They are sisters"
+          },
+          {
+            "text": "वे पड़ोसी हैं",
+            "en": "They are neighbours"
+          },
+          {
+            "text": "वे माँ और बेटी हैं",
+            "en": "They are mother and daughter"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "पाठ के अनुसार किताबों की दुकान से किमि और जिकि स्कूल कैसे गईं?",
+          "en": "According to the text, how did Kimi and Ziki go to school from the book shop?"
+        },
+        "options": [
+          {
+            "text": "जिकि पहले, किमि बाद में",
+            "en": "Ziki first, Kimi later"
+          },
+          {
+            "text": "दोनों एक साथ गईं",
+            "en": "Both went together"
+          },
+          {
+            "text": "किमि पहले, जिकि बाद में",
+            "en": "Kimi first, Ziki later"
+          },
+          {
+            "text": "दोनों अलग रास्तों से गईं",
+            "en": "Both went by different ways"
+          }
+        ],
+        "answer": 1,
+        "about": "b4",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      }
+    ],
+    "before": {
+      "q1": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q3": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q4": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q5": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q6": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q7": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q8": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q9": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q11": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      }
+    },
+    "first_fixes": [
+      {
+        "block_id": "b2",
+        "description": {
+          "text": "यह दूरी और टाइम का ग्राफ है। नीचे की X लाइन पर टाइम, यानी समय, मिनट में है। यह 12 बजे से 1 बजे तक जाती है। खड़ी Y लाइन पर दूरी किलोमीटर में है, 0 से 30 तक। स्केल में 10 खाने X पर 5 मिनट और Y पर 10 किलोमीटर हैं।\nपहला हिस्सा 12 बजे 0 से शुरू होता है। यह सीधा ऊपर दाईं ओर जाता है और 15 मिनट पर, करीब 15 किलोमीटर पर खत्म होता है।\nदूसरा हिस्सा 20 मिनट से 40 मिनट तक, यानी 20 मिनट, 10 किलोमीटर पर फ्लैट है।\nआखिर में 1 बजे, 20 किलोमीटर पर एक अकेला पॉइंट है।\nये तीनों आपस में जुड़े नहीं हैं।",
+          "en": "This is a graph of distance and time. On the bottom X line is time, in minutes. It goes from 12 o'clock to 1 o'clock. On the upright Y line is distance in kilometres, from 0 to 30. In the scale, 10 divisions are 5 minutes on X and 10 kilometres on Y.\nThe first part starts at 0 at 12 o'clock. It goes straight up to the right and ends at 15 minutes, at about 15 kilometres.\nThe second part is flat at 10 kilometres from 20 minutes to 40 minutes, that is, for 20 minutes.\nAt the end, at 1 o'clock, there is a single point at 20 kilometres.\nThese three are not joined to each other."
+        },
+        "words": 114,
+        "tries": 1,
+        "state": "proposed"
+      },
+      {
+        "block_id": "b9",
+        "description": {
+          "text": "यह किमि और जिकि का दूरी-समय ग्राफ है। नीचे टाइम यानी समय है, सेकंड में। ऊपर की तरफ दूरी है, मीटर में।\nकिमि की लाइन 0 से चढ़कर 5 सेकंड पर पॉइंट A, यानी 600 मीटर, पहुँचती है। फिर 25 सेकंड फ्लैट रहती है, B से होकर C तक। B 25 और C 30 सेकंड पर है। फिर 10 सेकंड चढ़कर D, यानी 1000 मीटर, पहुँचती है। आगे E तक फ्लैट है।\nजिकि की लाइन 0 से 25 सेकंड में B तक चढ़ती है। वहाँ से दोनों लाइनें साथ हैं।\n0 से A सबसे खड़ा हिस्सा है।\nस्केल में सेकंड की जगह मिनट छपा है, शायद गलती से।",
+          "en": "This is a distance-time graph of Kimi and Ziki. Time is along the bottom, in seconds. Distance goes upward, in meters.\nKimi's line rises from 0 and reaches point A, that is 600 meters, at 5 seconds. Then it stays flat for 25 seconds, through B to C. B is at 25 and C at 30 seconds. Then it rises for 10 seconds and reaches D, that is 1000 meters. After that it is flat up to E.\nZiki's line rises from 0 to B in 25 seconds. From there both lines are together.\n0 to A is the steepest part.\nThe scale prints minutes instead of seconds, perhaps by mistake."
+        },
+        "words": 108,
+        "tries": 1,
+        "state": "proposed"
+      }
+    ],
+    "first_after": {
+      "q1": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q3": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "q4": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q5": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q6": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q7": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      },
+      "q8": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q9": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q11": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      }
+    },
+    "second_fixes": null,
+    "second_after": null
+  },
+  "answers": {
+    "2fbbf27088ee34b49cebcf4db44be61ca8617ae5ebd0f7982e0531a365f0661b": {
+      "model": "claude-opus-5-6",
+      "schema": "ReaderAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:02:14.440120+00:00",
+      "answer": {
+        "blocks": [
+          {
+            "type": "table",
+            "text": "समय (min) | 12.00 | 12.15 | | 12.40 |\nदूरी (km) | 0.0 | | 10 | | 20",
+            "en": "Time (min) | 12.00 | 12.15 | | 12.40 |\nDistance (km) | 0.0 | | 10 | | 20",
+            "box_2d": [
+              67,
+              104,
+              114,
+              897
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "दूरी-समय ग्राफ",
+            "en": "distance-time graph",
+            "box_2d": [
+              184,
+              262,
+              411,
+              762
+            ]
+          },
+          {
+            "type": "question",
+            "text": "3. नीचे दिया गया ग्राफ दो बहनों किमि और जिकि की उनके घर से स्कूल की यात्रा को दिखा रहा है। किमि किताबों की दुकान पर थोड़ी देर के लिए रुकी। कुछ ही देर में जिकि भी वहां पहुंची। किताबों के दुकान से",
+            "en": "3. The graph given below shows the journey of two sisters, Kimi and Ziki, from their home to school. Kimi stopped at the book shop for a little while. Soon Ziki also reached there. From the book shop",
+            "box_2d": [
+              125,
+              104,
+              164,
+              872
+            ]
+          },
+          {
+            "type": "question",
+            "text": "दोनों साथ में स्कूल गई। ग्राफ में दी गई जानकारी का उपयोग करते हुए तालिका को पूरा करो।",
+            "en": "both went to school together. Complete the table using the information given in the graph.",
+            "box_2d": [
+              428,
+              127,
+              448,
+              799
+            ]
+          },
+          {
+            "type": "question",
+            "text": "1. किताबों की दुकान तक पहुंचने में किसने कम समय लिया?",
+            "en": "1. Who took less time to reach the book shop?",
+            "box_2d": [
+              458,
+              104,
+              478,
+              546
+            ]
+          },
+          {
+            "type": "question",
+            "text": "2. किमि कितनी देर तक दुकान में रुकी रही?",
+            "en": "2. For how long did Kimi stay at the shop?",
+            "box_2d": [
+              489,
+              104,
+              508,
+              425
+            ]
+          },
+          {
+            "type": "question",
+            "text": "3. क्या आप ग्राफ में उस हिस्से को पहचान सकते है जो किमि के दुकान में रुकने को दर्शा रहा है?",
+            "en": "3. Can you identify the part of the graph that shows Kimi stopping at the shop?",
+            "box_2d": [
+              519,
+              104,
+              539,
+              801
+            ]
+          },
+          {
+            "type": "question",
+            "text": "4. स्कूल और दुकान के बीच की दूरी और घर और दुकान के बीच की दूरी क्या होगी?",
+            "en": "4. What will be the distance between the school and the shop, and the distance between the home and the shop?",
+            "box_2d": [
+              549,
+              104,
+              569,
+              710
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "दूरी-समय ग्राफ",
+            "en": "distance-time graph",
+            "box_2d": [
+              602,
+              104,
+              858,
+              584
+            ]
+          },
+          {
+            "type": "table",
+            "text": "समय (sec) | किमि (m) | जिकि (m)\n0 | |\n5 | |\n15 | |\n20 | |\n25 | |\n30 | |\n35 | |\n40 | |",
+            "en": "Time (sec) | Kimi (m) | Ziki (m)\n0 | |\n5 | |\n15 | |\n20 | |\n25 | |\n30 | |\n35 | |\n40 | |",
+            "box_2d": [
+              618,
+              590,
+              826,
+              896
+            ]
+          },
+          {
+            "type": "text",
+            "text": "गति | 151",
+            "en": "Motion | 151",
+            "box_2d": [
+              956,
+              831,
+              974,
+              906
+            ]
+          }
+        ]
+      }
+    },
+    "775f9d1e104149c8486ef60b0502ce3e0d60be3bf27f3bd2b0af34b30ffa56f5": {
+      "model": "claude-opus-5-6",
+      "schema": "ExaminerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:02:57.037786+00:00",
+      "answer": {
+        "questions": [
+          {
+            "ask": {
+              "text": "ऊपर वाले ग्राफ में समतल (सीधी लेटी) रेखा कितनी दूरी पर बनी है?",
+              "en": "In the upper graph, at what distance is the flat line drawn?"
+            },
+            "options": [
+              {
+                "text": "5 km",
+                "en": "5 km"
+              },
+              {
+                "text": "10 km",
+                "en": "10 km"
+              },
+              {
+                "text": "20 km",
+                "en": "20 km"
+              },
+              {
+                "text": "30 km",
+                "en": "30 km"
+              }
+            ],
+            "answer": "B",
+            "about": "b2",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "ऊपर वाले ग्राफ में समतल रेखा कुल कितने समय तक चलती है?",
+              "en": "In the upper graph, how long does the flat line last in all?"
+            },
+            "options": [
+              {
+                "text": "10 मिनट",
+                "en": "10 minutes"
+              },
+              {
+                "text": "15 मिनट",
+                "en": "15 minutes"
+              },
+              {
+                "text": "30 मिनट",
+                "en": "30 minutes"
+              },
+              {
+                "text": "20 मिनट",
+                "en": "20 minutes"
+              }
+            ],
+            "answer": "D",
+            "about": "b2",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "ऊपर वाले ग्राफ में 20 km की दूरी वाला अकेला बिंदु किस समय पर है?",
+              "en": "In the upper graph, at what time is the single point at 20 km?"
+            },
+            "options": [
+              {
+                "text": "12:45 बजे",
+                "en": "12:45"
+              },
+              {
+                "text": "12:50 बजे",
+                "en": "12:50"
+              },
+              {
+                "text": "1:00 बजे",
+                "en": "1:00"
+              },
+              {
+                "text": "12:55 बजे",
+                "en": "12:55"
+              }
+            ],
+            "answer": "C",
+            "about": "b2",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "ऊपर वाले ग्राफ में 12:15 बजे का बिंदु समतल रेखा की तुलना में कहाँ है?",
+              "en": "In the upper graph, where is the 12:15 point compared with the flat line?"
+            },
+            "options": [
+              {
+                "text": "समतल रेखा से ऊपर",
+                "en": "Above the flat line"
+              },
+              {
+                "text": "समतल रेखा से नीचे",
+                "en": "Below the flat line"
+              },
+              {
+                "text": "समतल रेखा के बराबर",
+                "en": "Level with the flat line"
+              },
+              {
+                "text": "समय के अक्ष के ऊपर ही",
+                "en": "Right on the time axis"
+              }
+            ],
+            "answer": "A",
+            "about": "b2",
+            "kind": "comparison",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "किमि और जिकि के ग्राफ में बिंदु A कितनी दूरी पर है?",
+              "en": "In the graph of Kimi and Ziki, at what distance is point A?"
+            },
+            "options": [
+              {
+                "text": "200 मीटर",
+                "en": "200 metres"
+              },
+              {
+                "text": "400 मीटर",
+                "en": "400 metres"
+              },
+              {
+                "text": "600 मीटर",
+                "en": "600 metres"
+              },
+              {
+                "text": "800 मीटर",
+                "en": "800 metres"
+              }
+            ],
+            "answer": "C",
+            "about": "b9",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "किमि और जिकि के ग्राफ में बिंदु D कितनी दूरी पर है?",
+              "en": "In the graph of Kimi and Ziki, at what distance is point D?"
+            },
+            "options": [
+              {
+                "text": "1000 मीटर",
+                "en": "1000 metres"
+              },
+              {
+                "text": "1200 मीटर",
+                "en": "1200 metres"
+              },
+              {
+                "text": "800 मीटर",
+                "en": "800 metres"
+              },
+              {
+                "text": "400 मीटर",
+                "en": "400 metres"
+              }
+            ],
+            "answer": "A",
+            "about": "b9",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "किमि और जिकि के ग्राफ में बिंदु B समय के अक्ष की किस संख्या के ठीक ऊपर है?",
+              "en": "In the graph of Kimi and Ziki, point B is right above which number on the time axis?"
+            },
+            "options": [
+              {
+                "text": "15",
+                "en": "15"
+              },
+              {
+                "text": "25",
+                "en": "25"
+              },
+              {
+                "text": "20",
+                "en": "20"
+              },
+              {
+                "text": "35",
+                "en": "35"
+              }
+            ],
+            "answer": "B",
+            "about": "b9",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "किमि और जिकि के ग्राफ में बिंदु D समय के अक्ष की किस संख्या के ठीक ऊपर है?",
+              "en": "In the graph of Kimi and Ziki, point D is right above which number on the time axis?"
+            },
+            "options": [
+              {
+                "text": "20",
+                "en": "20"
+              },
+              {
+                "text": "30",
+                "en": "30"
+              },
+              {
+                "text": "35",
+                "en": "35"
+              },
+              {
+                "text": "40",
+                "en": "40"
+              }
+            ],
+            "answer": "D",
+            "about": "b9",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "किमि और जिकि के ग्राफ में इनमें से कौन-सा भाग सबसे ज़्यादा खड़ी चढ़ाई वाला है?",
+              "en": "In the graph of Kimi and Ziki, which of these parts is the steepest?"
+            },
+            "options": [
+              {
+                "text": "0 से A तक",
+                "en": "From 0 to A"
+              },
+              {
+                "text": "0 से B तक",
+                "en": "From 0 to B"
+              },
+              {
+                "text": "B से C तक",
+                "en": "From B to C"
+              },
+              {
+                "text": "C से D तक",
+                "en": "From C to D"
+              }
+            ],
+            "answer": "A",
+            "about": "b9",
+            "kind": "comparison",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "किमि और जिकि के ग्राफ में D से E तक रेखा कैसी चलती है?",
+              "en": "In the graph of Kimi and Ziki, how does the line go from D to E?"
+            },
+            "options": [
+              {
+                "text": "लगातार ऊपर जाती है",
+                "en": "It keeps going up"
+              },
+              {
+                "text": "लगातार नीचे आती है",
+                "en": "It keeps coming down"
+              },
+              {
+                "text": "एक ही ऊँचाई पर रहती है",
+                "en": "It stays at the same height"
+              },
+              {
+                "text": "पहले ऊपर, फिर नीचे जाती है",
+                "en": "It goes up first, then down"
+              }
+            ],
+            "answer": "C",
+            "about": "b9",
+            "kind": "shape",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "पाठ के अनुसार किमि और जिकि का आपस में क्या रिश्ता है?",
+              "en": "According to the text, how are Kimi and Ziki related?"
+            },
+            "options": [
+              {
+                "text": "वे सहेलियाँ हैं",
+                "en": "They are friends"
+              },
+              {
+                "text": "वे पड़ोसी हैं",
+                "en": "They are neighbours"
+              },
+              {
+                "text": "वे माँ और बेटी हैं",
+                "en": "They are mother and daughter"
+              },
+              {
+                "text": "वे बहनें हैं",
+                "en": "They are sisters"
+              }
+            ],
+            "answer": "D",
+            "about": "b3",
+            "kind": "text",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "पाठ के अनुसार किताबों की दुकान से किमि और जिकि स्कूल कैसे गईं?",
+              "en": "According to the text, how did Kimi and Ziki go to school from the book shop?"
+            },
+            "options": [
+              {
+                "text": "किमि पहले, जिकि बाद में",
+                "en": "Kimi first, Ziki later"
+              },
+              {
+                "text": "दोनों एक साथ गईं",
+                "en": "Both went together"
+              },
+              {
+                "text": "जिकि पहले, किमि बाद में",
+                "en": "Ziki first, Kimi later"
+              },
+              {
+                "text": "दोनों अलग रास्तों से गईं",
+                "en": "Both went by different ways"
+              }
+            ],
+            "answer": "B",
+            "about": "b4",
+            "kind": "text",
+            "written_by": "ai"
+          }
+        ]
+      }
+    },
+    "cd5027ee2064e4155b311d33e680a1bd664d6112828290f5568a48f5fa781282": {
+      "model": "claude-opus-5-6",
+      "schema": "SightedCheckerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:03:05.959547+00:00",
+      "answer": {
+        "q1": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q2": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q3": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q4": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q5": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q6": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q7": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q8": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q9": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q10": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q11": {
+          "answer": "B",
+          "needs": "b3",
+          "repeats": "none"
+        },
+        "q12": {
+          "answer": "B",
+          "needs": "b4",
+          "repeats": "none"
+        }
+      }
+    },
+    "ac74859ab29126fb827c0231467a41e6e8e5c8d990ea7c0be38cf8be00646932": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:03:16.853501+00:00",
+      "answer": {
+        "q1": "B",
+        "q2": "D",
+        "q3": "A",
+        "q4": "B",
+        "q5": "B",
+        "q6": "B",
+        "q7": "C",
+        "q8": "B",
+        "q9": "C",
+        "q10": "C",
+        "q11": "C",
+        "q12": "A"
+      }
+    },
+    "850aadc0a5add7608f8eb939ea5a01a854637c3625d7aea0dffc91329192ce31": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:03:34.056870+00:00",
+      "answer": {
+        "q1": "B",
+        "q2": "C",
+        "q3": "B",
+        "q4": "A",
+        "q5": "C",
+        "q6": "B",
+        "q7": "D",
+        "q8": "A",
+        "q9": "C",
+        "q10": "D",
+        "q11": "D",
+        "q12": "A"
+      }
+    },
+    "6ede227fa12ebf6cc5742b57edff6a1d3bd1081a99c4f7173b8c4032314280fb": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:03:40.502389+00:00",
+      "answer": {
+        "q1": "A",
+        "q2": "C",
+        "q3": "B",
+        "q4": "D",
+        "q5": "B",
+        "q6": "A",
+        "q7": "C",
+        "q8": "B",
+        "q9": "D",
+        "q10": "A",
+        "q11": "C",
+        "q12": "D"
+      }
+    },
+    "f4447fc4cc0d95c2388d41a05dddfcee81e993f4937d181ed19e804cc318207d": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:03:53.825932+00:00",
+      "answer": {
+        "q1": "E",
+        "q3": "E",
+        "q4": "E",
+        "q5": "E",
+        "q6": "E",
+        "q7": "E",
+        "q8": "E",
+        "q9": "E",
+        "q11": "C"
+      }
+    },
+    "a0b4f42e7c53f7a8bef318920853e68d0b09f565251f4506c11493115fb02863": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:04:09.728999+00:00",
+      "answer": {
+        "q1": "E",
+        "q3": "E",
+        "q4": "E",
+        "q5": "E",
+        "q6": "E",
+        "q7": "E",
+        "q8": "E",
+        "q9": "E",
+        "q11": "B"
+      }
+    },
+    "7efecdf84b50833346fc81fe85f2e36c9b998dacd06e9a1e485ad09a84bfd3b0": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:04:41.757091+00:00",
+      "answer": {
+        "q1": "E",
+        "q3": "E",
+        "q4": "E",
+        "q5": "E",
+        "q6": "E",
+        "q7": "E",
+        "q8": "E",
+        "q9": "E",
+        "q11": "A"
+      }
+    },
+    "2c8bec6fba2cfdadc59d9efd7ef5f2d6a667cd5a9942c1177037931075ea86bd": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:05:02.184555+00:00",
+      "answer": {
+        "text": "यह दूरी और टाइम का ग्राफ है। नीचे की X लाइन पर टाइम, यानी समय, मिनट में है। यह 12 बजे से 1 बजे तक जाती है। खड़ी Y लाइन पर दूरी किलोमीटर में है, 0 से 30 तक। स्केल में 10 खाने X पर 5 मिनट और Y पर 10 किलोमीटर हैं।\nपहला हिस्सा 12 बजे 0 से शुरू होता है। यह सीधा ऊपर दाईं ओर जाता है और 15 मिनट पर, करीब 15 किलोमीटर पर खत्म होता है।\nदूसरा हिस्सा 20 मिनट से 40 मिनट तक, यानी 20 मिनट, 10 किलोमीटर पर फ्लैट है।\nआखिर में 1 बजे, 20 किलोमीटर पर एक अकेला पॉइंट है।\nये तीनों आपस में जुड़े नहीं हैं।",
+        "en": "This is a graph of distance and time. On the bottom X line is time, in minutes. It goes from 12 o'clock to 1 o'clock. On the upright Y line is distance in kilometres, from 0 to 30. In the scale, 10 divisions are 5 minutes on X and 10 kilometres on Y.\nThe first part starts at 0 at 12 o'clock. It goes straight up to the right and ends at 15 minutes, at about 15 kilometres.\nThe second part is flat at 10 kilometres from 20 minutes to 40 minutes, that is, for 20 minutes.\nAt the end, at 1 o'clock, there is a single point at 20 kilometres.\nThese three are not joined to each other."
+      }
+    },
+    "614419924c884137561f3313521ae662826527d4fae906b6863ac95140e1680b": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:05:31.024689+00:00",
+      "answer": {
+        "text": "यह किमि और जिकि का दूरी-समय ग्राफ है। नीचे टाइम यानी समय है, सेकंड में। ऊपर की तरफ दूरी है, मीटर में।\nकिमि की लाइन 0 से चढ़कर 5 सेकंड पर पॉइंट A, यानी 600 मीटर, पहुँचती है। फिर 25 सेकंड फ्लैट रहती है, B से होकर C तक। B 25 और C 30 सेकंड पर है। फिर 10 सेकंड चढ़कर D, यानी 1000 मीटर, पहुँचती है। आगे E तक फ्लैट है।\nजिकि की लाइन 0 से 25 सेकंड में B तक चढ़ती है। वहाँ से दोनों लाइनें साथ हैं।\n0 से A सबसे खड़ा हिस्सा है।\nस्केल में सेकंड की जगह मिनट छपा है, शायद गलती से।",
+        "en": "This is a distance-time graph of Kimi and Ziki. Time is along the bottom, in seconds. Distance goes upward, in meters.\nKimi's line rises from 0 and reaches point A, that is 600 meters, at 5 seconds. Then it stays flat for 25 seconds, through B to C. B is at 25 and C at 30 seconds. Then it rises for 10 seconds and reaches D, that is 1000 meters. After that it is flat up to E.\nZiki's line rises from 0 to B in 25 seconds. From there both lines are together.\n0 to A is the steepest part.\nThe scale prints minutes instead of seconds, perhaps by mistake."
+      }
+    },
+    "132cb6eb0ee012ab4349b6ce497e4ca1f961b9e9b3d503d9df7ebe8a4fb2b605": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:05:39.059960+00:00",
+      "answer": {
+        "q1": "B",
+        "q3": "A",
+        "q4": "A",
+        "q5": "C",
+        "q6": "D",
+        "q7": "B",
+        "q8": "D",
+        "q9": "D",
+        "q11": "C"
+      }
+    },
+    "1be31e1a5d558630e2fad65a9bc584c966a5c36a5cf72ed875c56f1066faf924": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:05:45.232442+00:00",
+      "answer": {
+        "q1": "A",
+        "q3": "D",
+        "q4": "D",
+        "q5": "B",
+        "q6": "C",
+        "q7": "A",
+        "q8": "C",
+        "q9": "C",
+        "q11": "B"
+      }
+    },
+    "0eaf8a596881e79792055e8577ef97be68373e2831e86d7055e5a417d13c1252": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:05:58.721569+00:00",
+      "answer": {
+        "q1": "D",
+        "q3": "C",
+        "q4": "C",
+        "q5": "A",
+        "q6": "B",
+        "q7": "D",
+        "q8": "B",
+        "q9": "B",
+        "q11": "A"
+      }
+    }
+  }
+}

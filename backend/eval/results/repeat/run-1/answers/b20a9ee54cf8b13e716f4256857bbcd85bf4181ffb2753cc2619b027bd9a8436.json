@@ -1,0 +1,17 @@
+{
+  "model": "sarvam-105b",
+  "schema": "ListenerAnswer",
+  "vote": 2,
+  "saved_at": "2027-01-02T15:29:36.164446+00:00",
+  "prompt": "You are a student. A lesson in Telugu was read aloud to you. These are all the words you heard:\n\n<lesson>\nచిత్రం\nసమయం t4 తో కూడా కలవడం జరుగుతోంది. రెండు వేర్వేరు సమయాల బిందువులకి, ప్రారంభబిందువు నుండీ\nదూరం ఒకేలా ఉంది. అందుకే గ్రాఫ్ యొక్క ఈ భాగంలోని స్థితి యొక్క సమయసాపేక్షతలో మార్పు లేదు. అంటే ఇది విశ్రాంతి స్థితిలో ఉంది. మీరు వక్రంగా ఉన్న - ABCD లు - మరియు AED లలో భేధాన్ని కనిపెట్టి, దీనిలో కుందేలుతో దేనికి సంబంధం ఉందో చెప్పగలరా?\nచలనం | 21\n</lesson>\n\nAnswer every question using only the words in the lesson above.\n- Do not use general knowledge, and do not guess.\n- You may work out an answer from what the lesson says: compare, add, subtract, or follow what happens between two times.\n- If the answer is not said and cannot be worked out from the words, choose E.\n\nq3. B బిందువు నుండి C బిందువు వరకు ఎంత సమయం గడిచింది?\nA. 10 నిమిషాలు\nB. 5 నిమిషాలు\nC. 7 నిమిషాలు\nD. 3 నిమిషాలు\nE. పాఠంలో చెప్పలేదు\n\nq4. AE గీత, BC గీతను ఏ సమయంలో దాటుతుంది?\nA. 8వ నిమిషం\nB. 4వ నిమిషం\nC. 6వ నిమిషం\nD. 5వ నిమిషం\nE. పాఠంలో చెప్పలేదు\n\nq5. ఈ నాలుగు భాగాలలో ఏది అన్నిటికంటే నిటారుగా ఉంది?\nA. AE భాగం\nB. CD భాగం\nC. AB భాగం\nD. BC భాగం\nE. పాఠంలో చెప్పలేదు\n\nq7. E బిందువు నుండి D బిందువు వరకు గీత ఎలా వెళుతుంది?\nA. సమతలంగా ఉంటుంది\nB. కిందికి దిగుతుంది\nC. దిగి మళ్ళీ లేస్తుంది\nD. పైకి లేస్తుంది\nE. పాఠంలో చెప్పలేదు\n\nq8. తాబేలు E బిందువును చేరినప్పుడు, కుందేలు దానికంటే ఎంత వెనుక ఉంది?\nA. 30 మీటర్లు\nB. 60 మీటర్లు\nC. 40 మీటర్లు\nD. 20 మీటర్లు\nE. పాఠంలో చెప్పలేదు\n\nq9. గ్రాఫ్‌లో t2 గుర్తు ఏ సమయాన్ని సూచిస్తుంది?\nA. 3వ నిమిషం\nB. 4వ నిమిషం\nC. 2వ నిమిషం\nD. 1వ నిమిషం\nE. పాఠంలో చెప్పలేదు\n\nq10. t3 సమయంలో AE గీత, B బిందువు కంటే ఎంత దూరం తక్కువలో ఉంది?\nA. 30 మీటర్లు\nB. 20 మీటర్లు\nC. 40 మీటర్లు\nD. 10 మీటర్లు\nE. పాఠంలో చెప్పలేదు\n\nq12. ఏ రెండు వక్రాల మధ్య భేదాన్ని కనిపెట్టమని పాఠం అడుగుతోంది?\nA. AEC మరియు BCD\nB. ABCD మరియు AED\nC. ABC మరియు CDE\nD. ABE మరియు ACD\nE. పాఠంలో చెప్పలేదు\n\nAnswer with only a JSON object, one allowed letter for each question, and no other words.\nAllowed letters: A, B, C, D, E\nWrite it like this: {\"q3\": \"<letter>\", \"q4\": \"<letter>\", \"q5\": \"<letter>\", \"q7\": \"<letter>\", \"q8\": \"<letter>\", \"q9\": \"<letter>\", \"q10\": \"<letter>\", \"q12\": \"<letter>\"}",
+  "answer": {
+    "q3": "E",
+    "q4": "E",
+    "q5": "E",
+    "q7": "E",
+    "q8": "E",
+    "q9": "E",
+    "q10": "E",
+    "q12": "B"
+  }
+}

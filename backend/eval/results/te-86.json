@@ -1,0 +1,1831 @@
+{
+  "name": "te-86",
+  "language": "te",
+  "page": 86,
+  "report": null,
+  "state": "scored",
+  "why": null,
+  "date": "2027-01-02T15:01:58.473125Z",
+  "models": {
+    "eyes": "claude-opus-5-6",
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "scores": {
+    "asked": 12,
+    "kept": 8,
+    "dropped_guessable": 4,
+    "dropped_unclear": 0,
+    "before": 25,
+    "after": 88
+  },
+  "steps": {
+    "page": "9a9d2c77a436ae1f9be7651bc269f080158df88faa0d1e64744e7e61142694b9",
+    "rules": "",
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "table",
+        "order": 1,
+        "box": [
+          0.309,
+          0.067,
+          0.629,
+          0.335
+        ],
+        "content": {
+          "text": "Time (sec) | Kimi (m) | Ziki (m)\n0 | | \n5 | | \n15 | | \n20 | | \n25 | | \n30 | | \n35 | | \n40 | | ",
+          "en": "Time (sec) | Kimi (m) | Ziki (m)\n0 | | \n5 | | \n15 | | \n20 | | \n25 | | \n30 | | \n35 | | \n40 | | "
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b2",
+        "type": "figure",
+        "order": 2,
+        "box": [
+          0.282,
+          0.35,
+          0.714,
+          0.612
+        ],
+        "content": {
+          "text": "దూరం-కాలం గ్రాఫ్",
+          "en": "distance-time graph"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b3",
+        "type": "question",
+        "order": 3,
+        "box": [
+          0.103,
+          0.656,
+          0.896,
+          0.698
+        ],
+        "content": {
+          "text": "4. విమల్, ఆబిద్ లు 1000 మీటర్ల పరుగుపందెంలో పాల్గొన్నారు. గ్రాఫ్ యొక్క వాలు వారి పరుగును చూపుతోంది. ఎవరు వేగంగా పరిగెత్తారు? విమలా? ఆబిదా? మీరు అలా ఎలా ఆలోచించారు?",
+          "en": "4. Vimal and Abid took part in a 1000 metre race. The slope of the graph shows their run. Who ran faster? Vimal? Abid? How did you think so?"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b4",
+        "type": "question",
+        "order": 4,
+        "box": [
+          0.103,
+          0.709,
+          0.896,
+          0.836
+        ],
+        "content": {
+          "text": "5. ఒక స్కూలు బస్సు గ్రామంలోని పిల్లలను తీసుకుని 10 గంటలకు బయల్దేరింది. 11 గంటలకు బస్సు ఒక వంతెన వద్దకి చేరింది. వంతెన పై నుండి వరదనీరు ప్రవహిస్తోంది. బస్సు అక్కడ రెండు గంటలు ఆగి ఉంది. ఒంటిగంటకి వరద నీరు తీసి, వంతెన కింద నుండి నది ప్రహించడం మొదలుపెట్టినప్పుడు, బస్సు వంతెన దాటి స్కూలు వైపుకి పరుగందుకుంది. బస్సు ఇక్కడ నుండి స్కూలు వరకూ వెళ్ళేందుకు ఒక గంట సమయం తీసుకుంది. ఈ సమయానికి స్కూలు ముగించే వేళయింది. బస్సు తన తిరుగు ప్రయాణం మొదలు పెట్టింది. ఒక గంటలో బస్సు పిల్లల్ని గ్రామంలో దింపేసింది. ఈ కథని గ్రాఫ్ లో చిత్రించండి",
+          "en": "5. A school bus picked up the children of a village and started at 10 o'clock. At 11 o'clock the bus reached a bridge. Flood water was flowing over the bridge. The bus stopped there for two hours. At one o'clock, when the flood water went down and the river began to flow under the bridge, the bus crossed the bridge and sped towards the school. The bus took one hour to go from here to the school. By this time it was time for school to close. The bus began its return journey. In one hour the bus dropped the children in the village. Draw this story on a graph."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b5",
+        "type": "text",
+        "order": 5,
+        "box": [
+          0.112,
+          0.95,
+          0.202,
+          0.97
+        ],
+        "content": {
+          "text": "24 | చలనం",
+          "en": "24 | Motion"
+        },
+        "existing_alt": null
+      }
+    ],
+    "written": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "గ్రాఫ్ లో వేగంగా పరిగెత్తిన వ్యక్తి గీతను చూడండి. ఆ గీత పై చివర ఏ రెండు సమయ సంఖ్యల మధ్య ఉంది?",
+          "en": "Look at the line of the faster runner in the graph. Between which two time numbers is the upper end of that line?"
+        },
+        "options": [
+          {
+            "text": "6, 7 నిమిషాల మధ్య",
+            "en": "Between 6 and 7 minutes"
+          },
+          {
+            "text": "7, 8 నిమిషాల మధ్య",
+            "en": "Between 7 and 8 minutes"
+          },
+          {
+            "text": "5, 6 నిమిషాల మధ్య",
+            "en": "Between 5 and 6 minutes"
+          },
+          {
+            "text": "4, 5 నిమిషాల మధ్య",
+            "en": "Between 4 and 5 minutes"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "గ్రాఫ్ లో తక్కువ వాలు ఉన్న గీత పై చివర ఏ రెండు సమయ సంఖ్యల మధ్య ఉంది?",
+          "en": "In the graph, between which two time numbers is the upper end of the less steep line?"
+        },
+        "options": [
+          {
+            "text": "5, 6 నిమిషాల మధ్య",
+            "en": "Between 5 and 6 minutes"
+          },
+          {
+            "text": "7, 8 నిమిషాల మధ్య",
+            "en": "Between 7 and 8 minutes"
+          },
+          {
+            "text": "6, 7 నిమిషాల మధ్య",
+            "en": "Between 6 and 7 minutes"
+          },
+          {
+            "text": "8, 10 నిమిషాల మధ్య",
+            "en": "Between 8 and 10 minutes"
+          }
+        ],
+        "answer": 3,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "సమయం 5 అని రాసిన చోట, ఎక్కువ వాలు ఉన్న గీత ఎంత దూరం చూపుతోంది?",
+          "en": "At the place marked time 5, what distance does the steeper line show?"
+        },
+        "options": [
+          {
+            "text": "200, 400 మీటర్ల మధ్య",
+            "en": "Between 200 and 400 metres"
+          },
+          {
+            "text": "400, 600 మీటర్ల మధ్య",
+            "en": "Between 400 and 600 metres"
+          },
+          {
+            "text": "600, 800 మీటర్ల మధ్య",
+            "en": "Between 600 and 800 metres"
+          },
+          {
+            "text": "800, 1000 మీటర్ల మధ్య",
+            "en": "Between 800 and 1000 metres"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "సమయం 6 అని రాసిన చోట, తక్కువ వాలు ఉన్న గీత ఏ దూరానికి దగ్గరగా ఉంది?",
+          "en": "At the place marked time 6, which distance is the less steep line closest to?"
+        },
+        "options": [
+          {
+            "text": "800 మీటర్లు",
+            "en": "800 metres"
+          },
+          {
+            "text": "400 మీటర్లు",
+            "en": "400 metres"
+          },
+          {
+            "text": "600 మీటర్లు",
+            "en": "600 metres"
+          },
+          {
+            "text": "1000 మీటర్లు",
+            "en": "1000 metres"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "తక్కువ వాలు ఉన్న గీత 400 మీటర్ల ఎత్తును ఏ రెండు సమయ సంఖ్యల మధ్య చేరింది?",
+          "en": "Between which two time numbers does the less steep line reach the height of 400 metres?"
+        },
+        "options": [
+          {
+            "text": "4, 5 నిమిషాల మధ్య",
+            "en": "Between 4 and 5 minutes"
+          },
+          {
+            "text": "5, 6 నిమిషాల మధ్య",
+            "en": "Between 5 and 6 minutes"
+          },
+          {
+            "text": "2, 4 నిమిషాల మధ్య",
+            "en": "Between 2 and 4 minutes"
+          },
+          {
+            "text": "6, 7 నిమిషాల మధ్య",
+            "en": "Between 6 and 7 minutes"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "గ్రాఫ్ లోని స్కేలు పెట్టె ప్రకారం, Y అక్షం మీద 10 విభాగాలు ఎంత దూరానికి సమానం?",
+          "en": "According to the scale box in the graph, what distance do 10 divisions on the Y axis equal?"
+        },
+        "options": [
+          {
+            "text": "400 మీటర్లు",
+            "en": "400 metres"
+          },
+          {
+            "text": "100 మీటర్లు",
+            "en": "100 metres"
+          },
+          {
+            "text": "200 మీటర్లు",
+            "en": "200 metres"
+          },
+          {
+            "text": "500 మీటర్లు",
+            "en": "500 metres"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "గ్రాఫ్ లో సమయం 2 నుండి 6 వైపు వెళ్తే, రెండు గీతల మధ్య ఖాళీ ఎలా మారుతుంది?",
+          "en": "In the graph, going from time 2 towards 6, how does the gap between the two lines change?"
+        },
+        "options": [
+          {
+            "text": "క్రమంగా తగ్గుతుంది",
+            "en": "It slowly shrinks"
+          },
+          {
+            "text": "క్రమంగా పెరుగుతుంది",
+            "en": "It slowly grows"
+          },
+          {
+            "text": "ముందు పెరిగి, తగ్గుతుంది",
+            "en": "It first grows, then shrinks"
+          },
+          {
+            "text": "ఒకే విధంగా ఉంటుంది",
+            "en": "It stays the same"
+          }
+        ],
+        "answer": 1,
+        "about": "b2",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "గ్రాఫ్ లోని రెండు గీతల పై చివరల ఎత్తును పోల్చండి. ఏది సరైనది?",
+          "en": "Compare the heights of the upper ends of the two lines in the graph. Which is correct?"
+        },
+        "options": [
+          {
+            "text": "రెండు చివరలూ దాదాపు ఒకే ఎత్తులో ఉన్నాయి",
+            "en": "Both ends are at almost the same height"
+          },
+          {
+            "text": "ఎక్కువ వాలు గీత ఎత్తు రెట్టింపు ఉంది",
+            "en": "The steeper line is twice as high"
+          },
+          {
+            "text": "తక్కువ వాలు గీత చివర పైన ఉంది",
+            "en": "The end of the less steep line is higher"
+          },
+          {
+            "text": "ఎక్కువ వాలు గీత చివర పైన ఉంది",
+            "en": "The end of the steeper line is higher"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "గ్రాఫ్ లో 'Scale' అని రాసిన పెట్టె ఎక్కడ ఉంది?",
+          "en": "Where is the box marked 'Scale' in the graph?"
+        },
+        "options": [
+          {
+            "text": "రెండు గీతలకు పైన, ఎడమ వైపు",
+            "en": "Above both lines, on the left"
+          },
+          {
+            "text": "సమయ సంఖ్యలకు కింద, మధ్యలో",
+            "en": "Below the time numbers, in the middle"
+          },
+          {
+            "text": "రెండు గీతలకు కింద, కుడి వైపు",
+            "en": "Below both lines, on the right"
+          },
+          {
+            "text": "రెండు గీతల మధ్య ఖాళీలో",
+            "en": "In the gap between the two lines"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "ప్రశ్న 5 లోని బస్సు వంతెన దగ్గర ఎంత సేపు ఆగింది?",
+          "en": "How long did the bus in question 5 stop at the bridge?"
+        },
+        "options": [
+          {
+            "text": "ఒక గంట",
+            "en": "One hour"
+          },
+          {
+            "text": "మూడు గంటలు",
+            "en": "Three hours"
+          },
+          {
+            "text": "రెండు గంటలు",
+            "en": "Two hours"
+          },
+          {
+            "text": "నాలుగు గంటలు",
+            "en": "Four hours"
+          }
+        ],
+        "answer": 2,
+        "about": "b4",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "ప్రశ్న 5 లోని బస్సు స్కూలుకు ఎన్ని గంటలకు చేరింది?",
+          "en": "At what time did the bus in question 5 reach the school?"
+        },
+        "options": [
+          {
+            "text": "మధ్యాహ్నం 2 గంటలకు",
+            "en": "At 2 in the afternoon"
+          },
+          {
+            "text": "మధ్యాహ్నం 4 గంటలకు",
+            "en": "At 4 in the afternoon"
+          },
+          {
+            "text": "మధ్యాహ్నం 3 గంటలకు",
+            "en": "At 3 in the afternoon"
+          },
+          {
+            "text": "మధ్యాహ్నం 12 గంటలకు",
+            "en": "At 12 noon"
+          }
+        ],
+        "answer": 0,
+        "about": "b4",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "కిమీ, జికీ ల పట్టికలో ఈ సమయాలలో ఏది లేదు?",
+          "en": "Which of these times is not in the table of Kimi and Ziki?"
+        },
+        "options": [
+          {
+            "text": "10 సెకన్లు",
+            "en": "10 seconds"
+          },
+          {
+            "text": "15 సెకన్లు",
+            "en": "15 seconds"
+          },
+          {
+            "text": "5 సెకన్లు",
+            "en": "5 seconds"
+          },
+          {
+            "text": "25 సెకన్లు",
+            "en": "25 seconds"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      }
+    ],
+    "exam": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "గ్రాఫ్ లో వేగంగా పరిగెత్తిన వ్యక్తి గీతను చూడండి. ఆ గీత పై చివర ఏ రెండు సమయ సంఖ్యల మధ్య ఉంది?",
+          "en": "Look at the line of the faster runner in the graph. Between which two time numbers is the upper end of that line?"
+        },
+        "options": [
+          {
+            "text": "6, 7 నిమిషాల మధ్య",
+            "en": "Between 6 and 7 minutes"
+          },
+          {
+            "text": "7, 8 నిమిషాల మధ్య",
+            "en": "Between 7 and 8 minutes"
+          },
+          {
+            "text": "5, 6 నిమిషాల మధ్య",
+            "en": "Between 5 and 6 minutes"
+          },
+          {
+            "text": "4, 5 నిమిషాల మధ్య",
+            "en": "Between 4 and 5 minutes"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "గ్రాఫ్ లో తక్కువ వాలు ఉన్న గీత పై చివర ఏ రెండు సమయ సంఖ్యల మధ్య ఉంది?",
+          "en": "In the graph, between which two time numbers is the upper end of the less steep line?"
+        },
+        "options": [
+          {
+            "text": "5, 6 నిమిషాల మధ్య",
+            "en": "Between 5 and 6 minutes"
+          },
+          {
+            "text": "7, 8 నిమిషాల మధ్య",
+            "en": "Between 7 and 8 minutes"
+          },
+          {
+            "text": "6, 7 నిమిషాల మధ్య",
+            "en": "Between 6 and 7 minutes"
+          },
+          {
+            "text": "8, 10 నిమిషాల మధ్య",
+            "en": "Between 8 and 10 minutes"
+          }
+        ],
+        "answer": 3,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "సమయం 5 అని రాసిన చోట, ఎక్కువ వాలు ఉన్న గీత ఎంత దూరం చూపుతోంది?",
+          "en": "At the place marked time 5, what distance does the steeper line show?"
+        },
+        "options": [
+          {
+            "text": "200, 400 మీటర్ల మధ్య",
+            "en": "Between 200 and 400 metres"
+          },
+          {
+            "text": "400, 600 మీటర్ల మధ్య",
+            "en": "Between 400 and 600 metres"
+          },
+          {
+            "text": "600, 800 మీటర్ల మధ్య",
+            "en": "Between 600 and 800 metres"
+          },
+          {
+            "text": "800, 1000 మీటర్ల మధ్య",
+            "en": "Between 800 and 1000 metres"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "సమయం 6 అని రాసిన చోట, తక్కువ వాలు ఉన్న గీత ఏ దూరానికి దగ్గరగా ఉంది?",
+          "en": "At the place marked time 6, which distance is the less steep line closest to?"
+        },
+        "options": [
+          {
+            "text": "800 మీటర్లు",
+            "en": "800 metres"
+          },
+          {
+            "text": "400 మీటర్లు",
+            "en": "400 metres"
+          },
+          {
+            "text": "600 మీటర్లు",
+            "en": "600 metres"
+          },
+          {
+            "text": "1000 మీటర్లు",
+            "en": "1000 metres"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "తక్కువ వాలు ఉన్న గీత 400 మీటర్ల ఎత్తును ఏ రెండు సమయ సంఖ్యల మధ్య చేరింది?",
+          "en": "Between which two time numbers does the less steep line reach the height of 400 metres?"
+        },
+        "options": [
+          {
+            "text": "4, 5 నిమిషాల మధ్య",
+            "en": "Between 4 and 5 minutes"
+          },
+          {
+            "text": "5, 6 నిమిషాల మధ్య",
+            "en": "Between 5 and 6 minutes"
+          },
+          {
+            "text": "2, 4 నిమిషాల మధ్య",
+            "en": "Between 2 and 4 minutes"
+          },
+          {
+            "text": "6, 7 నిమిషాల మధ్య",
+            "en": "Between 6 and 7 minutes"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "గ్రాఫ్ లోని స్కేలు పెట్టె ప్రకారం, Y అక్షం మీద 10 విభాగాలు ఎంత దూరానికి సమానం?",
+          "en": "According to the scale box in the graph, what distance do 10 divisions on the Y axis equal?"
+        },
+        "options": [
+          {
+            "text": "400 మీటర్లు",
+            "en": "400 metres"
+          },
+          {
+            "text": "100 మీటర్లు",
+            "en": "100 metres"
+          },
+          {
+            "text": "200 మీటర్లు",
+            "en": "200 metres"
+          },
+          {
+            "text": "500 మీటర్లు",
+            "en": "500 metres"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "గ్రాఫ్ లో సమయం 2 నుండి 6 వైపు వెళ్తే, రెండు గీతల మధ్య ఖాళీ ఎలా మారుతుంది?",
+          "en": "In the graph, going from time 2 towards 6, how does the gap between the two lines change?"
+        },
+        "options": [
+          {
+            "text": "క్రమంగా తగ్గుతుంది",
+            "en": "It slowly shrinks"
+          },
+          {
+            "text": "క్రమంగా పెరుగుతుంది",
+            "en": "It slowly grows"
+          },
+          {
+            "text": "ముందు పెరిగి, తగ్గుతుంది",
+            "en": "It first grows, then shrinks"
+          },
+          {
+            "text": "ఒకే విధంగా ఉంటుంది",
+            "en": "It stays the same"
+          }
+        ],
+        "answer": 1,
+        "about": "b2",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "గ్రాఫ్ లోని రెండు గీతల పై చివరల ఎత్తును పోల్చండి. ఏది సరైనది?",
+          "en": "Compare the heights of the upper ends of the two lines in the graph. Which is correct?"
+        },
+        "options": [
+          {
+            "text": "రెండు చివరలూ దాదాపు ఒకే ఎత్తులో ఉన్నాయి",
+            "en": "Both ends are at almost the same height"
+          },
+          {
+            "text": "ఎక్కువ వాలు గీత ఎత్తు రెట్టింపు ఉంది",
+            "en": "The steeper line is twice as high"
+          },
+          {
+            "text": "తక్కువ వాలు గీత చివర పైన ఉంది",
+            "en": "The end of the less steep line is higher"
+          },
+          {
+            "text": "ఎక్కువ వాలు గీత చివర పైన ఉంది",
+            "en": "The end of the steeper line is higher"
+          }
+        ],
+        "answer": 0,
+        "about": "b2",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "గ్రాఫ్ లో 'Scale' అని రాసిన పెట్టె ఎక్కడ ఉంది?",
+          "en": "Where is the box marked 'Scale' in the graph?"
+        },
+        "options": [
+          {
+            "text": "రెండు గీతలకు పైన, ఎడమ వైపు",
+            "en": "Above both lines, on the left"
+          },
+          {
+            "text": "సమయ సంఖ్యలకు కింద, మధ్యలో",
+            "en": "Below the time numbers, in the middle"
+          },
+          {
+            "text": "రెండు గీతలకు కింద, కుడి వైపు",
+            "en": "Below both lines, on the right"
+          },
+          {
+            "text": "రెండు గీతల మధ్య ఖాళీలో",
+            "en": "In the gap between the two lines"
+          }
+        ],
+        "answer": 2,
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "ప్రశ్న 5 లోని బస్సు వంతెన దగ్గర ఎంత సేపు ఆగింది?",
+          "en": "How long did the bus in question 5 stop at the bridge?"
+        },
+        "options": [
+          {
+            "text": "ఒక గంట",
+            "en": "One hour"
+          },
+          {
+            "text": "మూడు గంటలు",
+            "en": "Three hours"
+          },
+          {
+            "text": "రెండు గంటలు",
+            "en": "Two hours"
+          },
+          {
+            "text": "నాలుగు గంటలు",
+            "en": "Four hours"
+          }
+        ],
+        "answer": 2,
+        "about": "b4",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "ప్రశ్న 5 లోని బస్సు స్కూలుకు ఎన్ని గంటలకు చేరింది?",
+          "en": "At what time did the bus in question 5 reach the school?"
+        },
+        "options": [
+          {
+            "text": "మధ్యాహ్నం 2 గంటలకు",
+            "en": "At 2 in the afternoon"
+          },
+          {
+            "text": "మధ్యాహ్నం 4 గంటలకు",
+            "en": "At 4 in the afternoon"
+          },
+          {
+            "text": "మధ్యాహ్నం 3 గంటలకు",
+            "en": "At 3 in the afternoon"
+          },
+          {
+            "text": "మధ్యాహ్నం 12 గంటలకు",
+            "en": "At 12 noon"
+          }
+        ],
+        "answer": 0,
+        "about": "b4",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "కిమీ, జికీ ల పట్టికలో ఈ సమయాలలో ఏది లేదు?",
+          "en": "Which of these times is not in the table of Kimi and Ziki?"
+        },
+        "options": [
+          {
+            "text": "10 సెకన్లు",
+            "en": "10 seconds"
+          },
+          {
+            "text": "15 సెకన్లు",
+            "en": "15 seconds"
+          },
+          {
+            "text": "5 సెకన్లు",
+            "en": "5 seconds"
+          },
+          {
+            "text": "25 సెకన్లు",
+            "en": "25 seconds"
+          }
+        ],
+        "answer": 0,
+        "about": "b1",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      }
+    ],
+    "before": {
+      "q1": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q2": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q4": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q5": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q6": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q8": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q10": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q12": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      }
+    },
+    "first_fixes": [
+      {
+        "block_id": "b2",
+        "description": {
+          "text": "ఇది distance-time graph. ఇందులో రెండు straight lines ఉన్నాయి. వాటి పేర్లు రాయలేదు.\nఅడ్డంగా ఉన్న X axis మీద టైమ్, నిమిషాల్లో ఉంది. అక్కడ 0, 2, 4, 5, 6, 7, 8, 10 అని సమాన దూరాల్లో రాశారు. ఇది ప్రింటింగ్ తప్పులా ఉంది.\nనిలువుగా ఉన్న Y axis మీద దూరం, మీటర్లలో ఉంది. అది 0 నుంచి 1200 వరకు, 200 చొప్పున పెరుగుతుంది.\nమొదటి line సున్నా దగ్గర మొదలై, కుడివైపు పైకి వెళ్తుంది. 6, 7 నిమిషాల మధ్య, సుమారు 1000 మీటర్ల దగ్గర ఆగుతుంది.\nరెండో line కూడా సున్నా దగ్గరే మొదలై, కుడివైపు పైకి వెళ్తుంది. 8, 10 నిమిషాల మధ్య, సుమారు 1000 మీటర్ల దగ్గర ఆగుతుంది.\nరెండూ సున్నా దగ్గర మాత్రమే కలుస్తాయి. మొదటి line ఎక్కువ steep గా ఉంది.\nScale ఇలా రాశారు: X axis మీద 10 గడులు అంటే 5 నిమిషాలు. Y axis మీద 10 గడులు అంటే 200 మీటర్లు.",
+          "en": "This is a distance-time graph. It has two straight lines. Their names are not written.\nThe X axis, going across, shows time in minutes. The numbers 0, 2, 4, 5, 6, 7, 8, 10 are written there at equal gaps. This looks like a printing mistake.\nThe Y axis, going up, shows distance in meters. It goes from 0 to 1200, in steps of 200.\nThe first line starts at zero and goes up to the right. It stops between 6 and 7 minutes, at about 1000 meters.\nThe second line also starts at zero and goes up to the right. It stops between 8 and 10 minutes, at about 1000 meters.\nThe two meet only at zero. The first line is steeper.\nThe scale is written like this: on the X axis, 10 divisions mean 5 minutes. On the Y axis, 10 divisions mean 200 meters."
+        },
+        "words": 117,
+        "tries": 1,
+        "state": "proposed"
+      }
+    ],
+    "first_after": {
+      "q1": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q2": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q4": {
+        "choices": [
+          2,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q5": {
+        "choices": [
+          2,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q6": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q8": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q10": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q12": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      }
+    },
+    "second_fixes": [
+      {
+        "block_id": "b2",
+        "description": {
+          "text": "ఇది డిస్టెన్స్-టైమ్ గ్రాఫ్.\nఅడ్డంగా ఉన్న ఎక్స్ యాక్సిస్ మీద టైమ్ నిమిషాల్లో ఉంది. అక్కడ 0, 2, 4, 5, 6, 7, 8, 10 సమాన దూరాల్లో ఉన్నాయి. ఇది ప్రింటింగ్ తప్పులా ఉంది.\nనిలువుగా ఉన్న వై యాక్సిస్ మీద దూరం మీటర్లలో ఉంది. కింద 0 నుంచి పైన 1200 వరకు, 200 చొప్పున పెరుగుతుంది.\nరెండు స్ట్రెయిట్ లైన్లకూ పేర్లు లేవు.\nఎడమవైపు లైన్ 0 దగ్గర మొదలై, కుడివైపు పైకి వెళ్తుంది. సుమారు 6.3 నిమిషాలు, 1000 మీటర్ల దగ్గర ఆగుతుంది.\nకుడివైపు లైన్ కూడా 0 దగ్గరే మొదలై, మొదటి లైన్ కిందుగా పైకి వెళ్తుంది. 8, 10 మధ్యలో, సుమారు 9 నిమిషాలు, 1000 మీటర్ల దగ్గర ఆగుతుంది.\nరెండూ 0 దగ్గరే కలుస్తాయి. ఎడమవైపు లైన్ ఎక్కువ స్టీప్.\nకింద కుడివైపు స్కేల్ ఉంది: ఎక్స్ మీద 10 గడులు 5 నిమిషాలు, వై మీద 10 గడులు 200 మీటర్లు.",
+          "en": "This is a distance-time graph.\nThe X axis, going across, shows time in minutes. There, 0, 2, 4, 5, 6, 7, 8, 10 are at equal gaps. This looks like a printing mistake.\nThe Y axis, going up, shows distance in meters. It goes from 0 at the bottom to 1200 at the top, in steps of 200.\nThe two straight lines have no names.\nThe left line starts at 0 and goes up to the right. It stops at about 6.3 minutes, 1000 meters.\nThe right line also starts at 0 and goes up, below the first line. It stops midway between 8 and 10, at about 9 minutes, 1000 meters.\nThe two meet only at 0. The left line is steeper.\nAt the bottom right is the scale: on X, 10 divisions are 5 minutes; on Y, 10 divisions are 200 meters."
+        },
+        "words": 109,
+        "tries": 2,
+        "state": "proposed"
+      }
+    ],
+    "second_after": {
+      "q1": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q2": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "q4": {
+        "choices": [
+          4,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q5": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": false
+      },
+      "q6": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q8": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q10": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q12": {
+        "choices": [
+          1,
+          0,
+          0
+        ],
+        "passed": true
+      }
+    }
+  },
+  "answers": {
+    "5400f955d58946def01c3207f23558e99ac1f5eef28ada120c7bf8a3ef3e4b32": {
+      "model": "claude-opus-5-6",
+      "schema": "ReaderAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:56:46.872278+00:00",
+      "answer": {
+        "blocks": [
+          {
+            "type": "table",
+            "text": "Time (sec) | Kimi (m) | Ziki (m)\n0 | | \n5 | | \n15 | | \n20 | | \n25 | | \n30 | | \n35 | | \n40 | | ",
+            "en": "Time (sec) | Kimi (m) | Ziki (m)\n0 | | \n5 | | \n15 | | \n20 | | \n25 | | \n30 | | \n35 | | \n40 | | ",
+            "box_2d": [
+              67,
+              309,
+              335,
+              629
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "దూరం-కాలం గ్రాఫ్",
+            "en": "distance-time graph",
+            "box_2d": [
+              350,
+              282,
+              612,
+              714
+            ]
+          },
+          {
+            "type": "question",
+            "text": "4. విమల్, ఆబిద్ లు 1000 మీటర్ల పరుగుపందెంలో పాల్గొన్నారు. గ్రాఫ్ యొక్క వాలు వారి పరుగును చూపుతోంది. ఎవరు వేగంగా పరిగెత్తారు? విమలా? ఆబిదా? మీరు అలా ఎలా ఆలోచించారు?",
+            "en": "4. Vimal and Abid took part in a 1000 metre race. The slope of the graph shows their run. Who ran faster? Vimal? Abid? How did you think so?",
+            "box_2d": [
+              656,
+              103,
+              698,
+              896
+            ]
+          },
+          {
+            "type": "question",
+            "text": "5. ఒక స్కూలు బస్సు గ్రామంలోని పిల్లలను తీసుకుని 10 గంటలకు బయల్దేరింది. 11 గంటలకు బస్సు ఒక వంతెన వద్దకి చేరింది. వంతెన పై నుండి వరదనీరు ప్రవహిస్తోంది. బస్సు అక్కడ రెండు గంటలు ఆగి ఉంది. ఒంటిగంటకి వరద నీరు తీసి, వంతెన కింద నుండి నది ప్రహించడం మొదలుపెట్టినప్పుడు, బస్సు వంతెన దాటి స్కూలు వైపుకి పరుగందుకుంది. బస్సు ఇక్కడ నుండి స్కూలు వరకూ వెళ్ళేందుకు ఒక గంట సమయం తీసుకుంది. ఈ సమయానికి స్కూలు ముగించే వేళయింది. బస్సు తన తిరుగు ప్రయాణం మొదలు పెట్టింది. ఒక గంటలో బస్సు పిల్లల్ని గ్రామంలో దింపేసింది. ఈ కథని గ్రాఫ్ లో చిత్రించండి",
+            "en": "5. A school bus picked up the children of a village and started at 10 o'clock. At 11 o'clock the bus reached a bridge. Flood water was flowing over the bridge. The bus stopped there for two hours. At one o'clock, when the flood water went down and the river began to flow under the bridge, the bus crossed the bridge and sped towards the school. The bus took one hour to go from here to the school. By this time it was time for school to close. The bus began its return journey. In one hour the bus dropped the children in the village. Draw this story on a graph.",
+            "box_2d": [
+              709,
+              103,
+              836,
+              896
+            ]
+          },
+          {
+            "type": "text",
+            "text": "24 | చలనం",
+            "en": "24 | Motion",
+            "box_2d": [
+              950,
+              112,
+              970,
+              202
+            ]
+          }
+        ]
+      }
+    },
+    "4190943df4c3d3e1ccb63efd880be4f7b846533d77ad5939d7a1dd722c497ebb": {
+      "model": "claude-opus-5-6",
+      "schema": "ExaminerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:57:34.480075+00:00",
+      "answer": {
+        "questions": [
+          {
+            "ask": {
+              "text": "గ్రాఫ్ లో వేగంగా పరిగెత్తిన వ్యక్తి గీతను చూడండి. ఆ గీత పై చివర ఏ రెండు సమయ సంఖ్యల మధ్య ఉంది?",
+              "en": "Look at the line of the faster runner in the graph. Between which two time numbers is the upper end of that line?"
+            },
+            "options": [
+              {
+                "text": "4, 5 నిమిషాల మధ్య",
+                "en": "Between 4 and 5 minutes"
+              },
+              {
+                "text": "5, 6 నిమిషాల మధ్య",
+                "en": "Between 5 and 6 minutes"
+              },
+              {
+                "text": "6, 7 నిమిషాల మధ్య",
+                "en": "Between 6 and 7 minutes"
+              },
+              {
+                "text": "7, 8 నిమిషాల మధ్య",
+                "en": "Between 7 and 8 minutes"
+              }
+            ],
+            "answer": "C",
+            "about": "b2",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్ లో తక్కువ వాలు ఉన్న గీత పై చివర ఏ రెండు సమయ సంఖ్యల మధ్య ఉంది?",
+              "en": "In the graph, between which two time numbers is the upper end of the less steep line?"
+            },
+            "options": [
+              {
+                "text": "5, 6 నిమిషాల మధ్య",
+                "en": "Between 5 and 6 minutes"
+              },
+              {
+                "text": "6, 7 నిమిషాల మధ్య",
+                "en": "Between 6 and 7 minutes"
+              },
+              {
+                "text": "7, 8 నిమిషాల మధ్య",
+                "en": "Between 7 and 8 minutes"
+              },
+              {
+                "text": "8, 10 నిమిషాల మధ్య",
+                "en": "Between 8 and 10 minutes"
+              }
+            ],
+            "answer": "D",
+            "about": "b2",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "సమయం 5 అని రాసిన చోట, ఎక్కువ వాలు ఉన్న గీత ఎంత దూరం చూపుతోంది?",
+              "en": "At the place marked time 5, what distance does the steeper line show?"
+            },
+            "options": [
+              {
+                "text": "200, 400 మీటర్ల మధ్య",
+                "en": "Between 200 and 400 metres"
+              },
+              {
+                "text": "600, 800 మీటర్ల మధ్య",
+                "en": "Between 600 and 800 metres"
+              },
+              {
+                "text": "400, 600 మీటర్ల మధ్య",
+                "en": "Between 400 and 600 metres"
+              },
+              {
+                "text": "800, 1000 మీటర్ల మధ్య",
+                "en": "Between 800 and 1000 metres"
+              }
+            ],
+            "answer": "B",
+            "about": "b2",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "సమయం 6 అని రాసిన చోట, తక్కువ వాలు ఉన్న గీత ఏ దూరానికి దగ్గరగా ఉంది?",
+              "en": "At the place marked time 6, which distance is the less steep line closest to?"
+            },
+            "options": [
+              {
+                "text": "400 మీటర్లు",
+                "en": "400 metres"
+              },
+              {
+                "text": "600 మీటర్లు",
+                "en": "600 metres"
+              },
+              {
+                "text": "800 మీటర్లు",
+                "en": "800 metres"
+              },
+              {
+                "text": "1000 మీటర్లు",
+                "en": "1000 metres"
+              }
+            ],
+            "answer": "B",
+            "about": "b2",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "తక్కువ వాలు ఉన్న గీత 400 మీటర్ల ఎత్తును ఏ రెండు సమయ సంఖ్యల మధ్య చేరింది?",
+              "en": "Between which two time numbers does the less steep line reach the height of 400 metres?"
+            },
+            "options": [
+              {
+                "text": "4, 5 నిమిషాల మధ్య",
+                "en": "Between 4 and 5 minutes"
+              },
+              {
+                "text": "2, 4 నిమిషాల మధ్య",
+                "en": "Between 2 and 4 minutes"
+              },
+              {
+                "text": "5, 6 నిమిషాల మధ్య",
+                "en": "Between 5 and 6 minutes"
+              },
+              {
+                "text": "6, 7 నిమిషాల మధ్య",
+                "en": "Between 6 and 7 minutes"
+              }
+            ],
+            "answer": "A",
+            "about": "b2",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్ లోని స్కేలు పెట్టె ప్రకారం, Y అక్షం మీద 10 విభాగాలు ఎంత దూరానికి సమానం?",
+              "en": "According to the scale box in the graph, what distance do 10 divisions on the Y axis equal?"
+            },
+            "options": [
+              {
+                "text": "100 మీటర్లు",
+                "en": "100 metres"
+              },
+              {
+                "text": "500 మీటర్లు",
+                "en": "500 metres"
+              },
+              {
+                "text": "200 మీటర్లు",
+                "en": "200 metres"
+              },
+              {
+                "text": "400 మీటర్లు",
+                "en": "400 metres"
+              }
+            ],
+            "answer": "C",
+            "about": "b2",
+            "kind": "label",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్ లో సమయం 2 నుండి 6 వైపు వెళ్తే, రెండు గీతల మధ్య ఖాళీ ఎలా మారుతుంది?",
+              "en": "In the graph, going from time 2 towards 6, how does the gap between the two lines change?"
+            },
+            "options": [
+              {
+                "text": "క్రమంగా పెరుగుతుంది",
+                "en": "It slowly grows"
+              },
+              {
+                "text": "క్రమంగా తగ్గుతుంది",
+                "en": "It slowly shrinks"
+              },
+              {
+                "text": "ఒకే విధంగా ఉంటుంది",
+                "en": "It stays the same"
+              },
+              {
+                "text": "ముందు పెరిగి, తగ్గుతుంది",
+                "en": "It first grows, then shrinks"
+              }
+            ],
+            "answer": "A",
+            "about": "b2",
+            "kind": "shape",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్ లోని రెండు గీతల పై చివరల ఎత్తును పోల్చండి. ఏది సరైనది?",
+              "en": "Compare the heights of the upper ends of the two lines in the graph. Which is correct?"
+            },
+            "options": [
+              {
+                "text": "ఎక్కువ వాలు గీత చివర పైన ఉంది",
+                "en": "The end of the steeper line is higher"
+              },
+              {
+                "text": "తక్కువ వాలు గీత చివర పైన ఉంది",
+                "en": "The end of the less steep line is higher"
+              },
+              {
+                "text": "ఎక్కువ వాలు గీత ఎత్తు రెట్టింపు ఉంది",
+                "en": "The steeper line is twice as high"
+              },
+              {
+                "text": "రెండు చివరలూ దాదాపు ఒకే ఎత్తులో ఉన్నాయి",
+                "en": "Both ends are at almost the same height"
+              }
+            ],
+            "answer": "D",
+            "about": "b2",
+            "kind": "comparison",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "గ్రాఫ్ లో 'Scale' అని రాసిన పెట్టె ఎక్కడ ఉంది?",
+              "en": "Where is the box marked 'Scale' in the graph?"
+            },
+            "options": [
+              {
+                "text": "రెండు గీతలకు పైన, ఎడమ వైపు",
+                "en": "Above both lines, on the left"
+              },
+              {
+                "text": "రెండు గీతల మధ్య ఖాళీలో",
+                "en": "In the gap between the two lines"
+              },
+              {
+                "text": "రెండు గీతలకు కింద, కుడి వైపు",
+                "en": "Below both lines, on the right"
+              },
+              {
+                "text": "సమయ సంఖ్యలకు కింద, మధ్యలో",
+                "en": "Below the time numbers, in the middle"
+              }
+            ],
+            "answer": "C",
+            "about": "b2",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "ప్రశ్న 5 లోని బస్సు వంతెన దగ్గర ఎంత సేపు ఆగింది?",
+              "en": "How long did the bus in question 5 stop at the bridge?"
+            },
+            "options": [
+              {
+                "text": "ఒక గంట",
+                "en": "One hour"
+              },
+              {
+                "text": "రెండు గంటలు",
+                "en": "Two hours"
+              },
+              {
+                "text": "మూడు గంటలు",
+                "en": "Three hours"
+              },
+              {
+                "text": "నాలుగు గంటలు",
+                "en": "Four hours"
+              }
+            ],
+            "answer": "B",
+            "about": "b4",
+            "kind": "text",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "ప్రశ్న 5 లోని బస్సు స్కూలుకు ఎన్ని గంటలకు చేరింది?",
+              "en": "At what time did the bus in question 5 reach the school?"
+            },
+            "options": [
+              {
+                "text": "మధ్యాహ్నం 2 గంటలకు",
+                "en": "At 2 in the afternoon"
+              },
+              {
+                "text": "మధ్యాహ్నం 12 గంటలకు",
+                "en": "At 12 noon"
+              },
+              {
+                "text": "మధ్యాహ్నం 3 గంటలకు",
+                "en": "At 3 in the afternoon"
+              },
+              {
+                "text": "మధ్యాహ్నం 4 గంటలకు",
+                "en": "At 4 in the afternoon"
+              }
+            ],
+            "answer": "A",
+            "about": "b4",
+            "kind": "text",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "కిమీ, జికీ ల పట్టికలో ఈ సమయాలలో ఏది లేదు?",
+              "en": "Which of these times is not in the table of Kimi and Ziki?"
+            },
+            "options": [
+              {
+                "text": "5 సెకన్లు",
+                "en": "5 seconds"
+              },
+              {
+                "text": "15 సెకన్లు",
+                "en": "15 seconds"
+              },
+              {
+                "text": "25 సెకన్లు",
+                "en": "25 seconds"
+              },
+              {
+                "text": "10 సెకన్లు",
+                "en": "10 seconds"
+              }
+            ],
+            "answer": "D",
+            "about": "b1",
+            "kind": "text",
+            "written_by": "ai"
+          }
+        ]
+      }
+    },
+    "b60744665fae9a0854a3376fd97de403491abae9f45894d71a962a9a08e26807": {
+      "model": "claude-opus-5-6",
+      "schema": "SightedCheckerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:57:45.135311+00:00",
+      "answer": {
+        "q1": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q2": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q3": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q4": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q5": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q6": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q7": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q8": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q9": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q10": {
+          "answer": "C",
+          "needs": "b4",
+          "repeats": "none"
+        },
+        "q11": {
+          "answer": "A",
+          "needs": "b4",
+          "repeats": "none"
+        },
+        "q12": {
+          "answer": "A",
+          "needs": "b1",
+          "repeats": "none"
+        }
+      }
+    },
+    "eecae3791725a144708938d1725bd2be1448924407a340ac7899b39c256257c0": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:57:51.555138+00:00",
+      "answer": {
+        "q1": "D",
+        "q2": "C",
+        "q3": "B",
+        "q4": "C",
+        "q5": "C",
+        "q6": "A",
+        "q7": "A",
+        "q8": "A",
+        "q9": "D",
+        "q10": "A",
+        "q11": "A",
+        "q12": "D"
+      }
+    },
+    "8a660aef74124fb5111204f095170af1551e5a790226a2480fcf0179fb9e3280": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:58:12.180388+00:00",
+      "answer": {
+        "q1": "B",
+        "q2": "D",
+        "q3": "A",
+        "q4": "B",
+        "q5": "B",
+        "q6": "A",
+        "q7": "D",
+        "q8": "D",
+        "q9": "B",
+        "q10": "D",
+        "q11": "D",
+        "q12": "C"
+      }
+    },
+    "f069bc4e97fda0cca4613510b5217b13448d05a960441bb70c5e0b881c0b930a": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:58:30.101188+00:00",
+      "answer": {
+        "q1": "A",
+        "q2": "B",
+        "q3": "D",
+        "q4": "A",
+        "q5": "A",
+        "q6": "A",
+        "q7": "C",
+        "q8": "C",
+        "q9": "A",
+        "q10": "C",
+        "q11": "A",
+        "q12": "C"
+      }
+    },
+    "d3db5a214a9f058d69ef073e01d61f184c679b4051563941029036e5bb565a09": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:58:37.202578+00:00",
+      "answer": {
+        "q1": "E",
+        "q2": "E",
+        "q4": "E",
+        "q5": "E",
+        "q6": "E",
+        "q8": "E",
+        "q10": "B",
+        "q12": "C"
+      }
+    },
+    "26100ed88cd7426efaec8b6888ca877a88b4f080e58c84cadc79adfe30939f90": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:58:40.366997+00:00",
+      "answer": {
+        "q1": "E",
+        "q2": "E",
+        "q4": "E",
+        "q5": "E",
+        "q6": "E",
+        "q8": "E",
+        "q10": "A",
+        "q12": "B"
+      }
+    },
+    "8ce2e60325bbe9575618be67b380afc4d27db5c026a781e2558a7dbefe81ffbf": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:58:46.040501+00:00",
+      "answer": {
+        "q1": "E",
+        "q2": "E",
+        "q4": "E",
+        "q5": "E",
+        "q6": "E",
+        "q8": "E",
+        "q10": "D",
+        "q12": "A"
+      }
+    },
+    "7ad3e17ef783ce207074826181f1745c0a8c5c4840348d08c01c7ea78837fb9a": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:58:59.288154+00:00",
+      "answer": {
+        "text": "ఇది distance-time graph. ఇందులో రెండు straight lines ఉన్నాయి. వాటి పేర్లు రాయలేదు.\nఅడ్డంగా ఉన్న X axis మీద టైమ్, నిమిషాల్లో ఉంది. అక్కడ 0, 2, 4, 5, 6, 7, 8, 10 అని సమాన దూరాల్లో రాశారు. ఇది ప్రింటింగ్ తప్పులా ఉంది.\nనిలువుగా ఉన్న Y axis మీద దూరం, మీటర్లలో ఉంది. అది 0 నుంచి 1200 వరకు, 200 చొప్పున పెరుగుతుంది.\nమొదటి line సున్నా దగ్గర మొదలై, కుడివైపు పైకి వెళ్తుంది. 6, 7 నిమిషాల మధ్య, సుమారు 1000 మీటర్ల దగ్గర ఆగుతుంది.\nరెండో line కూడా సున్నా దగ్గరే మొదలై, కుడివైపు పైకి వెళ్తుంది. 8, 10 నిమిషాల మధ్య, సుమారు 1000 మీటర్ల దగ్గర ఆగుతుంది.\nరెండూ సున్నా దగ్గర మాత్రమే కలుస్తాయి. మొదటి line ఎక్కువ steep గా ఉంది.\nScale ఇలా రాశారు: X axis మీద 10 గడులు అంటే 5 నిమిషాలు. Y axis మీద 10 గడులు అంటే 200 మీటర్లు.",
+        "en": "This is a distance-time graph. It has two straight lines. Their names are not written.\nThe X axis, going across, shows time in minutes. The numbers 0, 2, 4, 5, 6, 7, 8, 10 are written there at equal gaps. This looks like a printing mistake.\nThe Y axis, going up, shows distance in meters. It goes from 0 to 1200, in steps of 200.\nThe first line starts at zero and goes up to the right. It stops between 6 and 7 minutes, at about 1000 meters.\nThe second line also starts at zero and goes up to the right. It stops between 8 and 10 minutes, at about 1000 meters.\nThe two meet only at zero. The first line is steeper.\nThe scale is written like this: on the X axis, 10 divisions mean 5 minutes. On the Y axis, 10 divisions mean 200 meters."
+      }
+    },
+    "36b32d799685ed898aba8dd91a1228f95745ab5fefe24e0f9bf824e630b400ed": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:59:24.372617+00:00",
+      "answer": {
+        "q1": "D",
+        "q2": "D",
+        "q4": "A",
+        "q5": "B",
+        "q6": "C",
+        "q8": "D",
+        "q10": "B",
+        "q12": "C"
+      }
+    },
+    "c4323b5ca1055b8b207eee54d8faecb2da86369aa4d47f15868f427e74ba2373": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:59:36.968021+00:00",
+      "answer": {
+        "q1": "C",
+        "q2": "C",
+        "q4": "E",
+        "q5": "E",
+        "q6": "B",
+        "q8": "C",
+        "q10": "A",
+        "q12": "B"
+      }
+    },
+    "e9dfe42d350cf6579f4ccc37567657578cd7afcba3ffd6653babcabddae67acb": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:59:57.246181+00:00",
+      "answer": {
+        "q1": "B",
+        "q2": "B",
+        "q4": "E",
+        "q5": "E",
+        "q6": "A",
+        "q8": "B",
+        "q10": "D",
+        "q12": "A"
+      }
+    },
+    "5c36467f8173b0589b18999dacc07ed4ca2cf3b0be1708f37b9f90e2616ebec8": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:00:37.105622+00:00",
+      "answer": {
+        "text": "ఇది డిస్టెన్స్-టైమ్ గ్రాఫ్.\nఅడ్డంగా ఉన్న ఎక్స్ యాక్సిస్ మీద టైమ్ నిమిషాల్లో ఉంది. అక్కడ 0, 2, 4, 5, 6, 7, 8, 10 సమాన దూరాల్లో ఉన్నాయి. ఇది ప్రింటింగ్ తప్పులా ఉంది.\nనిలువుగా ఉన్న వై యాక్సిస్ మీద దూరం మీటర్లలో ఉంది. కింద 0 నుంచి పైన 1200 వరకు, 200 చొప్పున పెరుగుతుంది.\nరెండు స్ట్రెయిట్ లైన్లకూ పేర్లు లేవు.\nఎడమవైపు లైన్ 0 దగ్గర మొదలై, కుడివైపు పైకి వెళ్తుంది. సుమారు 6.3 నిమిషాలు, 1000 మీటర్ల దగ్గర ఆగుతుంది.\nకుడివైపు లైన్ కూడా 0 దగ్గరే మొదలై, మొదటి లైన్ కిందుగా పైకి వెళ్తుంది. 8, 10 మధ్యలో, సుమారు 9 నిమిషాలు, 1000 మీటర్ల దగ్గర ఆగుతుంది.\nరెండూ 0 దగ్గరే కలుస్తాయి. ఎడమవైపు లైన్ ఎక్కువ స్టీప్.\nకింద కుడివైపు స్కేల్ ఉంది: ఎక్స్ మీద 10 గడులు 5 నిమిషాలు, వై మీద 10 గడులు 200 మీటర్లు.",
+        "en": "This is a distance-time graph.\nThe X axis, going across, shows time in minutes. There, 0, 2, 4, 5, 6, 7, 8, 10 are at equal gaps. This looks like a printing mistake.\nThe Y axis, going up, shows distance in meters. It goes from 0 at the bottom to 1200 at the top, in steps of 200.\nThe two straight lines have no names.\nThe left line starts at 0 and goes up to the right. It stops at about 6.3 minutes, 1000 meters.\nThe right line also starts at 0 and goes up, below the first line. It stops midway between 8 and 10, at about 9 minutes, 1000 meters.\nThe two meet only at 0. The left line is steeper.\nAt the bottom right is the scale: on X, 10 divisions are 5 minutes; on Y, 10 divisions are 200 meters."
+      }
+    },
+    "20ed44070bb91d53047120f7197b2f30cec1dfd5a7e860356e8d566809e0835c": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:01:21.316079+00:00",
+      "answer": {
+        "q1": "D",
+        "q2": "D",
+        "q4": "E",
+        "q5": "B",
+        "q6": "C",
+        "q8": "D",
+        "q10": "B",
+        "q12": "B"
+      }
+    },
+    "dd09b58c486fed8bfd4357d59738d1177b26dc1779bd6df365f21a1ee62b9e77": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:01:41.026050+00:00",
+      "answer": {
+        "q1": "C",
+        "q2": "C",
+        "q4": "D",
+        "q5": "A",
+        "q6": "B",
+        "q8": "C",
+        "q10": "A",
+        "q12": "B"
+      }
+    },
+    "244ec8d7a244d80cc025bfe9f6f6b031f137a8f512387a9f77939b21b255499a": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:01:58.453274+00:00",
+      "answer": {
+        "q1": "B",
+        "q2": "B",
+        "q4": "C",
+        "q5": "D",
+        "q6": "A",
+        "q8": "B",
+        "q10": "D",
+        "q12": "A"
+      }
+    }
+  }
+}

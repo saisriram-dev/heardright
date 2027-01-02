@@ -1,0 +1,143 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ReaderAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T15:04:17.548669+00:00",
+  "prompt": "You copy one page of a school textbook so that it can be read aloud. The page is in Telugu.\n\nSplit the page into blocks, in the order a person would read them. Leave nothing out.\nEach block has a type:\n- \"text\": a heading, paragraph, caption, list or page footer\n- \"figure\": a graph, diagram, drawing, map or photo\n- \"table\": a table. Copy its cells row by row.\n- \"question\": only a real exercise or exam question that stands on its own, for example a numbered question or one with\n  options to choose from. Keep each question together with its options.\n  A paragraph that explains something is \"text\", even if it has a question in it or ends with one.\n\nFor text, table and question blocks:\n- \"text\" is exactly what is printed, in the language it is printed in. Do not shorten, explain or translate.\n- Copy the spelling letter by letter, with every vowel sign and every joined letter as printed. Textbooks have spelling\n  mistakes: keep them. Never change a word to the usual or correct spelling. Before you answer, compare each word with the page.\n- \"en\" is a simple English version.\n\nFor figure blocks:\n- Say only what KIND of thing it is, in a few words, for example \"distance-time graph\" or \"photo of a plant\".\n  \"text\" says it in Telugu, \"en\" says it in English.\n- Never say what the figure shows: no values, no results, no labels, no colours.\n- Words printed inside a figure belong to the figure. Do not copy them and do not make a block for them.\n\n\"box_2d\" is the place of the block on the page: [ymin, xmin, ymax, xmax], normalized to 0-1000.",
+  "answer": {
+    "blocks": [
+      {
+        "type": "text",
+        "text": "యూనిట్ 5",
+        "en": "Unit 5",
+        "box_2d": [
+          27,
+          0,
+          47,
+          254
+        ]
+      },
+      {
+        "type": "text",
+        "text": "చలనం రేఖా చిత్రాలు",
+        "en": "Motion graphs",
+        "box_2d": [
+          192,
+          104,
+          234,
+          509
+        ]
+      },
+      {
+        "type": "text",
+        "text": "5.1 గ్రాఫుల పరిచయం",
+        "en": "5.1 Introduction to graphs",
+        "box_2d": [
+          346,
+          104,
+          364,
+          277
+        ]
+      },
+      {
+        "type": "text",
+        "text": "చలనాన్ని సూచించడానికి గ్రాఫ్ కూడా ఒక మార్గంగా చెప్పొచ్చు.",
+        "en": "A graph can also be said to be a way to represent motion.",
+        "box_2d": [
+          402,
+          104,
+          422,
+          518
+        ]
+      },
+      {
+        "type": "text",
+        "text": "గ్రాఫ్ యొక్క సంగ్రహావలోకనం కోసం ఈ వీడియోను చూడండి.",
+        "en": "Watch this video for an overview of graphs.",
+        "box_2d": [
+          457,
+          104,
+          477,
+          524
+        ]
+      },
+      {
+        "type": "text",
+        "text": "మీరు ఈ రెండు అక్షాలపై రెండు చరరాశుల్ని చూపిస్తారు. చలనంలో మీరు దూరం-సమయం గ్రాఫ్, స్థానభ్రంశం-సమయం గ్రాఫ్, వేగం-సమయం గ్రాఫ్, గతి-సమయం గ్రాఫ్ మరియు త్వరణం-సమయం గ్రాఫులతో పనిచేస్తారు. గ్రాఫులో సమయాన్ని ఎల్లప్పుడూ X అక్షంపై సూచిస్తారు. వేగం లేదా గతిని కదలిక సందర్భంలో Y అక్షంపై సూచిస్తారు. ఈ రెండింటి మధ్య సంబంధం మనకు చలన స్వభావాన్ని కనుగొనడంలో సహాయపడుతుంది.",
+        "en": "You show two variables on these two axes. In motion, you work with distance-time graphs, displacement-time graphs, velocity-time graphs, speed-time graphs and acceleration-time graphs. In a graph, time is always shown on the X axis. Velocity or speed is shown on the Y axis in the case of movement. The relation between these two helps us find the nature of the motion.",
+        "box_2d": [
+          511,
+          104,
+          596,
+          893
+        ]
+      },
+      {
+        "type": "text",
+        "text": "5.2 పునశ్చరణ చేసుకుందాం",
+        "en": "5.2 Let us revise",
+        "box_2d": [
+          629,
+          104,
+          649,
+          326
+        ]
+      },
+      {
+        "type": "text",
+        "text": "మనం గ్రాఫ్ గురించి ఏం నేర్చుకున్నామో తెలుసుకొందాం.",
+        "en": "Let us find out what we have learned about graphs.",
+        "box_2d": [
+          665,
+          120,
+          685,
+          493
+        ]
+      },
+      {
+        "type": "question",
+        "text": "1. కింద ఇచ్చిన రెండు చిత్రాల్లో షేడెడ్ గా ఉన్న భాగం\na. అసమానంగా ఉంది\nb. చెప్పడం కష్టం\nc. సమానం",
+        "en": "1. The shaded part in the two pictures given below is\na. unequal\nb. hard to say\nc. equal",
+        "box_2d": [
+          696,
+          132,
+          809,
+          477
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "గళ్ల చిత్రం",
+        "en": "grid diagram",
+        "box_2d": [
+          751,
+          357,
+          923,
+          601
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "గళ్ల చిత్రం",
+        "en": "grid diagram",
+        "box_2d": [
+          751,
+          644,
+          923,
+          888
+        ]
+      },
+      {
+        "type": "text",
+        "text": "చలనం | 19",
+        "en": "Motion | 19",
+        "box_2d": [
+          950,
+          793,
+          968,
+          888
+        ]
+      }
+    ]
+  }
+}

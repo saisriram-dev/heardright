@@ -1,0 +1,69 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "SightedCheckerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T15:03:05.959547+00:00",
+  "prompt": "You are a careful student. You see one page of a Hindi school textbook. Answer every question using only this page.\nLook closely at the figure: read the labels, the key and the axes before you answer.\nFor each question give:\n- \"answer\": the letter of the right option. If the page does not clearly show one right option, answer \"unclear\".\n- \"needs\": what a student needs for the answer. Imagine that every figure is covered and only the printed text below is left.\n  If that text says the answer, or the answer follows from it, give the id of the text block that helps most.\n  If not, answer \"figure\".\n- \"repeats\": the id of another question that tests the same fact, or \"none\". Two questions test the same fact if a student\n  who knows the answer to one also knows the answer to the other, even if the words are different or the question is turned\n  around. If there are several, give the first one. For the first question about a fact, answer \"none\".\n\nThe printed text of the page:\n{\"id\": \"b1\", \"text\": \"समय (min) | 12.00 | 12.15 | | 12.40 |\\nदूरी (km) | 0.0 | | 10 | | 20\"}\n{\"id\": \"b3\", \"text\": \"3. नीचे दिया गया ग्राफ दो बहनों किमि और जिकि की उनके घर से स्कूल की यात्रा को दिखा रहा है। किमि किताबों की दुकान पर थोड़ी देर के लिए रुकी। कुछ ही देर में जिकि भी वहां पहुंची। किताबों के दुकान से\"}\n{\"id\": \"b4\", \"text\": \"दोनों साथ में स्कूल गई। ग्राफ में दी गई जानकारी का उपयोग करते हुए तालिका को पूरा करो।\"}\n{\"id\": \"b5\", \"text\": \"1. किताबों की दुकान तक पहुंचने में किसने कम समय लिया?\"}\n{\"id\": \"b6\", \"text\": \"2. किमि कितनी देर तक दुकान में रुकी रही?\"}\n{\"id\": \"b7\", \"text\": \"3. क्या आप ग्राफ में उस हिस्से को पहचान सकते है जो किमि के दुकान में रुकने को दर्शा रहा है?\"}\n{\"id\": \"b8\", \"text\": \"4. स्कूल और दुकान के बीच की दूरी और घर और दुकान के बीच की दूरी क्या होगी?\"}\n{\"id\": \"b10\", \"text\": \"समय (sec) | किमि (m) | जिकि (m)\\n0 | |\\n5 | |\\n15 | |\\n20 | |\\n25 | |\\n30 | |\\n35 | |\\n40 | |\"}\n{\"id\": \"b11\", \"text\": \"गति | 151\"}\n\nThe questions:\n\nq1. ऊपर वाले ग्राफ में समतल (सीधी लेटी) रेखा कितनी दूरी पर बनी है?\nA. 20 km\nB. 30 km\nC. 5 km\nD. 10 km\n\nq2. ऊपर वाले ग्राफ में समतल रेखा कुल कितने समय तक चलती है?\nA. 10 मिनट\nB. 15 मिनट\nC. 30 मिनट\nD. 20 मिनट\n\nq3. ऊपर वाले ग्राफ में 20 km की दूरी वाला अकेला बिंदु किस समय पर है?\nA. 12:50 बजे\nB. 1:00 बजे\nC. 12:55 बजे\nD. 12:45 बजे\n\nq4. ऊपर वाले ग्राफ में 12:15 बजे का बिंदु समतल रेखा की तुलना में कहाँ है?\nA. समतल रेखा के बराबर\nB. समतल रेखा से नीचे\nC. समतल रेखा से ऊपर\nD. समय के अक्ष के ऊपर ही\n\nq5. किमि और जिकि के ग्राफ में बिंदु A कितनी दूरी पर है?\nA. 200 मीटर\nB. 800 मीटर\nC. 600 मीटर\nD. 400 मीटर\n\nq6. किमि और जिकि के ग्राफ में बिंदु D कितनी दूरी पर है?\nA. 1200 मीटर\nB. 400 मीटर\nC. 1000 मीटर\nD. 800 मीटर\n\nq7. किमि और जिकि के ग्राफ में बिंदु B समय के अक्ष की किस संख्या के ठीक ऊपर है?\nA. 15\nB. 25\nC. 20\nD. 35\n\nq8. किमि और जिकि के ग्राफ में बिंदु D समय के अक्ष की किस संख्या के ठीक ऊपर है?\nA. 20\nB. 35\nC. 30\nD. 40\n\nq9. किमि और जिकि के ग्राफ में इनमें से कौन-सा भाग सबसे ज़्यादा खड़ी चढ़ाई वाला है?\nA. 0 से B तक\nB. C से D तक\nC. 0 से A तक\nD. B से C तक\n\nq10. किमि और जिकि के ग्राफ में D से E तक रेखा कैसी चलती है?\nA. लगातार ऊपर जाती है\nB. एक ही ऊँचाई पर रहती है\nC. लगातार नीचे आती है\nD. पहले ऊपर, फिर नीचे जाती है\n\nq11. पाठ के अनुसार किमि और जिकि का आपस में क्या रिश्ता है?\nA. वे सहेलियाँ हैं\nB. वे बहनें हैं\nC. वे पड़ोसी हैं\nD. वे माँ और बेटी हैं\n\nq12. पाठ के अनुसार किताबों की दुकान से किमि और जिकि स्कूल कैसे गईं?\nA. जिकि पहले, किमि बाद में\nB. दोनों एक साथ गईं\nC. किमि पहले, जिकि बाद में\nD. दोनों अलग रास्तों से गईं",
+  "answer": {
+    "q1": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q2": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q3": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q4": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q5": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q6": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q7": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q8": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q9": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q10": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q11": {
+      "answer": "B",
+      "needs": "b3",
+      "repeats": "none"
+    },
+    "q12": {
+      "answer": "B",
+      "needs": "b4",
+      "repeats": "none"
+    }
+  }
+}

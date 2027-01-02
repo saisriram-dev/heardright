@@ -1,0 +1,1813 @@
+{
+  "name": "te-91",
+  "language": "te",
+  "page": 91,
+  "report": null,
+  "state": "scored",
+  "why": null,
+  "date": "2027-01-02T14:56:32.466474Z",
+  "models": {
+    "eyes": "claude-opus-5-6",
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "scores": {
+    "asked": 12,
+    "kept": 5,
+    "dropped_guessable": 7,
+    "dropped_unclear": 0,
+    "before": 0,
+    "after": 80
+  },
+  "steps": {
+    "page": "0d18f37167528fc1d1676a2774ecb8b7ebe2480821e4552cda1e7884a9a781c4",
+    "rules": "",
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "text",
+        "order": 1,
+        "box": [
+          0.748,
+          0.027,
+          1.0,
+          0.046
+        ],
+        "content": {
+          "text": "యూనిట్ 6",
+          "en": "Unit 6"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b2",
+        "type": "text",
+        "order": 2,
+        "box": [
+          0.104,
+          0.196,
+          0.336,
+          0.242
+        ],
+        "content": {
+          "text": "రన్ కిట్టి రన్",
+          "en": "Run Kitty Run"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b3",
+        "type": "figure",
+        "order": 3,
+        "box": [
+          0.104,
+          0.343,
+          0.895,
+          0.673
+        ],
+        "content": {
+          "text": "కంప్యూటర్ ఆట తెర చిత్రం",
+          "en": "screenshot of a computer game"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b4",
+        "type": "text",
+        "order": 4,
+        "box": [
+          0.104,
+          0.708,
+          0.895,
+          0.746
+        ],
+        "content": {
+          "text": "ఇప్పుడు మనం ఒక ఆట ఆడదాం. మీరు ఆటను ఎలా ఆడాలో తెలుసుకోవడానికి మొదట సూచనలు తెలుసుకోవడం అవసరం.",
+          "en": "Now let us play a game. To know how to play the game, you first need to know the instructions."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b5",
+        "type": "text",
+        "order": 5,
+        "box": [
+          0.104,
+          0.76,
+          0.895,
+          0.802
+        ],
+        "content": {
+          "text": "ఇది ఇద్దరు ఆటగాళ్ల ఆట, మొదటి మీరు ఒక భాగస్వామిని ఎంచుకోవాలి. ప్రతి భాగస్వామి ఆడవలసిన ఆట కూడా మీరు అర్థం చేసుకోవాలి.",
+          "en": "This is a two-player game. First you must choose a partner. You must also understand the game each partner has to play."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b6",
+        "type": "text",
+        "order": 6,
+        "box": [
+          0.104,
+          0.813,
+          0.576,
+          0.833
+        ],
+        "content": {
+          "text": "ఆడేటప్పుడు మీ భాగస్వామితో ఏదైనా చర్చించడానికి మీకు స్వేఛ్చ ఉంది.",
+          "en": "While playing, you are free to discuss anything with your partner."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b7",
+        "type": "text",
+        "order": 7,
+        "box": [
+          0.104,
+          0.844,
+          0.247,
+          0.862
+        ],
+        "content": {
+          "text": "సంతోషంగా ఆడండి.",
+          "en": "Play happily."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b8",
+        "type": "text",
+        "order": 8,
+        "box": [
+          0.792,
+          0.95,
+          0.887,
+          0.968
+        ],
+        "content": {
+          "text": "చలనం | 29",
+          "en": "Motion | 29"
+        },
+        "existing_alt": null
+      }
+    ],
+    "written": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "ఆట తెర పైభాగంలో ఏ లెవల్ రాసి ఉంది?",
+          "en": "Which level is written at the top of the game screen?"
+        },
+        "options": [
+          {
+            "text": "లెవల్ 3",
+            "en": "Level 3"
+          },
+          {
+            "text": "లెవల్ 4",
+            "en": "Level 4"
+          },
+          {
+            "text": "లెవల్ 2",
+            "en": "Level 2"
+          },
+          {
+            "text": "లెవల్ 5",
+            "en": "Level 5"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "ఆట తెర పైభాగంలో మధ్యలో పెద్ద అక్షరాలతో ఏ పేరు ఉంది?",
+          "en": "Which name is in big letters at the top middle of the game screen?"
+        },
+        "options": [
+          {
+            "text": "BIO-MECHANIC",
+            "en": "BIO-MECHANIC"
+          },
+          {
+            "text": "MOTION-MASTER",
+            "en": "MOTION-MASTER"
+          },
+          {
+            "text": "SPEED-RACER",
+            "en": "SPEED-RACER"
+          },
+          {
+            "text": "ROBO-RUNNER",
+            "en": "ROBO-RUNNER"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "ఎలుక ఉన్న పై వరుసకు ఎడమవైపు పెట్టెలో ఎంత వేగం రాసి ఉంది?",
+          "en": "What speed is written in the box to the left of the top lane, where the mouse is?"
+        },
+        "options": [
+          {
+            "text": "20 m/s",
+            "en": "20 m/s"
+          },
+          {
+            "text": "25 m/s",
+            "en": "25 m/s"
+          },
+          {
+            "text": "15 m/s",
+            "en": "15 m/s"
+          },
+          {
+            "text": "10 m/s",
+            "en": "10 m/s"
+          }
+        ],
+        "answer": 2,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "SPEED CONTROL పెట్టెలో గుండ్రని గుర్తు ఏ వేగం దగ్గర ఉంది?",
+          "en": "In the SPEED CONTROL box, at which speed is the round marker?"
+        },
+        "options": [
+          {
+            "text": "40 m/s",
+            "en": "40 m/s"
+          },
+          {
+            "text": "20 m/s",
+            "en": "20 m/s"
+          },
+          {
+            "text": "30 m/s",
+            "en": "30 m/s"
+          },
+          {
+            "text": "10 m/s",
+            "en": "10 m/s"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "పరుగు దారిపై ఎలుక బొమ్మ దేనికి దగ్గరగా ఉంది?",
+          "en": "On the running track, what is the mouse picture close to?"
+        },
+        "options": [
+          {
+            "text": "40M గుర్తు",
+            "en": "The 40M mark"
+          },
+          {
+            "text": "ప్రారంభ గీత",
+            "en": "The starting line"
+          },
+          {
+            "text": "60M గుర్తు",
+            "en": "The 60M mark"
+          },
+          {
+            "text": "20M గుర్తు",
+            "en": "The 20M mark"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "పరుగు దారిపై పిల్లి బొమ్మ ఎక్కడ ఉంది?",
+          "en": "Where is the cat picture on the running track?"
+        },
+        "options": [
+          {
+            "text": "20M, 40M గుర్తుల మధ్య",
+            "en": "Between the 20M and 40M marks"
+          },
+          {
+            "text": "40M, 60M గుర్తుల మధ్య",
+            "en": "Between the 40M and 60M marks"
+          },
+          {
+            "text": "ప్రారంభ గీత, 20M గుర్తు మధ్య",
+            "en": "Between the starting line and the 20M mark"
+          },
+          {
+            "text": "60M గుర్తు దాటిన తర్వాత",
+            "en": "After crossing the 60M mark"
+          }
+        ],
+        "answer": 2,
+        "about": "b3",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "ఆట తెర కింది భాగంలో ఎన్ని నక్షత్రాలు ఉన్నాయి?",
+          "en": "How many stars are there at the bottom of the game screen?"
+        },
+        "options": [
+          {
+            "text": "2",
+            "en": "2"
+          },
+          {
+            "text": "3",
+            "en": "3"
+          },
+          {
+            "text": "5",
+            "en": "5"
+          },
+          {
+            "text": "4",
+            "en": "4"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "\"Make a prediction\" పక్కన మూడు బటన్లు ఉన్నాయి. మధ్య బటన్‌పై ఏమి రాసి ఉంది?",
+          "en": "There are three buttons beside \"Make a prediction\". What is written on the middle button?"
+        },
+        "options": [
+          {
+            "text": "TOO SOON",
+            "en": "TOO SOON"
+          },
+          {
+            "text": "TOO FAST",
+            "en": "TOO FAST"
+          },
+          {
+            "text": "TOO LATE",
+            "en": "TOO LATE"
+          },
+          {
+            "text": "ON TIME",
+            "en": "ON TIME"
+          }
+        ],
+        "answer": 3,
+        "about": "b3",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "ఆట తెరపై ఉన్న సూచన ప్రకారం, Mechitty ముగింపు గీతను ఎప్పుడు చేరాలి?",
+          "en": "According to the instruction on the game screen, when must Mechitty reach the finish line?"
+        },
+        "options": [
+          {
+            "text": "Mechamouse కంటే కొంచెం తర్వాత",
+            "en": "A little after Mechamouse"
+          },
+          {
+            "text": "Mechamouse కంటే కొంచెం ముందు",
+            "en": "A little before Mechamouse"
+          },
+          {
+            "text": "Mechamouse బయలుదేరే ముందే",
+            "en": "Even before Mechamouse starts"
+          },
+          {
+            "text": "Mechamouse చేరే సమయానికే",
+            "en": "At the same time as Mechamouse"
+          }
+        ],
+        "answer": 3,
+        "about": "b3",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "ఎడమవైపు ఉన్న స్థానం-కాలం గ్రాఫ్‌లో, ఎవరి గీత ముందుగా గ్రాఫ్ పై అంచును చేరింది?",
+          "en": "In the position-time graph on the left, whose line reaches the top edge of the graph first?"
+        },
+        "options": [
+          {
+            "text": "రెండు గీతలూ అక్కడికి చేరలేదు",
+            "en": "Neither line reaches it"
+          },
+          {
+            "text": "పిల్లి గీత ముందుగా చేరింది",
+            "en": "The cat's line reaches it first"
+          },
+          {
+            "text": "ఎలుక గీత ముందుగా చేరింది",
+            "en": "The mouse's line reaches it first"
+          },
+          {
+            "text": "రెండు గీతలు ఒకేసారి చేరాయి",
+            "en": "Both lines reach it together"
+          }
+        ],
+        "answer": 2,
+        "about": "b3",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "కుడివైపు ఉన్న వేగం-కాలం గ్రాఫ్‌లో ఎలుక గీత ఎలా ఉంది?",
+          "en": "In the speed-time graph on the right, how does the mouse's line go?"
+        },
+        "options": [
+          {
+            "text": "ఒకే ఎత్తులో సమంగా ఉంటుంది",
+            "en": "It stays flat at one height"
+          },
+          {
+            "text": "ముందు పెరిగి తర్వాత తగ్గుతుంది",
+            "en": "It rises first and then falls"
+          },
+          {
+            "text": "మొదటి నుండి పైకి పెరుగుతుంది",
+            "en": "It rises from the beginning"
+          },
+          {
+            "text": "మొదటి నుండి కిందికి తగ్గుతుంది",
+            "en": "It falls from the beginning"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "పాఠం ప్రకారం, ఈ ఆటను ఎంతమంది ఆడాలి?",
+          "en": "According to the lesson, how many people should play this game?"
+        },
+        "options": [
+          {
+            "text": "ఇద్దరు",
+            "en": "Two"
+          },
+          {
+            "text": "ఒక్కరు",
+            "en": "One"
+          },
+          {
+            "text": "ముగ్గురు",
+            "en": "Three"
+          },
+          {
+            "text": "నలుగురు",
+            "en": "Four"
+          }
+        ],
+        "answer": 0,
+        "about": "b5",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      }
+    ],
+    "exam": [
+      {
+        "id": "q1",
+        "ask": {
+          "text": "ఆట తెర పైభాగంలో ఏ లెవల్ రాసి ఉంది?",
+          "en": "Which level is written at the top of the game screen?"
+        },
+        "options": [
+          {
+            "text": "లెవల్ 3",
+            "en": "Level 3"
+          },
+          {
+            "text": "లెవల్ 4",
+            "en": "Level 4"
+          },
+          {
+            "text": "లెవల్ 2",
+            "en": "Level 2"
+          },
+          {
+            "text": "లెవల్ 5",
+            "en": "Level 5"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q2",
+        "ask": {
+          "text": "ఆట తెర పైభాగంలో మధ్యలో పెద్ద అక్షరాలతో ఏ పేరు ఉంది?",
+          "en": "Which name is in big letters at the top middle of the game screen?"
+        },
+        "options": [
+          {
+            "text": "BIO-MECHANIC",
+            "en": "BIO-MECHANIC"
+          },
+          {
+            "text": "MOTION-MASTER",
+            "en": "MOTION-MASTER"
+          },
+          {
+            "text": "SPEED-RACER",
+            "en": "SPEED-RACER"
+          },
+          {
+            "text": "ROBO-RUNNER",
+            "en": "ROBO-RUNNER"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q3",
+        "ask": {
+          "text": "ఎలుక ఉన్న పై వరుసకు ఎడమవైపు పెట్టెలో ఎంత వేగం రాసి ఉంది?",
+          "en": "What speed is written in the box to the left of the top lane, where the mouse is?"
+        },
+        "options": [
+          {
+            "text": "20 m/s",
+            "en": "20 m/s"
+          },
+          {
+            "text": "25 m/s",
+            "en": "25 m/s"
+          },
+          {
+            "text": "15 m/s",
+            "en": "15 m/s"
+          },
+          {
+            "text": "10 m/s",
+            "en": "10 m/s"
+          }
+        ],
+        "answer": 2,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q4",
+        "ask": {
+          "text": "SPEED CONTROL పెట్టెలో గుండ్రని గుర్తు ఏ వేగం దగ్గర ఉంది?",
+          "en": "In the SPEED CONTROL box, at which speed is the round marker?"
+        },
+        "options": [
+          {
+            "text": "40 m/s",
+            "en": "40 m/s"
+          },
+          {
+            "text": "20 m/s",
+            "en": "20 m/s"
+          },
+          {
+            "text": "30 m/s",
+            "en": "30 m/s"
+          },
+          {
+            "text": "10 m/s",
+            "en": "10 m/s"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q5",
+        "ask": {
+          "text": "పరుగు దారిపై ఎలుక బొమ్మ దేనికి దగ్గరగా ఉంది?",
+          "en": "On the running track, what is the mouse picture close to?"
+        },
+        "options": [
+          {
+            "text": "40M గుర్తు",
+            "en": "The 40M mark"
+          },
+          {
+            "text": "ప్రారంభ గీత",
+            "en": "The starting line"
+          },
+          {
+            "text": "60M గుర్తు",
+            "en": "The 60M mark"
+          },
+          {
+            "text": "20M గుర్తు",
+            "en": "The 20M mark"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q6",
+        "ask": {
+          "text": "పరుగు దారిపై పిల్లి బొమ్మ ఎక్కడ ఉంది?",
+          "en": "Where is the cat picture on the running track?"
+        },
+        "options": [
+          {
+            "text": "20M, 40M గుర్తుల మధ్య",
+            "en": "Between the 20M and 40M marks"
+          },
+          {
+            "text": "40M, 60M గుర్తుల మధ్య",
+            "en": "Between the 40M and 60M marks"
+          },
+          {
+            "text": "ప్రారంభ గీత, 20M గుర్తు మధ్య",
+            "en": "Between the starting line and the 20M mark"
+          },
+          {
+            "text": "60M గుర్తు దాటిన తర్వాత",
+            "en": "After crossing the 60M mark"
+          }
+        ],
+        "answer": 2,
+        "about": "b3",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q7",
+        "ask": {
+          "text": "ఆట తెర కింది భాగంలో ఎన్ని నక్షత్రాలు ఉన్నాయి?",
+          "en": "How many stars are there at the bottom of the game screen?"
+        },
+        "options": [
+          {
+            "text": "2",
+            "en": "2"
+          },
+          {
+            "text": "3",
+            "en": "3"
+          },
+          {
+            "text": "5",
+            "en": "5"
+          },
+          {
+            "text": "4",
+            "en": "4"
+          }
+        ],
+        "answer": 1,
+        "about": "b3",
+        "kind": "number",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q8",
+        "ask": {
+          "text": "\"Make a prediction\" పక్కన మూడు బటన్లు ఉన్నాయి. మధ్య బటన్‌పై ఏమి రాసి ఉంది?",
+          "en": "There are three buttons beside \"Make a prediction\". What is written on the middle button?"
+        },
+        "options": [
+          {
+            "text": "TOO SOON",
+            "en": "TOO SOON"
+          },
+          {
+            "text": "TOO FAST",
+            "en": "TOO FAST"
+          },
+          {
+            "text": "TOO LATE",
+            "en": "TOO LATE"
+          },
+          {
+            "text": "ON TIME",
+            "en": "ON TIME"
+          }
+        ],
+        "answer": 3,
+        "about": "b3",
+        "kind": "position",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q9",
+        "ask": {
+          "text": "ఆట తెరపై ఉన్న సూచన ప్రకారం, Mechitty ముగింపు గీతను ఎప్పుడు చేరాలి?",
+          "en": "According to the instruction on the game screen, when must Mechitty reach the finish line?"
+        },
+        "options": [
+          {
+            "text": "Mechamouse కంటే కొంచెం తర్వాత",
+            "en": "A little after Mechamouse"
+          },
+          {
+            "text": "Mechamouse కంటే కొంచెం ముందు",
+            "en": "A little before Mechamouse"
+          },
+          {
+            "text": "Mechamouse బయలుదేరే ముందే",
+            "en": "Even before Mechamouse starts"
+          },
+          {
+            "text": "Mechamouse చేరే సమయానికే",
+            "en": "At the same time as Mechamouse"
+          }
+        ],
+        "answer": 3,
+        "about": "b3",
+        "kind": "label",
+        "written_by": "ai",
+        "kept": true,
+        "dropped_because": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q10",
+        "ask": {
+          "text": "ఎడమవైపు ఉన్న స్థానం-కాలం గ్రాఫ్‌లో, ఎవరి గీత ముందుగా గ్రాఫ్ పై అంచును చేరింది?",
+          "en": "In the position-time graph on the left, whose line reaches the top edge of the graph first?"
+        },
+        "options": [
+          {
+            "text": "రెండు గీతలూ అక్కడికి చేరలేదు",
+            "en": "Neither line reaches it"
+          },
+          {
+            "text": "పిల్లి గీత ముందుగా చేరింది",
+            "en": "The cat's line reaches it first"
+          },
+          {
+            "text": "ఎలుక గీత ముందుగా చేరింది",
+            "en": "The mouse's line reaches it first"
+          },
+          {
+            "text": "రెండు గీతలు ఒకేసారి చేరాయి",
+            "en": "Both lines reach it together"
+          }
+        ],
+        "answer": 2,
+        "about": "b3",
+        "kind": "comparison",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q11",
+        "ask": {
+          "text": "కుడివైపు ఉన్న వేగం-కాలం గ్రాఫ్‌లో ఎలుక గీత ఎలా ఉంది?",
+          "en": "In the speed-time graph on the right, how does the mouse's line go?"
+        },
+        "options": [
+          {
+            "text": "ఒకే ఎత్తులో సమంగా ఉంటుంది",
+            "en": "It stays flat at one height"
+          },
+          {
+            "text": "ముందు పెరిగి తర్వాత తగ్గుతుంది",
+            "en": "It rises first and then falls"
+          },
+          {
+            "text": "మొదటి నుండి పైకి పెరుగుతుంది",
+            "en": "It rises from the beginning"
+          },
+          {
+            "text": "మొదటి నుండి కిందికి తగ్గుతుంది",
+            "en": "It falls from the beginning"
+          }
+        ],
+        "answer": 0,
+        "about": "b3",
+        "kind": "shape",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      },
+      {
+        "id": "q12",
+        "ask": {
+          "text": "పాఠం ప్రకారం, ఈ ఆటను ఎంతమంది ఆడాలి?",
+          "en": "According to the lesson, how many people should play this game?"
+        },
+        "options": [
+          {
+            "text": "ఇద్దరు",
+            "en": "Two"
+          },
+          {
+            "text": "ఒక్కరు",
+            "en": "One"
+          },
+          {
+            "text": "ముగ్గురు",
+            "en": "Three"
+          },
+          {
+            "text": "నలుగురు",
+            "en": "Four"
+          }
+        ],
+        "answer": 0,
+        "about": "b5",
+        "kind": "text",
+        "written_by": "ai",
+        "kept": false,
+        "dropped_because": "guessable",
+        "before": null,
+        "after": null
+      }
+    ],
+    "before": {
+      "q2": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q3": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q5": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q6": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "q9": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      }
+    },
+    "first_fixes": [
+      {
+        "block_id": "b3",
+        "description": {
+          "text": "ఇది బయో-మెకానిక్ అనే కంప్యూటర్ గేమ్ స్క్రీన్, లెవెల్ 3. పైన 60 మీటర్ల ట్రాక్ ఉంది. ఎలుక 40 మీటర్ల దగ్గర, పిల్లి 20 మీటర్ల కంటే వెనుక ఉన్నాయి. ఇద్దరి డిలే 0 సెకన్లు. స్పీడ్ కంట్రోల్ 20 దగ్గర ఉంది. కింద రెండు గ్రాఫ్‌లు. అడ్డంగా టైమ్, 30 సెకన్ల వరకు. మొదటి గ్రాఫ్‌లో నిలువుగా పొజిషన్, 60 మీటర్ల వరకు. ఎలుక లైన్ 0 నుంచి 4 సెకన్లలో 60కి పెరుగుతుంది. పిల్లి లైన్ 2 సెకన్ల వరకు 0 దగ్గర ఫ్లాట్, తర్వాత 5 సెకన్లకు 60కి చేరుతుంది. ఇదే ఎక్కువ స్టీప్. రెండో గ్రాఫ్‌లో నిలువుగా స్పీడ్, 60 మీటర్స్ పర్ సెకండ్ వరకు. ఎలుక 4 సెకన్ల వరకు 15 దగ్గర ఫ్లాట్. పిల్లి 2 సెకన్ల వరకు 0, తర్వాత 5 సెకన్ల వరకు 20. చివర టూ లేట్, ఆన్ టైమ్, టూ సూన్, గో బటన్లు.",
+          "en": "This is a computer game screen called Bio-Mechanic, level 3. On top is a 60 metre track. The mouse is near 40 metres, the cat is behind 20 metres. Both delays are 0 seconds. Speed control is at 20. Below are two graphs. Across is time, up to 30 seconds. In the first, upward is position, up to 60 metres. The mouse line rises from 0 to 60 in 4 seconds. The cat line is flat at 0 till 2 seconds, then reaches 60 at 5 seconds. This is steeper. In the second, upward is speed, up to 60 metres per second. Mouse: flat at 15 till 4 seconds. Cat: 0 till 2 seconds, then 20 till 5 seconds. Last, buttons: Too Late, On Time, Too Soon, Go."
+        },
+        "words": 106,
+        "tries": 1,
+        "state": "proposed"
+      }
+    ],
+    "first_after": {
+      "q2": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q3": {
+        "choices": [
+          2,
+          4,
+          2
+        ],
+        "passed": true
+      },
+      "q5": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q6": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q9": {
+        "choices": [
+          4,
+          0,
+          4
+        ],
+        "passed": false
+      }
+    },
+    "second_fixes": [
+      {
+        "block_id": "b3",
+        "description": {
+          "text": "ఇది బయో-మెకానిక్ గేమ్ స్క్రీన్, లెవెల్ 3. పైన 60 మీటర్ల ట్రాక్. ఎలుక మెకామౌస్ 40 మీటర్ల దగ్గర, పిల్లి మెకిట్టి సుమారు 10 దగ్గర ఉన్నాయి. ఇద్దరికీ డిలే, అంటే ఆలస్యం, 0 సెకన్లు. స్పీడ్ మార్చే కంట్రోల్ 20 మీటర్స్ పర్ సెకండ్ దగ్గర ఉంది.\nకింద రెండు గ్రాఫ్‌లు. అడ్డంగా టైమ్, 30 సెకన్ల వరకు. మొదటి దానిలో నిలువుగా పొజిషన్, అంటే ఉన్న చోటు, 60 మీటర్ల వరకు. ఎలుక లైన్ 0 నుంచి 4 సెకన్లలో 60కి పెరుగుతుంది. పిల్లి లైన్ 2 సెకన్ల వరకు 0 దగ్గర ఫ్లాట్, 5 సెకన్లకు 60కి చేరుతుంది. ఇదే ఎక్కువ స్టీప్.\nరెండో దానిలో నిలువుగా స్పీడ్, 60 వరకు. ఎలుక 4 సెకన్ల వరకు 15 దగ్గర ఫ్లాట్. పిల్లి 2 సెకన్ల వరకు 0, తర్వాత 5 వరకు 20.\nకింద ప్రశ్న: మెకిట్టి లేటుగా, కరెక్ట్ టైమ్‌కి, లేక ముందే వస్తుందా? మూడు బటన్లు. చివర గో బటన్.",
+          "en": "This is the Bio-Mechanic game screen, level 3. On top is a 60 metre track. The mouse, Mechamouse, is near 40 metres, and the cat, Mechitty, is near about 10. For both, the delay, meaning lateness, is 0 seconds. The control that changes speed is at 20 metres per second.\nBelow are two graphs. Across is time, up to 30 seconds. In the first, upward is position, meaning the place where they are, up to 60 metres. The mouse line rises from 0 to 60 in 4 seconds. The cat line is flat at 0 till 2 seconds, and reaches 60 at 5 seconds. This is the steeper one.\nIn the second, upward is speed, up to 60. The mouse is flat at 15 till 4 seconds. The cat is at 0 till 2 seconds, then at 20 till 5.\nBelow is a question: will Mechitty come late, at the correct time, or too early? There are three buttons. Last is the Go button."
+        },
+        "words": 113,
+        "tries": 2,
+        "state": "proposed"
+      }
+    ],
+    "second_after": {
+      "q2": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q3": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q5": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "q6": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      },
+      "q9": {
+        "choices": [
+          4,
+          0,
+          4
+        ],
+        "passed": false
+      }
+    }
+  },
+  "answers": {
+    "51da666108c4d4d2d83f696495c1381bcc95a7ca8220c9c3300aba327bbba7bc": {
+      "model": "claude-opus-5-6",
+      "schema": "ReaderAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:52:54.617370+00:00",
+      "answer": {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "యూనిట్ 6",
+            "en": "Unit 6",
+            "box_2d": [
+              27,
+              748,
+              46,
+              1000
+            ]
+          },
+          {
+            "type": "text",
+            "text": "రన్ కిట్టి రన్",
+            "en": "Run Kitty Run",
+            "box_2d": [
+              196,
+              104,
+              242,
+              336
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "కంప్యూటర్ ఆట తెర చిత్రం",
+            "en": "screenshot of a computer game",
+            "box_2d": [
+              343,
+              104,
+              673,
+              895
+            ]
+          },
+          {
+            "type": "text",
+            "text": "ఇప్పుడు మనం ఒక ఆట ఆడదాం. మీరు ఆటను ఎలా ఆడాలో తెలుసుకోవడానికి మొదట సూచనలు తెలుసుకోవడం అవసరం.",
+            "en": "Now let us play a game. To know how to play the game, you first need to know the instructions.",
+            "box_2d": [
+              708,
+              104,
+              746,
+              895
+            ]
+          },
+          {
+            "type": "text",
+            "text": "ఇది ఇద్దరు ఆటగాళ్ల ఆట, మొదటి మీరు ఒక భాగస్వామిని ఎంచుకోవాలి. ప్రతి భాగస్వామి ఆడవలసిన ఆట కూడా మీరు అర్థం చేసుకోవాలి.",
+            "en": "This is a two-player game. First you must choose a partner. You must also understand the game each partner has to play.",
+            "box_2d": [
+              760,
+              104,
+              802,
+              895
+            ]
+          },
+          {
+            "type": "text",
+            "text": "ఆడేటప్పుడు మీ భాగస్వామితో ఏదైనా చర్చించడానికి మీకు స్వేఛ్చ ఉంది.",
+            "en": "While playing, you are free to discuss anything with your partner.",
+            "box_2d": [
+              813,
+              104,
+              833,
+              576
+            ]
+          },
+          {
+            "type": "text",
+            "text": "సంతోషంగా ఆడండి.",
+            "en": "Play happily.",
+            "box_2d": [
+              844,
+              104,
+              862,
+              247
+            ]
+          },
+          {
+            "type": "text",
+            "text": "చలనం | 29",
+            "en": "Motion | 29",
+            "box_2d": [
+              950,
+              792,
+              968,
+              887
+            ]
+          }
+        ]
+      }
+    },
+    "206bd9eacc650196c3539caee174142b192725390fad036eda5505b9943ca2d8": {
+      "model": "claude-opus-5-6",
+      "schema": "ExaminerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:53:33.545164+00:00",
+      "answer": {
+        "questions": [
+          {
+            "ask": {
+              "text": "ఆట తెర పైభాగంలో ఏ లెవల్ రాసి ఉంది?",
+              "en": "Which level is written at the top of the game screen?"
+            },
+            "options": [
+              {
+                "text": "లెవల్ 2",
+                "en": "Level 2"
+              },
+              {
+                "text": "లెవల్ 5",
+                "en": "Level 5"
+              },
+              {
+                "text": "లెవల్ 4",
+                "en": "Level 4"
+              },
+              {
+                "text": "లెవల్ 3",
+                "en": "Level 3"
+              }
+            ],
+            "answer": "D",
+            "about": "b3",
+            "kind": "label",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "ఆట తెర పైభాగంలో మధ్యలో పెద్ద అక్షరాలతో ఏ పేరు ఉంది?",
+              "en": "Which name is in big letters at the top middle of the game screen?"
+            },
+            "options": [
+              {
+                "text": "SPEED-RACER",
+                "en": "SPEED-RACER"
+              },
+              {
+                "text": "BIO-MECHANIC",
+                "en": "BIO-MECHANIC"
+              },
+              {
+                "text": "ROBO-RUNNER",
+                "en": "ROBO-RUNNER"
+              },
+              {
+                "text": "MOTION-MASTER",
+                "en": "MOTION-MASTER"
+              }
+            ],
+            "answer": "B",
+            "about": "b3",
+            "kind": "label",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "ఎలుక ఉన్న పై వరుసకు ఎడమవైపు పెట్టెలో ఎంత వేగం రాసి ఉంది?",
+              "en": "What speed is written in the box to the left of the top lane, where the mouse is?"
+            },
+            "options": [
+              {
+                "text": "10 m/s",
+                "en": "10 m/s"
+              },
+              {
+                "text": "20 m/s",
+                "en": "20 m/s"
+              },
+              {
+                "text": "15 m/s",
+                "en": "15 m/s"
+              },
+              {
+                "text": "25 m/s",
+                "en": "25 m/s"
+              }
+            ],
+            "answer": "C",
+            "about": "b3",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "SPEED CONTROL పెట్టెలో గుండ్రని గుర్తు ఏ వేగం దగ్గర ఉంది?",
+              "en": "In the SPEED CONTROL box, at which speed is the round marker?"
+            },
+            "options": [
+              {
+                "text": "20 m/s",
+                "en": "20 m/s"
+              },
+              {
+                "text": "30 m/s",
+                "en": "30 m/s"
+              },
+              {
+                "text": "40 m/s",
+                "en": "40 m/s"
+              },
+              {
+                "text": "10 m/s",
+                "en": "10 m/s"
+              }
+            ],
+            "answer": "A",
+            "about": "b3",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "పరుగు దారిపై ఎలుక బొమ్మ దేనికి దగ్గరగా ఉంది?",
+              "en": "On the running track, what is the mouse picture close to?"
+            },
+            "options": [
+              {
+                "text": "ప్రారంభ గీత",
+                "en": "The starting line"
+              },
+              {
+                "text": "20M గుర్తు",
+                "en": "The 20M mark"
+              },
+              {
+                "text": "60M గుర్తు",
+                "en": "The 60M mark"
+              },
+              {
+                "text": "40M గుర్తు",
+                "en": "The 40M mark"
+              }
+            ],
+            "answer": "D",
+            "about": "b3",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "పరుగు దారిపై పిల్లి బొమ్మ ఎక్కడ ఉంది?",
+              "en": "Where is the cat picture on the running track?"
+            },
+            "options": [
+              {
+                "text": "20M, 40M గుర్తుల మధ్య",
+                "en": "Between the 20M and 40M marks"
+              },
+              {
+                "text": "ప్రారంభ గీత, 20M గుర్తు మధ్య",
+                "en": "Between the starting line and the 20M mark"
+              },
+              {
+                "text": "40M, 60M గుర్తుల మధ్య",
+                "en": "Between the 40M and 60M marks"
+              },
+              {
+                "text": "60M గుర్తు దాటిన తర్వాత",
+                "en": "After crossing the 60M mark"
+              }
+            ],
+            "answer": "B",
+            "about": "b3",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "ఆట తెర కింది భాగంలో ఎన్ని నక్షత్రాలు ఉన్నాయి?",
+              "en": "How many stars are there at the bottom of the game screen?"
+            },
+            "options": [
+              {
+                "text": "3",
+                "en": "3"
+              },
+              {
+                "text": "4",
+                "en": "4"
+              },
+              {
+                "text": "2",
+                "en": "2"
+              },
+              {
+                "text": "5",
+                "en": "5"
+              }
+            ],
+            "answer": "A",
+            "about": "b3",
+            "kind": "number",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "\"Make a prediction\" పక్కన మూడు బటన్లు ఉన్నాయి. మధ్య బటన్‌పై ఏమి రాసి ఉంది?",
+              "en": "There are three buttons beside \"Make a prediction\". What is written on the middle button?"
+            },
+            "options": [
+              {
+                "text": "TOO LATE",
+                "en": "TOO LATE"
+              },
+              {
+                "text": "TOO SOON",
+                "en": "TOO SOON"
+              },
+              {
+                "text": "ON TIME",
+                "en": "ON TIME"
+              },
+              {
+                "text": "TOO FAST",
+                "en": "TOO FAST"
+              }
+            ],
+            "answer": "C",
+            "about": "b3",
+            "kind": "position",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "ఆట తెరపై ఉన్న సూచన ప్రకారం, Mechitty ముగింపు గీతను ఎప్పుడు చేరాలి?",
+              "en": "According to the instruction on the game screen, when must Mechitty reach the finish line?"
+            },
+            "options": [
+              {
+                "text": "Mechamouse కంటే కొంచెం ముందు",
+                "en": "A little before Mechamouse"
+              },
+              {
+                "text": "Mechamouse చేరే సమయానికే",
+                "en": "At the same time as Mechamouse"
+              },
+              {
+                "text": "Mechamouse కంటే కొంచెం తర్వాత",
+                "en": "A little after Mechamouse"
+              },
+              {
+                "text": "Mechamouse బయలుదేరే ముందే",
+                "en": "Even before Mechamouse starts"
+              }
+            ],
+            "answer": "B",
+            "about": "b3",
+            "kind": "label",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "ఎడమవైపు ఉన్న స్థానం-కాలం గ్రాఫ్‌లో, ఎవరి గీత ముందుగా గ్రాఫ్ పై అంచును చేరింది?",
+              "en": "In the position-time graph on the left, whose line reaches the top edge of the graph first?"
+            },
+            "options": [
+              {
+                "text": "ఎలుక గీత ముందుగా చేరింది",
+                "en": "The mouse's line reaches it first"
+              },
+              {
+                "text": "పిల్లి గీత ముందుగా చేరింది",
+                "en": "The cat's line reaches it first"
+              },
+              {
+                "text": "రెండు గీతలు ఒకేసారి చేరాయి",
+                "en": "Both lines reach it together"
+              },
+              {
+                "text": "రెండు గీతలూ అక్కడికి చేరలేదు",
+                "en": "Neither line reaches it"
+              }
+            ],
+            "answer": "A",
+            "about": "b3",
+            "kind": "comparison",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "కుడివైపు ఉన్న వేగం-కాలం గ్రాఫ్‌లో ఎలుక గీత ఎలా ఉంది?",
+              "en": "In the speed-time graph on the right, how does the mouse's line go?"
+            },
+            "options": [
+              {
+                "text": "మొదటి నుండి పైకి పెరుగుతుంది",
+                "en": "It rises from the beginning"
+              },
+              {
+                "text": "మొదటి నుండి కిందికి తగ్గుతుంది",
+                "en": "It falls from the beginning"
+              },
+              {
+                "text": "ముందు పెరిగి తర్వాత తగ్గుతుంది",
+                "en": "It rises first and then falls"
+              },
+              {
+                "text": "ఒకే ఎత్తులో సమంగా ఉంటుంది",
+                "en": "It stays flat at one height"
+              }
+            ],
+            "answer": "D",
+            "about": "b3",
+            "kind": "shape",
+            "written_by": "ai"
+          },
+          {
+            "ask": {
+              "text": "పాఠం ప్రకారం, ఈ ఆటను ఎంతమంది ఆడాలి?",
+              "en": "According to the lesson, how many people should play this game?"
+            },
+            "options": [
+              {
+                "text": "ఒక్కరు",
+                "en": "One"
+              },
+              {
+                "text": "ముగ్గురు",
+                "en": "Three"
+              },
+              {
+                "text": "ఇద్దరు",
+                "en": "Two"
+              },
+              {
+                "text": "నలుగురు",
+                "en": "Four"
+              }
+            ],
+            "answer": "C",
+            "about": "b5",
+            "kind": "text",
+            "written_by": "ai"
+          }
+        ]
+      }
+    },
+    "54f47bda1c23efa8728984e6f4bd23cc7a8a29d10a4e96513e0835022355014a": {
+      "model": "claude-opus-5-6",
+      "schema": "SightedCheckerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:53:41.915174+00:00",
+      "answer": {
+        "q1": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q2": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q3": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q4": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q5": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q6": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q7": {
+          "answer": "B",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q8": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q9": {
+          "answer": "D",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q10": {
+          "answer": "C",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q11": {
+          "answer": "A",
+          "needs": "figure",
+          "repeats": "none"
+        },
+        "q12": {
+          "answer": "A",
+          "needs": "b5",
+          "repeats": "none"
+        }
+      }
+    },
+    "7f7c1c384943317d2391fec104566a4aac794b537563d3726ac85870badcf728": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:53:49.489516+00:00",
+      "answer": {
+        "q1": "C",
+        "q2": "D",
+        "q3": "D",
+        "q4": "C",
+        "q5": "A",
+        "q6": "A",
+        "q7": "D",
+        "q8": "B",
+        "q9": "B",
+        "q10": "D",
+        "q11": "C",
+        "q12": "B"
+      }
+    },
+    "f424017041978861023fd774eb57b63c2169f4c71147425ee7bbdf169d702da2": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:53:56.486525+00:00",
+      "answer": {
+        "q1": "B",
+        "q2": "C",
+        "q3": "C",
+        "q4": "B",
+        "q5": "A",
+        "q6": "D",
+        "q7": "C",
+        "q8": "A",
+        "q9": "B",
+        "q10": "C",
+        "q11": "B",
+        "q12": "A"
+      }
+    },
+    "83bb856ca7420ce4c2c46d6a63e40df3d723dd88c743f81c9a00953aa6c877df": {
+      "model": "sarvam-105b",
+      "schema": "GuesserAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:54:06.608934+00:00",
+      "answer": {
+        "q1": "D",
+        "q2": "B",
+        "q3": "B",
+        "q4": "A",
+        "q5": "C",
+        "q6": "A",
+        "q7": "B",
+        "q8": "B",
+        "q9": "D",
+        "q10": "B",
+        "q11": "D",
+        "q12": "D"
+      }
+    },
+    "742d47978deebea74d57bee303c4387f22c2e8069f286dcf25697e8489a4030f": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:54:10.914406+00:00",
+      "answer": {
+        "q2": "E",
+        "q3": "E",
+        "q5": "E",
+        "q6": "E",
+        "q9": "E"
+      }
+    },
+    "fd85e4ab5c294f660d215627b7c9d971674c9d94b8601218da19136f22ce0423": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:54:13.203676+00:00",
+      "answer": {
+        "q2": "E",
+        "q3": "E",
+        "q5": "E",
+        "q6": "E",
+        "q9": "E"
+      }
+    },
+    "3fe34f3c72f0d2daa80898f53ae18855b69f957b90b9494e18c17a0f10621934": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:54:14.813981+00:00",
+      "answer": {
+        "q2": "E",
+        "q3": "E",
+        "q5": "E",
+        "q6": "E",
+        "q9": "E"
+      }
+    },
+    "8a785914d3d450aadf50b2d2201337ea3630e6d20d217bf758c01594739b0399": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:54:52.646457+00:00",
+      "answer": {
+        "text": "ఇది బయో-మెకానిక్ అనే కంప్యూటర్ గేమ్ స్క్రీన్, లెవెల్ 3. పైన 60 మీటర్ల ట్రాక్ ఉంది. ఎలుక 40 మీటర్ల దగ్గర, పిల్లి 20 మీటర్ల కంటే వెనుక ఉన్నాయి. ఇద్దరి డిలే 0 సెకన్లు. స్పీడ్ కంట్రోల్ 20 దగ్గర ఉంది. కింద రెండు గ్రాఫ్‌లు. అడ్డంగా టైమ్, 30 సెకన్ల వరకు. మొదటి గ్రాఫ్‌లో నిలువుగా పొజిషన్, 60 మీటర్ల వరకు. ఎలుక లైన్ 0 నుంచి 4 సెకన్లలో 60కి పెరుగుతుంది. పిల్లి లైన్ 2 సెకన్ల వరకు 0 దగ్గర ఫ్లాట్, తర్వాత 5 సెకన్లకు 60కి చేరుతుంది. ఇదే ఎక్కువ స్టీప్. రెండో గ్రాఫ్‌లో నిలువుగా స్పీడ్, 60 మీటర్స్ పర్ సెకండ్ వరకు. ఎలుక 4 సెకన్ల వరకు 15 దగ్గర ఫ్లాట్. పిల్లి 2 సెకన్ల వరకు 0, తర్వాత 5 సెకన్ల వరకు 20. చివర టూ లేట్, ఆన్ టైమ్, టూ సూన్, గో బటన్లు.",
+        "en": "This is a computer game screen called Bio-Mechanic, level 3. On top is a 60 metre track. The mouse is near 40 metres, the cat is behind 20 metres. Both delays are 0 seconds. Speed control is at 20. Below are two graphs. Across is time, up to 30 seconds. In the first, upward is position, up to 60 metres. The mouse line rises from 0 to 60 in 4 seconds. The cat line is flat at 0 till 2 seconds, then reaches 60 at 5 seconds. This is steeper. In the second, upward is speed, up to 60 metres per second. Mouse: flat at 15 till 4 seconds. Cat: 0 till 2 seconds, then 20 till 5 seconds. Last, buttons: Too Late, On Time, Too Soon, Go."
+      }
+    },
+    "f32eb327d6157c5722a15114e760c7fae28c528b9b5a305e7ca7e497538d6fd7": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:55:13.081923+00:00",
+      "answer": {
+        "q2": "C",
+        "q3": "C",
+        "q5": "B",
+        "q6": "B",
+        "q9": "E"
+      }
+    },
+    "d8d645e11b4d899d7e23f91334ab4389edc192023cb079a18e344afd61594b7d": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:55:27.203879+00:00",
+      "answer": {
+        "q2": "B",
+        "q3": "E",
+        "q5": "A",
+        "q6": "A",
+        "q9": "A"
+      }
+    },
+    "90c0cc34384edfca0ae5af83e5a855933386e02491dab8725cc0b19d64733f14": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:55:40.698715+00:00",
+      "answer": {
+        "q2": "A",
+        "q3": "A",
+        "q5": "D",
+        "q6": "D",
+        "q9": "E"
+      }
+    },
+    "1ecda50ab90d152bc666e6452915468a3d02c883d22288d9da33bb6d5b03df86": {
+      "model": "claude-opus-5-6",
+      "schema": "DescriberAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:56:01.742644+00:00",
+      "answer": {
+        "text": "ఇది బయో-మెకానిక్ గేమ్ స్క్రీన్, లెవెల్ 3. పైన 60 మీటర్ల ట్రాక్. ఎలుక మెకామౌస్ 40 మీటర్ల దగ్గర, పిల్లి మెకిట్టి సుమారు 10 దగ్గర ఉన్నాయి. ఇద్దరికీ డిలే, అంటే ఆలస్యం, 0 సెకన్లు. స్పీడ్ మార్చే కంట్రోల్ 20 మీటర్స్ పర్ సెకండ్ దగ్గర ఉంది.\nకింద రెండు గ్రాఫ్‌లు. అడ్డంగా టైమ్, 30 సెకన్ల వరకు. మొదటి దానిలో నిలువుగా పొజిషన్, అంటే ఉన్న చోటు, 60 మీటర్ల వరకు. ఎలుక లైన్ 0 నుంచి 4 సెకన్లలో 60కి పెరుగుతుంది. పిల్లి లైన్ 2 సెకన్ల వరకు 0 దగ్గర ఫ్లాట్, 5 సెకన్లకు 60కి చేరుతుంది. ఇదే ఎక్కువ స్టీప్.\nరెండో దానిలో నిలువుగా స్పీడ్, 60 వరకు. ఎలుక 4 సెకన్ల వరకు 15 దగ్గర ఫ్లాట్. పిల్లి 2 సెకన్ల వరకు 0, తర్వాత 5 వరకు 20.\nకింద ప్రశ్న: మెకిట్టి లేటుగా, కరెక్ట్ టైమ్‌కి, లేక ముందే వస్తుందా? మూడు బటన్లు. చివర గో బటన్.",
+        "en": "This is the Bio-Mechanic game screen, level 3. On top is a 60 metre track. The mouse, Mechamouse, is near 40 metres, and the cat, Mechitty, is near about 10. For both, the delay, meaning lateness, is 0 seconds. The control that changes speed is at 20 metres per second.\nBelow are two graphs. Across is time, up to 30 seconds. In the first, upward is position, meaning the place where they are, up to 60 metres. The mouse line rises from 0 to 60 in 4 seconds. The cat line is flat at 0 till 2 seconds, and reaches 60 at 5 seconds. This is the steeper one.\nIn the second, upward is speed, up to 60. The mouse is flat at 15 till 4 seconds. The cat is at 0 till 2 seconds, then at 20 till 5.\nBelow is a question: will Mechitty come late, at the correct time, or too early? There are three buttons. Last is the Go button."
+      }
+    },
+    "34bb42a7570b4b679069917ce58e75873789ef428d5dc7bce1deaf115588870a": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T14:56:12.371640+00:00",
+      "answer": {
+        "q2": "C",
+        "q3": "C",
+        "q5": "B",
+        "q6": "B",
+        "q9": "E"
+      }
+    },
+    "11f258a1110c30c163f67b7fb4d0890a96505bfecc2c3e22d408ea644d6da844": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T14:56:24.352291+00:00",
+      "answer": {
+        "q2": "B",
+        "q3": "B",
+        "q5": "A",
+        "q6": "A",
+        "q9": "A"
+      }
+    },
+    "ff2795c52de04fc5563d680d130d518a7053c0f964c43a3fdf2697ce2348f558": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T14:56:32.444723+00:00",
+      "answer": {
+        "q2": "A",
+        "q3": "A",
+        "q5": "D",
+        "q6": "D",
+        "q9": "E"
+      }
+    }
+  }
+}

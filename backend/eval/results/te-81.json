@@ -1,0 +1,364 @@
+{
+  "name": "te-81",
+  "language": "te",
+  "page": 81,
+  "report": null,
+  "state": "not scored",
+  "why": "A printed question lies on top of figure b10, so the Describer cannot see the figure without seeing the question. Choose another page.",
+  "date": "2027-01-02T15:04:17.567200Z",
+  "models": {
+    "eyes": "claude-opus-5-6",
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "scores": null,
+  "steps": {
+    "page": "fb0f3473f03f380ca72d55245f68f07bc6bb15a6fec715c0a506a9f81614df2a",
+    "rules": "",
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "text",
+        "order": 1,
+        "box": [
+          0.0,
+          0.027,
+          0.254,
+          0.047
+        ],
+        "content": {
+          "text": "యూనిట్ 5",
+          "en": "Unit 5"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b2",
+        "type": "text",
+        "order": 2,
+        "box": [
+          0.104,
+          0.192,
+          0.509,
+          0.234
+        ],
+        "content": {
+          "text": "చలనం రేఖా చిత్రాలు",
+          "en": "Motion graphs"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b3",
+        "type": "text",
+        "order": 3,
+        "box": [
+          0.104,
+          0.346,
+          0.277,
+          0.364
+        ],
+        "content": {
+          "text": "5.1 గ్రాఫుల పరిచయం",
+          "en": "5.1 Introduction to graphs"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b4",
+        "type": "text",
+        "order": 4,
+        "box": [
+          0.104,
+          0.402,
+          0.518,
+          0.422
+        ],
+        "content": {
+          "text": "చలనాన్ని సూచించడానికి గ్రాఫ్ కూడా ఒక మార్గంగా చెప్పొచ్చు.",
+          "en": "A graph can also be said to be a way to represent motion."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b5",
+        "type": "text",
+        "order": 5,
+        "box": [
+          0.104,
+          0.457,
+          0.524,
+          0.477
+        ],
+        "content": {
+          "text": "గ్రాఫ్ యొక్క సంగ్రహావలోకనం కోసం ఈ వీడియోను చూడండి.",
+          "en": "Watch this video for an overview of graphs."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b6",
+        "type": "text",
+        "order": 6,
+        "box": [
+          0.104,
+          0.511,
+          0.893,
+          0.596
+        ],
+        "content": {
+          "text": "మీరు ఈ రెండు అక్షాలపై రెండు చరరాశుల్ని చూపిస్తారు. చలనంలో మీరు దూరం-సమయం గ్రాఫ్, స్థానభ్రంశం-సమయం గ్రాఫ్, వేగం-సమయం గ్రాఫ్, గతి-సమయం గ్రాఫ్ మరియు త్వరణం-సమయం గ్రాఫులతో పనిచేస్తారు. గ్రాఫులో సమయాన్ని ఎల్లప్పుడూ X అక్షంపై సూచిస్తారు. వేగం లేదా గతిని కదలిక సందర్భంలో Y అక్షంపై సూచిస్తారు. ఈ రెండింటి మధ్య సంబంధం మనకు చలన స్వభావాన్ని కనుగొనడంలో సహాయపడుతుంది.",
+          "en": "You show two variables on these two axes. In motion, you work with distance-time graphs, displacement-time graphs, velocity-time graphs, speed-time graphs and acceleration-time graphs. In a graph, time is always shown on the X axis. Velocity or speed is shown on the Y axis in the case of movement. The relation between these two helps us find the nature of the motion."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b7",
+        "type": "text",
+        "order": 7,
+        "box": [
+          0.104,
+          0.629,
+          0.326,
+          0.649
+        ],
+        "content": {
+          "text": "5.2 పునశ్చరణ చేసుకుందాం",
+          "en": "5.2 Let us revise"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b8",
+        "type": "text",
+        "order": 8,
+        "box": [
+          0.12,
+          0.665,
+          0.493,
+          0.685
+        ],
+        "content": {
+          "text": "మనం గ్రాఫ్ గురించి ఏం నేర్చుకున్నామో తెలుసుకొందాం.",
+          "en": "Let us find out what we have learned about graphs."
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b9",
+        "type": "question",
+        "order": 9,
+        "box": [
+          0.132,
+          0.696,
+          0.477,
+          0.809
+        ],
+        "content": {
+          "text": "1. కింద ఇచ్చిన రెండు చిత్రాల్లో షేడెడ్ గా ఉన్న భాగం\na. అసమానంగా ఉంది\nb. చెప్పడం కష్టం\nc. సమానం",
+          "en": "1. The shaded part in the two pictures given below is\na. unequal\nb. hard to say\nc. equal"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b10",
+        "type": "figure",
+        "order": 10,
+        "box": [
+          0.357,
+          0.751,
+          0.601,
+          0.923
+        ],
+        "content": {
+          "text": "గళ్ల చిత్రం",
+          "en": "grid diagram"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b11",
+        "type": "figure",
+        "order": 11,
+        "box": [
+          0.644,
+          0.751,
+          0.888,
+          0.923
+        ],
+        "content": {
+          "text": "గళ్ల చిత్రం",
+          "en": "grid diagram"
+        },
+        "existing_alt": null
+      },
+      {
+        "id": "b12",
+        "type": "text",
+        "order": 12,
+        "box": [
+          0.793,
+          0.95,
+          0.888,
+          0.968
+        ],
+        "content": {
+          "text": "చలనం | 19",
+          "en": "Motion | 19"
+        },
+        "existing_alt": null
+      }
+    ],
+    "written": null,
+    "exam": null,
+    "before": null,
+    "first_fixes": null,
+    "first_after": null,
+    "second_fixes": null,
+    "second_after": null
+  },
+  "answers": {
+    "66690db126e5e8a4c0e04cc51482de45fa2a89c852cd2a9231b88a493939581d": {
+      "model": "claude-opus-5-6",
+      "schema": "ReaderAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:04:17.548669+00:00",
+      "answer": {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "యూనిట్ 5",
+            "en": "Unit 5",
+            "box_2d": [
+              27,
+              0,
+              47,
+              254
+            ]
+          },
+          {
+            "type": "text",
+            "text": "చలనం రేఖా చిత్రాలు",
+            "en": "Motion graphs",
+            "box_2d": [
+              192,
+              104,
+              234,
+              509
+            ]
+          },
+          {
+            "type": "text",
+            "text": "5.1 గ్రాఫుల పరిచయం",
+            "en": "5.1 Introduction to graphs",
+            "box_2d": [
+              346,
+              104,
+              364,
+              277
+            ]
+          },
+          {
+            "type": "text",
+            "text": "చలనాన్ని సూచించడానికి గ్రాఫ్ కూడా ఒక మార్గంగా చెప్పొచ్చు.",
+            "en": "A graph can also be said to be a way to represent motion.",
+            "box_2d": [
+              402,
+              104,
+              422,
+              518
+            ]
+          },
+          {
+            "type": "text",
+            "text": "గ్రాఫ్ యొక్క సంగ్రహావలోకనం కోసం ఈ వీడియోను చూడండి.",
+            "en": "Watch this video for an overview of graphs.",
+            "box_2d": [
+              457,
+              104,
+              477,
+              524
+            ]
+          },
+          {
+            "type": "text",
+            "text": "మీరు ఈ రెండు అక్షాలపై రెండు చరరాశుల్ని చూపిస్తారు. చలనంలో మీరు దూరం-సమయం గ్రాఫ్, స్థానభ్రంశం-సమయం గ్రాఫ్, వేగం-సమయం గ్రాఫ్, గతి-సమయం గ్రాఫ్ మరియు త్వరణం-సమయం గ్రాఫులతో పనిచేస్తారు. గ్రాఫులో సమయాన్ని ఎల్లప్పుడూ X అక్షంపై సూచిస్తారు. వేగం లేదా గతిని కదలిక సందర్భంలో Y అక్షంపై సూచిస్తారు. ఈ రెండింటి మధ్య సంబంధం మనకు చలన స్వభావాన్ని కనుగొనడంలో సహాయపడుతుంది.",
+            "en": "You show two variables on these two axes. In motion, you work with distance-time graphs, displacement-time graphs, velocity-time graphs, speed-time graphs and acceleration-time graphs. In a graph, time is always shown on the X axis. Velocity or speed is shown on the Y axis in the case of movement. The relation between these two helps us find the nature of the motion.",
+            "box_2d": [
+              511,
+              104,
+              596,
+              893
+            ]
+          },
+          {
+            "type": "text",
+            "text": "5.2 పునశ్చరణ చేసుకుందాం",
+            "en": "5.2 Let us revise",
+            "box_2d": [
+              629,
+              104,
+              649,
+              326
+            ]
+          },
+          {
+            "type": "text",
+            "text": "మనం గ్రాఫ్ గురించి ఏం నేర్చుకున్నామో తెలుసుకొందాం.",
+            "en": "Let us find out what we have learned about graphs.",
+            "box_2d": [
+              665,
+              120,
+              685,
+              493
+            ]
+          },
+          {
+            "type": "question",
+            "text": "1. కింద ఇచ్చిన రెండు చిత్రాల్లో షేడెడ్ గా ఉన్న భాగం\na. అసమానంగా ఉంది\nb. చెప్పడం కష్టం\nc. సమానం",
+            "en": "1. The shaded part in the two pictures given below is\na. unequal\nb. hard to say\nc. equal",
+            "box_2d": [
+              696,
+              132,
+              809,
+              477
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "గళ్ల చిత్రం",
+            "en": "grid diagram",
+            "box_2d": [
+              751,
+              357,
+              923,
+              601
+            ]
+          },
+          {
+            "type": "figure",
+            "text": "గళ్ల చిత్రం",
+            "en": "grid diagram",
+            "box_2d": [
+              751,
+              644,
+              923,
+              888
+            ]
+          },
+          {
+            "type": "text",
+            "text": "చలనం | 19",
+            "en": "Motion | 19",
+            "box_2d": [
+              950,
+              793,
+              968,
+              888
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 {
   "page": "16eca627fe5fa7173626a6014ea72caf5848a16558d95f904c31b24edd6b83d6",
+  "rules": "b754255aa42abdc29ef3d21893bc7157cca9e21889a48d6344ea630038cac500",
   "blocks": [
     {
       "id": "b1",
@@ -1243,20 +1244,20 @@
     {
       "block_id": "b4",
       "description": {
-        "text": "यह वेग-समय ग्राफ है। नीचे X अक्ष पर समय है, 0 से 20 सेकंड तक। खड़े Y अक्ष पर वेग है, 0 से 45 मीटर प्रति सेकंड तक। बीच के समय लगभग हैं। वेग 0 से शुरू होता है और आधा सेकंड 0 रहता है। फिर वह ऊपर जाता है और 4 सेकंड पर 40 तक पहुँचता है। लगभग सवा सेकंड वह 40 पर सपाट रहता है। फिर 6.3 सेकंड तक गिरकर 30 होता है। लगभग एक सेकंड 30 पर सपाट रहता है। फिर 9 सेकंड तक गिरकर 10 होता है। लगभग ढाई सेकंड 10 पर सपाट रहता है। आखिर में गिरकर 12.3 सेकंड पर 0 हो जाता है।",
-        "en": "This is a velocity-time graph. Along the bottom, the X axis shows time, from 0 to 20 seconds. The upright Y axis shows velocity, from 0 to 45 metres per second. The times in between are approximate. Velocity starts at 0 and stays 0 for half a second. Then it goes up and reaches 40 at 4 seconds. It stays flat at 40 for about one and a quarter seconds. Then it falls to 30 by 6.3 seconds. It stays flat at 30 for about one second. Then it falls to 10 by 9 seconds. It stays flat at 10 for about two and a half seconds. Finally it falls to 0 at 12.3 seconds."
+        "text": "यह स्पीड-टाइम, यानी गति-समय ग्राफ है। नीचे X लाइन पर टाइम है, 0 से 20 सेकंड। खड़ी Y लाइन पर वेलोसिटी है, 0 से 45 मीटर प्रति सेकंड। ग्राफ शुरू में करीब आधा सेकंड 0 पर फ्लैट है। फिर ऊपर चढ़कर करीब 4 सेकंड पर 40 तक पहुँचता है। वहाँ करीब सवा सेकंड फ्लैट रहता है। फिर नीचे आकर करीब सवा 6 सेकंड पर 30 तक पहुँचता है। यहाँ करीब एक सेकंड फ्लैट रहता है। फिर नीचे जाकर करीब 9 सेकंड पर 10 तक आता है। यहाँ करीब ढाई सेकंड फ्लैट रहता है। आखिर में नीचे उतरकर करीब सवा 12 सेकंड पर 0 पर खत्म होता है।",
+        "en": "This is a speed-time graph. Along the bottom, the X line shows time, 0 to 20 seconds. The upright Y line shows velocity, 0 to 45 metres per second. The graph is flat at 0 for about half a second at the start. Then it climbs up to 40 at about 4 seconds. It stays flat there for about one and a quarter seconds. Then it comes down to 30 at about 6 and a quarter seconds. Here it stays flat for about one second. Then it goes down to 10 at about 9 seconds. Here it stays flat for about two and a half seconds. Last, it drops down and ends at 0 at about 12 and a quarter seconds."
       },
-      "words": 109,
+      "words": 107,
       "tries": 1,
       "state": "proposed"
     },
     {
       "block_id": "b7",
       "description": {
-        "text": "यह गति-समय ग्राफ है। नीचे बाएँ से दाएँ जाने वाला अक्ष X है। इस पर समय मिनट में है, 0 से 7 तक, हर 1 मिनट पर अंक है। नीचे से ऊपर जाने वाला अक्ष Y है। इस पर गति है, 0 से 80 तक, हर 20 पर अंक है। गति की इकाई केवल Km छपी है। यह छपाई की गलती लगती है, क्योंकि इसमें समय की इकाई नहीं है। ग्राफ में गति की एक ही रेखा है। यह 0 मिनट पर, 60 के निशान से शुरू होती है। यह दाईं ओर सीधी और सपाट चलती है। यह 7 मिनट के थोड़ा बाद, लगभग साढ़े सात मिनट पर, 60 पर ही खत्म होती है।",
-        "en": "This is a speed-time graph. The axis going from left to right at the bottom is X. It shows time in minutes, from 0 to 7, with a number at every 1 minute. The axis going from bottom to top is Y. It shows speed, from 0 to 80, with a number at every 20. The unit of speed is printed only as Km. This looks like a printing mistake, because it has no unit of time. The graph has only one line, for speed. It starts at 0 minutes, at the 60 mark. It runs straight and flat to the right. It ends a little after 7 minutes, at about seven and a half minutes, still at 60."
+        "text": "यह speed और time का ग्राफ है, यानी गति-समय ग्राफ। नीचे बाएँ से दाएँ X लाइन पर टाइम है, मिनट में। इस पर 0 से 7 तक के नंबर हैं। नीचे से ऊपर Y लाइन पर स्पीड है। इस पर 0, 20, 40, 60 और 80 लिखे हैं। स्पीड की यूनिट सिर्फ़ किलोमीटर छपी है। यह छपाई की गलती लगती है, क्योंकि इसमें समय नहीं लिखा है। ग्राफ में स्पीड की एक ही लाइन है। यह 0 मिनट पर, 60 से शुरू होती है। फिर दाईं ओर एकदम फ्लैट चलती है। यह 7 मिनट के थोड़ा आगे, करीब साढ़े 7 मिनट पर खत्म होती है। वहाँ भी स्पीड 60 ही है।",
+        "en": "This is a graph of speed and time, that is, a speed-time graph. At the bottom, from left to right, the X line has time, in minutes. It has numbers from 0 to 7. From bottom to top, the Y line has speed. It has 0, 20, 40, 60 and 80 written on it. The unit of speed is printed only as kilometre. This looks like a printing mistake, because no time is written in it. The graph has just one line for speed. It starts at 0 minutes, at 60. Then it goes to the right, completely flat. It ends a little after 7 minutes, at about seven and a half minutes. There too the speed is still 60."
       },
-      "words": 114,
+      "words": 111,
       "tries": 1,
       "state": "proposed"
     }

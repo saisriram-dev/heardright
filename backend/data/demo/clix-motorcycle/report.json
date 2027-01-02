@@ -1,7 +1,7 @@
 {
   "id": "clix-motorcycle",
   "is_sample": false,
-  "created_at": "2027-01-02T11:23:32.967950Z",
+  "created_at": "2027-01-02T14:50:33.328079Z",
   "language": "te",
   "same_page_in": {},
   "class_level": 8,
@@ -478,7 +478,7 @@
       },
       "after": {
         "choices": [
-          0,
+          2,
           0,
           0
         ],
@@ -623,32 +623,32 @@
   },
   "heard_after": {
     "content": {
-      "text": "ఇది ఖాళీ గ్రాఫ్ కాగితం. దీనిలో నిలువు గీతలు, అడ్డ గీతలు ఒకదానినొకటి దాటుతూ గళ్లుగా ఏర్పడ్డాయి. మందమైన గీతలు పెద్ద గళ్లను చూపుతాయి. ఎడమ నుండి కుడికి ఏడు పెద్ద గళ్లు ఉన్నాయి. పై నుండి కిందికి ఆరు పూర్తి వరుసలు ఉన్నాయి. వాటి కింద ఏడవ వరుస పూర్తిగా లేదు, మధ్యలో తెగిపోయింది. ప్రతి పెద్ద గడిలో సన్నని గీతలతో చాలా చిన్న గళ్లు ఉన్నాయి. ఈ కాగితంపై అక్షాలు గుర్తించలేదు. సంఖ్యలు, పేర్లు, ప్రమాణాలు ఏవీ లేవు. బిందువులు గానీ, గ్రాఫ్ రేఖ గానీ గీయలేదు.\n1. కింద ఇవ్వబడిన గ్రాఫ్ ఒక మోటారు సైకిల్ ప్రయాణానికి సంబంధించినది.\n(i) గ్రాఫ్ లో మోటారు సైకిల్ విశ్రామ స్థితిలో ఉన్న బిందువు లేదా బిందువులను గుర్తించండి.\n(ii) గ్రాఫ్ లో నిరంతరంగా ఒకే వేగం చూపుతున్న బిందువు లేదా బిందువులను గుర్తించండి.\n(iii) గ్రాఫ్ ఆధారంగా కింద ఇవ్వబడిన పట్టికను పూరించండి.\nఇది వేగం-కాలం గ్రాఫ్. అడ్డంగా ఉన్న అక్షం కాలం, సెకన్లలో, 0 నుండి 20 వరకు. దాని చివర ఉన్న అక్షరం సగం తెగిపోయింది. నిలువుగా ఉన్న Y అక్షం వేగం, మీటర్/సెకనులో, 0 నుండి 45 వరకు. ఇక్కడ చెప్పే కాలాలు సుమారు విలువలు.\nవేగం మొదట అర సెకను పాటు 0 వద్ద ఉంటుంది. తర్వాత పైకి వెళ్లి, 4 సెకన్ల వద్ద 40కి చేరుతుంది. ఈ పెరుగుదలలో 10 వద్ద, 25 వద్ద చుక్కలు ఉన్నాయి. 40 వద్ద గీత ఒక సెకనుకు పైగా సమతలంగా ఉంటుంది. తర్వాత ఒక సెకనులో 30కి దిగుతుంది. అక్కడ ఒక సెకను సమతలంగా ఉంటుంది. 7.5 సెకన్ల నుండి 9 సెకన్ల వరకు 10కి దిగుతుంది. అక్కడ రెండున్నర సెకన్లు సమతలంగా ఉంటుంది. చివరగా 11.5 సెకన్ల నుండి దిగి, 12.5 సెకన్ల వద్ద 0కి చేరుతుంది.\n(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | \n2. పోలీసు కంట్రోలు రూముకి సమాచారం అందింది: సందేహాస్పదంగా ఉన్న ఒక నల్లకారు అటువైపుగా వస్తుందనీ, దానిని\nచలనం | 25",
-      "en": "This is a blank sheet of graph paper. On it, vertical lines and horizontal lines cross each other and form boxes. Thick lines show the big boxes. There are seven big boxes from left to right. There are six full rows from top to bottom. Below them, the seventh row is not complete; it is cut off partway. Inside each big box, thin lines make many small boxes. No axes are marked on this paper. There are no numbers, names or units. No points and no graph line are drawn.\n1. The graph given below is about the journey of a motorcycle.\n(i) Identify the point or points on the graph where the motorcycle is at rest.\n(ii) Identify the point or points on the graph that show the same speed continuously.\n(iii) Fill in the table given below based on the graph.\nThis is a velocity-time graph. The axis going across is time, in seconds, from 0 to 20. The letter at its end is half cut off. The upright Y axis is velocity, in metres per second, from 0 to 45. The times given here are approximate.\nThe velocity first stays at 0 for half a second. Then it goes up and reaches 40 at 4 seconds. On this rise there are dots at 10 and at 25. At 40 the line is flat for a little over one second. Then it goes down to 30 in one second. It is flat there for one second. From 7.5 seconds to 9 seconds it goes down to 10. It is flat there for two and a half seconds. Last, it goes down from 11.5 seconds and reaches 0 at 12.5 seconds.\n(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | \n2. The police control room received information: that a suspicious black car is coming that way, and it\nMotion | 25"
+      "text": "ఇది ఖాళీ graph paper, అంటే ఖాళీ గ్రాఫ్ పేపర్. ఇందులో నిలువు లైన్లు, అడ్డం లైన్లు ఒకదాన్ని ఒకటి దాటుతూ గళ్ళలా ఉన్నాయి. మందంగా ఉన్న లైన్ల వల్ల పెద్ద గళ్ళు ఏర్పడ్డాయి. ఎడమ నుంచి కుడికి ఏడు పెద్ద గళ్ళు ఉన్నాయి. పై నుంచి కిందికి ఆరు పూర్తి వరుసలు ఉన్నాయి. వాటి కింద ఏడో వరుస పూర్తిగా లేదు, మధ్యలోనే ఆగిపోయింది. ప్రతి పెద్ద గడిలో సన్నని లైన్లతో చాలా చిన్న గళ్ళు ఉన్నాయి. ఈ పేపర్ మీద x axis, y axis గుర్తించలేదు. నంబర్లు, పేర్లు, యూనిట్లు ఏవీ రాసి లేవు. పాయింట్లు కానీ, గ్రాఫ్ లైన్ కానీ గీసి లేవు.\n1. కింద ఇవ్వబడిన గ్రాఫ్ ఒక మోటారు సైకిల్ ప్రయాణానికి సంబంధించినది.\n(i) గ్రాఫ్ లో మోటారు సైకిల్ విశ్రామ స్థితిలో ఉన్న బిందువు లేదా బిందువులను గుర్తించండి.\n(ii) గ్రాఫ్ లో నిరంతరంగా ఒకే వేగం చూపుతున్న బిందువు లేదా బిందువులను గుర్తించండి.\n(iii) గ్రాఫ్ ఆధారంగా కింద ఇవ్వబడిన పట్టికను పూరించండి.\nఇది velocity-time graph. అడ్డంగా ఉన్న X axis మీద టైమ్, 0 నుంచి 20 సెకన్ల వరకు ఉంది. X అక్షరం సగం కట్ అయింది. నిలువుగా ఉన్న Y axis మీద వెలాసిటీ, 0 నుంచి 45 వరకు, మీటర్ పర్ సెకండ్‌లో ఉంది.\n\nటైమ్‌లు సుమారుగా చెబుతున్నాను. లైన్ సున్నా దగ్గర మొదలై, అర సెకను ఫ్లాట్‌గా ఉంది. తర్వాత పైకి వెళ్ళి, 4 సెకన్ల దగ్గర 40కి చేరింది. ఈ మధ్యలో 10 దగ్గర, 25 దగ్గర పాయింట్లు ఉన్నాయి. 40 దగ్గర ఒక సెకను పైగా ఫ్లాట్‌గా ఉంది.\n\nఐదున్నర సెకన్ల నుంచి కిందికి దిగి, ఆరున్నర దగ్గర 30కి వచ్చింది. అక్కడ ఒక సెకను ఫ్లాట్‌గా ఉంది. ఏడున్నర నుంచి మళ్ళీ దిగి, 9 సెకన్ల దగ్గర 10కి వచ్చింది. అక్కడ రెండున్నర సెకన్లు ఫ్లాట్‌గా ఉంది. చివరికి కిందికి దిగి, పన్నెండున్నర సెకన్ల దగ్గర సున్నాకి చేరింది.\n(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | \n2. పోలీసు కంట్రోలు రూముకి సమాచారం అందింది: సందేహాస్పదంగా ఉన్న ఒక నల్లకారు అటువైపుగా వస్తుందనీ, దానిని\nచలనం | 25",
+      "en": "This is a blank graph paper. In it, upright lines and sideways lines cross each other and make boxes. The thick lines form big boxes. From left to right there are seven big boxes. From top to bottom there are six full rows. Below them, the seventh row is not complete; it stops partway. Inside every big box there are many small boxes made by thin lines. The x axis and y axis are not marked on this paper. No numbers, names or units are written. No points and no graph line are drawn.\n1. The graph given below is about the journey of a motorcycle.\n(i) Identify the point or points on the graph where the motorcycle is at rest.\n(ii) Identify the point or points on the graph that show the same speed continuously.\n(iii) Fill in the table given below based on the graph.\nThis is a velocity-time graph. On the X axis, going across, is time, from 0 to 20 seconds. The letter X is half cut off. On the Y axis, going up, is velocity, from 0 to 45, in metres per second.\n\nI am giving the times approximately. The line starts at zero and stays flat for half a second. Then it goes up and reaches 40 at about 4 seconds. In between, there are points at 10 and at 25. At 40 it stays flat for a little over one second.\n\nFrom five and a half seconds it goes down, and comes to 30 at about six and a half. There it stays flat for one second. From seven and a half it goes down again, and comes to 10 at about 9 seconds. There it stays flat for two and a half seconds. Finally it goes down and reaches zero at about twelve and a half seconds.\n(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | \n2. The police control room received information: that a suspicious black car is coming that way, and it\nMotion | 25"
     },
-    "audio_url": "/audio/ee89e00a020c40baa2d082a55e0abfdaf9e3cefc4b94a8ed115a51cd1566197e.mp3",
-    "seconds": 127.06
+    "audio_url": "/audio/4d7e297dc0ca1d24610c4fe77c04183228d4a2d7512e24bc25ab8eb77f095a92.mp3",
+    "seconds": 130.14
   },
   "fixes": [
     {
       "block_id": "b1",
       "description": {
-        "text": "ఇది ఖాళీ గ్రాఫ్ కాగితం. దీనిలో నిలువు గీతలు, అడ్డ గీతలు ఒకదానినొకటి దాటుతూ గళ్లుగా ఏర్పడ్డాయి. మందమైన గీతలు పెద్ద గళ్లను చూపుతాయి. ఎడమ నుండి కుడికి ఏడు పెద్ద గళ్లు ఉన్నాయి. పై నుండి కిందికి ఆరు పూర్తి వరుసలు ఉన్నాయి. వాటి కింద ఏడవ వరుస పూర్తిగా లేదు, మధ్యలో తెగిపోయింది. ప్రతి పెద్ద గడిలో సన్నని గీతలతో చాలా చిన్న గళ్లు ఉన్నాయి. ఈ కాగితంపై అక్షాలు గుర్తించలేదు. సంఖ్యలు, పేర్లు, ప్రమాణాలు ఏవీ లేవు. బిందువులు గానీ, గ్రాఫ్ రేఖ గానీ గీయలేదు.",
-        "en": "This is a blank sheet of graph paper. On it, vertical lines and horizontal lines cross each other and form boxes. Thick lines show the big boxes. There are seven big boxes from left to right. There are six full rows from top to bottom. Below them, the seventh row is not complete; it is cut off partway. Inside each big box, thin lines make many small boxes. No axes are marked on this paper. There are no numbers, names or units. No points and no graph line are drawn."
+        "text": "ఇది ఖాళీ graph paper, అంటే ఖాళీ గ్రాఫ్ పేపర్. ఇందులో నిలువు లైన్లు, అడ్డం లైన్లు ఒకదాన్ని ఒకటి దాటుతూ గళ్ళలా ఉన్నాయి. మందంగా ఉన్న లైన్ల వల్ల పెద్ద గళ్ళు ఏర్పడ్డాయి. ఎడమ నుంచి కుడికి ఏడు పెద్ద గళ్ళు ఉన్నాయి. పై నుంచి కిందికి ఆరు పూర్తి వరుసలు ఉన్నాయి. వాటి కింద ఏడో వరుస పూర్తిగా లేదు, మధ్యలోనే ఆగిపోయింది. ప్రతి పెద్ద గడిలో సన్నని లైన్లతో చాలా చిన్న గళ్ళు ఉన్నాయి. ఈ పేపర్ మీద x axis, y axis గుర్తించలేదు. నంబర్లు, పేర్లు, యూనిట్లు ఏవీ రాసి లేవు. పాయింట్లు కానీ, గ్రాఫ్ లైన్ కానీ గీసి లేవు.",
+        "en": "This is a blank graph paper. In it, upright lines and sideways lines cross each other and make boxes. The thick lines form big boxes. From left to right there are seven big boxes. From top to bottom there are six full rows. Below them, the seventh row is not complete; it stops partway. Inside every big box there are many small boxes made by thin lines. The x axis and y axis are not marked on this paper. No numbers, names or units are written. No points and no graph line are drawn."
       },
-      "words": 64,
+      "words": 77,
       "tries": 1,
-      "state": "proposed"
+      "state": "approved"
     },
     {
       "block_id": "b3",
       "description": {
-        "text": "ఇది వేగం-కాలం గ్రాఫ్. అడ్డంగా ఉన్న అక్షం కాలం, సెకన్లలో, 0 నుండి 20 వరకు. దాని చివర ఉన్న అక్షరం సగం తెగిపోయింది. నిలువుగా ఉన్న Y అక్షం వేగం, మీటర్/సెకనులో, 0 నుండి 45 వరకు. ఇక్కడ చెప్పే కాలాలు సుమారు విలువలు.\nవేగం మొదట అర సెకను పాటు 0 వద్ద ఉంటుంది. తర్వాత పైకి వెళ్లి, 4 సెకన్ల వద్ద 40కి చేరుతుంది. ఈ పెరుగుదలలో 10 వద్ద, 25 వద్ద చుక్కలు ఉన్నాయి. 40 వద్ద గీత ఒక సెకనుకు పైగా సమతలంగా ఉంటుంది. తర్వాత ఒక సెకనులో 30కి దిగుతుంది. అక్కడ ఒక సెకను సమతలంగా ఉంటుంది. 7.5 సెకన్ల నుండి 9 సెకన్ల వరకు 10కి దిగుతుంది. అక్కడ రెండున్నర సెకన్లు సమతలంగా ఉంటుంది. చివరగా 11.5 సెకన్ల నుండి దిగి, 12.5 సెకన్ల వద్ద 0కి చేరుతుంది.",
-        "en": "This is a velocity-time graph. The axis going across is time, in seconds, from 0 to 20. The letter at its end is half cut off. The upright Y axis is velocity, in metres per second, from 0 to 45. The times given here are approximate.\nThe velocity first stays at 0 for half a second. Then it goes up and reaches 40 at 4 seconds. On this rise there are dots at 10 and at 25. At 40 the line is flat for a little over one second. Then it goes down to 30 in one second. It is flat there for one second. From 7.5 seconds to 9 seconds it goes down to 10. It is flat there for two and a half seconds. Last, it goes down from 11.5 seconds and reaches 0 at 12.5 seconds."
+        "text": "ఇది velocity-time graph. అడ్డంగా ఉన్న X axis మీద టైమ్, 0 నుంచి 20 సెకన్ల వరకు ఉంది. X అక్షరం సగం కట్ అయింది. నిలువుగా ఉన్న Y axis మీద వెలాసిటీ, 0 నుంచి 45 వరకు, మీటర్ పర్ సెకండ్‌లో ఉంది.\n\nటైమ్‌లు సుమారుగా చెబుతున్నాను. లైన్ సున్నా దగ్గర మొదలై, అర సెకను ఫ్లాట్‌గా ఉంది. తర్వాత పైకి వెళ్ళి, 4 సెకన్ల దగ్గర 40కి చేరింది. ఈ మధ్యలో 10 దగ్గర, 25 దగ్గర పాయింట్లు ఉన్నాయి. 40 దగ్గర ఒక సెకను పైగా ఫ్లాట్‌గా ఉంది.\n\nఐదున్నర సెకన్ల నుంచి కిందికి దిగి, ఆరున్నర దగ్గర 30కి వచ్చింది. అక్కడ ఒక సెకను ఫ్లాట్‌గా ఉంది. ఏడున్నర నుంచి మళ్ళీ దిగి, 9 సెకన్ల దగ్గర 10కి వచ్చింది. అక్కడ రెండున్నర సెకన్లు ఫ్లాట్‌గా ఉంది. చివరికి కిందికి దిగి, పన్నెండున్నర సెకన్ల దగ్గర సున్నాకి చేరింది.",
+        "en": "This is a velocity-time graph. On the X axis, going across, is time, from 0 to 20 seconds. The letter X is half cut off. On the Y axis, going up, is velocity, from 0 to 45, in metres per second.\n\nI am giving the times approximately. The line starts at zero and stays flat for half a second. Then it goes up and reaches 40 at about 4 seconds. In between, there are points at 10 and at 25. At 40 it stays flat for a little over one second.\n\nFrom five and a half seconds it goes down, and comes to 30 at about six and a half. There it stays flat for one second. From seven and a half it goes down again, and comes to 10 at about 9 seconds. There it stays flat for two and a half seconds. Finally it goes down and reaches zero at about twelve and a half seconds."
       },
-      "words": 98,
+      "words": 104,
       "tries": 1,
-      "state": "proposed"
+      "state": "approved"
     }
   ],
   "scores": {

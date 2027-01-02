@@ -1,0 +1,132 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ReaderAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T15:02:14.440120+00:00",
+  "prompt": "You copy one page of a school textbook so that it can be read aloud. The page is in Hindi.\n\nSplit the page into blocks, in the order a person would read them. Leave nothing out.\nEach block has a type:\n- \"text\": a heading, paragraph, caption, list or page footer\n- \"figure\": a graph, diagram, drawing, map or photo\n- \"table\": a table. Copy its cells row by row.\n- \"question\": only a real exercise or exam question that stands on its own, for example a numbered question or one with\n  options to choose from. Keep each question together with its options.\n  A paragraph that explains something is \"text\", even if it has a question in it or ends with one.\n\nFor text, table and question blocks:\n- \"text\" is exactly what is printed, in the language it is printed in. Do not shorten, explain or translate.\n- Copy the spelling letter by letter, with every vowel sign and every joined letter as printed. Textbooks have spelling\n  mistakes: keep them. Never change a word to the usual or correct spelling. Before you answer, compare each word with the page.\n- \"en\" is a simple English version.\n\nFor figure blocks:\n- Say only what KIND of thing it is, in a few words, for example \"distance-time graph\" or \"photo of a plant\".\n  \"text\" says it in Hindi, \"en\" says it in English.\n- Never say what the figure shows: no values, no results, no labels, no colours.\n- Words printed inside a figure belong to the figure. Do not copy them and do not make a block for them.\n\n\"box_2d\" is the place of the block on the page: [ymin, xmin, ymax, xmax], normalized to 0-1000.",
+  "answer": {
+    "blocks": [
+      {
+        "type": "table",
+        "text": "समय (min) | 12.00 | 12.15 | | 12.40 |\nदूरी (km) | 0.0 | | 10 | | 20",
+        "en": "Time (min) | 12.00 | 12.15 | | 12.40 |\nDistance (km) | 0.0 | | 10 | | 20",
+        "box_2d": [
+          67,
+          104,
+          114,
+          897
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "दूरी-समय ग्राफ",
+        "en": "distance-time graph",
+        "box_2d": [
+          184,
+          262,
+          411,
+          762
+        ]
+      },
+      {
+        "type": "question",
+        "text": "3. नीचे दिया गया ग्राफ दो बहनों किमि और जिकि की उनके घर से स्कूल की यात्रा को दिखा रहा है। किमि किताबों की दुकान पर थोड़ी देर के लिए रुकी। कुछ ही देर में जिकि भी वहां पहुंची। किताबों के दुकान से",
+        "en": "3. The graph given below shows the journey of two sisters, Kimi and Ziki, from their home to school. Kimi stopped at the book shop for a little while. Soon Ziki also reached there. From the book shop",
+        "box_2d": [
+          125,
+          104,
+          164,
+          872
+        ]
+      },
+      {
+        "type": "question",
+        "text": "दोनों साथ में स्कूल गई। ग्राफ में दी गई जानकारी का उपयोग करते हुए तालिका को पूरा करो।",
+        "en": "both went to school together. Complete the table using the information given in the graph.",
+        "box_2d": [
+          428,
+          127,
+          448,
+          799
+        ]
+      },
+      {
+        "type": "question",
+        "text": "1. किताबों की दुकान तक पहुंचने में किसने कम समय लिया?",
+        "en": "1. Who took less time to reach the book shop?",
+        "box_2d": [
+          458,
+          104,
+          478,
+          546
+        ]
+      },
+      {
+        "type": "question",
+        "text": "2. किमि कितनी देर तक दुकान में रुकी रही?",
+        "en": "2. For how long did Kimi stay at the shop?",
+        "box_2d": [
+          489,
+          104,
+          508,
+          425
+        ]
+      },
+      {
+        "type": "question",
+        "text": "3. क्या आप ग्राफ में उस हिस्से को पहचान सकते है जो किमि के दुकान में रुकने को दर्शा रहा है?",
+        "en": "3. Can you identify the part of the graph that shows Kimi stopping at the shop?",
+        "box_2d": [
+          519,
+          104,
+          539,
+          801
+        ]
+      },
+      {
+        "type": "question",
+        "text": "4. स्कूल और दुकान के बीच की दूरी और घर और दुकान के बीच की दूरी क्या होगी?",
+        "en": "4. What will be the distance between the school and the shop, and the distance between the home and the shop?",
+        "box_2d": [
+          549,
+          104,
+          569,
+          710
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "दूरी-समय ग्राफ",
+        "en": "distance-time graph",
+        "box_2d": [
+          602,
+          104,
+          858,
+          584
+        ]
+      },
+      {
+        "type": "table",
+        "text": "समय (sec) | किमि (m) | जिकि (m)\n0 | |\n5 | |\n15 | |\n20 | |\n25 | |\n30 | |\n35 | |\n40 | |",
+        "en": "Time (sec) | Kimi (m) | Ziki (m)\n0 | |\n5 | |\n15 | |\n20 | |\n25 | |\n30 | |\n35 | |\n40 | |",
+        "box_2d": [
+          618,
+          590,
+          826,
+          896
+        ]
+      },
+      {
+        "type": "text",
+        "text": "गति | 151",
+        "en": "Motion | 151",
+        "box_2d": [
+          956,
+          831,
+          974,
+          906
+        ]
+      }
+    ]
+  }
+}

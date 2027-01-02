@@ -1,0 +1,52 @@
+{
+  "pages": [
+    {
+      "page": 82,
+      "language": "te",
+      "before": 33,
+      "after": 83
+    },
+    {
+      "page": 83,
+      "language": "te",
+      "before": 0,
+      "after": 100
+    },
+    {
+      "page": 85,
+      "language": "te",
+      "before": 10,
+      "after": 90
+    },
+    {
+      "page": 86,
+      "language": "te",
+      "before": 25,
+      "after": 88
+    },
+    {
+      "page": 87,
+      "language": "te",
+      "before": 14,
+      "after": 100
+    },
+    {
+      "page": 88,
+      "language": "te",
+      "before": 14,
+      "after": 100
+    },
+    {
+      "page": 90,
+      "language": "te",
+      "before": 0,
+      "after": 50
+    },
+    {
+      "page": 91,
+      "language": "te",
+      "before": 0,
+      "after": 80
+    }
+  ]
+}

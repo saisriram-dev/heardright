@@ -1,0 +1,14 @@
+{
+  "model": "sarvam-105b",
+  "schema": "ListenerAnswer",
+  "vote": 1,
+  "saved_at": "2027-01-02T14:54:13.203676+00:00",
+  "prompt": "You are a student. A lesson in Telugu was read aloud to you. These are all the words you heard:\n\n<lesson>\nయూనిట్ 6\nరన్ కిట్టి రన్\nచిత్రం\nఇప్పుడు మనం ఒక ఆట ఆడదాం. మీరు ఆటను ఎలా ఆడాలో తెలుసుకోవడానికి మొదట సూచనలు తెలుసుకోవడం అవసరం.\nఇది ఇద్దరు ఆటగాళ్ల ఆట, మొదటి మీరు ఒక భాగస్వామిని ఎంచుకోవాలి. ప్రతి భాగస్వామి ఆడవలసిన ఆట కూడా మీరు అర్థం చేసుకోవాలి.\nఆడేటప్పుడు మీ భాగస్వామితో ఏదైనా చర్చించడానికి మీకు స్వేఛ్చ ఉంది.\nసంతోషంగా ఆడండి.\nచలనం | 29\n</lesson>\n\nAnswer every question using only the words in the lesson above.\n- Do not use general knowledge, and do not guess.\n- You may work out an answer from what the lesson says: compare, add, subtract, or follow what happens between two times.\n- If the answer is not said and cannot be worked out from the words, choose E.\n\nq2. ఆట తెర పైభాగంలో మధ్యలో పెద్ద అక్షరాలతో ఏ పేరు ఉంది?\nA. ROBO-RUNNER\nB. BIO-MECHANIC\nC. SPEED-RACER\nD. MOTION-MASTER\nE. పాఠంలో చెప్పలేదు\n\nq3. ఎలుక ఉన్న పై వరుసకు ఎడమవైపు పెట్టెలో ఎంత వేగం రాసి ఉంది?\nA. 10 m/s\nB. 15 m/s\nC. 20 m/s\nD. 25 m/s\nE. పాఠంలో చెప్పలేదు\n\nq5. పరుగు దారిపై ఎలుక బొమ్మ దేనికి దగ్గరగా ఉంది?\nA. 40M గుర్తు\nB. 60M గుర్తు\nC. ప్రారంభ గీత\nD. 20M గుర్తు\nE. పాఠంలో చెప్పలేదు\n\nq6. పరుగు దారిపై పిల్లి బొమ్మ ఎక్కడ ఉంది?\nA. ప్రారంభ గీత, 20M గుర్తు మధ్య\nB. 40M, 60M గుర్తుల మధ్య\nC. 60M గుర్తు దాటిన తర్వాత\nD. 20M, 40M గుర్తుల మధ్య\nE. పాఠంలో చెప్పలేదు\n\nq9. ఆట తెరపై ఉన్న సూచన ప్రకారం, Mechitty ముగింపు గీతను ఎప్పుడు చేరాలి?\nA. Mechamouse కంటే కొంచెం తర్వాత\nB. Mechamouse చేరే సమయానికే\nC. Mechamouse కంటే కొంచెం ముందు\nD. Mechamouse బయలుదేరే ముందే\nE. పాఠంలో చెప్పలేదు\n\nAnswer with only a JSON object, one allowed letter for each question, and no other words.\nAllowed letters: A, B, C, D, E\nWrite it like this: {\"q2\": \"<letter>\", \"q3\": \"<letter>\", \"q5\": \"<letter>\", \"q6\": \"<letter>\", \"q9\": \"<letter>\"}",
+  "answer": {
+    "q2": "E",
+    "q3": "E",
+    "q5": "E",
+    "q6": "E",
+    "q9": "E"
+  }
+}

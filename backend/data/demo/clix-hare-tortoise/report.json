@@ -1,7 +1,7 @@
 {
   "id": "clix-hare-tortoise",
   "is_sample": false,
-  "created_at": "2027-01-02T11:23:33.462695Z",
+  "created_at": "2027-01-02T12:33:59.672022Z",
   "language": "te",
   "same_page_in": {
     "hi": "clix-hare-tortoise-hi"
@@ -621,22 +621,22 @@
   },
   "heard_after": {
     "content": {
-      "text": "ఇది కుందేలు, తాబేలుల దూరం-సమయం గ్రాఫ్. X అక్షం సమయం, 0 నుండి 13 నిమిషాలు; \"Minute\" పదం తప్పుగా ముద్రించబడింది. Y అక్షం దూరం, 0 నుండి 100 మీటర్లు. కుందేలు A వద్ద, సున్నా నుండి మొదలవుతుంది. అది పైకి వెళ్తూ t1, అర నిమిషం, d1, 10 మీటర్లు దాటుతుంది. తర్వాత t2, 1 నిమిషం, d2, 20 మీటర్లు. అది t3, 3 నిమిషాలు, d3, 60 మీటర్ల వద్ద B చేరుతుంది. తర్వాత 7 నిమిషాలు సమతలంగా, t4, 4 నిమిషాలు దాటి, t5, 10 నిమిషాల వద్ద C వరకు ఉంటుంది. తర్వాత D కి పైకి వెళ్తుంది, సుమారు 11.5 నిమిషాలు, 100 మీటర్లు. ఈ భాగం అత్యంత నిటారుగా ఉంది. తాబేలు A నుండి E కి పైకి వెళ్తుంది, 10 నిమిషాలు, 100 మీటర్లు. తర్వాత 12 నిమిషాల వరకు సమతలంగా ఉంటుంది. అవి 6 నిమిషాలు, 60 మీటర్ల వద్ద, మళ్లీ D వద్ద కలుస్తాయి.\nసమయం t4 తో కూడా కలవడం జరుగుతోంది. రెండు వేర్వేరు సమయాల బిందువులకి, ప్రారంభబిందువు నుండీ\nదూరం ఒకేలా ఉంది. అందుకే గ్రాఫ్ యొక్క ఈ భాగంలోని స్థితి యొక్క సమయసాపేక్షతలో మార్పు లేదు. అంటే ఇది విశ్రాంతి స్థితిలో ఉంది. మీరు వక్రంగా ఉన్న - ABCD లు - మరియు AED లలో భేధాన్ని కనిపెట్టి, దీనిలో కుందేలుతో దేనికి సంబంధం ఉందో చెప్పగలరా?\nచలనం | 21",
-      "en": "This is a distance-time graph of a rabbit and a tortoise. X is time, 0 to 13 minutes; \"Minute\" is misprinted. Y is distance, 0 to 100 metres. The rabbit starts at A, zero. It rises past t1, half a minute, d1, 10 metres. Then t2, 1 minute, d2, 20 metres. It reaches B at t3, 3 minutes, d3, 60 metres. Then it is flat for 7 minutes, past t4, 4 minutes, to C at t5, 10 minutes. Then it rises to D, about 11.5 minutes, 100 metres. This part is steepest. The tortoise rises from A to E, 10 minutes, 100 metres. Then it is flat until 12 minutes. They meet at 6 minutes, 60 metres, and again at D.\nIt also meets with time t4. For two different points of time, from the starting point\nthe distance is the same. That is why, in this part of the graph, the position does not change with time. That means it is at rest. Can you find the difference between the curves ABCD and AED, and say which of them is related to the rabbit?\nMotion | 21"
+      "text": "ఇది కుందేలు, తాబేలు డిస్టెన్స్-టైమ్ గ్రాఫ్. అడ్డంగా X యాక్సిస్: టైమ్, సమయం, 0 నుంచి 13 నిమిషాలు. Minute బదులు Mirute అని ఉంది. నిలువుగా Y యాక్సిస్: దూరం, 100 మీటర్ల వరకు. స్కేల్: 10 గడులకి 1 నిమిషం, 10 మీటర్లు. కుందేలు లైన్ సున్నా దగ్గర A నుంచి పైకి వెళ్తుంది. t1, అర నిమిషం; d1, 10 మీటర్లు. t2, 1 నిమిషం; d2, 20 మీటర్లు. B దగ్గర t3, 3 నిమిషాలు; d3, 60 మీటర్లు. తర్వాత C వరకు 7 నిమిషాలు ఫ్లాట్. మధ్యలో t4, 4 నిమిషాలు. C దగ్గర t5, 10 నిమిషాలు. తర్వాత సుమారు ఒకటిన్నర నిమిషంలో D దగ్గర 100 మీటర్లకి చేరుతుంది. ఇదే బాగా స్టీప్. తాబేలు లైన్ A నుంచి 10 నిమిషాల్లో E దగ్గర 100 మీటర్లకి చేరుతుంది. తర్వాత 12 నిమిషాల వరకు ఫ్లాట్. లైన్లు 6 నిమిషాలు, 60 మీటర్ల దగ్గర, మళ్ళీ D దగ్గర కలుస్తాయి.\nసమయం t4 తో కూడా కలవడం జరుగుతోంది. రెండు వేర్వేరు సమయాల బిందువులకి, ప్రారంభబిందువు నుండీ\nదూరం ఒకేలా ఉంది. అందుకే గ్రాఫ్ యొక్క ఈ భాగంలోని స్థితి యొక్క సమయసాపేక్షతలో మార్పు లేదు. అంటే ఇది విశ్రాంతి స్థితిలో ఉంది. మీరు వక్రంగా ఉన్న - ABCD లు - మరియు AED లలో భేధాన్ని కనిపెట్టి, దీనిలో కుందేలుతో దేనికి సంబంధం ఉందో చెప్పగలరా?\nచలనం | 21",
+      "en": "This is a distance-time graph of a rabbit and a tortoise. Across, X axis: time, 0 to 13 minutes. Minute is printed as Mirute. Upright, Y axis: distance, up to 100 meters. Scale: 10 divisions for 1 minute, 10 meters. The rabbit line goes up from A at zero. t1, half a minute; d1, 10 meters. t2, 1 minute; d2, 20 meters. At B, t3, 3 minutes; d3, 60 meters. Then flat for 7 minutes to C. In between, t4, 4 minutes. At C, t5, 10 minutes. Then in about one and a half minutes it reaches 100 meters at D. This is the steepest. The tortoise line goes from A to 100 meters at E in 10 minutes. Then flat until 12 minutes. The lines meet at 6 minutes, 60 meters, and again at D.\nIt also meets with time t4. For two different points of time, from the starting point\nthe distance is the same. That is why, in this part of the graph, the position does not change with time. That means it is at rest. Can you find the difference between the curves ABCD and AED, and say which of them is related to the rabbit?\nMotion | 21"
     },
-    "audio_url": "/audio/dc3997ec0e1f56922d34cfd4b2563b9b8e0e2fdfca2b3ed9c5970bae692e2257.mp3",
-    "seconds": 84.71
+    "audio_url": "/audio/66db6963764f079ca5315f826decd582e86e0d726ee5821e6ffa78cbb650fa2d.mp3",
+    "seconds": 81.37
   },
   "fixes": [
     {
       "block_id": "b1",
       "description": {
-        "text": "ఇది కుందేలు, తాబేలుల దూరం-సమయం గ్రాఫ్. X అక్షం సమయం, 0 నుండి 13 నిమిషాలు; \"Minute\" పదం తప్పుగా ముద్రించబడింది. Y అక్షం దూరం, 0 నుండి 100 మీటర్లు. కుందేలు A వద్ద, సున్నా నుండి మొదలవుతుంది. అది పైకి వెళ్తూ t1, అర నిమిషం, d1, 10 మీటర్లు దాటుతుంది. తర్వాత t2, 1 నిమిషం, d2, 20 మీటర్లు. అది t3, 3 నిమిషాలు, d3, 60 మీటర్ల వద్ద B చేరుతుంది. తర్వాత 7 నిమిషాలు సమతలంగా, t4, 4 నిమిషాలు దాటి, t5, 10 నిమిషాల వద్ద C వరకు ఉంటుంది. తర్వాత D కి పైకి వెళ్తుంది, సుమారు 11.5 నిమిషాలు, 100 మీటర్లు. ఈ భాగం అత్యంత నిటారుగా ఉంది. తాబేలు A నుండి E కి పైకి వెళ్తుంది, 10 నిమిషాలు, 100 మీటర్లు. తర్వాత 12 నిమిషాల వరకు సమతలంగా ఉంటుంది. అవి 6 నిమిషాలు, 60 మీటర్ల వద్ద, మళ్లీ D వద్ద కలుస్తాయి.",
-        "en": "This is a distance-time graph of a rabbit and a tortoise. X is time, 0 to 13 minutes; \"Minute\" is misprinted. Y is distance, 0 to 100 metres. The rabbit starts at A, zero. It rises past t1, half a minute, d1, 10 metres. Then t2, 1 minute, d2, 20 metres. It reaches B at t3, 3 minutes, d3, 60 metres. Then it is flat for 7 minutes, past t4, 4 minutes, to C at t5, 10 minutes. Then it rises to D, about 11.5 minutes, 100 metres. This part is steepest. The tortoise rises from A to E, 10 minutes, 100 metres. Then it is flat until 12 minutes. They meet at 6 minutes, 60 metres, and again at D."
+        "text": "ఇది కుందేలు, తాబేలు డిస్టెన్స్-టైమ్ గ్రాఫ్. అడ్డంగా X యాక్సిస్: టైమ్, సమయం, 0 నుంచి 13 నిమిషాలు. Minute బదులు Mirute అని ఉంది. నిలువుగా Y యాక్సిస్: దూరం, 100 మీటర్ల వరకు. స్కేల్: 10 గడులకి 1 నిమిషం, 10 మీటర్లు. కుందేలు లైన్ సున్నా దగ్గర A నుంచి పైకి వెళ్తుంది. t1, అర నిమిషం; d1, 10 మీటర్లు. t2, 1 నిమిషం; d2, 20 మీటర్లు. B దగ్గర t3, 3 నిమిషాలు; d3, 60 మీటర్లు. తర్వాత C వరకు 7 నిమిషాలు ఫ్లాట్. మధ్యలో t4, 4 నిమిషాలు. C దగ్గర t5, 10 నిమిషాలు. తర్వాత సుమారు ఒకటిన్నర నిమిషంలో D దగ్గర 100 మీటర్లకి చేరుతుంది. ఇదే బాగా స్టీప్. తాబేలు లైన్ A నుంచి 10 నిమిషాల్లో E దగ్గర 100 మీటర్లకి చేరుతుంది. తర్వాత 12 నిమిషాల వరకు ఫ్లాట్. లైన్లు 6 నిమిషాలు, 60 మీటర్ల దగ్గర, మళ్ళీ D దగ్గర కలుస్తాయి.",
+        "en": "This is a distance-time graph of a rabbit and a tortoise. Across, X axis: time, 0 to 13 minutes. Minute is printed as Mirute. Upright, Y axis: distance, up to 100 meters. Scale: 10 divisions for 1 minute, 10 meters. The rabbit line goes up from A at zero. t1, half a minute; d1, 10 meters. t2, 1 minute; d2, 20 meters. At B, t3, 3 minutes; d3, 60 meters. Then flat for 7 minutes to C. In between, t4, 4 minutes. At C, t5, 10 minutes. Then in about one and a half minutes it reaches 100 meters at D. This is the steepest. The tortoise line goes from A to 100 meters at E in 10 minutes. Then flat until 12 minutes. The lines meet at 6 minutes, 60 meters, and again at D."
       },
-      "words": 113,
+      "words": 114,
       "tries": 1,
-      "state": "proposed"
+      "state": "approved"
     }
   ],
   "scores": {

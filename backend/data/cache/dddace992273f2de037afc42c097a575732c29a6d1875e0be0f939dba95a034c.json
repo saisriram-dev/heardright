@@ -1,0 +1,347 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ExaminerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T14:51:43.194229+00:00",
+  "prompt": "You write an exam about one page of a school textbook for Class 8 students. The page is in Telugu.\nYou see the page. These are its blocks:\n{\"id\": \"b1\", \"type\": \"question\", \"text\": \"2. ABCD ఆకృతి 18 చదరాలను కలుపుతోంది. ఒక వర్గం (చదరం) ఎత్తు ఒక యూనిట్, వెడల్పు 2 యూనిట్లు ఉంది అనుకోండి. మరి ఆకృతి ABCD ఎత్తు మరియు వెడల్పు...\\na. ఎత్తు 3 యూనిట్లు, వెడల్పు 6 యూనిట్లు\\nb. ఎత్తు 6 యూనిట్లు, వెడల్పు 6 యూనిట్లు\\nc. ఎత్తు 6 యూనిట్లు, వెడల్పు 3 యూనిట్లు\", \"en\": \"2. Shape ABCD joins 18 squares. Suppose one square is one unit high and 2 units wide. Then the height and width of shape ABCD are...\\na. Height 3 units, width 6 units\\nb. Height 6 units, width 6 units\\nc. Height 6 units, width 3 units\"}\n{\"id\": \"b2\", \"type\": \"figure\", \"text\": \"గ్రాఫ్ కాగితంపై ఆకృతి పటం\", \"en\": \"diagram of a shape on graph paper\"}\n{\"id\": \"b3\", \"type\": \"question\", \"text\": \"3. ABCD ఆకృతిలో ఎత్తు 2 యూనిట్లు మరియు వెడల్పు 3 యూనిట్లు అయితే ఈ ఆకృతి వైశాల్యం\\na. 6 యూనిట్లు\\nb. 6 చదరపు యూనిట్లు\\nc. 10 చదరపు యూనిట్లు\", \"en\": \"3. If the height of shape ABCD is 2 units and the width is 3 units, the area of this shape is\\na. 6 units\\nb. 6 square units\\nc. 10 square units\"}\n{\"id\": \"b4\", \"type\": \"figure\", \"text\": \"గ్రాఫ్ కాగితంపై ఆకృతి పటం\", \"en\": \"diagram of a shape on graph paper\"}\n{\"id\": \"b5\", \"type\": \"text\", \"text\": \"5.3 గ్రాఫ్ వ్యవస్థ\", \"en\": \"5.3 Graph system\"}\n{\"id\": \"b6\", \"type\": \"text\", \"text\": \"తాబేలు-కుందేలు పరుగు\", \"en\": \"The tortoise and hare race\"}\n{\"id\": \"b7\", \"type\": \"text\", \"text\": \"అందరికీ తెలిసిన ప్రసిద్ధ కధ తాబేలు-కుందేళ్ళతో ప్రారంభిద్దాం .\", \"en\": \"Let us begin with the famous story everyone knows, the tortoise and the hare.\"}\n{\"id\": \"b8\", \"type\": \"text\", \"text\": \"ఈ కధలో కుందేలు కావాలనే వేగంగా పరిగెడుతుంది. మధ్య దారిలో విశ్రాంతి తీసుకోవడం మొదలు పెడ్తుంది. మరి తాబేలు మెల్లగా పరుగు మొదలెడుతుంది. కానీ, చివరివరకూ అదే వేగంతో వెళుతుంది. చివర్లో మెల్లగానే అయినా నియమితమైన పరుగుతో గెలుస్తుంది.\", \"en\": \"In this story the hare runs fast on purpose. It starts to rest midway. The tortoise starts running slowly. But it goes at the same speed until the end. In the end it wins with a slow but steady run.\"}\n{\"id\": \"b9\", \"type\": \"text\", \"text\": \"కింద ఇవ్వబడిన గ్రాఫ్ లో -కుందేలు-తాబేళ్ళ పరుగును గ్రాఫ్ రూపంలో చూపడం జరిగింది.\", \"en\": \"In the graph given below, the race of the hare and the tortoise is shown in graph form.\"}\n{\"id\": \"b10\", \"type\": \"text\", \"text\": \"ఒకదానితో మరొకదాన్ని పోలిస్తే - కుందేలు, తాబేలు పూర్తి సమయం ఎలా గతిశీలంగా ఉన్నాయో మీ మిత్రులకు తెలపండి.\", \"en\": \"Comparing one with the other, tell your friends how the hare and the tortoise were in motion for the whole time.\"}\n{\"id\": \"b11\", \"type\": \"text\", \"text\": \"ఈ గ్రాఫ్ గురించి ఎలా వ్యాఖ్యానించాలో మీకు తెలిసి ఉండడం తప్పనిసరి. గ్రాఫ్ యొక్క A-B రేఖాఖండంపైన దూరం d1 మరియు d2 ఇంక కలిసిన సమయం t1 మరియు t2 తో జరుగుతోంది. ఇది సమయంతో పాటుగా మారుతున్న స్థితిని కూడా చూపుతోంది. అంటే, దీని అర్ధం గ్రాఫ్ లో రేఖాఖండం A-B ల గతిశీలత్వానికి ప్రాతినిధ్యం వహిస్తోందన్న మాట.\", \"en\": \"You must know how to interpret this graph. On line segment A-B of the graph, the distances d1 and d2 go with the times t1 and t2. It also shows position changing with time. That means line segment A-B in the graph represents motion.\"}\n{\"id\": \"b12\", \"type\": \"text\", \"text\": \"ఇదే విధంగా రేఖాఖండం C-D మరియు A-E లు కూడా గతిశీలత్వాన్ని చూపుతున్నాయి. ఇప్పుడు మీరు రేఖా ఖండం B-C లను చూడండి. తొలి బిందువు నుండీ దూరం d3ని కలుస్తోంది, సమయం t3తో ముందుకెళ్తే - దూరం d3\", \"en\": \"In the same way, line segments C-D and A-E also show motion. Now look at line segment B-C. From the first point it meets distance d3; going forward with time t3 - distance d3\"}\n{\"id\": \"b13\", \"type\": \"text\", \"text\": \"20 | చలనం\", \"en\": \"20 | Motion\"}\n\nWrite 12 multiple-choice questions. Write fewer only if the page has no more facts that fit the rules below,\nbut never fewer than 10.\n\nWhich questions:\n- At least 7 must need a figure. At least 1 must be answerable from the printed text alone.\n- If the page itself prints multiple-choice questions with four options, use those first, word for word, with written_by \"book\".\n  Every other question has written_by \"ai\".\n- Every question tests a different fact. Two questions test the same fact if a student who knows the answer to one\n  also knows the answer to the other, even if the words are different or the question is turned around.\n- A question needs a figure only if the printed text does not give the answer. Read all the text blocks above first.\n  If they give the answer, \"about\" is that text block and \"kind\" is \"text\".\n- Ask about what THIS figure shows, never about general science.\n- Most questions must ask for something that only this figure can tell. For a graph: the value at a labelled point,\n  the time when something happens, the distance between two points, how long something lasted, or which of two parts is steeper.\n  For any other figure: what exactly is at a labelled place, what is joined to what, how many there are, or what comes\n  before or after.\n- Never ask what a student can know from how such figures usually look: what an axis shows, its unit, or where it starts.\n- Never ask how a line is drawn: not dashed, dotted, thick or thin, and not its colour. Do not use these words in the\n  options either, and do not ask which kind of line stands for whom. Such questions are thrown away.\n- At most one question in the whole exam may be about the scale of an axis.\n- Include exactly one question about the main result of the lesson. Ask for a detail of it that only this page gives, not for something a student could know or guess.\n- A student who has not seen this page must not be able to work out any answer from common sense or from a well-known story.\n  If the lesson tells a story that many people know, do not ask what happens in it or how it ends. Ask for the exact\n  details that only this page gives.\n- No question, and none of its options, may give away the answer to another question. Read the whole exam again before you\n  finish. If you ask for a difference or for how long something lasted, do not also ask for both values it is worked out from.\n- Every answer must be clearly readable from the figure or the text. Only ask for a number if the axis labels or the\n  printed labels make it clear. If a point sits between two grid lines or two numbers on an axis, do not ask for its\n  exact value. For a distance or a length of time, both ends must be clear. Textbooks have printing mistakes: if a label,\n  a number or an axis looks wrong, does not fit the text or is hard to read, skip it and ask about something else.\n- Name the exact part you mean. If a line has several parts that behave differently, ask about one part, not the whole line.\n- Spread the kinds: \"number\" (read a value), \"comparison\" (compare two things), \"shape\" (what a part does: rises, falls, stays flat, gets steeper),\n  \"label\" (what a label or sign stands for), \"position\" (where something is), \"text\" (answered by the printed text).\n\nHow to write them:\n- Exactly 4 options, one clearly right, the other three wrong but believable. All four have a similar length.\n- All four options are the same kind of thing. Numbers have the same unit, are written in the same way and are close in size,\n  but far enough apart that a student who reads the figure carefully is sure. Good wrong options are other values from\n  the same figure, or what a student gets by reading the wrong point.\n- The right option must not stand out. It is not always the biggest, the smallest or the middle value, and it is not the\n  only exact, the only detailed or the only sensible one. Never use a silly option.\n- Never \"all of the above\" or \"none of the above\".\n- \"text\" is in Telugu, with short sentences and words a Class 8 student knows. \"en\" says the same in simple English.\n- \"answer\" is the letter of the right option: A is the first option, D is the last.\n- \"about\" is the id of the one block the student needs for the answer.",
+  "answer": {
+    "questions": [
+      {
+        "ask": {
+          "text": "2వ ప్రశ్న పటం చూడండి. పక్కన ఉన్న చిన్న చదరం లాంటివి AB భుజం పొడవునా ఒక వరుసలో ఎన్ని పడతాయి?",
+          "en": "Look at the figure of question 2. How many squares like the small one at the side fit in one row along side AB?"
+        },
+        "options": [
+          {
+            "text": "2 చదరాలు",
+            "en": "2 squares"
+          },
+          {
+            "text": "3 చదరాలు",
+            "en": "3 squares"
+          },
+          {
+            "text": "4 చదరాలు",
+            "en": "4 squares"
+          },
+          {
+            "text": "6 చదరాలు",
+            "en": "6 squares"
+          }
+        ],
+        "answer": "B",
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో A మూలకు నేరుగా కింద ఏ అక్షరం ఉంది?",
+          "en": "In the figure of question 2, which letter is directly below corner A?"
+        },
+        "options": [
+          {
+            "text": "B అక్షరం",
+            "en": "Letter B"
+          },
+          {
+            "text": "C అక్షరం",
+            "en": "Letter C"
+          },
+          {
+            "text": "E అక్షరం",
+            "en": "Letter E"
+          },
+          {
+            "text": "D అక్షరం",
+            "en": "Letter D"
+          }
+        ],
+        "answer": "D",
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో చిన్న చదరం పై అంచు ఏ స్థానంతో సమాన ఎత్తులో ఉంది?",
+          "en": "In the figure of question 2, the top edge of the small square is at the same height as which place?"
+        },
+        "options": [
+          {
+            "text": "B మూలతో",
+            "en": "Corner B"
+          },
+          {
+            "text": "C మూలతో",
+            "en": "Corner C"
+          },
+          {
+            "text": "BC మధ్య బిందువుతో",
+            "en": "The midpoint of BC"
+          },
+          {
+            "text": "C కి ఒక చదరం పైన",
+            "en": "One square above C"
+          }
+        ],
+        "answer": "A",
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో BC భుజానికి, చిన్న చదరానికి మధ్య ఖాళీ ఉంది. ఆ ఖాళీ వెడల్పును AB పొడవుతో పోల్చండి.",
+          "en": "In the figure of question 2 there is a gap between side BC and the small square. Compare the width of the gap with the length of AB."
+        },
+        "options": [
+          {
+            "text": "AB లో సగం ఉంది",
+            "en": "It is half of AB"
+          },
+          {
+            "text": "AB కి రెట్టింపు ఉంది",
+            "en": "It is double AB"
+          },
+          {
+            "text": "AB కి సమానంగా ఉంది",
+            "en": "It is equal to AB"
+          },
+          {
+            "text": "AB కి మూడు రెట్లు ఉంది",
+            "en": "It is three times AB"
+          }
+        ],
+        "answer": "C",
+        "about": "b2",
+        "kind": "comparison",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో ABCD ఆకృతికి ఏ రెండు భుజాలు ఎక్కువ పొడవుగా ఉన్నాయి?",
+          "en": "In the figure of question 2, which two sides of shape ABCD are longer?"
+        },
+        "options": [
+          {
+            "text": "AB మరియు DC",
+            "en": "AB and DC"
+          },
+          {
+            "text": "AD మరియు BC",
+            "en": "AD and BC"
+          },
+          {
+            "text": "AB మరియు BC",
+            "en": "AB and BC"
+          },
+          {
+            "text": "AD మరియు DC",
+            "en": "AD and DC"
+          }
+        ],
+        "answer": "B",
+        "about": "b2",
+        "kind": "comparison",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో చిన్న చదరం ఎత్తును చూపే బాణం గుర్తు ఆ చదరానికి ఏ వైపు ఉంది?",
+          "en": "In the figure of question 2, on which side of the small square is the arrow that shows its height?"
+        },
+        "options": [
+          {
+            "text": "ఎడమ వైపు",
+            "en": "On the left"
+          },
+          {
+            "text": "కుడి వైపు",
+            "en": "On the right"
+          },
+          {
+            "text": "చదరం లోపల",
+            "en": "Inside the square"
+          },
+          {
+            "text": "రెండు వైపులా",
+            "en": "On both sides"
+          }
+        ],
+        "answer": "A",
+        "about": "b2",
+        "kind": "label",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "2వ ప్రశ్న పటంలో చిన్న చదరం వెడల్పును చూపే బాణం గుర్తు ఎక్కడ ఉంది?",
+          "en": "In the figure of question 2, where is the arrow that shows the width of the small square?"
+        },
+        "options": [
+          {
+            "text": "చదరానికి పైన",
+            "en": "Above the square"
+          },
+          {
+            "text": "చదరం మధ్యలో",
+            "en": "In the middle of the square"
+          },
+          {
+            "text": "చదరం పైన, కింద",
+            "en": "Above and below the square"
+          },
+          {
+            "text": "చదరానికి కింద",
+            "en": "Below the square"
+          }
+        ],
+        "answer": "D",
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "3వ ప్రశ్న పటంలో \"3 Units\" అని రాసిన బాణం ఏ భుజం పక్కన ఉంది?",
+          "en": "In the figure of question 3, the arrow marked \"3 Units\" is next to which side?"
+        },
+        "options": [
+          {
+            "text": "DC భుజం",
+            "en": "Side DC"
+          },
+          {
+            "text": "BC భుజం",
+            "en": "Side BC"
+          },
+          {
+            "text": "AB భుజం",
+            "en": "Side AB"
+          },
+          {
+            "text": "AD భుజం",
+            "en": "Side AD"
+          }
+        ],
+        "answer": "C",
+        "about": "b4",
+        "kind": "label",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "3వ ప్రశ్న పటంలో \"2 Units\" అని రాసిన బాణం ఏ భుజం పక్కన ఉంది?",
+          "en": "In the figure of question 3, the arrow marked \"2 Units\" is next to which side?"
+        },
+        "options": [
+          {
+            "text": "AD భుజం",
+            "en": "Side AD"
+          },
+          {
+            "text": "BC భుజం",
+            "en": "Side BC"
+          },
+          {
+            "text": "AB భుజం",
+            "en": "Side AB"
+          },
+          {
+            "text": "DC భుజం",
+            "en": "Side DC"
+          }
+        ],
+        "answer": "A",
+        "about": "b4",
+        "kind": "label",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "పాఠం ప్రకారం, d1 మరియు d2 దూరాలు గ్రాఫ్ లోని ఏ రేఖాఖండానికి చెందినవి?",
+          "en": "According to the lesson, distances d1 and d2 belong to which line segment of the graph?"
+        },
+        "options": [
+          {
+            "text": "రేఖాఖండం B-C",
+            "en": "Line segment B-C"
+          },
+          {
+            "text": "రేఖాఖండం A-B",
+            "en": "Line segment A-B"
+          },
+          {
+            "text": "రేఖాఖండం C-D",
+            "en": "Line segment C-D"
+          },
+          {
+            "text": "రేఖాఖండం A-E",
+            "en": "Line segment A-E"
+          }
+        ],
+        "answer": "B",
+        "about": "b11",
+        "kind": "text",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "పాఠం ప్రకారం, రేఖాఖండం C-D లాగానే గతిశీలత్వాన్ని చూపే మరో రేఖాఖండం ఏది?",
+          "en": "According to the lesson, which other line segment shows motion just like line segment C-D?"
+        },
+        "options": [
+          {
+            "text": "రేఖాఖండం B-C",
+            "en": "Line segment B-C"
+          },
+          {
+            "text": "రేఖాఖండం B-D",
+            "en": "Line segment B-D"
+          },
+          {
+            "text": "రేఖాఖండం C-E",
+            "en": "Line segment C-E"
+          },
+          {
+            "text": "రేఖాఖండం A-E",
+            "en": "Line segment A-E"
+          }
+        ],
+        "answer": "D",
+        "about": "b12",
+        "kind": "text",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "పాఠంలో రేఖాఖండం B-C గురించి చెప్పేటప్పుడు, తొలి బిందువు నుండి ఏ దూరాన్ని పేర్కొన్నారు?",
+          "en": "When the lesson talks about line segment B-C, which distance from the first point does it name?"
+        },
+        "options": [
+          {
+            "text": "దూరం d1",
+            "en": "Distance d1"
+          },
+          {
+            "text": "దూరం d2",
+            "en": "Distance d2"
+          },
+          {
+            "text": "దూరం d3",
+            "en": "Distance d3"
+          },
+          {
+            "text": "దూరం d4",
+            "en": "Distance d4"
+          }
+        ],
+        "answer": "C",
+        "about": "b12",
+        "kind": "text",
+        "written_by": "ai"
+      }
+    ]
+  }
+}

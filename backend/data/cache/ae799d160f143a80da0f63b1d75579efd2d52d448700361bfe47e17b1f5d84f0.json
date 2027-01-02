@@ -1,0 +1,347 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ExaminerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T15:22:38.457171+00:00",
+  "prompt": "You write an exam about one page of a school textbook for Class 8 students. The page is in Telugu.\nYou see the page. These are its blocks:\n{\"id\": \"b1\", \"type\": \"question\", \"text\": \"1. వస్తువు యొక్క స్థితి గురించి గ్రాఫ్ ఎటువంటి వ్యాఖ్యానం చేస్తుంది ?\\na. వస్తువు విశ్రామంలో ఉంది .\\nb. వస్తువు త్వరణంలో (కదులుతోంది) ఉంది\\nc. వస్తువు ఒక స్థిరమైన వేగంతో నడుస్తోంది\\nd. పైవేవీ కాదు\", \"en\": \"1. What does the graph say about the state of the object?\\na. The object is at rest.\\nb. The object is in acceleration (moving)\\nc. The object is moving at a constant speed\\nd. None of the above\"}\n{\"id\": \"b2\", \"type\": \"figure\", \"text\": \"దూరం-కాలం గ్రాఫ్\", \"en\": \"distance-time graph\"}\n{\"id\": \"b3\", \"type\": \"question\", \"text\": \"2. ఇప్పుడు , మీరు ఈ గ్రాఫ్ లో వస్తువు స్థితి గురించి ఏం చెప్తారు ?\\na. వస్తువు విశ్రాంతిలో ఉంది\\nb. వస్తువు ఒక స్థిరమైన వేగంతో కదుల్తోంది\\nc. వస్తువు త్వరణం (కదలికలో) ఉంది\\nd. రెండూ లేదా b మరియు c\", \"en\": \"2. Now, what will you say about the state of the object in this graph?\\na. The object is at rest\\nb. The object is moving at a constant speed\\nc. The object is in acceleration (in motion)\\nd. Both, or b and c\"}\n{\"id\": \"b4\", \"type\": \"figure\", \"text\": \"దూరం-కాలం గ్రాఫ్\", \"en\": \"distance-time graph\"}\n{\"id\": \"b5\", \"type\": \"question\", \"text\": \"3. గ్రాఫులో పల్లాలను పోల్చండి. సరైన ప్రత్యామ్నాయాన్ని ఎంచుకోండి.\\na. 1. తక్కువ వేగంతో గతిశీలంగా ఉంది 2. ఎక్కువ వేగంతో గతిశీలంగా ఉంది\\nb 1. త్వరణం తక్కువగా ఉంది . 2. త్వరణం తక్కువగా ఉంది\\nc. 1. త్వరణం వేగంగా ఉంది . 2. త్వరణం ఎక్కువగా ఉంది\\nd. 1. ఎక్కువ వేగంతో గతిశీలంగా ఉంది 2. తక్కువ వేగంతో గతిశీలంగా ఉంది .\", \"en\": \"3. Compare the slopes in the graph. Choose the correct alternative.\\na. 1. is moving with less speed 2. is moving with more speed\\nb 1. acceleration is less. 2. acceleration is less\\nc. 1. acceleration is fast. 2. acceleration is more\\nd. 1. is moving with more speed 2. is moving with less speed.\"}\n{\"id\": \"b6\", \"type\": \"figure\", \"text\": \"దూరం-కాలం గ్రాఫ్\", \"en\": \"distance-time graph\"}\n{\"id\": \"b7\", \"type\": \"question\", \"text\": \"4. ఇప్పుడు ఈ వక్రాన్ని మీరెలా వ్యాఖ్యానిస్తారో చూపండి :\\na. వస్తువు కొంత సమయంలో స్థిరంగా లేదు ఇంకా కొంత సమయం త్వరణంలో (ఉంది)\\nb. పైన చెప్పినవేవీ కావు\\nc. వస్తువు పూర్తి సమయం త్వరణంలో లేదు\\nd, వస్తువు ఒక స్థిరమైన గతితో చలనాయమానంగా ఉంది .\", \"en\": \"4. Now show how you interpret this curve:\\na. The object is not steady for some time and (is) in acceleration for some time\\nb. None of the above\\nc. The object is not in acceleration the whole time\\nd, The object is moving with a constant speed.\"}\n{\"id\": \"b8\", \"type\": \"figure\", \"text\": \"దూరం-కాలం గ్రాఫ్\", \"en\": \"distance-time graph\"}\n{\"id\": \"b9\", \"type\": \"text\", \"text\": \"28 | చలనం\", \"en\": \"28 | Motion\"}\n\nWrite 12 multiple-choice questions. Write fewer only if the page has no more facts that fit the rules below,\nbut never fewer than 10.\n\nWhich questions:\n- At least 7 must need a figure. At least 1 must be answerable from the printed text alone.\n- If the page itself prints multiple-choice questions with four options, use those first, word for word, with written_by \"book\".\n  Every other question has written_by \"ai\".\n- Every question tests a different fact. Two questions test the same fact if a student who knows the answer to one\n  also knows the answer to the other, even if the words are different or the question is turned around.\n- A question needs a figure only if the printed text does not give the answer. Read all the text blocks above first.\n  If they give the answer, \"about\" is that text block and \"kind\" is \"text\".\n- Ask about what THIS figure shows, never about general science.\n- Most questions must ask for something that only this figure can tell. For a graph: the value at a labelled point,\n  the time when something happens, the distance between two points, how long something lasted, or which of two parts is steeper.\n  For any other figure: what exactly is at a labelled place, what is joined to what, how many there are, or what comes\n  before or after.\n- Never ask what a student can know from how such figures usually look: what an axis shows, its unit, or where it starts.\n- Never ask how a line is drawn: not dashed, dotted, thick or thin, and not its colour. Do not use these words in the\n  options either, and do not ask which kind of line stands for whom. Such questions are thrown away.\n- At most one question in the whole exam may be about the scale of an axis.\n- Include exactly one question about the main result of the lesson. Ask for a detail of it that only this page gives, not for something a student could know or guess.\n- A student who has not seen this page must not be able to work out any answer from common sense or from a well-known story.\n  If the lesson tells a story that many people know, do not ask what happens in it or how it ends. Ask for the exact\n  details that only this page gives.\n- No question, and none of its options, may give away the answer to another question. Read the whole exam again before you\n  finish. If you ask for a difference or for how long something lasted, do not also ask for both values it is worked out from.\n- Every answer must be clearly readable from the figure or the text. Only ask for a number if the axis labels or the\n  printed labels make it clear. If a point sits between two grid lines or two numbers on an axis, do not ask for its\n  exact value. For a distance or a length of time, both ends must be clear. Textbooks have printing mistakes: if a label,\n  a number or an axis looks wrong, does not fit the text or is hard to read, skip it and ask about something else.\n- Name the exact part you mean. If a line has several parts that behave differently, ask about one part, not the whole line.\n- Spread the kinds: \"number\" (read a value), \"comparison\" (compare two things), \"shape\" (what a part does: rises, falls, stays flat, gets steeper),\n  \"label\" (what a label or sign stands for), \"position\" (where something is), \"text\" (answered by the printed text).\n\nHow to write them:\n- Exactly 4 options, one clearly right, the other three wrong but believable. All four have a similar length.\n- All four options are the same kind of thing. Numbers have the same unit, are written in the same way and are close in size,\n  but far enough apart that a student who reads the figure carefully is sure. Good wrong options are other values from\n  the same figure, or what a student gets by reading the wrong point.\n- The right option must not stand out. It is not always the biggest, the smallest or the middle value, and it is not the\n  only exact, the only detailed or the only sensible one. Never use a silly option.\n- Never \"all of the above\" or \"none of the above\".\n- \"text\" is in Telugu, with short sentences and words a Class 8 student knows. \"en\" says the same in simple English.\n- \"answer\" is the letter of the right option: A is the first option, D is the last.\n- \"about\" is the id of the one block the student needs for the answer.",
+  "answer": {
+    "questions": [
+      {
+        "ask": {
+          "text": "వస్తువు యొక్క స్థితి గురించి గ్రాఫ్ ఎటువంటి వ్యాఖ్యానం చేస్తుంది ?",
+          "en": "What does the graph say about the state of the object?"
+        },
+        "options": [
+          {
+            "text": "వస్తువు విశ్రామంలో ఉంది .",
+            "en": "The object is at rest."
+          },
+          {
+            "text": "వస్తువు త్వరణంలో (కదులుతోంది) ఉంది",
+            "en": "The object is in acceleration (moving)"
+          },
+          {
+            "text": "వస్తువు ఒక స్థిరమైన వేగంతో నడుస్తోంది",
+            "en": "The object is moving at a constant speed"
+          },
+          {
+            "text": "పైవేవీ కాదు",
+            "en": "None of the above"
+          }
+        ],
+        "answer": "A",
+        "about": "b2",
+        "kind": "shape",
+        "written_by": "book"
+      },
+      {
+        "ask": {
+          "text": "ఇప్పుడు , మీరు ఈ గ్రాఫ్ లో వస్తువు స్థితి గురించి ఏం చెప్తారు ?",
+          "en": "Now, what will you say about the state of the object in this graph?"
+        },
+        "options": [
+          {
+            "text": "వస్తువు విశ్రాంతిలో ఉంది",
+            "en": "The object is at rest"
+          },
+          {
+            "text": "వస్తువు ఒక స్థిరమైన వేగంతో కదుల్తోంది",
+            "en": "The object is moving at a constant speed"
+          },
+          {
+            "text": "వస్తువు త్వరణం (కదలికలో) ఉంది",
+            "en": "The object is in acceleration (in motion)"
+          },
+          {
+            "text": "రెండూ లేదా b మరియు c",
+            "en": "Both, or b and c"
+          }
+        ],
+        "answer": "B",
+        "about": "b4",
+        "kind": "shape",
+        "written_by": "book"
+      },
+      {
+        "ask": {
+          "text": "గ్రాఫులో పల్లాలను పోల్చండి. సరైన ప్రత్యామ్నాయాన్ని ఎంచుకోండి.",
+          "en": "Compare the slopes in the graph. Choose the correct alternative."
+        },
+        "options": [
+          {
+            "text": "1. తక్కువ వేగంతో గతిశీలంగా ఉంది 2. ఎక్కువ వేగంతో గతిశీలంగా ఉంది",
+            "en": "1. is moving with less speed 2. is moving with more speed"
+          },
+          {
+            "text": "1. త్వరణం తక్కువగా ఉంది . 2. త్వరణం తక్కువగా ఉంది",
+            "en": "1. acceleration is less. 2. acceleration is less"
+          },
+          {
+            "text": "1. త్వరణం వేగంగా ఉంది . 2. త్వరణం ఎక్కువగా ఉంది",
+            "en": "1. acceleration is fast. 2. acceleration is more"
+          },
+          {
+            "text": "1. ఎక్కువ వేగంతో గతిశీలంగా ఉంది 2. తక్కువ వేగంతో గతిశీలంగా ఉంది .",
+            "en": "1. is moving with more speed 2. is moving with less speed."
+          }
+        ],
+        "answer": "D",
+        "about": "b6",
+        "kind": "comparison",
+        "written_by": "book"
+      },
+      {
+        "ask": {
+          "text": "1వ ప్రశ్న గ్రాఫ్‌లో, వస్తువు రేఖ Distance అక్షాన్ని ఎక్కడ తాకుతుంది?",
+          "en": "In the graph of question 1, where does the object's line touch the Distance axis?"
+        },
+        "options": [
+          {
+            "text": "అక్షం పై చివర దగ్గర",
+            "en": "Near the top end of the axis"
+          },
+          {
+            "text": "అక్షం సగం ఎత్తుకు పైన",
+            "en": "Above half the height of the axis"
+          },
+          {
+            "text": "అక్షం సగం ఎత్తుకు కింద",
+            "en": "Below half the height of the axis"
+          },
+          {
+            "text": "అక్షం కింది మూల వద్ద",
+            "en": "At the bottom corner of the axis"
+          }
+        ],
+        "answer": "C",
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "2వ ప్రశ్న గ్రాఫ్‌లో, రేఖ కుడి చివర Distance అక్షం ఎత్తులో సుమారు ఎంత వరకు ఉంది?",
+          "en": "In the graph of question 2, about how high is the right end of the line, compared with the height of the Distance axis?"
+        },
+        "options": [
+          {
+            "text": "సుమారు పావు వంతు ఎత్తు",
+            "en": "About one quarter of the height"
+          },
+          {
+            "text": "సుమారు మూడింట ఒక వంతు ఎత్తు",
+            "en": "About one third of the height"
+          },
+          {
+            "text": "సుమారు మూడింట రెండు వంతుల ఎత్తు",
+            "en": "About two thirds of the height"
+          },
+          {
+            "text": "సుమారు అక్షం పూర్తి ఎత్తు",
+            "en": "About the full height of the axis"
+          }
+        ],
+        "answer": "C",
+        "about": "b4",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "3వ ప్రశ్న గ్రాఫ్‌లో, 1 మరియు 2 రేఖల కుడి చివరలను పోల్చండి. ఏది సరైనది?",
+          "en": "In the graph of question 3, compare the right ends of lines 1 and 2. Which is correct?"
+        },
+        "options": [
+          {
+            "text": "1వ రేఖ ఎక్కువ కుడివైపుకు వెళ్తుంది",
+            "en": "Line 1 goes farther to the right"
+          },
+          {
+            "text": "2వ రేఖ ఎక్కువ కుడివైపుకు వెళ్తుంది",
+            "en": "Line 2 goes farther to the right"
+          },
+          {
+            "text": "రెండూ కుడివైపుకు సమానంగా వెళ్తాయి",
+            "en": "Both go equally far to the right"
+          },
+          {
+            "text": "రెండూ కుడివైపు ఒకే బిందువులో కలుస్తాయి",
+            "en": "Both meet at one point on the right"
+          }
+        ],
+        "answer": "B",
+        "about": "b6",
+        "kind": "comparison",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "3వ ప్రశ్న గ్రాఫ్‌లో, 1 మరియు 2 రేఖలు ఒకదానినొకటి ఎక్కడ కలుస్తాయి?",
+          "en": "In the graph of question 3, where do lines 1 and 2 meet each other?"
+        },
+        "options": [
+          {
+            "text": "రెండు అక్షాలు కలిసే మూల వద్ద",
+            "en": "At the corner where the two axes meet"
+          },
+          {
+            "text": "Distance అక్షం మధ్య భాగంలో",
+            "en": "In the middle part of the Distance axis"
+          },
+          {
+            "text": "Time అక్షం మధ్య భాగంలో",
+            "en": "In the middle part of the Time axis"
+          },
+          {
+            "text": "రెండు రేఖల మధ్య భాగాల వద్ద",
+            "en": "At the middle parts of the two lines"
+          }
+        ],
+        "answer": "A",
+        "about": "b6",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ చివరి భాగం దాని మొదటి భాగంతో పోలిస్తే ఎలా ఉంది?",
+          "en": "In the graph of question 4, how is the last part of the line compared with its first part?"
+        },
+        "options": [
+          {
+            "text": "మొదటి భాగం కంటే నెమ్మదిగా పైకి వెళ్తుంది",
+            "en": "It rises more gently than the first part"
+          },
+          {
+            "text": "మొదటి భాగం లాగే సమానంగా పైకి వెళ్తుంది",
+            "en": "It rises just as much as the first part"
+          },
+          {
+            "text": "మొదటి భాగం తర్వాత కిందికి దిగుతుంది",
+            "en": "It goes down after the first part"
+          },
+          {
+            "text": "మొదటి భాగం కంటే నిటారుగా పైకి వెళ్తుంది",
+            "en": "It rises more steeply than the first part"
+          }
+        ],
+        "answer": "D",
+        "about": "b8",
+        "kind": "shape",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ మొదటి సూటి భాగం Time అక్షం పొడవులో సుమారు ఎక్కడ ముగుస్తుంది?",
+          "en": "In the graph of question 4, about where along the length of the Time axis does the first straight part of the line end?"
+        },
+        "options": [
+          {
+            "text": "సుమారు పావు వంతు దూరంలో",
+            "en": "About one quarter of the way along"
+          },
+          {
+            "text": "సుమారు మూడింట ఒక వంతు దూరంలో",
+            "en": "About one third of the way along"
+          },
+          {
+            "text": "సుమారు సగం దూరంలో",
+            "en": "About half of the way along"
+          },
+          {
+            "text": "సుమారు ముప్పావు వంతు దూరంలో",
+            "en": "About three quarters of the way along"
+          }
+        ],
+        "answer": "D",
+        "about": "b8",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ మొదటి సూటి భాగం ముగిసే చోట దాని ఎత్తు ఎంత?",
+          "en": "In the graph of question 4, how high is the line at the place where its first straight part ends?"
+        },
+        "options": [
+          {
+            "text": "Distance అక్షంలో పావు వంతు కంటే తక్కువ",
+            "en": "Less than a quarter of the Distance axis"
+          },
+          {
+            "text": "Distance అక్షంలో సుమారు సగం",
+            "en": "About half of the Distance axis"
+          },
+          {
+            "text": "Distance అక్షంలో సుమారు మూడింట రెండు వంతులు",
+            "en": "About two thirds of the Distance axis"
+          },
+          {
+            "text": "Distance అక్షంలో ముప్పావు వంతు కంటే ఎక్కువ",
+            "en": "More than three quarters of the Distance axis"
+          }
+        ],
+        "answer": "A",
+        "about": "b8",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "4వ ప్రశ్న గ్రాఫ్‌లో, రేఖ పై చివర Time అక్షం కుడి చివరతో పోలిస్తే ఎక్కడ ఉంది?",
+          "en": "In the graph of question 4, where is the top end of the line compared with the right end of the Time axis?"
+        },
+        "options": [
+          {
+            "text": "అక్షం చివరకు సరిగ్గా పైన",
+            "en": "Exactly above the end of the axis"
+          },
+          {
+            "text": "అక్షం చివర కంటే కొంచెం కుడివైపు",
+            "en": "A little to the right of the end of the axis"
+          },
+          {
+            "text": "అక్షం చివర కంటే కొంచెం ఎడమవైపు",
+            "en": "A little to the left of the end of the axis"
+          },
+          {
+            "text": "అక్షం మధ్య భాగానికి సరిగ్గా పైన",
+            "en": "Exactly above the middle of the axis"
+          }
+        ],
+        "answer": "B",
+        "about": "b8",
+        "kind": "comparison",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "పేజీలోని 4వ ప్రశ్న, వక్రంతో ఏం చేయమని విద్యార్థిని అడుగుతుంది?",
+          "en": "What does question 4 on the page ask the student to do with the curve?"
+        },
+        "options": [
+          {
+            "text": "దాని పొడవును కొలవమని",
+            "en": "To measure its length"
+          },
+          {
+            "text": "దానిని మళ్లీ గీయమని",
+            "en": "To draw it again"
+          },
+          {
+            "text": "దానిని వ్యాఖ్యానించమని",
+            "en": "To interpret it"
+          },
+          {
+            "text": "దానికి పేరు పెట్టమని",
+            "en": "To give it a name"
+          }
+        ],
+        "answer": "C",
+        "about": "b7",
+        "kind": "text",
+        "written_by": "ai"
+      }
+    ]
+  }
+}

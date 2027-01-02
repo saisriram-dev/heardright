@@ -1,0 +1,69 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "SightedCheckerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T14:59:18.427419+00:00",
+  "prompt": "You are a careful student. You see one page of a Telugu school textbook. Answer every question using only this page.\nLook closely at the figure: read the labels, the key and the axes before you answer.\nFor each question give:\n- \"answer\": the letter of the right option. If the page does not clearly show one right option, answer \"unclear\".\n- \"needs\": what a student needs for the answer. Imagine that every figure is covered and only the printed text below is left.\n  If that text says the answer, or the answer follows from it, give the id of the text block that helps most.\n  If not, answer \"figure\".\n- \"repeats\": the id of another question that tests the same fact, or \"none\". Two questions test the same fact if a student\n  who knows the answer to one also knows the answer to the other, even if the words are different or the question is turned\n  around. If there are several, give the first one. For the first question about a fact, answer \"none\".\n\nThe printed text of the page:\n{\"id\": \"b2\", \"text\": \"3. కింద ఇవ్వబడిన గ్రాఫ్...ఇద్దరు అక్కాచెల్లెళ్ళు - కిమి, జికి తమ ఇంటి నుండి స్కూలుకి వెళ్ళే ప్రయాణ దూరాన్ని చూపుతోంది. కిమి పుస్తకాల దుకాణం వద్ద కొద్దిసేపు ఆగింది. కొద్దిసేపట్లో జికి కూడా అక్కడికి చేరుకుంది. పుస్తకాల దుకాణం నుండి వాళ్ళిద్దరూ స్కూలుకి వెళ్ళారు. గ్రాఫ్ లో ఇచ్చిన సమాచారాన్ని ఉపయోగిస్తూ, ఈ పట్టికను పూర్తి చెయ్యండి.\"}\n{\"id\": \"b3\", \"text\": \"పుస్తకాల దుకాణం చేరుకోవడానికి ఎవరు తక్కువ సమయం తీసుకున్నారు?\\nకిమి ఎంతసేపు పుస్తకాల దుకాణం వద్ద ఆగింది?\\nకిమి దుకాణం వద్ద ఆగిన దూరాన్ని గ్రాఫ్ లో చూపినట్లుగా మీరు గుర్తు పట్టగలిగారా?\\nస్కూలు-దుకాణాల మధ్య దూరం, ఇంటి నుండి దుకాణం మధ్యన ఎంత దూరం ఉంటుందో అంచనా వెయ్యగలరా?\"}\n{\"id\": \"b5\", \"text\": \"చలనం | 23\"}\n\nThe questions:\n\nq1. పై గ్రాఫ్‌లో అడ్డంగా ఉన్న గీత ఎంత దూరం వద్ద ఉంది?\nA. 20 కి.మీ.\nB. 15 కి.మీ.\nC. 5 కి.మీ.\nD. 10 కి.మీ.\n\nq2. పై గ్రాఫ్‌లో అడ్డంగా ఉన్న గీత మొదటి చుక్క నుండి చివరి చుక్క వరకు ఎంత సమయాన్ని చూపుతుంది?\nA. 25 నిమిషాలు\nB. 20 నిమిషాలు\nC. 40 నిమిషాలు\nD. 15 నిమిషాలు\n\nq3. పై గ్రాఫ్‌లో 1 గంట సమయం వద్ద ఉన్న చుక్క ఎంత దూరాన్ని చూపుతుంది?\nA. 20 కి.మీ.\nB. 10 కి.మీ.\nC. 15 కి.మీ.\nD. 30 కి.మీ.\n\nq4. పై గ్రాఫ్‌లో 12 గంటల వద్ద మొదలైన ఏటవాలు గీత ఎన్ని నిమిషాల వద్ద ముగుస్తుంది?\nA. 20 నిమిషాలు\nB. 15 నిమిషాలు\nC. 10 నిమిషాలు\nD. 25 నిమిషాలు\n\nq5. కిమి, జికి గ్రాఫ్ ప్రకారం ఇంటి నుండి పుస్తకాల దుకాణం ఎంత దూరంలో ఉంది?\nA. 800 మీటర్లు\nB. 600 మీటర్లు\nC. 400 మీటర్లు\nD. 1000 మీటర్లు\n\nq6. కిమి, జికి గ్రాఫ్ ప్రకారం పుస్తకాల దుకాణం నుండి స్కూలుకి ఎంత దూరం?\nA. 1000 మీటర్లు\nB. 400 మీటర్లు\nC. 600 మీటర్లు\nD. 200 మీటర్లు\n\nq7. కింది గ్రాఫ్‌లో ఏ భాగం అన్నిటికంటే ఎక్కువ నిటారుగా ఉంది?\nA. B నుండి C వరకు\nB. 0 నుండి B వరకు\nC. C నుండి D వరకు\nD. 0 నుండి A వరకు\n\nq8. కింది గ్రాఫ్‌లో B బిందువు వద్ద ఏం జరిగింది?\nA. కిమి స్కూలుకి చేరింది\nB. కిమి దుకాణానికి చేరింది\nC. జికి స్కూలుకి చేరింది\nD. జికి దుకాణానికి చేరింది\n\nq9. కింది గ్రాఫ్‌లో ఏ భాగం దుకాణం నుండి స్కూలుకి నడిచిన ప్రయాణాన్ని చూపుతుంది?\nA. B నుండి C వరకు\nB. A నుండి B వరకు\nC. C నుండి D వరకు\nD. D నుండి E వరకు\n\nq10. కింది గ్రాఫ్‌లో D నుండి E వరకు గీత ఎలా ఉంది?\nA. కిందికి దిగుతుంది\nB. సమతలంగా ఉంటుంది\nC. పైకి వెళ్తుంది\nD. పైకి వెళ్ళి దిగుతుంది\n\nq11. కింది గ్రాఫ్ స్కేలు ప్రకారం Y అక్షంపై 10 విభాగాలు ఎంత దూరానికి సమానం?\nA. 400 మీటర్లు\nB. 500 మీటర్లు\nC. 200 మీటర్లు\nD. 100 మీటర్లు\n\nq12. పాఠం ప్రకారం కిమి, జికి ఒకరికొకరు ఏమవుతారు?\nA. అక్కాచెల్లెళ్ళు\nB. తల్లీ కూతుళ్ళు\nC. తరగతి స్నేహితులు\nD. పక్కింటి పిల్లలు",
+  "answer": {
+    "q1": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q2": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q3": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q4": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q5": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q6": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q7": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q8": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q9": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q10": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q11": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q12": {
+      "answer": "A",
+      "needs": "b2",
+      "repeats": "none"
+    }
+  }
+}

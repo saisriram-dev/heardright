@@ -1,0 +1,69 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "SightedCheckerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T14:55:45.909908+00:00",
+  "prompt": "You are a careful student. You see one page of a Telugu school textbook. Answer every question using only this page.\nLook closely at the figure: read the labels, the key and the axes before you answer.\nFor each question give:\n- \"answer\": the letter of the right option. If the page does not clearly show one right option, answer \"unclear\".\n- \"needs\": what a student needs for the answer. Imagine that every figure is covered and only the printed text below is left.\n  If that text says the answer, or the answer follows from it, give the id of the text block that helps most.\n  If not, answer \"figure\".\n- \"repeats\": the id of another question that tests the same fact, or \"none\". Two questions test the same fact if a student\n  who knows the answer to one also knows the answer to the other, even if the words are different or the question is turned\n  around. If there are several, give the first one. For the first question about a fact, answer \"none\".\n\nThe printed text of the page:\n{\"id\": \"b1\", \"text\": \"5. ఇక్కడ ఇవ్వబడిన గ్రాఫును చూడండి. అవి ఒకేలాంటి గతిశీలతను చూపుతున్నాయా? అవి ఏ విధంగా ఒకదానితో మరొకటి వేరుగా ఉన్నాయి?\"}\n{\"id\": \"b4\", \"text\": \"సమాధానాలను సూచించండి:\"}\n{\"id\": \"b5\", \"text\": \"ఒక గతిమాన వస్తువు యొక్క వేగము-సమయము గ్రాఫ్ ను శ్రద్ధగా చూడండి.\"}\n{\"id\": \"b6\", \"text\": \"ఏ ప్రాంతమైతే వేగం-సమయం చక్రం ద్వారా ఆక్రమించబడి ఉందో - సమయం యొక్క అక్షం మీకు చలిస్తున్న వస్తువు ద్వారా నిర్ణయించబడిన దూరాన్ని తెలుపుతోంది. దీనిని మీరు గతి సమీకరణంతో నేర్చుకుంటారు. కింద ఇవ్వబడిన గ్రాఫు నుండి దూరాన్ని తెలుసుకుంటూ, ఖాళీ స్థానాలను భర్తీ చెయ్యండి:\"}\n{\"id\": \"b8\", \"text\": \"త్రిభుజం యొక్క క్షేత్రఫలం = ½ x a x b\\n= ½ x......x.......\\n= 36 units\"}\n{\"id\": \"b9\", \"text\": \"మీరు ఈ పద్ధతిని గతి యొక్క సమీకరణంలో దూరాన్ని లెక్కించే భాగాల్లో ఉపయోగించవచ్చును. గతికి చెందిన జటిలమైన ప్రశ్నలకు నాలుగు మాత్రల యొక్క పరస్పర సంబంధాన్ని గుర్తించి, సమీకరణాన్ని తయారుచెయ్యవచ్చు.\"}\n{\"id\": \"b10\", \"text\": \"కిందటి తరగతుల్లో మీరు వివిధ అభ్యాసాలలో గ్రాఫునుపయోగించారు. మీరు వాటిని మరొక్కసారి గుర్తు తెచ్చుకోదల్చుకుంటే - క్లిక్స్ ప్లాట్ ఫార్మ్ లో ఒక వీడియో ఉంది. అందులో గ్రాఫ్ పేపరు ఎలా ఉంటుందో కనబడుతుంది. అలాగే క్షితిజ మరియు ఊర్ద్వాధర రేఖల ప్రాముఖ్యమేంటి?\"}\n{\"id\": \"b11\", \"text\": \"5.6 పునశ్చరణ (మరోసారి) చేసుకుందాం\"}\n{\"id\": \"b12\", \"text\": \"మీరు నేర్చుకున్నదాని పైన ఇక్కడ కొన్ని ప్రశ్నలున్నాయి. మీరే మాత్రం అర్ధం చేసుకున్నారో చూడండి. వీటికి జవాబులివ్వడానికి ప్రయత్నించండి.\"}\n{\"id\": \"b13\", \"text\": \"చలనం | 27\"}\n\nThe questions:\n\nq1. పేజీ పైభాగంలో ఎడమ వైపు ఉన్న దూరం-సమయం గ్రాఫును చూడండి. 4 సెకన్ల వద్ద దూరం ఎంత?\nA. 4 మీటర్లు\nB. 10 మీటర్లు\nC. 6 మీటర్లు\nD. 8 మీటర్లు\n\nq2. పేజీ పైభాగంలో ఎడమ వైపు ఉన్న దూరం-సమయం గ్రాఫులో గీత ఏ సమయం వద్ద ముగుస్తుంది?\nA. 5 సెకన్లు\nB. 8 సెకన్లు\nC. 7 సెకన్లు\nD. 6 సెకన్లు\n\nq3. వేగం-సమయం గ్రాఫులో 2 సెకన్ల వద్ద వేగం ఎంత?\nA. సెకనుకు 10 మీటర్లు\nB. సెకనుకు 4 మీటర్లు\nC. సెకనుకు 6 మీటర్లు\nD. సెకనుకు 8 మీటర్లు\n\nq4. వేగం-సమయం గ్రాఫులో 2 నుండి 4 సెకన్ల మధ్య గీత ఎలా ఉంది?\nA. సమానంగా పైకి పెరుగుతుంది\nB. సమానంగా కిందికి దిగుతుంది\nC. ఒకే ఎత్తులో అడ్డంగా ఉంటుంది\nD. ముందు పెరిగి, తర్వాత తగ్గుతుంది\n\nq5. వేగం-సమయం గ్రాఫులో గీత పై చివర వద్ద వేగం సుమారు ఎంత?\nA. సెకనుకు 10 మీటర్లు\nB. సెకనుకు 12 మీటర్లు\nC. సెకనుకు 14 మీటర్లు\nD. సెకనుకు 8 మీటర్లు\n\nq6. రెండు గీతలు ఉన్న గ్రాఫును చూడండి. 4 సెకన్ల వద్ద కింది గీత సుమారు ఎంత దూరాన్ని చూపుతుంది?\nA. 2 మీటర్లు\nB. 4 మీటర్లు\nC. 8 మీటర్లు\nD. 6 మీటర్లు\n\nq7. రెండు గీతలు ఉన్న గ్రాఫులో పై గీత సుమారు ఏ సమయం వద్ద 4 మీటర్ల దూరాన్ని చేరుతుంది?\nA. 3 సెకన్లు\nB. 4 సెకన్లు\nC. 5 సెకన్లు\nD. 2 సెకన్లు\n\nq8. రెండు గీతలు ఉన్న గ్రాఫులో, గీతల పై చివరల వద్ద రెండు దూరాల మధ్య తేడా సుమారు ఎంత?\nA. 4 మీటర్లు\nB. 6 మీటర్లు\nC. 2 మీటర్లు\nD. 3 మీటర్లు\n\nq9. రెండు గీతలు ఉన్న గ్రాఫులో, సమయం పెరిగే కొద్దీ గీతల మధ్య ఖాళీ ఏమవుతుంది?\nA. ఖాళీ తగ్గుతూ ఉంటుంది\nB. ఖాళీ పెరిగి, తర్వాత తగ్గుతుంది\nC. ఖాళీ ఎప్పుడూ ఒకేలా ఉంటుంది\nD. ఖాళీ పెరుగుతూ ఉంటుంది\n\nq10. గ్రాఫు నుండి దూరాన్ని తెలుసుకోవడానికి పేజీలో త్రిభుజం క్షేత్రఫలం లెక్కించారు. దాని విలువ ఎంత?\nA. 18 యూనిట్లు\nB. 24 యూనిట్లు\nC. 72 యూనిట్లు\nD. 36 యూనిట్లు\n\nq11. పేజీ ప్రకారం, గతి గురించిన జటిలమైన ప్రశ్నలకు ఎన్ని మాత్రల మధ్య సంబంధాన్ని గుర్తించాలి?\nA. ఆరు మాత్రలు\nB. మూడు మాత్రలు\nC. నాలుగు మాత్రలు\nD. ఐదు మాత్రలు\n\nq12. గ్రాఫులను మళ్లీ గుర్తు తెచ్చుకోవడానికి వీడియో ఎక్కడ ఉందని పేజీ చెబుతుంది?\nA. క్లిక్స్ ప్లాట్ ఫార్మ్\nB. యూట్యూబ్ ప్లాట్ ఫార్మ్\nC. దీక్షా ప్లాట్ ఫార్మ్\nD. స్వయం ప్లాట్ ఫార్మ్",
+  "answer": {
+    "q1": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q2": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q3": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q4": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q5": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q6": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q7": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q8": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q9": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q10": {
+      "answer": "D",
+      "needs": "b8",
+      "repeats": "none"
+    },
+    "q11": {
+      "answer": "C",
+      "needs": "b9",
+      "repeats": "none"
+    },
+    "q12": {
+      "answer": "A",
+      "needs": "b10",
+      "repeats": "none"
+    }
+  }
+}

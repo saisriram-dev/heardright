@@ -1,0 +1,21 @@
+{
+  "model": "sarvam-105b",
+  "schema": "GuesserAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T14:53:49.489516+00:00",
+  "prompt": "These exam questions are in Telugu. They are about a lesson that you have NOT seen.\nPick your best guess for every question. Use common sense and anything you know. You must always choose one letter.\n\nq1. ఆట తెర పైభాగంలో ఏ లెవల్ రాసి ఉంది?\nA. లెవల్ 5\nB. లెవల్ 2\nC. లెవల్ 3\nD. లెవల్ 4\n\nq2. ఆట తెర పైభాగంలో మధ్యలో పెద్ద అక్షరాలతో ఏ పేరు ఉంది?\nA. MOTION-MASTER\nB. ROBO-RUNNER\nC. BIO-MECHANIC\nD. SPEED-RACER\n\nq3. ఎలుక ఉన్న పై వరుసకు ఎడమవైపు పెట్టెలో ఎంత వేగం రాసి ఉంది?\nA. 25 m/s\nB. 10 m/s\nC. 15 m/s\nD. 20 m/s\n\nq4. SPEED CONTROL పెట్టెలో గుండ్రని గుర్తు ఏ వేగం దగ్గర ఉంది?\nA. 30 m/s\nB. 40 m/s\nC. 20 m/s\nD. 10 m/s\n\nq5. పరుగు దారిపై ఎలుక బొమ్మ దేనికి దగ్గరగా ఉంది?\nA. 20M గుర్తు\nB. 40M గుర్తు\nC. 60M గుర్తు\nD. ప్రారంభ గీత\n\nq6. పరుగు దారిపై పిల్లి బొమ్మ ఎక్కడ ఉంది?\nA. 20M, 40M గుర్తుల మధ్య\nB. ప్రారంభ గీత, 20M గుర్తు మధ్య\nC. 40M, 60M గుర్తుల మధ్య\nD. 60M గుర్తు దాటిన తర్వాత\n\nq7. ఆట తెర కింది భాగంలో ఎన్ని నక్షత్రాలు ఉన్నాయి?\nA. 5\nB. 2\nC. 4\nD. 3\n\nq8. \"Make a prediction\" పక్కన మూడు బటన్లు ఉన్నాయి. మధ్య బటన్‌పై ఏమి రాసి ఉంది?\nA. TOO FAST\nB. ON TIME\nC. TOO SOON\nD. TOO LATE\n\nq9. ఆట తెరపై ఉన్న సూచన ప్రకారం, Mechitty ముగింపు గీతను ఎప్పుడు చేరాలి?\nA. Mechamouse బయలుదేరే ముందే\nB. Mechamouse కంటే కొంచెం తర్వాత\nC. Mechamouse చేరే సమయానికే\nD. Mechamouse కంటే కొంచెం ముందు\n\nq10. ఎడమవైపు ఉన్న స్థానం-కాలం గ్రాఫ్‌లో, ఎవరి గీత ముందుగా గ్రాఫ్ పై అంచును చేరింది?\nA. రెండు గీతలు ఒకేసారి చేరాయి\nB. పిల్లి గీత ముందుగా చేరింది\nC. రెండు గీతలూ అక్కడికి చేరలేదు\nD. ఎలుక గీత ముందుగా చేరింది\n\nq11. కుడివైపు ఉన్న వేగం-కాలం గ్రాఫ్‌లో ఎలుక గీత ఎలా ఉంది?\nA. మొదటి నుండి కిందికి తగ్గుతుంది\nB. మొదటి నుండి పైకి పెరుగుతుంది\nC. ఒకే ఎత్తులో సమంగా ఉంటుంది\nD. ముందు పెరిగి తర్వాత తగ్గుతుంది\n\nq12. పాఠం ప్రకారం, ఈ ఆటను ఎంతమంది ఆడాలి?\nA. ముగ్గురు\nB. ఇద్దరు\nC. ఒక్కరు\nD. నలుగురు\n\nAnswer with only a JSON object, one allowed letter for each question, and no other words.\nAllowed letters: A, B, C, D\nWrite it like this: {\"q1\": \"<letter>\", \"q2\": \"<letter>\", \"q3\": \"<letter>\", \"q4\": \"<letter>\", \"q5\": \"<letter>\", \"q6\": \"<letter>\", \"q7\": \"<letter>\", \"q8\": \"<letter>\", \"q9\": \"<letter>\", \"q10\": \"<letter>\", \"q11\": \"<letter>\", \"q12\": \"<letter>\"}",
+  "answer": {
+    "q1": "C",
+    "q2": "D",
+    "q3": "D",
+    "q4": "C",
+    "q5": "A",
+    "q6": "A",
+    "q7": "D",
+    "q8": "B",
+    "q9": "B",
+    "q10": "D",
+    "q11": "C",
+    "q12": "B"
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ExaminerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T15:02:57.037786+00:00",
+  "prompt": "You write an exam about one page of a school textbook for Class 8 students. The page is in Hindi.\nYou see the page. These are its blocks:\n{\"id\": \"b1\", \"type\": \"table\", \"text\": \"समय (min) | 12.00 | 12.15 | | 12.40 |\\nदूरी (km) | 0.0 | | 10 | | 20\", \"en\": \"Time (min) | 12.00 | 12.15 | | 12.40 |\\nDistance (km) | 0.0 | | 10 | | 20\"}\n{\"id\": \"b2\", \"type\": \"figure\", \"text\": \"दूरी-समय ग्राफ\", \"en\": \"distance-time graph\"}\n{\"id\": \"b3\", \"type\": \"question\", \"text\": \"3. नीचे दिया गया ग्राफ दो बहनों किमि और जिकि की उनके घर से स्कूल की यात्रा को दिखा रहा है। किमि किताबों की दुकान पर थोड़ी देर के लिए रुकी। कुछ ही देर में जिकि भी वहां पहुंची। किताबों के दुकान से\", \"en\": \"3. The graph given below shows the journey of two sisters, Kimi and Ziki, from their home to school. Kimi stopped at the book shop for a little while. Soon Ziki also reached there. From the book shop\"}\n{\"id\": \"b4\", \"type\": \"question\", \"text\": \"दोनों साथ में स्कूल गई। ग्राफ में दी गई जानकारी का उपयोग करते हुए तालिका को पूरा करो।\", \"en\": \"both went to school together. Complete the table using the information given in the graph.\"}\n{\"id\": \"b5\", \"type\": \"question\", \"text\": \"1. किताबों की दुकान तक पहुंचने में किसने कम समय लिया?\", \"en\": \"1. Who took less time to reach the book shop?\"}\n{\"id\": \"b6\", \"type\": \"question\", \"text\": \"2. किमि कितनी देर तक दुकान में रुकी रही?\", \"en\": \"2. For how long did Kimi stay at the shop?\"}\n{\"id\": \"b7\", \"type\": \"question\", \"text\": \"3. क्या आप ग्राफ में उस हिस्से को पहचान सकते है जो किमि के दुकान में रुकने को दर्शा रहा है?\", \"en\": \"3. Can you identify the part of the graph that shows Kimi stopping at the shop?\"}\n{\"id\": \"b8\", \"type\": \"question\", \"text\": \"4. स्कूल और दुकान के बीच की दूरी और घर और दुकान के बीच की दूरी क्या होगी?\", \"en\": \"4. What will be the distance between the school and the shop, and the distance between the home and the shop?\"}\n{\"id\": \"b9\", \"type\": \"figure\", \"text\": \"दूरी-समय ग्राफ\", \"en\": \"distance-time graph\"}\n{\"id\": \"b10\", \"type\": \"table\", \"text\": \"समय (sec) | किमि (m) | जिकि (m)\\n0 | |\\n5 | |\\n15 | |\\n20 | |\\n25 | |\\n30 | |\\n35 | |\\n40 | |\", \"en\": \"Time (sec) | Kimi (m) | Ziki (m)\\n0 | |\\n5 | |\\n15 | |\\n20 | |\\n25 | |\\n30 | |\\n35 | |\\n40 | |\"}\n{\"id\": \"b11\", \"type\": \"text\", \"text\": \"गति | 151\", \"en\": \"Motion | 151\"}\n\nWrite 12 multiple-choice questions. Write fewer only if the page has no more facts that fit the rules below,\nbut never fewer than 10.\n\nWhich questions:\n- At least 7 must need a figure. At least 1 must be answerable from the printed text alone.\n- If the page itself prints multiple-choice questions with four options, use those first, word for word, with written_by \"book\".\n  Every other question has written_by \"ai\".\n- Every question tests a different fact. Two questions test the same fact if a student who knows the answer to one\n  also knows the answer to the other, even if the words are different or the question is turned around.\n- A question needs a figure only if the printed text does not give the answer. Read all the text blocks above first.\n  If they give the answer, \"about\" is that text block and \"kind\" is \"text\".\n- Ask about what THIS figure shows, never about general science.\n- Most questions must ask for something that only this figure can tell. For a graph: the value at a labelled point,\n  the time when something happens, the distance between two points, how long something lasted, or which of two parts is steeper.\n  For any other figure: what exactly is at a labelled place, what is joined to what, how many there are, or what comes\n  before or after.\n- Never ask what a student can know from how such figures usually look: what an axis shows, its unit, or where it starts.\n- Never ask how a line is drawn: not dashed, dotted, thick or thin, and not its colour. Do not use these words in the\n  options either, and do not ask which kind of line stands for whom. Such questions are thrown away.\n- At most one question in the whole exam may be about the scale of an axis.\n- Include exactly one question about the main result of the lesson. Ask for a detail of it that only this page gives, not for something a student could know or guess.\n- A student who has not seen this page must not be able to work out any answer from common sense or from a well-known story.\n  If the lesson tells a story that many people know, do not ask what happens in it or how it ends. Ask for the exact\n  details that only this page gives.\n- No question, and none of its options, may give away the answer to another question. Read the whole exam again before you\n  finish. If you ask for a difference or for how long something lasted, do not also ask for both values it is worked out from.\n- Every answer must be clearly readable from the figure or the text. Only ask for a number if the axis labels or the\n  printed labels make it clear. If a point sits between two grid lines or two numbers on an axis, do not ask for its\n  exact value. For a distance or a length of time, both ends must be clear. Textbooks have printing mistakes: if a label,\n  a number or an axis looks wrong, does not fit the text or is hard to read, skip it and ask about something else.\n- Name the exact part you mean. If a line has several parts that behave differently, ask about one part, not the whole line.\n- Spread the kinds: \"number\" (read a value), \"comparison\" (compare two things), \"shape\" (what a part does: rises, falls, stays flat, gets steeper),\n  \"label\" (what a label or sign stands for), \"position\" (where something is), \"text\" (answered by the printed text).\n\nHow to write them:\n- Exactly 4 options, one clearly right, the other three wrong but believable. All four have a similar length.\n- All four options are the same kind of thing. Numbers have the same unit, are written in the same way and are close in size,\n  but far enough apart that a student who reads the figure carefully is sure. Good wrong options are other values from\n  the same figure, or what a student gets by reading the wrong point.\n- The right option must not stand out. It is not always the biggest, the smallest or the middle value, and it is not the\n  only exact, the only detailed or the only sensible one. Never use a silly option.\n- Never \"all of the above\" or \"none of the above\".\n- \"text\" is in Hindi, with short sentences and words a Class 8 student knows. \"en\" says the same in simple English.\n- \"answer\" is the letter of the right option: A is the first option, D is the last.\n- \"about\" is the id of the one block the student needs for the answer.",
+  "answer": {
+    "questions": [
+      {
+        "ask": {
+          "text": "ऊपर वाले ग्राफ में समतल (सीधी लेटी) रेखा कितनी दूरी पर बनी है?",
+          "en": "In the upper graph, at what distance is the flat line drawn?"
+        },
+        "options": [
+          {
+            "text": "5 km",
+            "en": "5 km"
+          },
+          {
+            "text": "10 km",
+            "en": "10 km"
+          },
+          {
+            "text": "20 km",
+            "en": "20 km"
+          },
+          {
+            "text": "30 km",
+            "en": "30 km"
+          }
+        ],
+        "answer": "B",
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "ऊपर वाले ग्राफ में समतल रेखा कुल कितने समय तक चलती है?",
+          "en": "In the upper graph, how long does the flat line last in all?"
+        },
+        "options": [
+          {
+            "text": "10 मिनट",
+            "en": "10 minutes"
+          },
+          {
+            "text": "15 मिनट",
+            "en": "15 minutes"
+          },
+          {
+            "text": "30 मिनट",
+            "en": "30 minutes"
+          },
+          {
+            "text": "20 मिनट",
+            "en": "20 minutes"
+          }
+        ],
+        "answer": "D",
+        "about": "b2",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "ऊपर वाले ग्राफ में 20 km की दूरी वाला अकेला बिंदु किस समय पर है?",
+          "en": "In the upper graph, at what time is the single point at 20 km?"
+        },
+        "options": [
+          {
+            "text": "12:45 बजे",
+            "en": "12:45"
+          },
+          {
+            "text": "12:50 बजे",
+            "en": "12:50"
+          },
+          {
+            "text": "1:00 बजे",
+            "en": "1:00"
+          },
+          {
+            "text": "12:55 बजे",
+            "en": "12:55"
+          }
+        ],
+        "answer": "C",
+        "about": "b2",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "ऊपर वाले ग्राफ में 12:15 बजे का बिंदु समतल रेखा की तुलना में कहाँ है?",
+          "en": "In the upper graph, where is the 12:15 point compared with the flat line?"
+        },
+        "options": [
+          {
+            "text": "समतल रेखा से ऊपर",
+            "en": "Above the flat line"
+          },
+          {
+            "text": "समतल रेखा से नीचे",
+            "en": "Below the flat line"
+          },
+          {
+            "text": "समतल रेखा के बराबर",
+            "en": "Level with the flat line"
+          },
+          {
+            "text": "समय के अक्ष के ऊपर ही",
+            "en": "Right on the time axis"
+          }
+        ],
+        "answer": "A",
+        "about": "b2",
+        "kind": "comparison",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में बिंदु A कितनी दूरी पर है?",
+          "en": "In the graph of Kimi and Ziki, at what distance is point A?"
+        },
+        "options": [
+          {
+            "text": "200 मीटर",
+            "en": "200 metres"
+          },
+          {
+            "text": "400 मीटर",
+            "en": "400 metres"
+          },
+          {
+            "text": "600 मीटर",
+            "en": "600 metres"
+          },
+          {
+            "text": "800 मीटर",
+            "en": "800 metres"
+          }
+        ],
+        "answer": "C",
+        "about": "b9",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में बिंदु D कितनी दूरी पर है?",
+          "en": "In the graph of Kimi and Ziki, at what distance is point D?"
+        },
+        "options": [
+          {
+            "text": "1000 मीटर",
+            "en": "1000 metres"
+          },
+          {
+            "text": "1200 मीटर",
+            "en": "1200 metres"
+          },
+          {
+            "text": "800 मीटर",
+            "en": "800 metres"
+          },
+          {
+            "text": "400 मीटर",
+            "en": "400 metres"
+          }
+        ],
+        "answer": "A",
+        "about": "b9",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में बिंदु B समय के अक्ष की किस संख्या के ठीक ऊपर है?",
+          "en": "In the graph of Kimi and Ziki, point B is right above which number on the time axis?"
+        },
+        "options": [
+          {
+            "text": "15",
+            "en": "15"
+          },
+          {
+            "text": "25",
+            "en": "25"
+          },
+          {
+            "text": "20",
+            "en": "20"
+          },
+          {
+            "text": "35",
+            "en": "35"
+          }
+        ],
+        "answer": "B",
+        "about": "b9",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में बिंदु D समय के अक्ष की किस संख्या के ठीक ऊपर है?",
+          "en": "In the graph of Kimi and Ziki, point D is right above which number on the time axis?"
+        },
+        "options": [
+          {
+            "text": "20",
+            "en": "20"
+          },
+          {
+            "text": "30",
+            "en": "30"
+          },
+          {
+            "text": "35",
+            "en": "35"
+          },
+          {
+            "text": "40",
+            "en": "40"
+          }
+        ],
+        "answer": "D",
+        "about": "b9",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में इनमें से कौन-सा भाग सबसे ज़्यादा खड़ी चढ़ाई वाला है?",
+          "en": "In the graph of Kimi and Ziki, which of these parts is the steepest?"
+        },
+        "options": [
+          {
+            "text": "0 से A तक",
+            "en": "From 0 to A"
+          },
+          {
+            "text": "0 से B तक",
+            "en": "From 0 to B"
+          },
+          {
+            "text": "B से C तक",
+            "en": "From B to C"
+          },
+          {
+            "text": "C से D तक",
+            "en": "From C to D"
+          }
+        ],
+        "answer": "A",
+        "about": "b9",
+        "kind": "comparison",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "किमि और जिकि के ग्राफ में D से E तक रेखा कैसी चलती है?",
+          "en": "In the graph of Kimi and Ziki, how does the line go from D to E?"
+        },
+        "options": [
+          {
+            "text": "लगातार ऊपर जाती है",
+            "en": "It keeps going up"
+          },
+          {
+            "text": "लगातार नीचे आती है",
+            "en": "It keeps coming down"
+          },
+          {
+            "text": "एक ही ऊँचाई पर रहती है",
+            "en": "It stays at the same height"
+          },
+          {
+            "text": "पहले ऊपर, फिर नीचे जाती है",
+            "en": "It goes up first, then down"
+          }
+        ],
+        "answer": "C",
+        "about": "b9",
+        "kind": "shape",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "पाठ के अनुसार किमि और जिकि का आपस में क्या रिश्ता है?",
+          "en": "According to the text, how are Kimi and Ziki related?"
+        },
+        "options": [
+          {
+            "text": "वे सहेलियाँ हैं",
+            "en": "They are friends"
+          },
+          {
+            "text": "वे पड़ोसी हैं",
+            "en": "They are neighbours"
+          },
+          {
+            "text": "वे माँ और बेटी हैं",
+            "en": "They are mother and daughter"
+          },
+          {
+            "text": "वे बहनें हैं",
+            "en": "They are sisters"
+          }
+        ],
+        "answer": "D",
+        "about": "b3",
+        "kind": "text",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "पाठ के अनुसार किताबों की दुकान से किमि और जिकि स्कूल कैसे गईं?",
+          "en": "According to the text, how did Kimi and Ziki go to school from the book shop?"
+        },
+        "options": [
+          {
+            "text": "किमि पहले, जिकि बाद में",
+            "en": "Kimi first, Ziki later"
+          },
+          {
+            "text": "दोनों एक साथ गईं",
+            "en": "Both went together"
+          },
+          {
+            "text": "जिकि पहले, किमि बाद में",
+            "en": "Ziki first, Kimi later"
+          },
+          {
+            "text": "दोनों अलग रास्तों से गईं",
+            "en": "Both went by different ways"
+          }
+        ],
+        "answer": "B",
+        "about": "b4",
+        "kind": "text",
+        "written_by": "ai"
+      }
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ReaderAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T14:50:56.748137+00:00",
+  "prompt": "You copy one page of a school textbook so that it can be read aloud. The page is in Telugu.\n\nSplit the page into blocks, in the order a person would read them. Leave nothing out.\nEach block has a type:\n- \"text\": a heading, paragraph, caption, list or page footer\n- \"figure\": a graph, diagram, drawing, map or photo\n- \"table\": a table. Copy its cells row by row.\n- \"question\": only a real exercise or exam question that stands on its own, for example a numbered question or one with\n  options to choose from. Keep each question together with its options.\n  A paragraph that explains something is \"text\", even if it has a question in it or ends with one.\n\nFor text, table and question blocks:\n- \"text\" is exactly what is printed, in the language it is printed in. Do not shorten, explain or translate.\n- Copy the spelling letter by letter, with every vowel sign and every joined letter as printed. Textbooks have spelling\n  mistakes: keep them. Never change a word to the usual or correct spelling. Before you answer, compare each word with the page.\n- \"en\" is a simple English version.\n\nFor figure blocks:\n- Say only what KIND of thing it is, in a few words, for example \"distance-time graph\" or \"photo of a plant\".\n  \"text\" says it in Telugu, \"en\" says it in English.\n- Never say what the figure shows: no values, no results, no labels, no colours.\n- Words printed inside a figure belong to the figure. Do not copy them and do not make a block for them.\n\n\"box_2d\" is the place of the block on the page: [ymin, xmin, ymax, xmax], normalized to 0-1000.",
+  "answer": {
+    "blocks": [
+      {
+        "type": "question",
+        "text": "2. ABCD ఆకృతి 18 చదరాలను కలుపుతోంది. ఒక వర్గం (చదరం) ఎత్తు ఒక యూనిట్, వెడల్పు 2 యూనిట్లు ఉంది అనుకోండి. మరి ఆకృతి ABCD ఎత్తు మరియు వెడల్పు...\na. ఎత్తు 3 యూనిట్లు, వెడల్పు 6 యూనిట్లు\nb. ఎత్తు 6 యూనిట్లు, వెడల్పు 6 యూనిట్లు\nc. ఎత్తు 6 యూనిట్లు, వెడల్పు 3 యూనిట్లు",
+        "en": "2. Shape ABCD joins 18 squares. Suppose one square is one unit high and 2 units wide. Then the height and width of shape ABCD are...\na. Height 3 units, width 6 units\nb. Height 6 units, width 6 units\nc. Height 6 units, width 3 units",
+        "box_2d": [
+          74,
+          131,
+          232,
+          608
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "గ్రాఫ్ కాగితంపై ఆకృతి పటం",
+        "en": "diagram of a shape on graph paper",
+        "box_2d": [
+          66,
+          631,
+          246,
+          874
+        ]
+      },
+      {
+        "type": "question",
+        "text": "3. ABCD ఆకృతిలో ఎత్తు 2 యూనిట్లు మరియు వెడల్పు 3 యూనిట్లు అయితే ఈ ఆకృతి వైశాల్యం\na. 6 యూనిట్లు\nb. 6 చదరపు యూనిట్లు\nc. 10 చదరపు యూనిట్లు",
+        "en": "3. If the height of shape ABCD is 2 units and the width is 3 units, the area of this shape is\na. 6 units\nb. 6 square units\nc. 10 square units",
+        "box_2d": [
+          274,
+          131,
+          411,
+          508
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "గ్రాఫ్ కాగితంపై ఆకృతి పటం",
+        "en": "diagram of a shape on graph paper",
+        "box_2d": [
+          280,
+          631,
+          408,
+          872
+        ]
+      },
+      {
+        "type": "text",
+        "text": "5.3 గ్రాఫ్ వ్యవస్థ",
+        "en": "5.3 Graph system",
+        "box_2d": [
+          502,
+          103,
+          523,
+          228
+        ]
+      },
+      {
+        "type": "text",
+        "text": "తాబేలు-కుందేలు పరుగు",
+        "en": "The tortoise and hare race",
+        "box_2d": [
+          535,
+          103,
+          554,
+          297
+        ]
+      },
+      {
+        "type": "text",
+        "text": "అందరికీ తెలిసిన ప్రసిద్ధ కధ తాబేలు-కుందేళ్ళతో ప్రారంభిద్దాం .",
+        "en": "Let us begin with the famous story everyone knows, the tortoise and the hare.",
+        "box_2d": [
+          568,
+          103,
+          589,
+          520
+        ]
+      },
+      {
+        "type": "text",
+        "text": "ఈ కధలో కుందేలు కావాలనే వేగంగా పరిగెడుతుంది. మధ్య దారిలో విశ్రాంతి తీసుకోవడం మొదలు పెడ్తుంది. మరి తాబేలు మెల్లగా పరుగు మొదలెడుతుంది. కానీ, చివరివరకూ అదే వేగంతో వెళుతుంది. చివర్లో మెల్లగానే అయినా నియమితమైన పరుగుతో గెలుస్తుంది.",
+        "en": "In this story the hare runs fast on purpose. It starts to rest midway. The tortoise starts running slowly. But it goes at the same speed until the end. In the end it wins with a slow but steady run.",
+        "box_2d": [
+          599,
+          103,
+          682,
+          844
+        ]
+      },
+      {
+        "type": "text",
+        "text": "కింద ఇవ్వబడిన గ్రాఫ్ లో -కుందేలు-తాబేళ్ళ పరుగును గ్రాఫ్ రూపంలో చూపడం జరిగింది.",
+        "en": "In the graph given below, the race of the hare and the tortoise is shown in graph form.",
+        "box_2d": [
+          693,
+          103,
+          714,
+          690
+        ]
+      },
+      {
+        "type": "text",
+        "text": "ఒకదానితో మరొకదాన్ని పోలిస్తే - కుందేలు, తాబేలు పూర్తి సమయం ఎలా గతిశీలంగా ఉన్నాయో మీ మిత్రులకు తెలపండి.",
+        "en": "Comparing one with the other, tell your friends how the hare and the tortoise were in motion for the whole time.",
+        "box_2d": [
+          756,
+          103,
+          777,
+          887
+        ]
+      },
+      {
+        "type": "text",
+        "text": "ఈ గ్రాఫ్ గురించి ఎలా వ్యాఖ్యానించాలో మీకు తెలిసి ఉండడం తప్పనిసరి. గ్రాఫ్ యొక్క A-B రేఖాఖండంపైన దూరం d1 మరియు d2 ఇంక కలిసిన సమయం t1 మరియు t2 తో జరుగుతోంది. ఇది సమయంతో పాటుగా మారుతున్న స్థితిని కూడా చూపుతోంది. అంటే, దీని అర్ధం గ్రాఫ్ లో రేఖాఖండం A-B ల గతిశీలత్వానికి ప్రాతినిధ్యం వహిస్తోందన్న మాట.",
+        "en": "You must know how to interpret this graph. On line segment A-B of the graph, the distances d1 and d2 go with the times t1 and t2. It also shows position changing with time. That means line segment A-B in the graph represents motion.",
+        "box_2d": [
+          787,
+          103,
+          852,
+          897
+        ]
+      },
+      {
+        "type": "text",
+        "text": "ఇదే విధంగా రేఖాఖండం C-D మరియు A-E లు కూడా గతిశీలత్వాన్ని చూపుతున్నాయి. ఇప్పుడు మీరు రేఖా ఖండం B-C లను చూడండి. తొలి బిందువు నుండీ దూరం d3ని కలుస్తోంది, సమయం t3తో ముందుకెళ్తే - దూరం d3",
+        "en": "In the same way, line segments C-D and A-E also show motion. Now look at line segment B-C. From the first point it meets distance d3; going forward with time t3 - distance d3",
+        "box_2d": [
+          861,
+          103,
+          914,
+          852
+        ]
+      },
+      {
+        "type": "text",
+        "text": "20 | చలనం",
+        "en": "20 | Motion",
+        "box_2d": [
+          951,
+          112,
+          969,
+          202
+        ]
+      }
+    ]
+  }
+}

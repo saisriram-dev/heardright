@@ -1,0 +1,66 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ReaderAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T14:58:27.120741+00:00",
+  "prompt": "You copy one page of a school textbook so that it can be read aloud. The page is in Telugu.\n\nSplit the page into blocks, in the order a person would read them. Leave nothing out.\nEach block has a type:\n- \"text\": a heading, paragraph, caption, list or page footer\n- \"figure\": a graph, diagram, drawing, map or photo\n- \"table\": a table. Copy its cells row by row.\n- \"question\": only a real exercise or exam question that stands on its own, for example a numbered question or one with\n  options to choose from. Keep each question together with its options.\n  A paragraph that explains something is \"text\", even if it has a question in it or ends with one.\n\nFor text, table and question blocks:\n- \"text\" is exactly what is printed, in the language it is printed in. Do not shorten, explain or translate.\n- Copy the spelling letter by letter, with every vowel sign and every joined letter as printed. Textbooks have spelling\n  mistakes: keep them. Never change a word to the usual or correct spelling. Before you answer, compare each word with the page.\n- \"en\" is a simple English version.\n\nFor figure blocks:\n- Say only what KIND of thing it is, in a few words, for example \"distance-time graph\" or \"photo of a plant\".\n  \"text\" says it in Telugu, \"en\" says it in English.\n- Never say what the figure shows: no values, no results, no labels, no colours.\n- Words printed inside a figure belong to the figure. Do not copy them and do not make a block for them.\n\n\"box_2d\" is the place of the block on the page: [ymin, xmin, ymax, xmax], normalized to 0-1000.",
+  "answer": {
+    "blocks": [
+      {
+        "type": "figure",
+        "text": "దూరం-కాలం గ్రాఫ్",
+        "en": "distance-time graph",
+        "box_2d": [
+          70,
+          260,
+          292,
+          736
+        ]
+      },
+      {
+        "type": "question",
+        "text": "3. కింద ఇవ్వబడిన గ్రాఫ్...ఇద్దరు అక్కాచెల్లెళ్ళు - కిమి, జికి తమ ఇంటి నుండి స్కూలుకి వెళ్ళే ప్రయాణ దూరాన్ని చూపుతోంది. కిమి పుస్తకాల దుకాణం వద్ద కొద్దిసేపు ఆగింది. కొద్దిసేపట్లో జికి కూడా అక్కడికి చేరుకుంది. పుస్తకాల దుకాణం నుండి వాళ్ళిద్దరూ స్కూలుకి వెళ్ళారు. గ్రాఫ్ లో ఇచ్చిన సమాచారాన్ని ఉపయోగిస్తూ, ఈ పట్టికను పూర్తి చెయ్యండి.",
+        "en": "3. The graph given below shows the distance travelled by two sisters, Kimi and Jiki, from their home to school. Kimi stopped at the book shop for a little while. In a short time Jiki also reached there. From the book shop both of them went to school. Using the information given in the graph, complete this table.",
+        "box_2d": [
+          303,
+          104,
+          386,
+          896
+        ]
+      },
+      {
+        "type": "table",
+        "text": "పుస్తకాల దుకాణం చేరుకోవడానికి ఎవరు తక్కువ సమయం తీసుకున్నారు?\nకిమి ఎంతసేపు పుస్తకాల దుకాణం వద్ద ఆగింది?\nకిమి దుకాణం వద్ద ఆగిన దూరాన్ని గ్రాఫ్ లో చూపినట్లుగా మీరు గుర్తు పట్టగలిగారా?\nస్కూలు-దుకాణాల మధ్య దూరం, ఇంటి నుండి దుకాణం మధ్యన ఎంత దూరం ఉంటుందో అంచనా వెయ్యగలరా?",
+        "en": "Who took less time to reach the book shop?\nHow long did Kimi stop at the book shop?\nCould you identify the distance at which Kimi stopped at the shop, as shown in the graph?\nCan you estimate the distance between the school and the shop, and the distance from home to the shop?",
+        "box_2d": [
+          395,
+          104,
+          536,
+          895
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "దూరం-కాలం గ్రాఫ్",
+        "en": "distance-time graph",
+        "box_2d": [
+          550,
+          318,
+          756,
+          686
+        ]
+      },
+      {
+        "type": "text",
+        "text": "చలనం | 23",
+        "en": "Motion | 23",
+        "box_2d": [
+          949,
+          792,
+          968,
+          887
+        ]
+      }
+    ]
+  }
+}

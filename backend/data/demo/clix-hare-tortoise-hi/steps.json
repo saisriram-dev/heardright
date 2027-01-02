@@ -1,5 +1,6 @@
 {
   "page": "bb22dcc877760ec1e97bf3a0f9b6eb7df03d8b5a8b1aa0eee092981ec687aa41",
+  "rules": "b754255aa42abdc29ef3d21893bc7157cca9e21889a48d6344ea630038cac500",
   "blocks": [
     {
       "id": "b1",
@@ -1080,96 +1081,8 @@
       "passed": true
     }
   },
-  "first_fixes": [
-    {
-      "block_id": "b3",
-      "description": {
-        "text": "यह ग्राफ पेपर पर बनी एक आकृति है। इसमें एक बड़ा खड़ा आयत है। दाईं ओर एक छोटा वर्ग है। आयत का ऊपरी बायाँ कोना A है। ऊपरी दायाँ कोना B है। निचला दायाँ कोना C है। निचला बायाँ कोना D है। A से B तक की भुजा तीन बड़े खानों जितनी चौड़ी है। B से C तक की भुजा छह बड़े खानों जितनी ऊँची है। छोटा वर्ग एक बड़े खाने जितना है। उसकी ऊँचाई और चौड़ाई पर तीर बने हैं। दोनों के लेबल धुंधले हैं। ऊँचाई का लेबल 1 यूनिट लगता है। चौड़ाई का लेबल 2 यूनिट लगता है।",
-        "en": "This is a shape drawn on graph paper. It has a large upright rectangle. On the right is a small square. The rectangle's top left corner is A. The top right corner is B. The bottom right corner is C. The bottom left corner is D. The side from A to B is three large boxes wide. The side from B to C is six large boxes tall. The small square is the size of one large box. Arrows mark its height and width. Both labels are blurred. The height label seems to be 1 unit. The width label seems to be 2 units."
-      },
-      "words": 100,
-      "tries": 1,
-      "state": "proposed"
-    },
-    {
-      "block_id": "b5",
-      "description": {
-        "text": "यह ग्राफ पेपर पर बना एक आयत है। इसमें कोई अक्ष नहीं है। आयत के चार कोनों पर अक्षर लिखे हैं। ऊपर बाईं ओर A है। ऊपर दाईं ओर B है। नीचे दाईं ओर C है। नीचे बाईं ओर D है।\nऊपर की भुजा A से B तक सीधी दाईं ओर जाती है। इसके ऊपर दोनों सिरों वाला एक तीर है। तीर पर लंबाई यूनिट में लिखी है, पर अंक धुंधला है। वह 3 या 9 जैसा दिखता है।\nबाईं भुजा A से D तक सीधी नीचे जाती है। इसके बाईं ओर भी दोनों सिरों वाला तीर है। उस पर 2 यूनिट लिखा है।\nग्राफ के छोटे खानों में, आयत लगभग 20 खाने चौड़ा और 10 खाने ऊँचा है।",
-        "en": "This is a rectangle drawn on graph paper. It has no axes. Letters are written at the four corners of the rectangle. At the top left is A. At the top right is B. At the bottom right is C. At the bottom left is D.\nThe top side goes straight right from A to B. Above it is an arrow with two heads. The length is written on the arrow in units, but the digit is blurred. It looks like 3 or 9.\nThe left side goes straight down from A to D. To its left there is also an arrow with two heads. On it is written 2 units.\nIn small squares of the graph, the rectangle is about 20 squares wide and 10 squares high."
-      },
-      "words": 119,
-      "tries": 1,
-      "state": "proposed"
-    },
-    {
-      "block_id": "b13",
-      "description": {
-        "text": "यह दूरी-समय ग्राफ है। नीचे समय मिनट में, बाईं ओर दूरी मीटर में है। खरगोश A, यानी शून्य, से 3 मिनट में 60 मीटर पर B तक चढ़ता है। d₁ 10 मीटर, t₁ लगभग आधा मिनट है। d₂ 20 मीटर, t₂ 1 मिनट है। B पर d₃ और t₃ हैं। फिर रेखा 7 मिनट सपाट रहकर C तक जाती है। t₄ 4 मिनट, C पर t₅ 10 मिनट है। C से लगभग डेढ़ मिनट में 100 मीटर पर D तक चढ़ती है। यह सबसे खड़ा हिस्सा है। कछुआ A से 10 मिनट में 100 मीटर पर E तक चढ़ता है, फिर 12 मिनट तक सपाट। दोनों 6 मिनट, 60 मीटर पर मिलते हैं।",
-        "en": "This is a distance-time graph. Time is along the bottom in minutes, distance on the left in metres. The rabbit climbs from A, at zero, to B at 60 metres in 3 minutes. d₁ is 10 metres, t₁ about half a minute. d₂ is 20 metres, t₂ 1 minute. At B are d₃ and t₃. Then the line stays flat for 7 minutes to C. t₄ is 4 minutes; t₅, at C, is 10 minutes. From C it climbs to D at 100 metres in about one and a half minutes. This part is steepest. The tortoise climbs from A to E at 100 metres in 10 minutes, then flat till 12 minutes. Both meet at 6 minutes, 60 metres."
-      },
-      "words": 113,
-      "tries": 1,
-      "state": "proposed"
-    }
-  ],
-  "first_after": {
-    "q1": {
-      "choices": [
-        3,
-        3,
-        3
-      ],
-      "passed": true
-    },
-    "q3": {
-      "choices": [
-        1,
-        1,
-        1
-      ],
-      "passed": true
-    },
-    "q6": {
-      "choices": [
-        0,
-        0,
-        0
-      ],
-      "passed": true
-    },
-    "q9": {
-      "choices": [
-        0,
-        0,
-        0
-      ],
-      "passed": true
-    },
-    "q10": {
-      "choices": [
-        0,
-        0,
-        0
-      ],
-      "passed": true
-    },
-    "q11": {
-      "choices": [
-        3,
-        3,
-        3
-      ],
-      "passed": true
-    },
-    "q12": {
-      "choices": [
-        3,
-        3,
-        3
-      ],
-      "passed": true
-    }
-  },
+  "first_fixes": null,
+  "first_after": null,
   "second_fixes": null,
   "second_after": null
 }

@@ -1,0 +1,347 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ExaminerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T15:18:47.334172+00:00",
+  "prompt": "You write an exam about one page of a school textbook for Class 8 students. The page is in Telugu.\nYou see the page. These are its blocks:\n{\"id\": \"b1\", \"type\": \"text\", \"text\": \"ఆపి చెక్ చెయ్యమనీ సారాంశం. సరిగ్గా 12 గంటలకి కారు స్టేషను ముందు నుండి వెళ్ళింది. పోలీసులు కూడా పెట్రోలింగ్ జీప్ ను సరిగ్గా 12 గంటలకు ప్రారంభించారు. అయితే రెండు నిముషాలపాటు ఇంజనుకి సంబంధించిన ఇబ్బంది వలన బండి ముందుకు కదలలేదు. దయచేసి జవాబులివ్వండి:\", \"en\": \"The gist was to stop and check it. At exactly 12 o'clock the car passed in front of the station. The police also started the patrolling jeep at exactly 12 o'clock. But because of engine trouble the vehicle did not move forward for two minutes. Please answer:\"}\n{\"id\": \"b2\", \"type\": \"question\", \"text\": \"(i) ఒకవేళ కారు ఆగకుండా నడుస్తూ ఉండి ఉంటే - మరి రేఖ x అక్షానికి సమాంతరంగా ఎందుకుంది?\", \"en\": \"(i) If the car had kept moving without stopping, then why is the line parallel to the x axis?\"}\n{\"id\": \"b3\", \"type\": \"question\", \"text\": \"(ii) పోలీసు జీపుకి రెండు నిముషాల ముందు కోసం గ్రాఫ్ గియ్యండి. అప్పుడు పోలీసు జీపు నడిచే స్థితిలో లేదు. గ్రాఫ్ మీద\", \"en\": \"(ii) Draw a graph for the police jeep for the first two minutes. At that time the police jeep was not in a condition to move. On the graph,\"}\n{\"id\": \"b4\", \"type\": \"question\", \"text\": \"గీత గీసి చూపండి.\", \"en\": \"show it by drawing a line.\"}\n{\"id\": \"b5\", \"type\": \"figure\", \"text\": \"వేగం-కాలం గ్రాఫ్\", \"en\": \"speed-time graph\"}\n{\"id\": \"b6\", \"type\": \"question\", \"text\": \"3. పక్కనున్న గ్రాఫును చూడండి. కింది ప్రశ్నలకు జవాబులివ్వండి.\\n(i) ఏ రైలు బండి నడుస్తోంది? ఏది ఆగి ఉంది?\\n(ii) ఈ గ్రాఫు ఎందుకు వేరుగా ఉంది?\", \"en\": \"3. Look at the graph alongside. Answer the questions below.\\n(i) Which train is moving? Which one is stopped?\\n(ii) Why is this graph different?\"}\n{\"id\": \"b7\", \"type\": \"figure\", \"text\": \"వేగం-కాలం గ్రాఫ్\", \"en\": \"speed-time graph\"}\n{\"id\": \"b8\", \"type\": \"figure\", \"text\": \"దూరం-కాలం గ్రాఫ్\", \"en\": \"distance-time graph\"}\n{\"id\": \"b9\", \"type\": \"question\", \"text\": \"4. కింద ఇవ్వబడిన పట్టికలో వేరు వేరు వేగాలతో నడుస్తున్న వస్తువులకి సంబంధించిన గణాంకాలు ఇవ్వబడ్డాయి. గణాంకాలను వాడుకుంటూ గ్రాఫు తయరుచెయ్యండి.\", \"en\": \"4. The table below gives data about objects moving at different speeds. Use the data to make a graph.\"}\n{\"id\": \"b10\", \"type\": \"table\", \"text\": \"Time (sec) | 0 | 1 | 2 | 3 | 4 | 5 | 6\\nObject 1 speed (m/s) | 0 | 2 | 4 | 6 | 8 | 10 | 12\\nObject 2 speed (m/s) | 0 | 1 | 2 | 3 | 4 | 5 | 6\", \"en\": \"Time (sec) | 0 | 1 | 2 | 3 | 4 | 5 | 6\\nObject 1 speed (m/s) | 0 | 2 | 4 | 6 | 8 | 10 | 12\\nObject 2 speed (m/s) | 0 | 1 | 2 | 3 | 4 | 5 | 6\"}\n{\"id\": \"b11\", \"type\": \"figure\", \"text\": \"ఖాళీ గ్రాఫ్ కాగితం\", \"en\": \"blank graph paper\"}\n{\"id\": \"b12\", \"type\": \"text\", \"text\": \"26 | చలనం\", \"en\": \"26 | Motion\"}\n\nWrite 12 multiple-choice questions. Write fewer only if the page has no more facts that fit the rules below,\nbut never fewer than 10.\n\nWhich questions:\n- At least 7 must need a figure. At least 1 must be answerable from the printed text alone.\n- If the page itself prints multiple-choice questions with four options, use those first, word for word, with written_by \"book\".\n  Every other question has written_by \"ai\".\n- Every question tests a different fact. Two questions test the same fact if a student who knows the answer to one\n  also knows the answer to the other, even if the words are different or the question is turned around.\n- A question needs a figure only if the printed text does not give the answer. Read all the text blocks above first.\n  If they give the answer, \"about\" is that text block and \"kind\" is \"text\".\n- Ask about what THIS figure shows, never about general science.\n- Most questions must ask for something that only this figure can tell. For a graph: the value at a labelled point,\n  the time when something happens, the distance between two points, how long something lasted, or which of two parts is steeper.\n  For any other figure: what exactly is at a labelled place, what is joined to what, how many there are, or what comes\n  before or after.\n- Never ask what a student can know from how such figures usually look: what an axis shows, its unit, or where it starts.\n- Never ask how a line is drawn: not dashed, dotted, thick or thin, and not its colour. Do not use these words in the\n  options either, and do not ask which kind of line stands for whom. Such questions are thrown away.\n- At most one question in the whole exam may be about the scale of an axis.\n- Include exactly one question about the main result of the lesson. Ask for a detail of it that only this page gives, not for something a student could know or guess.\n- A student who has not seen this page must not be able to work out any answer from common sense or from a well-known story.\n  If the lesson tells a story that many people know, do not ask what happens in it or how it ends. Ask for the exact\n  details that only this page gives.\n- No question, and none of its options, may give away the answer to another question. Read the whole exam again before you\n  finish. If you ask for a difference or for how long something lasted, do not also ask for both values it is worked out from.\n- Every answer must be clearly readable from the figure or the text. Only ask for a number if the axis labels or the\n  printed labels make it clear. If a point sits between two grid lines or two numbers on an axis, do not ask for its\n  exact value. For a distance or a length of time, both ends must be clear. Textbooks have printing mistakes: if a label,\n  a number or an axis looks wrong, does not fit the text or is hard to read, skip it and ask about something else.\n- Name the exact part you mean. If a line has several parts that behave differently, ask about one part, not the whole line.\n- Spread the kinds: \"number\" (read a value), \"comparison\" (compare two things), \"shape\" (what a part does: rises, falls, stays flat, gets steeper),\n  \"label\" (what a label or sign stands for), \"position\" (where something is), \"text\" (answered by the printed text).\n\nHow to write them:\n- Exactly 4 options, one clearly right, the other three wrong but believable. All four have a similar length.\n- All four options are the same kind of thing. Numbers have the same unit, are written in the same way and are close in size,\n  but far enough apart that a student who reads the figure carefully is sure. Good wrong options are other values from\n  the same figure, or what a student gets by reading the wrong point.\n- The right option must not stand out. It is not always the biggest, the smallest or the middle value, and it is not the\n  only exact, the only detailed or the only sensible one. Never use a silly option.\n- Never \"all of the above\" or \"none of the above\".\n- \"text\" is in Telugu, with short sentences and words a Class 8 student knows. \"en\" says the same in simple English.\n- \"answer\" is the letter of the right option: A is the first option, D is the last.\n- \"about\" is the id of the one block the student needs for the answer.",
+  "answer": {
+    "questions": [
+      {
+        "ask": {
+          "text": "పేజీలో పైన ఉన్న కారు గ్రాఫు చూడండి. 3వ నిమిషం దగ్గర గీత వేగం అక్షం మీద ఏ సంఖ్యకు ఎదురుగా ఉంది?",
+          "en": "Look at the car's graph at the top of the page. At minute 3, which number on the speed axis is the line level with?"
+        },
+        "options": [
+          {
+            "text": "20",
+            "en": "20"
+          },
+          {
+            "text": "40",
+            "en": "40"
+          },
+          {
+            "text": "60",
+            "en": "60"
+          },
+          {
+            "text": "80",
+            "en": "80"
+          }
+        ],
+        "answer": "C",
+        "about": "b5",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "పైన ఉన్న కారు గ్రాఫులో గీత కుడివైపు ఎక్కడ ముగుస్తుంది?",
+          "en": "In the car's graph at the top, where does the line end on the right side?"
+        },
+        "options": [
+          {
+            "text": "4, 5 నిమిషాల మధ్య",
+            "en": "Between minutes 4 and 5"
+          },
+          {
+            "text": "5, 6 నిమిషాల మధ్య",
+            "en": "Between minutes 5 and 6"
+          },
+          {
+            "text": "6, 7 నిమిషాల మధ్య",
+            "en": "Between minutes 6 and 7"
+          },
+          {
+            "text": "7వ నిమిషం దాటాక",
+            "en": "After minute 7"
+          }
+        ],
+        "answer": "D",
+        "about": "b5",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "ప్యాసింజర్ రైలు గ్రాఫులో 4వ నిమిషం దగ్గర వేగం అక్షం మీద ఏ సంఖ్య కనిపిస్తుంది?",
+          "en": "In the passenger train's graph, what number does the line show on the speed axis at minute 4?"
+        },
+        "options": [
+          {
+            "text": "40",
+            "en": "40"
+          },
+          {
+            "text": "60",
+            "en": "60"
+          },
+          {
+            "text": "80",
+            "en": "80"
+          },
+          {
+            "text": "100",
+            "en": "100"
+          }
+        ],
+        "answer": "B",
+        "about": "b7",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "ప్యాసింజర్ రైలు గ్రాఫులో 2వ నిమిషం నుండి 5వ నిమిషం వరకు వేగం ఎలా ఉంది?",
+          "en": "In the passenger train's graph, what does the speed do from minute 2 to minute 5?"
+        },
+        "options": [
+          {
+            "text": "మారకుండా ఉంటుంది",
+            "en": "It stays unchanged"
+          },
+          {
+            "text": "క్రమంగా పెరుగుతుంది",
+            "en": "It rises steadily"
+          },
+          {
+            "text": "క్రమంగా తగ్గుతుంది",
+            "en": "It falls steadily"
+          },
+          {
+            "text": "పెరిగి తర్వాత తగ్గుతుంది",
+            "en": "It rises and then falls"
+          }
+        ],
+        "answer": "A",
+        "about": "b7",
+        "kind": "shape",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "ప్యాసింజర్ రైలు గ్రాఫులో గీత ఏ రెండు నిమిషాల అంకెల మధ్య ముగుస్తుంది?",
+          "en": "In the passenger train's graph, between which two minute numbers does the line end?"
+        },
+        "options": [
+          {
+            "text": "2, 3 మధ్య",
+            "en": "Between 2 and 3"
+          },
+          {
+            "text": "3, 4 మధ్య",
+            "en": "Between 3 and 4"
+          },
+          {
+            "text": "5, 6 మధ్య",
+            "en": "Between 5 and 6"
+          },
+          {
+            "text": "4, 5 మధ్య",
+            "en": "Between 4 and 5"
+          }
+        ],
+        "answer": "C",
+        "about": "b7",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "ప్యాసింజర్ రైలు గ్రాఫులో కాలం అక్షం మీద 5 అనే గుర్తు గడియారంలో ఏ సమయాన్ని చూపుతుంది?",
+          "en": "In the passenger train's graph, what clock time does the mark 5 on the time axis stand for?"
+        },
+        "options": [
+          {
+            "text": "5 గంటల 00 నిమిషాలు",
+            "en": "5:00"
+          },
+          {
+            "text": "12 గంటల 05 నిమిషాలు",
+            "en": "12:05"
+          },
+          {
+            "text": "11 గంటల 55 నిమిషాలు",
+            "en": "11:55"
+          },
+          {
+            "text": "10 గంటల 05 నిమిషాలు",
+            "en": "10:05"
+          }
+        ],
+        "answer": "B",
+        "about": "b7",
+        "kind": "label",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "గూడ్స్ రైలు (Freight Train) గ్రాఫులో 2వ నిమిషం దగ్గర దూరం ఎంత?",
+          "en": "In the freight train's graph, what is the distance at minute 2?"
+        },
+        "options": [
+          {
+            "text": "600 మీటర్లు",
+            "en": "600 metres"
+          },
+          {
+            "text": "400 మీటర్లు",
+            "en": "400 metres"
+          },
+          {
+            "text": "800 మీటర్లు",
+            "en": "800 metres"
+          },
+          {
+            "text": "1000 మీటర్లు",
+            "en": "1000 metres"
+          }
+        ],
+        "answer": "A",
+        "about": "b8",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "గ్రాఫు ప్రకారం 1వ నిమిషం నుండి 5వ నిమిషం వరకు గూడ్స్ రైలు (Freight Train) ఏం చేస్తోంది?",
+          "en": "According to its graph, what is the freight train doing from minute 1 to minute 5?"
+        },
+        "options": [
+          {
+            "text": "ఒకే వేగంతో ముందుకు వెళ్తోంది",
+            "en": "Going forward at one speed"
+          },
+          {
+            "text": "వేగం పెంచుతూ ముందుకు వెళ్తోంది",
+            "en": "Going forward faster and faster"
+          },
+          {
+            "text": "మెల్లగా వెనక్కి వస్తోంది",
+            "en": "Coming back slowly"
+          },
+          {
+            "text": "ఒకే చోట ఆగి ఉంది",
+            "en": "Standing still in one place"
+          }
+        ],
+        "answer": "D",
+        "about": "b8",
+        "kind": "shape",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "3వ ప్రశ్న పక్కన రెండు గ్రాఫులు ఉన్నాయి. కుడివైపు చివరి గ్రాఫు కింద ఏ బండి పేరు రాసి ఉంది?",
+          "en": "There are two graphs beside question 3. Which vehicle's name is written below the one on the far right?"
+        },
+        "options": [
+          {
+            "text": "ప్యాసింజర్ రైలు",
+            "en": "Passenger train"
+          },
+          {
+            "text": "పోలీసు జీపు",
+            "en": "Police jeep"
+          },
+          {
+            "text": "గూడ్స్ రైలు",
+            "en": "Freight train"
+          },
+          {
+            "text": "ఎక్స్‌ప్రెస్ రైలు",
+            "en": "Express train"
+          }
+        ],
+        "answer": "C",
+        "about": "b8",
+        "kind": "label",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "గూడ్స్ రైలు గ్రాఫులో దూరం అక్షం మీద పక్కపక్కన ఉన్న రెండు సంఖ్యల మధ్య తేడా ఎంత?",
+          "en": "In the freight train's graph, what is the gap between two neighbouring numbers on the distance axis?"
+        },
+        "options": [
+          {
+            "text": "100 మీటర్లు",
+            "en": "100 metres"
+          },
+          {
+            "text": "200 మీటర్లు",
+            "en": "200 metres"
+          },
+          {
+            "text": "250 మీటర్లు",
+            "en": "250 metres"
+          },
+          {
+            "text": "500 మీటర్లు",
+            "en": "500 metres"
+          }
+        ],
+        "answer": "B",
+        "about": "b8",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "పోలీసు జీపు వెంటనే ముందుకు ఎందుకు కదలలేదు?",
+          "en": "Why did the police jeep not move forward at once?"
+        },
+        "options": [
+          {
+            "text": "ఇంజనులో ఇబ్బంది వచ్చింది",
+            "en": "There was engine trouble"
+          },
+          {
+            "text": "టైరులో గాలి పోయింది",
+            "en": "A tyre went flat"
+          },
+          {
+            "text": "బండిలో పెట్రోలు అయిపోయింది",
+            "en": "The petrol ran out"
+          },
+          {
+            "text": "రోడ్డు మీద రద్దీ ఉంది",
+            "en": "There was traffic on the road"
+          }
+        ],
+        "answer": "A",
+        "about": "b1",
+        "kind": "text",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "4వ ప్రశ్న పట్టిక చూడండి. 4వ సెకను దగ్గర వస్తువు 1 (Object 1) వేగం ఎంత?",
+          "en": "Look at the table in question 4. What is the speed of Object 1 at 4 seconds?"
+        },
+        "options": [
+          {
+            "text": "4 మీ/సె",
+            "en": "4 m/s"
+          },
+          {
+            "text": "6 మీ/సె",
+            "en": "6 m/s"
+          },
+          {
+            "text": "10 మీ/సె",
+            "en": "10 m/s"
+          },
+          {
+            "text": "8 మీ/సె",
+            "en": "8 m/s"
+          }
+        ],
+        "answer": "D",
+        "about": "b10",
+        "kind": "text",
+        "written_by": "ai"
+      }
+    ]
+  }
+}
