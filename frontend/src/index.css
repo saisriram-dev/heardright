@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Only our own colours exist. Tailwind's default palette is switched off. */
+  --color-*: initial;
+  --color-marigold: #ffb300;
+  --color-ink: #17130c; /* what it's like with eyes shut */
+  --color-ruled: #2348e0;
+  --color-fail: #c91d2b; /* lesson failed. Never decoration. */
+  --color-pass: #00754a; /* lesson passed. Never decoration. */
+  --color-paper: #ffffff;
+
+  --font-display: 'Anek Telugu Variable', 'Anek Devanagari Variable', 'Anek Tamil Variable', sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next Variable', 'Anek Telugu Variable', 'Anek Devanagari Variable', 'Anek Tamil Variable', sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.125rem; /* 18px, and it still grows with the reader's browser setting */
+    line-height: 1.5;
+  }
+
+  /* Blue ring with a white edge, so it shows on light and dark backgrounds. */
+  :focus-visible {
+    outline: 3px solid var(--color-ruled);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-paper);
+  }
+}
+
+@utility display-type {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.85;
+}
