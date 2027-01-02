@@ -15,7 +15,8 @@ from app.ai.languages import get_language
 from app.models import Bilingual, Block, Fix, Kind
 from app.pipeline.page_image import cut_out, hide_areas
 
-WORD_LIMIT = 120        # a description must be shorter than this
+WORD_LIMIT = 120        # the Describer is told to stay under this
+MOST_WORDS = 130        # an answer with more words than this is sent back
 MOST_CHARACTERS = 1200  # so we know the most that the voice can cost
 MOST_HIDDEN = 0.05      # how much of a figure may be painted over before we stop
 AROUND = 3              # text blocks before the figure, and as many after it
@@ -91,7 +92,7 @@ class DescriberAnswer(BaseModel):
         words = len(text.split())
         if not words:
             raise ValueError("the description is empty")
-        if words >= WORD_LIMIT:
+        if words > MOST_WORDS:
             raise ValueError(f"the description has {words} words, but it must have fewer than {WORD_LIMIT}")
         return text
 

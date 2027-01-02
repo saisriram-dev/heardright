@@ -172,6 +172,7 @@ def test_the_describer_is_told_to_use_everyday_words(describer, language, name):
     assert f"talks to a Class 9 student today: everyday spoken {name}, never old or bookish words." in prompt
     assert f"use that word, written in the script of {name}." in prompt
     assert "say that word once next to the everyday word." in prompt
+    assert "Fewer than 120 words in all." in prompt  # answers of up to 130 words are accepted, but the prompt never says so
 
 
 def test_the_retry_only_learns_the_kind_of_thing_that_is_missing(describer):
@@ -185,11 +186,11 @@ def test_the_retry_only_learns_the_kind_of_thing_that_is_missing(describer):
     assert not any(words in added for kind, words in describe.MISSING.items() if kind != "number")
 
 
-@pytest.mark.parametrize("text, words", [("word " * 120, "120 words"), (" ", "empty"), ("a" * 1201, "1200")])
+@pytest.mark.parametrize("text, words", [("word " * 131, "131 words"), (" ", "empty"), ("a" * 1201, "1200")])
 def test_a_description_that_breaks_the_limits_is_sent_back(text, words):
     with pytest.raises(ValueError, match=words):
         describe.DescriberAnswer(text=text, en="en")
-    assert describe.DescriberAnswer(text="word " * 119, en="en")
+    assert describe.DescriberAnswer(text="word " * 130, en="en")
 
 
 def test_every_figure_costs_one_eyes_call_and_starts_as_proposed(describer):

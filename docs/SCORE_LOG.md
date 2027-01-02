@@ -36,3 +36,5 @@ The Listener was fixed after seeing both pages, so new pages are still needed as
 Chosen before any score was seen: Telugu 81, 82, 83, 85, 86, 87, 88, 89, 90, 91 and Hindi 157, 159, 161. We report all of them, with no rule changes. 83, 87, 157 and 161 were already scored.
 
 Sri Ram listened to the Telugu and found it old-fashioned and hard to understand. The Describer now uses everyday spoken words. Changed before any new proof page was scored. All 4 reports are made again, and both old and new scores stay in this log.
+
+Hindi 157 failed several times because the description had 121 to 131 words. Answers of up to 130 words are now accepted. The prompt did not change, and no finished page was scored again.
