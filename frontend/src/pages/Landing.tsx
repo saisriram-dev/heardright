@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useCalmChosen, useStill } from '../calm'
 import CalmButton from '../CalmButton'
 import '../landing.css'
+import { AllWords, ChangingWord } from '../PictureWord'
 import { can3d } from '../three/can3d'
 import { FILES, open3d, type Opened } from '../three/open'
 import type { Theme } from '../three/world'
@@ -165,8 +166,9 @@ export default function Landing() {
           <p>Words, and one graph. Almost the whole lesson is in the graph.</p>
         </>)}
         {chapter(2, 'mid', <>
-          <h2 lang="te"><Rise>చిత్రం</Rise></h2>
-          <p>“Image.” That is all she hears.</p>
+          {calm ? <AllWords /> : <ChangingWord playing={ready && shown === 2} />}
+          <p>Image. In every language, one word is all she hears.</p>
+          <p className="tested">Tested in Telugu and Hindi so far.</p>
         </>)}
         {chapter(3, 'mid top', <>
           <h2><Rise>What distance does point B show on the graph?</Rise></h2>

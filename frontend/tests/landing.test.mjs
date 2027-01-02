@@ -10,11 +10,12 @@ const NAMES = ['Book', 'Page', 'Silence', 'Exam', 'Race', 'Night']
 const WORDS = [
   ['Who tests the lesson?', 'We test students all the time. HeardRight tests the page first.'],
   ['One real page.', 'Words, and one graph. Almost the whole lesson is in the graph.'],
-  ['చిత్రం', '“Image.” That is all she hears.'],
+  ['చిత్రం', 'Image. In every language, one word is all she hears.', 'Tested in Telugu and Hindi so far.'],
   ['What distance does point B show on the graph?', 'A real question from the exam. Without the graph, nobody can know.'],
   ['Now she hears the race.', 'The hare rests at 60 metres for 7 minutes. The tortoise never stops.'],
   ['Test the lesson, not the student.', 'Test a page'],
 ]
+const PICTURE = [['te', 'చిత్రం'], ['hi', 'चित्र'], ['ta', 'படம்'], ['kn', 'ಚಿತ್ರ'], ['ml', 'ചിത്രം'], ['bn', 'ছবি'], ['gu', 'ચિત્ર'], ['pa', 'ਤਸਵੀਰ'], ['or', 'ଚିତ୍ର']]
 const HEAVY = /three|world|lenis|photos|\.hdr|page_8/
 const CREDIT = 'Book pages: CLIx, © TISS, CC BY 4.0. Skies: Poly Haven, CC0.'
 let browser
@@ -94,6 +95,57 @@ describe('The landing page', { concurrency: 1 }, () => {
     await page.getByRole('heading', { level: 1, name: 'Test a page' }).waitFor()
     assert.equal(await page.evaluate(() => scrollY), 0, '/app starts at the top')
     assert.equal(await page.locator('canvas').count(), 0)
+  })
+
+  test('Silence: nine words, Telugu first and last, nothing moves, and it starts again', {}, async ({ page }) => {
+    await page.goto(`${SITE}/`)
+    await isOpen(page)
+    // Writes down every change: which word, when, and where the word and the lines below it are.
+    await page.evaluate(() => {
+      window.seen = []
+      const silence = document.getElementById('silence')
+      const note = () => {
+        const on = [...silence.querySelectorAll('.picture-word [data-on=true]')]
+        const places = [silence.querySelector('h2'), ...silence.querySelectorAll('p')].map((one) => [one.offsetLeft, one.offsetTop, one.offsetWidth, one.offsetHeight])
+        seen.push({ words: on.map((one) => [one.lang, one.textContent]), at: performance.now(), places: JSON.stringify(places) })
+      }
+      new MutationObserver(note).observe(silence, { subtree: true, attributeFilter: ['data-on'] })
+      new MutationObserver(() => silence.classList.contains('on') && !seen.length && note()).observe(silence, { attributeFilter: ['class'] })
+    })
+    await chapter(page, 'Silence').press('Enter')
+    await page.waitForFunction(() => seen.length === 10)
+    await everyWordOnce(page)
+    await page.waitForTimeout(1500)
+    const seen = await page.evaluate(() => window.seen)
+    assert.deepEqual(seen.map(({ words }) => words), [...PICTURE, PICTURE[0]].map((one) => [one]), 'one at a time, in order, and Telugu stays')
+    assert.equal(new Set(seen.map(({ places }) => places)).size, 1, 'nothing moved')
+    const stays = seen.slice(1).map(({ at }, i) => Math.round(at - seen[i].at))
+    assert.ok(stays[0] > 1800 && stays[0] < 2500, `Telugu stays ${stays[0]} ms`)
+    assert.ok(stays.slice(1).every((ms) => ms > 400 && ms < 900), `the others stay ${stays.slice(1)} ms`)
+
+    const word = () => page.locator('#silence [data-on=true]').getAttribute('lang')
+    await chapter(page, 'Exam').press('Enter')
+    await isShown(page, 3)
+    await chapter(page, 'Silence').press('Enter')
+    await isShown(page, 2)
+    assert.equal(await word(), 'te')
+    await page.waitForFunction(() => document.querySelector('#silence [data-on=true]').lang === 'kn')
+    await chapter(page, 'Exam').press('Enter') // leaves in the middle
+    await isShown(page, 3)
+    await chapter(page, 'Silence').press('Enter')
+    await isShown(page, 2)
+    assert.equal(await word(), 'te', 'from Telugu again')
+  })
+
+  test('Silence, calm: a list of all nine, and nothing changes', { reducedMotion: 'reduce' }, async ({ page }) => {
+    await page.goto(`${SITE}/`)
+    await isCalm(page)
+    const list = page.locator('#silence').getByRole('listitem')
+    const words = () => list.evaluateAll((all) => all.map((one) => [one.lang, one.textContent]))
+    assert.deepEqual(await words(), PICTURE)
+    const before = await page.locator('#silence').innerHTML()
+    await page.waitForTimeout(2800)
+    assert.equal(await page.locator('#silence').innerHTML(), before)
   })
 
   test('Tab reaches the last button from the top, and brings its words along', {}, async ({ page }) => {
