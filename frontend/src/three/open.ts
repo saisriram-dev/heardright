@@ -8,10 +8,14 @@ import pageLeft from './photos/page_87.webp'
 import field from './photos/sunrise_field.hdr.jpg'
 
 const PHOTOS = { field, night, pageLeft, pageRight }
-const LONGEST_WAIT = 8000
+/** The four photos, world.js and Lenis */
+export const FILES = Object.keys(PHOTOS).length + 2
+// Long on purpose: slow internet alone must not switch anybody to the calm version.
+const LONGEST_WAIT = 25000
 // The places that freeze when they are drawn for the first time: the five transitions, and the exam.
 const REHEARSAL = [0.16, 0.38, 0.555, 0.62, 0.71, 0.915]
-// None is started after this time. A lower number opens the page sooner, but then a world can freeze in the first scroll.
+// None is started after this time, counted from when the files are in. So slow internet does not make the scroll worse.
+// A lower number opens the page sooner, but then a world can freeze in the first scroll.
 const LAST_REHEARSAL = 9000
 
 interface Options {
@@ -20,6 +24,8 @@ interface Options {
   /** Where the visitor is now, 0 to 1 */
   progress: () => number
   onTheme: (name: Theme) => void
+  /** One more file is in */
+  onFile: () => void
   onReady: () => void
   /** Too slow, or broken. Everything is already cleaned up when this is called. */
   onFail: () => void
@@ -46,12 +52,15 @@ async function withoutLabel(photo: Blob) {
 }
 
 /** world.ready also finishes when a photo is missing. So we fetch the photos ourselves, to know if one failed. */
-async function fetchPhotos(signal: AbortSignal, addresses: string[]) {
+async function fetchPhotos(signal: AbortSignal, addresses: string[], onFile: () => void) {
   const load = async (url: string) => {
     const answer = await fetch(url, { signal })
     if (!answer.ok) throw new Error(`A photo did not load: ${url}`)
-    const address = URL.createObjectURL(await withoutLabel(await answer.blob()))
+    const photo = await withoutLabel(await answer.blob())
+    ;(await createImageBitmap(photo)).close() // a broken picture stops here, with an error
+    const address = URL.createObjectURL(photo)
     addresses.push(address)
+    onFile()
     return address
   }
   const names = Object.keys(PHOTOS) as (keyof typeof PHOTOS)[]
@@ -61,7 +70,7 @@ async function fetchPhotos(signal: AbortSignal, addresses: string[]) {
 
 const nextFrame = () => new Promise((done) => requestAnimationFrame(done))
 
-export function open3d({ host, progress, onTheme, onReady, onFail }: Options): Opened {
+export function open3d({ host, progress, onTheme, onFile, onReady, onFail }: Options): Opened {
   const stop = new AbortController()
   const addresses: string[] = []
   let closed = false
@@ -74,6 +83,7 @@ export function open3d({ host, progress, onTheme, onReady, onFail }: Options): O
     if (closed) return
     closed = true
     clearTimeout(timer)
+    listenForErrors(false)
     stop.abort()
     lenis?.destroy()
     world?.dispose()
@@ -90,25 +100,38 @@ export function open3d({ host, progress, onTheme, onReady, onFail }: Options): O
     onFail()
   }
 
+  // A sky that cannot be read throws inside world.js, where nobody catches it, and world.ready then waits for ever.
+  const broke = (event: ErrorEvent | PromiseRejectionEvent) => fail('reason' in event ? event.reason : event.error)
+  function listenForErrors(on: boolean) {
+    const change = on ? window.addEventListener : window.removeEventListener
+    change('error', broke)
+    change('unhandledrejection', broke)
+  }
+
   async function start() {
     // Two frames: the first words are on the screen before anything heavy starts.
     await nextFrame()
     await nextFrame()
     if (closed) return
-    const started = performance.now()
-    timer = window.setTimeout(() => fail('It took more than 8 seconds.'), LONGEST_WAIT)
+    timer = window.setTimeout(() => fail('It took more than 25 seconds.'), LONGEST_WAIT)
+    const count = <T,>(file: T) => {
+      if (!closed) onFile()
+      return file
+    }
     const [{ createWorld }, { default: Lenis }, photos] = await Promise.all([
-      import('./world.js'),
-      import('lenis'),
-      fetchPhotos(stop.signal, addresses),
+      import('./world.js').then(count),
+      import('lenis').then(count),
+      fetchPhotos(stop.signal, addresses, () => count(null)),
       // The 3D writes on its glass slabs with this font.
-      document.fonts.load('800 40px "Anek Telugu Variable"'),
+      document.fonts.load('800 40px "Anek Telugu Variable"').catch(() => null), // without it, another font is used
     ])
     if (closed) return
+    const filesIn = performance.now()
     canvas = document.createElement('canvas')
     canvas.setAttribute('aria-hidden', 'true')
     canvas.addEventListener('webglcontextlost', () => fail('The graphics card stopped.'))
     host.append(canvas)
+    listenForErrors(true)
     world = createWorld(canvas, photos)
     world.onTheme = onTheme
     world.jump(progress())
@@ -116,10 +139,11 @@ export function open3d({ host, progress, onTheme, onReady, onFail }: Options): O
     await world.ready
     if (closed) return
     clearTimeout(timer)
+    listenForErrors(false)
     // A world freezes the picture for up to a second when it is drawn for the first time. So each one is drawn once
     // behind the loading screen. On a slow computer we skip the rest and open anyway.
     for (const stop of REHEARSAL) {
-      if (performance.now() - started > LAST_REHEARSAL) break
+      if (performance.now() - filesIn > LAST_REHEARSAL) break
       world.jump(stop)
       await nextFrame()
       if (closed) return

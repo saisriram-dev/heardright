@@ -51,11 +51,61 @@ html:has(.landing-calm) {
   }
   .landing-cover span {
     position: absolute;
-    top: 50%;
-    left: 62%;
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 800;
+    top: 6.5rem;
+    right: 5vw;
+    left: 5vw;
+  }
+  /* It takes its own place under the words, and gives it back slowly when the 3D opens. */
+  .landing-progress {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    width: min(100%, 24rem);
+    height: 2.6rem;
+    font-size: 1rem;
+    transition:
+      height 0.8s var(--out),
+      margin 0.8s var(--out),
+      opacity 0.3s,
+      visibility 0s 0.8s;
+  }
+  .landing-progress[data-open='true'] {
+    height: 0;
+    margin-top: -1.3rem;
+    opacity: 0;
+    visibility: hidden;
+  }
+  /* A low laptop screen has no room for one more line. So on a wide screen it stands beside the sentence. */
+  @media (width > 1000px) {
+    .landing-progress,
+    .landing-progress[data-open='true'] {
+      height: 0;
+      margin-top: -1.3rem;
+      align-content: end;
+      transform: translateX(30rem);
+    }
+  }
+  .landing section:not(.on) .landing-progress {
+    opacity: 0;
+  }
+  .landing-progress progress {
+    display: block;
+    width: 100%;
+    height: 6px;
+    border-radius: 6px;
+    overflow: hidden;
+    appearance: none;
+    background: #ffffff40;
+  }
+  .landing-progress progress::-webkit-progress-bar {
+    background: #ffffff40;
+  }
+  .landing-progress progress::-webkit-progress-value {
+    background: #ffb300;
+    transition: inline-size 0.3s;
+  }
+  .landing-progress progress::-moz-progress-bar {
+    background: #ffb300;
   }
 
   /* ---------- The words. All chapters lie on the same place; only one is "on". ---------- */
@@ -290,10 +340,6 @@ html:has(.landing-calm) {
     }
     .landing #night h2 {
       font-size: 2.5rem;
-    }
-    .landing-cover span {
-      top: 30%;
-      left: 5vw;
     }
   }
 

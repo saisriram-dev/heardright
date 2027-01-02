@@ -4,7 +4,7 @@ import { useCalmChosen, useStill } from '../calm'
 import CalmButton from '../CalmButton'
 import '../landing.css'
 import { can3d } from '../three/can3d'
-import { open3d, type Opened } from '../three/open'
+import { FILES, open3d, type Opened } from '../three/open'
 import type { Theme } from '../three/world'
 
 /** at = where the chapter link goes. from, to = when its words are on screen. All are 0 to 1 of the scroll. */
@@ -47,6 +47,7 @@ export default function Landing() {
   const [failed, setFailed] = useState(false)
   const calm = still || !able || failed
   const [ready, setReady] = useState(false)
+  const [files, setFiles] = useState(0)
   const [theme, setTheme] = useState<Theme>('sea')
   const [shown, setShown] = useState(0) // -1 = between two chapters
   const [current, setCurrent] = useState(0)
@@ -89,6 +90,7 @@ export default function Landing() {
       host: host.current!,
       progress,
       onTheme: setTheme,
+      onFile: () => setFiles((count) => count + 1),
       onReady: () => setReady(true),
       onFail: () => setFailed(true),
     })
@@ -98,6 +100,7 @@ export default function Landing() {
       opened.current?.close()
       opened.current = null
       setReady(false)
+      setFiles(0)
       toTop()
     }
   }, [calm])
@@ -119,6 +122,8 @@ export default function Landing() {
     if (!calm && progress() < CHAPTERS[LAST].from) opened.current?.scrollTo(room(), false)
   }
 
+  const waiting = files < FILES ? `Opening the book: ${files} of ${FILES} files are in.` : `All ${FILES} files are in. Building the six worlds…`
+
   const chapter = (i: number, place: string, words: ReactNode) => (
     <section id={CHAPTERS[i].id} tabIndex={-1} className={`${place} ${calm || shown === i ? 'on' : ''}`}>
       {words}
@@ -132,7 +137,8 @@ export default function Landing() {
         <>
           <div ref={host} className="landing-canvas" />
           <p className="landing-cover" data-open={ready} aria-hidden="true">
-            <span>Opening the book…</span>
+            {/* In the first chapter the same words are under the headline. */}
+            {shown !== 0 && <span>{waiting}</span>}
           </p>
         </>
       )}
@@ -147,6 +153,12 @@ export default function Landing() {
         {chapter(0, '', <>
           <h1><Rise>Who tests the lesson?</Rise></h1>
           <p>We test students all the time. HeardRight tests the page first.</p>
+          {!calm && (
+            <div className="landing-progress" data-open={ready}>
+              <label htmlFor="files">{waiting}</label>
+              <progress id="files" max={FILES} value={files} />
+            </div>
+          )}
         </>)}
         {chapter(1, 'end', <>
           <h2><Rise>One real page.</Rise></h2>

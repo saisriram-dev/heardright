@@ -1,6 +1,6 @@
 // The landing page: words, chapters, keyboard, calm version and clean-up. With a FAKE server.
 // The dev server must be running on port 5173. Then: npm test
-// One at a time: several 3D worlds at once on one computer would be too slow for the 8 second limit.
+// One at a time: several 3D worlds at once on one computer would be too slow.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { after, before, describe, it } from 'node:test'
@@ -169,19 +169,48 @@ describe('The landing page', { concurrency: 1 }, () => {
   test('a photo that is missing gives the calm version', {}, async ({ page }) => {
     await page.route('**/page_83.webp', (route) => route.fulfill({ status: 404 }))
     await page.goto(`${SITE}/`)
-    await isCalm(page)
+    await page.locator('.landing-calm').waitFor({ timeout: 5000 })
     await everyWordOnce(page)
     assert.equal(await page.locator('canvas').count(), 0)
   })
 
-  test('a photo that takes more than 8 seconds gives the calm version, and the words are there all the time', {}, async ({ page }) => {
+  test('a sky that cannot be read gives the calm version at once, not after 25 seconds', {}, async ({ page, fake }) => {
+    // The first picture in the file is good. The second one (the brightness) is broken, so only world.js finds out.
+    await page.route('**/night_sky.hdr.jpg', async (route) => {
+      const answer = await route.fetch()
+      const body = await answer.body()
+      const size = body.indexOf(Buffer.from([0xff, 0xc0]), body.lastIndexOf(Buffer.from([0xff, 0xd8, 0xff])))
+      body.fill(0, size + 5, size + 9) // now it says it is 0 wide and 0 high
+      await route.fulfill({ response: answer, body })
+    })
+    await page.goto(`${SITE}/`)
+    await page.locator('.landing-calm').waitFor({ timeout: 12000 })
+    assert.equal(await page.locator('canvas').count(), 0)
+    assert.ok(fake.errors.length > 0, 'world.js threw')
+    fake.errors = []
+  })
+
+  test('slow files: real progress, words at once, and the calm version only after 25 seconds', {}, async ({ page }) => {
+    await page.clock.install()
     await page.route('**/sunrise_field.hdr.jpg', () => {})
     await page.goto(`${SITE}/`)
-    await page.getByText('Opening the book…').waitFor()
+    await page.clock.runFor(200)
+    await page.getByText('Opening the book: 5 of 6 files are in.').waitFor()
+    assert.equal(await page.getByRole('progressbar').evaluate((bar) => bar.value / bar.max), 5 / 6)
     await everyWordOnce(page)
-    const start = Date.now()
+    await page.clock.runFor(23000)
+    assert.equal(await page.locator('.landing-calm').count(), 0, 'still waiting after 23 seconds')
+    await page.clock.runFor(3000)
     await isCalm(page)
-    assert.ok(Date.now() - start > 6000 && Date.now() - start < 9500, `after ${Date.now() - start} ms`)
+  })
+
+  test('the calm button works while the files are still coming', {}, async ({ page }) => {
+    await page.route('**/sunrise_field.hdr.jpg', () => {})
+    await page.goto(`${SITE}/`)
+    await page.getByText('5 of 6 files').waitFor()
+    await page.getByRole('button', { name: 'Calm version, no motion' }).click()
+    await page.locator('.landing-calm').waitFor({ timeout: 1000 })
+    assert.equal(await page.getByRole('progressbar').count(), 0)
   })
 
   test('storage is blocked: the page and the calm button still work', {}, async ({ page }) => {
