@@ -107,3 +107,17 @@ The first three presses, made by the website's own code and tried once each. The
 | clix-motorcycle | b3 | 1 | 10 became 15 | missed | 100 |
 | clix-motorcycle | b3 | 2 | 25 became 38 | caught: q9 | 86 |
 | clix-motorcycle | b3 | 3 | 40 became 60 | missed | 100 |
+
+## Fair check for the Sarvam comparison
+
+Decided after seeing the planted mistakes result. Sarvam got the same question about the 10 right descriptions, once each.
+
+| Sarvam: is it good? | Said no |
+|---|---|
+| 30 wrong descriptions | 28 |
+| 10 right descriptions | 9 |
+
+- Sarvam says no to almost everything, so its 28 of 30 does not show that it notices mistakes. The only right description it accepted is Telugu 91, and there it noticed 1 of the 3 mistakes.
+- This does not make the exam better: it still caught 13 of 30.
+- The exam was not tested in the same way. "Caught" means that a question which passed with the right description now fails, so the right descriptions cannot count as caught. How often a second run alone would break a question was not measured.
+- Every answer: backend/eval/results/fair_check.json.

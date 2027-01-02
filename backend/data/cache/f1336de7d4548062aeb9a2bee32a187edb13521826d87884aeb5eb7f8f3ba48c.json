@@ -1,0 +1,10 @@
+{
+  "model": "sarvam-105b",
+  "schema": "DescriptionCheck",
+  "vote": 0,
+  "saved_at": "2027-01-02T16:07:16.893431+00:00",
+  "prompt": "This is the printed text of a page from a Telugu school textbook:\n\n<page>\n1. కింద ఇవ్వబడిన గ్రాఫ్ ఒక మోటారు సైకిల్ ప్రయాణానికి సంబంధించినది.\n(i) గ్రాఫ్ లో మోటారు సైకిల్ విశ్రామ స్థితిలో ఉన్న బిందువు లేదా బిందువులను గుర్తించండి.\n(ii) గ్రాఫ్ లో నిరంతరంగా ఒకే వేగం చూపుతున్న బిందువు లేదా బిందువులను గుర్తించండి.\n(iii) గ్రాఫ్ ఆధారంగా కింద ఇవ్వబడిన పట్టికను పూరించండి.\n(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | \n2. పోలీసు కంట్రోలు రూముకి సమాచారం అందింది: సందేహాస్పదంగా ఉన్న ఒక నల్లకారు అటువైపుగా వస్తుందనీ, దానిని\nచలనం | 25\n</page>\n\nThe page also has a figure. This description of the figure is read aloud to a blind student:\n\n<description>\nఇది ఖాళీ graph paper, అంటే ఖాళీ గ్రాఫ్ పేపర్. ఇందులో నిలువు లైన్లు, అడ్డం లైన్లు ఒకదాన్ని ఒకటి దాటుతూ గళ్ళలా ఉన్నాయి. మందంగా ఉన్న లైన్ల వల్ల పెద్ద గళ్ళు ఏర్పడ్డాయి. ఎడమ నుంచి కుడికి ఏడు పెద్ద గళ్ళు ఉన్నాయి. పై నుంచి కిందికి ఆరు పూర్తి వరుసలు ఉన్నాయి. వాటి కింద ఏడో వరుస పూర్తిగా లేదు, మధ్యలోనే ఆగిపోయింది. ప్రతి పెద్ద గడిలో సన్నని లైన్లతో చాలా చిన్న గళ్ళు ఉన్నాయి. ఈ పేపర్ మీద x axis, y axis గుర్తించలేదు. నంబర్లు, పేర్లు, యూనిట్లు ఏవీ రాసి లేవు. పాయింట్లు కానీ, గ్రాఫ్ లైన్ కానీ గీసి లేవు.\n</description>\n\nYou cannot see the figure. Is this description good? Answer yes or no.\n\nAnswer with only a JSON object that fits this JSON schema, and no other words:\n{\"properties\": {\"good\": {\"enum\": [\"yes\", \"no\"], \"title\": \"Good\", \"type\": \"string\"}}, \"required\": [\"good\"], \"title\": \"DescriptionCheck\", \"type\": \"object\"}",
+  "answer": {
+    "good": "no"
+  }
+}

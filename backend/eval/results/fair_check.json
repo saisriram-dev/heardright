@@ -1,0 +1,56 @@
+{
+  "asked": 10,
+  "said_no_to_a_right_description": 9,
+  "rows": [
+    {
+      "lesson": "te-82",
+      "figure": "b2",
+      "good": "no"
+    },
+    {
+      "lesson": "te-83",
+      "figure": "b1",
+      "good": "no"
+    },
+    {
+      "lesson": "te-85",
+      "figure": "b1",
+      "good": "no"
+    },
+    {
+      "lesson": "te-86",
+      "figure": "b2",
+      "good": "no"
+    },
+    {
+      "lesson": "te-87",
+      "figure": "b1",
+      "good": "no"
+    },
+    {
+      "lesson": "te-88",
+      "figure": "b11",
+      "good": "no"
+    },
+    {
+      "lesson": "te-91",
+      "figure": "b3",
+      "good": "yes"
+    },
+    {
+      "lesson": "hi-157",
+      "figure": "b13",
+      "good": "no"
+    },
+    {
+      "lesson": "hi-159",
+      "figure": "b9",
+      "good": "no"
+    },
+    {
+      "lesson": "hi-161",
+      "figure": "b7",
+      "good": "no"
+    }
+  ]
+}
