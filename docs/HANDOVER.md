@@ -1,12 +1,12 @@
 # Handover: Sri Ram to Adithya
 
-Written on 2 January 2027, before the first deploy. "Not ready yet" means exactly that.
+Written on 2 January 2027, after the first deploy. "Not ready yet" means exactly that.
 
-- Backend address: **not ready yet**. On a laptop: `http://localhost:8000`
-- Check it opens: [address]/api/health shows "ok": true: **not ready yet** online. Yes on the laptop.
+- Backend address: https://heardright-api.onrender.com (on a laptop: `http://localhost:8000`)
+- Check it opens: [address]/api/health shows "ok": true: yes, checked on 2 January 2027: https://heardright-api.onrender.com/api/health
 - Ready demo reports (ids): **not ready yet**. Planned: `clix-hare-tortoise` (Telugu, PDF page 83), `clix-hare-tortoise-hi` (Hindi, PDF page 157) and one more Telugu page, not chosen yet.
 - Demo report to build against first: `sample-hare-tortoise`. It is hand-made sample data (`is_sample: true`), so show the "Sample data" banner. Its scores are made up.
-- Last commit message: **not ready yet**. Sri Ram fills this in after the commit.
+- Last commit message when this was tested online: "Step 8 part 1 deploy settings and admin key."
 
 ## Things that do not work yet
 - Real demo reports, real scores and real audio: **not ready yet**.
