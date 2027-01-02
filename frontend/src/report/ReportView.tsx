@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { titleLang } from '../languages'
 import type { Report } from '../types'
 import Band from './Band'
 import ExamTab from './ExamTab'
@@ -31,7 +32,7 @@ export default function ReportView({ report, onChange }: { report: Report; onCha
 
   const models = Object.entries(report.models_used).filter(([, name]) => name)
   const { title, credit, licence, url, page } = report.source
-  const titleLang = /^[\x20-\x7e]*$/.test(title) ? 'en' : report.language
+  const lang = titleLang(title, report.language)
 
   return (
     <div className="-mx-6 -mt-12">
@@ -40,7 +41,7 @@ export default function ReportView({ report, onChange }: { report: Report; onCha
         <p className="display-type bg-marigold px-6 pt-7 pb-4 text-[2.25rem] sm:text-5xl/[0.85]">Sample data. Not a real result.</p>
       )}
       <h1 className="sr-only">
-        Report: <span lang={titleLang}>{title}</span>
+        Report: <span lang={lang}>{title}</span>
       </h1>
       <Band report={report} />
 
@@ -96,11 +97,11 @@ export default function ReportView({ report, onChange }: { report: Report; onCha
         <p>
           Page {page} of{' '}
           {/^https?:\/\//.test(url) ? (
-            <a href={url} lang={titleLang} className="underline underline-offset-4">
+            <a href={url} lang={lang} className="underline underline-offset-4">
               {title}
             </a>
           ) : (
-            <span lang={titleLang}>{title}</span>
+            <span lang={lang}>{title}</span>
           )}
           {credit && `. Credit: ${credit}`}
           {licence && `. Licence: ${licence}`}

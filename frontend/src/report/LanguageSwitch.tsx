@@ -1,14 +1,6 @@
 import { Link } from 'react-router-dom'
+import { ownName } from '../languages'
 import type { Report } from '../types'
-
-/** The language's name in its own words, straight from the browser. */
-function ownName(code: string): string {
-  try {
-    return new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code
-  } catch {
-    return code
-  }
-}
 
 export default function LanguageSwitch({ report }: { report: Report }) {
   const others = Object.entries(report.same_page_in).filter(([code]) => code !== report.language)

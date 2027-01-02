@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 import { getReport } from '../api'
 import Heading from '../Heading'
 import ReportView from '../report/ReportView'
@@ -7,13 +7,16 @@ import type { Report } from '../types'
 
 export default function ReportPage() {
   const { id = '' } = useParams()
-  const [report, setReport] = useState<Report | null>(null)
+  // A run that just finished hands its report over, so the screen does not go empty. It is still loaded fresh below.
+  const handed: Report | undefined = useLocation().state?.report
+  const ready = handed?.id === id ? handed : null
+  const [report, setReport] = useState<Report | null>(ready)
   const [error, setError] = useState('')
   const [tries, setTries] = useState(0)
 
   useEffect(() => {
     let current = true
-    setReport(null)
+    setReport(ready)
     setError('')
     getReport(id).then(
       (loaded) => current && setReport(loaded),

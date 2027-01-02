@@ -16,12 +16,12 @@ export default function Layout() {
             HeardRight
           </Link>
           <Link to="/app" className="underline underline-offset-4">
-            Choose a page
+            Test a page
           </Link>
         </nav>
       </header>
       <WakingNotice />
-      <main id="main" tabIndex={-1} className="px-6 py-12">
+      <main id="main" tabIndex={-1} className="px-6 py-12 outline-none focus-visible:shadow-none">
         <Outlet />
       </main>
     </>
