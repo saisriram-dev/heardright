@@ -61,7 +61,7 @@ class FakeAI:
         if self.break_at == len(self.sarvam):
             return SimpleNamespace(status_code=402)
         prompt = sent["json"]["messages"][0]["content"]
-        job = sent["json"]["response_format"]["json_schema"]["name"]
+        job = "ListenerAnswer" if "<lesson>" in prompt else "GuesserAnswer"
         self.sarvam.append((job, prompt))
         if job == "GuesserAnswer":
             answer = self.fill(prompt, "right" if self.guessed else "x")

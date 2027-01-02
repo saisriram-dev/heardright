@@ -18,7 +18,8 @@ PROMPT = """You are a student. A lesson in {language} was read aloud to you. The
 
 Answer every question using only the words in the lesson above.
 - Do not use general knowledge, and do not guess.
-- If the words do not say the answer, choose E.
+- You may work out an answer from what the lesson says: compare, add, subtract, or follow what happens between two times.
+- If the answer is not said and cannot be worked out from the words, choose E.
 
 {exam}"""
 

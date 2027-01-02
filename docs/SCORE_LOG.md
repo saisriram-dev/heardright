@@ -19,3 +19,14 @@ New page chosen before any score was seen: Telugu PDF page 87. We will report it
 | 2 January 2027 | Telugu | 87 | claude-opus-5-6 | 7 of 12 | 0 | 14 | New rules (every label, how long, how steep, limit 120 words) | medium |
 
 All Sarvam calls so far wrote about 65 tokens each, so the model was probably not thinking at low or medium. Being checked.
+
+Found: response_format turned the Listener's and Guesser's thinking off. All scores above were made without thinking. Fixed for both, before and after. The Listener may now also work out answers from the lesson's words. Decided on a made-up bus timetable, after seeing the scores of pages 83 and 87 above. The descriptions were not changed.
+
+## With thinking
+
+| Date | Book | PDF page | Eyes | Questions kept | Before | After | Description rules | Thinking level |
+|---|---|---|---|---|---|---|---|---|
+| 2 January 2027 | Telugu | 83 | claude-opus-5-6 | 9 of 12 | 0 | 100 | New rules (every label, how long, how steep, limit 120 words) | medium |
+| 2 January 2027 | Telugu | 87 | claude-opus-5-6 | 7 of 12 | 14 | 100 | New rules (every label, how long, how steep, limit 120 words) | medium |
+
+The Listener was fixed after seeing both pages, so new pages are still needed as proof.

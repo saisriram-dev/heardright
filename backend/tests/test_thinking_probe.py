@@ -29,43 +29,35 @@ def run(monkeypatch, capsys):
 
 
 def rows(out):
-    return [line for line in out.splitlines() if line.startswith(("A |", "B |"))]
+    return [line for line in out.splitlines() if line.startswith(("1 |", "2 |"))]
 
 
-def test_four_calls_and_what_is_printed(run):
-    code, out, sent = run(chat(RIGHT), thinking(f"```json\n{RIGHT}\n```", "hmm" * 10),
-                          chat(ONE_WRONG), thinking(None, "x" * 50, "length"))
-    assert code == 0 and len(sent) == 4
-    start = "finish_reason: stop | completion_tokens: 2000 | reasoning_content length:"
+def test_two_calls_and_what_is_printed(run):
+    code, out, sent = run(thinking(f"```json\n{ONE_WRONG}\n```", "hmm" * 10), thinking(None, "x" * 50, "length"))
+    assert code == 0 and len(sent) == 2
     assert rows(out) == [
-        f"A | {start} 0 | JSON fits: yes | right: 3 of 3",
-        f"B | {start} 30 | JSON fits: only without the ``` marks | right: 3 of 3",
-        f"A | {start} 0 | JSON fits: yes | right: 2 of 3",
-        "B | finish_reason: length | completion_tokens: 2000 | reasoning_content length: 50 | JSON fits: no | right: Not measured",
+        "1 | finish_reason: stop | completion_tokens: 2000 | reasoning_content length: 30 | JSON fits: yes | "
+        "chosen: C A C | right letters: C B C | right: 2 of 3",
+        "2 | finish_reason: length | completion_tokens: 2000 | reasoning_content length: 50 | JSON fits: no | "
+        "chosen: Not measured | right letters: C B C | right: Not measured",
     ]
-    assert spend.totals()["rupees"] == pytest.approx(4 * spend.text_cost("sarvam-105b", 1000, 2000))
+    assert spend.totals()["rupees"] == pytest.approx(2 * spend.text_cost("sarvam-105b", 1000, 2000))
 
 
-def test_only_response_format_is_different(run, monkeypatch):
-    _, _, sent = run(*[chat(RIGHT)] * 4)
-    (path, a), (_, b) = sent[:2]
-    assert sent[2:] == sent[:2] and path == "/v1/chat/completions"
-    assert a["reasoning_effort"] == sarvam.REASONING_EFFORT and a["max_tokens"] == sarvam.MAX_TOKENS
-    assert a.pop("response_format")["json_schema"]["name"] == "ListenerAnswer"
-    assert a == b
-
-    fake = FakeSarvam(chat(RIGHT))   # way A is what sarvam.ask really sends
+def test_both_calls_are_what_sarvam_ask_sends(run, monkeypatch):
+    _, _, sent = run(*[chat(RIGHT)] * 2)
+    fake = FakeSarvam(chat(RIGHT))
     monkeypatch.setattr(sarvam, "make_client", lambda: fake)
-    sarvam.ask(probe.make_prompt(), probe.SHEET)
-    assert fake.calls[0] == sent[2]
+    sarvam.ask(probe.make_prompt().removesuffix(sarvam.json_rule(probe.SHEET)), probe.SHEET)
+    assert sent == fake.calls * 2
 
 
 def test_saved_answers_are_not_used_and_not_written(run):
     key = cache.make_key("sarvam-105b", probe.make_prompt(), None, "ListenerAnswer", 0, effort=sarvam.REASONING_EFFORT)
     cache.save(key, model="sarvam-105b", prompt="", schema_name="ListenerAnswer", vote=0, answer={"q1": "A", "q2": "A", "q3": "A"})
     before = list(cache.CACHE_DIR.iterdir())
-    _, out, sent = run(*[chat(RIGHT)] * 4)
-    assert len(sent) == 4 and out.count("3 of 3") == 4
+    _, out, sent = run(*[chat(RIGHT)] * 2)
+    assert len(sent) == 2 and out.count("3 of 3") == 2
     assert list(cache.CACHE_DIR.iterdir()) == before
 
 
@@ -78,7 +70,7 @@ def test_cache_only_stops_it(run, monkeypatch):
 def test_the_budget_is_checked_before_each_call(run, monkeypatch):
     most = spend.text_cost("sarvam-105b", len(probe.make_prompt().encode()), sarvam.MAX_TOKENS)
     monkeypatch.setattr(settings, "sarvam_budget_rupees", most + 0.01)   # enough for the first call only
-    code, out, sent = run(*[chat(RIGHT)] * 4)
+    code, out, sent = run(*[chat(RIGHT)] * 2)
     assert code == 1 and len(sent) == 1 and "Stopped before calling Sarvam" in out
 
 

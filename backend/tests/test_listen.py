@@ -113,6 +113,14 @@ def test_the_listener_never_gets_what_it_must_not_see(listener):
     assert seen[:3] == seen[3:]  # another answer key and other verdicts change nothing, so they are not in there
 
 
+def test_the_listener_may_work_things_out_but_not_guess(listener):
+    seen = listener(lambda number, vote: 4)
+    listen.listen("lesson", [question(1)], "te")
+    for prompt in seen:
+        assert "- Do not use general knowledge, and do not guess.\n- You may work out an answer from what the lesson says: " in prompt
+        assert "- If the answer is not said and cannot be worked out from the words, choose E.\n" in prompt
+
+
 def test_sarvam_refuses_anything_but_text():
     with pytest.raises(TypeError):
         sarvam.ask([{"type": "image_url"}], Attempt)

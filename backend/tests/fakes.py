@@ -89,7 +89,8 @@ class FakeAI:
             return SimpleNamespace(status_code=200, json=lambda: {"audios": [beep()]})
         if self.text_stops_at == len(self.text):
             return SimpleNamespace(status_code=402)
-        job, prompt = json["response_format"]["json_schema"]["name"], json["messages"][0]["content"]
+        prompt = json["messages"][0]["content"]
+        job = "ListenerAnswer" if "<lesson>" in prompt else "GuesserAnswer"
         self.text.append((job, prompt))
         answer = fill(prompt, "WRONGX") if job == "GuesserAnswer" else self._listener(prompt)
         return SimpleNamespace(status_code=200, json=lambda: {

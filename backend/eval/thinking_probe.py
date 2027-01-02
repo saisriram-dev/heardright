@@ -2,14 +2,14 @@
 
     python -m eval.thinking_probe
 
-It starts at once and makes at most 4 small Sarvam calls. The bus timetable is made up, so this is not a score.
-Way A is the request sarvam.py sends now. Way B is the same request and the same prompt, but without response_format.
-Saved answers are not used and none are written. A busy service is not asked again, so 4 is really the most.
+It starts at once and makes at most 2 small Sarvam calls. The bus timetable is made up, so this is not a score.
+Both calls are the same request, the one that sarvam.py sends for the Listener.
+Saved answers are not used and none are written. A busy service is not asked again, so 2 is really the most.
 """
 import sys
 from unittest import mock
 
-from pydantic import BaseModel, ValidationError
+from pydantic import ValidationError
 
 from app.ai import sarvam, spend
 from app.ai.common import AIError
@@ -20,7 +20,7 @@ from app.pipeline.listen import FIVE_LETTERS, NOT_SAID, PROMPT
 from app.pipeline.write_exam import LETTERS
 from app.settings import settings
 
-WAYS = ("A", "B", "A", "B")
+CALLS = 2
 LANGUAGE = "te"
 # Made up. Buses 1, 2 and 3 take 45, 70 and 35 minutes.
 TIMETABLE = ("బస్సు వేళలు. మొదటి బస్సు ఉదయం 7:40కి బయలుదేరి 8:25కి చేరుతుంది. రెండవ బస్సు ఉదయం 9:10కి బయలుదేరి 10:20కి చేరుతుంది. "
@@ -35,25 +35,21 @@ QUESTIONS = [Question(id=f"q{n}", ask=Bilingual(text=ask), options=[Bilingual(te
                       answer=answer, about="b1", kind="text", written_by="ai", kept=True)
              for n, (ask, options, answer) in enumerate(EXAM, 1)]
 SHEET = answer_sheet("ListenerAnswer", QUESTIONS, *FIVE_LETTERS)
-ONLY_JSON = ('\n\nAnswer with only a JSON object that gives one letter for each question, and no other words. '
-             'Its shape: {"q1": "<letter>", "q2": "<letter>", "q3": "<letter>"}')
 
 
 def make_prompt() -> str:
-    """The Listener's own prompt around the timetable. Both ways get exactly these words."""
+    """The Listener's own prompt around the timetable, with the end that sarvam.ask adds."""
     language = get_language(LANGUAGE)
     fifth = f"\n{FIVE_LETTERS[NOT_SAID]}. {language.lesson_doesnt_say}"
     exam = "\n\n".join(as_text(question, range(4)) + fifth for question in QUESTIONS)
-    return PROMPT.format(language=language.english_name, heard=TIMETABLE, exam=exam) + ONLY_JSON
+    return PROMPT.format(language=language.english_name, heard=TIMETABLE, exam=exam) + sarvam.json_rule(SHEET)
 
 
-def send(way: str) -> dict:
+def send() -> dict:
     """One request, built, budget-checked and counted by sarvam.py itself. Gives back Sarvam's whole reply."""
     replies = []
 
     def post(path: str, payload: dict) -> dict:
-        if way == "B":
-            payload = {name: value for name, value in payload.items() if name != "response_format"}
         replies.append(sarvam._post_once(path, payload))
         return replies[0]
 
@@ -67,25 +63,19 @@ def send(way: str) -> dict:
     return replies[0]
 
 
-def read_sheet(content: str) -> tuple[BaseModel | None, str]:
-    """The answers, and whether the JSON fits. Some models put ``` marks around JSON, which our real code would refuse."""
-    bare = content.strip().removeprefix("```json").removeprefix("```").removesuffix("```")
-    for text, fits in ((content, "yes"), (bare, "only without the ``` marks")):
-        try:
-            return SHEET.model_validate_json(text), fits
-        except ValidationError:
-            pass
-    return None, "no"
-
-
-def line(way: str, reply: dict) -> str:
+def line(number: int, reply: dict) -> str:
     choice = reply["choices"][0]
     message = choice["message"]
-    sheet, fits = read_sheet(message.get("content") or "")
-    right = "Not measured" if sheet is None else \
-        f"{sum(getattr(sheet, q.id) == LETTERS[q.answer] for q in QUESTIONS)} of {len(QUESTIONS)}"
-    return (f"{way} | finish_reason: {choice.get('finish_reason')} | completion_tokens: {reply['usage']['completion_tokens']} | "
-            f"reasoning_content length: {len(message.get('reasoning_content') or '')} | JSON fits: {fits} | right: {right}")
+    try:
+        sheet = SHEET.model_validate_json(sarvam.without_marks(message.get("content") or "")).model_dump()
+    except ValidationError:
+        sheet = None
+    key = {question.id: LETTERS[question.answer] for question in QUESTIONS}
+    chosen = " ".join(sheet[id] for id in key) if sheet else "Not measured"
+    right = f"{sum(sheet[id] == letter for id, letter in key.items())} of {len(key)}" if sheet else "Not measured"
+    return (f"{number} | finish_reason: {choice.get('finish_reason')} | completion_tokens: {reply['usage']['completion_tokens']} | "
+            f"reasoning_content length: {len(message.get('reasoning_content') or '')} | JSON fits: {'yes' if sheet else 'no'} | "
+            f"chosen: {chosen} | right letters: {' '.join(key.values())} | right: {right}")
 
 
 def main() -> int:
@@ -97,11 +87,10 @@ def main() -> int:
         print("PROBLEM: LISTENER_MODEL is missing. Add it to backend/.env. No AI was called.")
         return 1
     print(f"Thinking probe, made-up timetable, not a score. {settings.listener_model}, "
-          f"reasoning_effort {sarvam.REASONING_EFFORT}, max_tokens {sarvam.MAX_TOKENS}")
-    print("A = with response_format, as now. B = without it.\n")
+          f"reasoning_effort {sarvam.REASONING_EFFORT}, max_tokens {sarvam.MAX_TOKENS}\n")
     try:
-        for way in WAYS:
-            print(line(way, send(way)), flush=True)
+        for number in range(1, CALLS + 1):
+            print(line(number, send()), flush=True)
         print(f"\n{spend.summary()}")
     except AIError as error:
         print(f"\nPROBLEM: {error}\nStopped. No more calls are made.")

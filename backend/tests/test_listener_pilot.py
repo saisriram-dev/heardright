@@ -22,7 +22,8 @@ class Fake:
         self.sent, self.guessable, self.replies = [], {"q8"}, []   # replies: these go out first
 
     def post(self, path, json):
-        job, prompt = json["response_format"]["json_schema"]["name"], json["messages"][0]["content"]
+        prompt = json["messages"][0]["content"]
+        job = "ListenerAnswer" if "<lesson>" in prompt else "GuesserAnswer"
         self.sent.append((path, job, prompt))
         if self.replies:
             return self.replies.pop(0)

@@ -82,7 +82,7 @@ def prompt_sizes(sample: Report) -> list[int]:
     sizes = []
 
     def measure(prompt, schema, vote=0):
-        sizes.append(len(prompt.encode("utf-8")))
+        sizes.append(len((prompt + sarvam.json_rule(schema)).encode("utf-8")))
         # Options move in every vote, so always A is right at most once and nothing is dropped.
         return schema(**dict.fromkeys(schema.model_fields, "A"))
 

@@ -8,9 +8,10 @@ import wave
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Literal
 
 import pytest
-from pydantic import BaseModel
+from pydantic import BaseModel, SecretStr, create_model
 
 from app import db
 from app.ai import cache, claude_code, gemini, sarvam, speech, spend
@@ -108,11 +109,39 @@ def test_sarvam_request_is_what_we_agreed(use_sarvam):
     assert sarvam.ask("Which one?", Pick) == Pick(choice=2)
     path, sent = fake.calls[0]
     assert path == "/v1/chat/completions"
-    assert sent["messages"] == [{"role": "user", "content": "Which one?"}]
+    assert sent["messages"] == [{"role": "user", "content": "Which one?" + sarvam.json_rule(Pick)}]
     assert sent["reasoning_effort"] == "medium"
-    assert sent["max_tokens"] == 6000
-    assert sent["response_format"]["type"] == "json_schema"
-    assert sent["response_format"]["json_schema"]["schema"] == Pick.model_json_schema()
+    assert sent["max_tokens"] == 20_000
+    assert "response_format" not in sent  # it turns thinking off
+
+
+def test_sarvam_has_ten_minutes_to_think(monkeypatch):
+    monkeypatch.undo()  # the real make_client. It opens no connection.
+    monkeypatch.setattr(settings, "sarvam_api_key", SecretStr("sarvam-secret"))
+    with sarvam.make_client.__wrapped__() as client:
+        assert client.timeout.read == 600
+
+
+def test_the_end_of_the_prompt_comes_from_the_schema():
+    sheet = create_model("Sheet", q1=(Literal["A", "B", "E"], ...), q7=(Literal["A", "B", "E"], ...))
+    rule = sarvam.json_rule(sheet)
+    assert "only a JSON object, one allowed letter for each question, and no other words" in rule
+    assert "Allowed letters: A, B, E\n" in rule and '{"q1": "<letter>", "q7": "<letter>"}' in rule
+    assert json.loads(sarvam.json_rule(Pick).splitlines()[-1]) == Pick.model_json_schema()
+
+
+@pytest.mark.parametrize("content", [f"```json\n{GOOD}\n```", f"```\n{GOOD}\n```", f"\n```JSON {GOOD}```\n", f" {GOOD}\n"])
+def test_marks_around_the_json_are_fine(use_sarvam, content):
+    fake = use_sarvam(chat(content))
+    assert sarvam.ask("Q", Pick) == Pick(choice=2)
+    assert len(fake.calls) == 1
+
+
+def test_json_inside_marks_is_still_checked(use_sarvam):
+    fake = use_sarvam(chat(f"```json\n{BAD}\n```"), chat(GOOD))
+    assert sarvam.ask("Q", Pick) == Pick(choice=2)
+    again = fake.calls[1][1]["messages"][0]["content"]
+    assert "choice: Input should be a valid integer" in again and again.endswith(sarvam.json_rule(Pick))
 
 
 def test_gemini_gets_the_image(use_gemini):
@@ -148,6 +177,17 @@ def test_a_different_effort_gives_a_different_key(use_sarvam, monkeypatch):
     assert sarvam.ask("Q", Pick).choice == 2
     assert len(fake.calls) == 2
     assert len(list(cache.CACHE_DIR.glob("*.json"))) == 2
+
+
+def test_an_answer_saved_without_thinking_is_not_reused(use_sarvam):
+    """The key is made from the whole prompt that is sent."""
+    old_key = cache.make_key("sarvam-105b", "Q", None, "Pick", 0, effort="medium")
+    cache.save(old_key, model="sarvam-105b", prompt="Q", schema_name="Pick", vote=0, answer={"choice": 1})
+    fake = use_sarvam(chat(GOOD))
+    assert sarvam.ask("Q", Pick).choice == 2
+    sent = fake.calls[0][1]["messages"][0]["content"]
+    assert cache.load(cache.make_key("sarvam-105b", sent, None, "Pick", 0, effort="medium"))["prompt"] == sent
+    assert cache.load(old_key)["answer"] == {"choice": 1}  # still there
 
 
 def test_an_answer_saved_with_the_old_key_is_not_reused(use_sarvam):
@@ -340,7 +380,7 @@ def test_wrong_shape_twice_fails_in_plain_words(use_sarvam):
 @pytest.mark.parametrize("content", [None, '{"choice"', GOOD])
 def test_hitting_max_tokens_is_a_clear_error(use_sarvam, content):
     fake = use_sarvam(chat(content, finish_reason="length"))
-    with pytest.raises(AIError, match=r"used up all 6000 tokens \(max_tokens\) for Pick"):
+    with pytest.raises(AIError, match=r"used up all 20000 tokens \(max_tokens\) for Pick"):
         sarvam.ask("Q", Pick)
     assert len(fake.calls) == 1  # not asked again
     assert not cache.CACHE_DIR.exists()

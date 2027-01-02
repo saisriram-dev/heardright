@@ -2,6 +2,8 @@
 
 Docs: https://docs.sarvam.ai/api-reference/chat/chat-completions-v1
 """
+import json
+import re
 from functools import lru_cache
 
 import httpx
@@ -10,7 +12,7 @@ from app.ai import cache, calls, spend
 from app.ai.common import AIError, Answer, ServiceBusy, ask_until_it_fits, hide_keys, wait_and_retry
 from app.settings import settings
 
-MAX_TOKENS = 6000  # thinking uses these up too
+MAX_TOKENS = 20_000  # thinking uses these up too
 REASONING_EFFORT = "medium"  # the same for the Listener and the Guesser, before and after. It is part of the saved-answer key.
 
 
@@ -22,7 +24,7 @@ def make_client() -> httpx.Client:
     return httpx.Client(
         base_url="https://api.sarvam.ai",
         headers={"api-subscription-key": settings.sarvam_api_key.get_secret_value()},
-        timeout=180,
+        timeout=600,  # thinking takes long
     )
 
 
@@ -34,18 +36,39 @@ def ask(prompt: str, schema: type[Answer], vote: int = 0) -> Answer:
     model_name = settings.listener_model
     if not model_name:
         raise AIError("LISTENER_MODEL is missing. Add it to backend/.env.")
-    key = cache.make_key(model_name, prompt, None, schema.__name__, vote, effort=REASONING_EFFORT)
+    rule = json_rule(schema)
+    full_prompt = prompt + rule  # what is really sent, so it is also what the key is made from
+    key = cache.make_key(model_name, full_prompt, None, schema.__name__, vote, effort=REASONING_EFFORT)
     saved = cache.load_answer(key, schema)
     if saved is not None:
         calls.answers.append(calls.Answered(schema.__name__, model_name, saved=True))
         return saved
     cache.stop_if_cache_only(f"{model_name} ({schema.__name__})")
 
-    answer = ask_until_it_fits(lambda text: _chat(model_name, text, schema), prompt, schema, "Sarvam")
-    cache.save(key, model=model_name, prompt=prompt,
+    answer = ask_until_it_fits(lambda text: without_marks(_chat(model_name, text + rule, schema)), prompt, schema, "Sarvam")
+    cache.save(key, model=model_name, prompt=full_prompt,
                schema_name=schema.__name__, vote=vote, answer=answer.model_dump(mode="json"))
     calls.answers.append(calls.Answered(schema.__name__, model_name, saved=False))
     return answer
+
+
+def json_rule(schema: type[Answer]) -> str:
+    """The end of every prompt. We ask for JSON in words, because response_format turns the model's thinking off."""
+    whole = schema.model_json_schema()
+    boxes = whole.get("properties", {})
+    allowed = [box.get("enum") for box in boxes.values()]
+    if allowed and allowed[0] and all(same == allowed[0] for same in allowed) and all(len(str(one)) == 1 for one in allowed[0]):
+        example = ", ".join(f'"{name}": "<letter>"' for name in boxes)
+        return ("\n\nAnswer with only a JSON object, one allowed letter for each question, and no other words.\n"
+                f"Allowed letters: {', '.join(allowed[0])}\nWrite it like this: {{{example}}}")
+    return ("\n\nAnswer with only a JSON object that fits this JSON schema, and no other words:\n"
+            + json.dumps(whole, ensure_ascii=False))
+
+
+def without_marks(text: str) -> str:
+    """Some answers have ``` marks around the JSON. The schema still checks what is inside."""
+    found = re.fullmatch(r"\s*```(?:json)?(.*?)```\s*", text, re.DOTALL | re.IGNORECASE)
+    return found[1].strip() if found else text
 
 
 def _chat(model_name: str, prompt: str, schema: type[Answer]) -> str:
@@ -56,10 +79,6 @@ def _chat(model_name: str, prompt: str, schema: type[Answer]) -> str:
         "messages": [{"role": "user", "content": prompt}],
         "reasoning_effort": REASONING_EFFORT,
         "max_tokens": MAX_TOKENS,
-        "response_format": {
-            "type": "json_schema",
-            "json_schema": {"name": schema.__name__, "schema": schema.model_json_schema(), "strict": True},
-        },
     })
     usage = result["usage"]
     tokens_in, tokens_out = usage["prompt_tokens"], usage["completion_tokens"]
