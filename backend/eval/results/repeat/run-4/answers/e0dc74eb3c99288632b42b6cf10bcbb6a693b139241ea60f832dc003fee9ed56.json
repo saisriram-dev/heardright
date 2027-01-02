@@ -1,0 +1,44 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ReaderAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T15:37:54.602883+00:00",
+  "prompt": "You copy one page of a school textbook so that it can be read aloud. The page is in Telugu.\n\nSplit the page into blocks, in the order a person would read them. Leave nothing out.\nEach block has a type:\n- \"text\": a heading, paragraph, caption, list or page footer\n- \"figure\": a graph, diagram, drawing, map or photo\n- \"table\": a table. Copy its cells row by row.\n- \"question\": only a real exercise or exam question that stands on its own, for example a numbered question or one with\n  options to choose from. Keep each question together with its options.\n  A paragraph that explains something is \"text\", even if it has a question in it or ends with one.\n\nFor text, table and question blocks:\n- \"text\" is exactly what is printed, in the language it is printed in. Do not shorten, explain or translate.\n- Copy the spelling letter by letter, with every vowel sign and every joined letter as printed. Textbooks have spelling\n  mistakes: keep them. Never change a word to the usual or correct spelling. Before you answer, compare each word with the page.\n- \"en\" is a simple English version.\n\nFor figure blocks:\n- Say only what KIND of thing it is, in a few words, for example \"distance-time graph\" or \"photo of a plant\".\n  \"text\" says it in Telugu, \"en\" says it in English.\n- Never say what the figure shows: no values, no results, no labels, no colours.\n- Words printed inside a figure belong to the figure. Do not copy them and do not make a block for them.\n\n\"box_2d\" is the place of the block on the page: [ymin, xmin, ymax, xmax], normalized to 0-1000.",
+  "answer": {
+    "blocks": [
+      {
+        "type": "figure",
+        "text": "దూరం-సమయం గ్రాఫ్",
+        "en": "distance-time graph",
+        "box_2d": [
+          65,
+          252,
+          350,
+          752
+        ]
+      },
+      {
+        "type": "text",
+        "text": "సమయం t4 తో కూడా కలవడం జరుగుతోంది. రెండు వేర్వేరు సమయాల బిందువులకి, ప్రారంభబిందువు నుండీ దూరం ఒకేలా ఉంది. అందుకే గ్రాఫ్ యొక్క ఈ భాగంలోని స్థితి యొక్క సమయసాపేక్షతలో మార్పు లేదు. అంటే ఇది విశ్రాంతి స్థితిలో ఉంది. మీరు వక్రంగా ఉన్న - ABCD లు - మరియు AED లలో భేధాన్ని కనిపెట్టి, దీనిలో కుందేలుతో దేనికి సంబంధం ఉందో చెప్పగలరా?",
+        "en": "It also meets with time t4. For two different points of time, the distance from the starting point is the same. That is why there is no change in position with respect to time in this part of the graph. That means it is in a state of rest. Can you find the difference between the curves ABCD and AED, and say which of them is related to the rabbit?",
+        "box_2d": [
+          358,
+          103,
+          455,
+          897
+        ]
+      },
+      {
+        "type": "text",
+        "text": "చలనం | 21",
+        "en": "Motion | 21",
+        "box_2d": [
+          949,
+          793,
+          968,
+          888
+        ]
+      }
+    ]
+  }
+}

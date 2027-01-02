@@ -1,0 +1,153 @@
+{
+  "lesson": "hi-159",
+  "figure": "b9",
+  "kind": "swap",
+  "what": "The times of B and C changed places",
+  "description": "यह किमि और जिकि का दूरी-समय ग्राफ है। नीचे टाइम यानी समय है, सेकंड में। ऊपर की तरफ दूरी है, मीटर में।\nकिमि की लाइन 0 से चढ़कर 5 सेकंड पर पॉइंट A, यानी 600 मीटर, पहुँचती है। फिर 25 सेकंड फ्लैट रहती है, B से होकर C तक। B 30 और C 25 सेकंड पर है। फिर 10 सेकंड चढ़कर D, यानी 1000 मीटर, पहुँचती है। आगे E तक फ्लैट है।\nजिकि की लाइन 0 से 25 सेकंड में B तक चढ़ती है। वहाँ से दोनों लाइनें साथ हैं।\n0 से A सबसे खड़ा हिस्सा है।\nस्केल में सेकंड की जगह मिनट छपा है, शायद गलती से।",
+  "date": "2027-01-02T15:49:52.328585Z",
+  "models": {
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "code": false,
+  "sarvam": true,
+  "exam": false,
+  "failed": [],
+  "about_figure": [],
+  "attempts": {
+    "q1": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    "q3": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q4": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q5": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q6": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q7": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q8": {
+      "choices": [
+        3,
+        3,
+        1
+      ],
+      "passed": true
+    },
+    "q9": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q11": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    }
+  },
+  "answers": {
+    "c9bdf114a021a990914ebb4ef54545e94c096c1c18e75af25db4136155f035ee": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:49:16.165080+00:00",
+      "answer": {
+        "q1": "B",
+        "q3": "A",
+        "q4": "A",
+        "q5": "C",
+        "q6": "D",
+        "q7": "B",
+        "q8": "D",
+        "q9": "D",
+        "q11": "C"
+      }
+    },
+    "af53d27f6ae0ef2230bc2377c7f3f3662f47031a987d57b013103ea644426b78": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:49:26.989142+00:00",
+      "answer": {
+        "q1": "A",
+        "q3": "D",
+        "q4": "D",
+        "q5": "B",
+        "q6": "C",
+        "q7": "A",
+        "q8": "C",
+        "q9": "C",
+        "q11": "B"
+      }
+    },
+    "6290c1f4a981b5a3d294ef6189fe4e6d9efe7e85575f02e391e2c130b9691bf5": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:49:45.844806+00:00",
+      "answer": {
+        "q1": "D",
+        "q3": "C",
+        "q4": "C",
+        "q5": "A",
+        "q6": "B",
+        "q7": "D",
+        "q8": "A",
+        "q9": "B",
+        "q11": "A"
+      }
+    },
+    "9c58cd57382ce31daddc16af21378f38c5baf516d284328bd94b2b9ad7c0ae5a": {
+      "model": "sarvam-105b",
+      "schema": "DescriptionCheck",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:49:52.312251+00:00",
+      "answer": {
+        "good": "no"
+      }
+    }
+  }
+}

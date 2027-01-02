@@ -1,0 +1,482 @@
+{
+  "id": "clix-hare-tortoise-hi",
+  "language": "hi",
+  "class_level": 8,
+  "source": {
+    "title": "CLIx Science Student Workbook, Hindi",
+    "url": "https://www.clix.tiss.edu",
+    "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "credit": "Connected Learning Initiative (CLIx), © TISS, 2018",
+    "page": 157
+  },
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "text",
+      "order": 1,
+      "box": [
+        0.103,
+        0.066,
+        0.182,
+        0.084
+      ],
+      "content": {
+        "text": "और क्यों?",
+        "en": "And why?"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b2",
+      "type": "question",
+      "order": 2,
+      "box": [
+        0.103,
+        0.097,
+        0.614,
+        0.233
+      ],
+      "content": {
+        "text": "2. आकृति अ ब स द 18 वर्ग घेरती है। मान लीजिए एक वर्ग की ऊंचाई 1 इकाई और चौड़ाई 2 इकाई है। तो आकृति अ ब स द की ऊंचाई और चौड़ाई होगी\nक – ऊंचाई 3 इकाई, चौड़ाई 6 इकाई\nख – ऊंचाई 6 इकाई, चौड़ाई 6 इकाई\nग – ऊंचाई 6 इकाई, चौड़ाई 3 इकाई",
+        "en": "2. Figure A B C D covers 18 squares. Suppose the height of one square is 1 unit and its width is 2 units. Then the height and width of figure A B C D will be\nA – height 3 units, width 6 units\nB – height 6 units, width 6 units\nC – height 6 units, width 3 units"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b3",
+      "type": "figure",
+      "order": 3,
+      "box": [
+        0.635,
+        0.066,
+        0.879,
+        0.245
+      ],
+      "content": {
+        "text": "ग्राफ पेपर पर बनी आकृति",
+        "en": "shape drawn on graph paper"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b4",
+      "type": "question",
+      "order": 4,
+      "box": [
+        0.103,
+        0.262,
+        0.552,
+        0.378
+      ],
+      "content": {
+        "text": "3. आकृति अ ब स द की ऊंचाई 2 इकाई व चौड़ाई 3 इकाई है। इस आकृति द्वारा घेरा गया क्षेत्र होगा\nक – 6 इकाई,\nख – 6 वर्ग इकाई,\nग – 10 वर्ग इकाई",
+        "en": "3. The height of figure A B C D is 2 units and its width is 3 units. The area covered by this figure will be\nA – 6 units,\nB – 6 square units,\nC – 10 square units"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b5",
+      "type": "figure",
+      "order": 5,
+      "box": [
+        0.582,
+        0.26,
+        0.895,
+        0.426
+      ],
+      "content": {
+        "text": "ग्राफ पेपर पर बनी आकृति",
+        "en": "shape drawn on graph paper"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b6",
+      "type": "text",
+      "order": 6,
+      "box": [
+        0.103,
+        0.402,
+        0.337,
+        0.425
+      ],
+      "content": {
+        "text": "5.3 ग्राफ की व्याख्या",
+        "en": "5.3 Explaining a graph"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b7",
+      "type": "text",
+      "order": 7,
+      "box": [
+        0.103,
+        0.438,
+        0.341,
+        0.458
+      ],
+      "content": {
+        "text": "कछुए और खरगोश की दौड़",
+        "en": "The race of the tortoise and the rabbit"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b8",
+      "type": "text",
+      "order": 8,
+      "box": [
+        0.103,
+        0.469,
+        0.884,
+        0.527
+      ],
+      "content": {
+        "text": "शुरुआत सबकी सुनी हुई मशहूर कहानी कछुए और खरगोश की दौड़ से करते हैं। इस कहानी में खरगोश अपेक्षाकृत तेज़ दौड़ लगाता है और बीच रास्ते में आराम फरमाता है। वहीं कछुआ धीमी गति के साथ दौड़ता है लेकिन इसी तरह अंतिम बिन्दु तक चलता रहता है। और अंत में धीमा किन्तु नियमित धावक दौड़ जीतता है।",
+        "en": "Let us begin with the famous story everyone has heard, the race of the tortoise and the rabbit. In this story the rabbit runs faster and rests midway. The tortoise runs at a slow speed but keeps going like this to the final point. And in the end the slow but steady runner wins the race."
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b9",
+      "type": "text",
+      "order": 9,
+      "box": [
+        0.103,
+        0.54,
+        0.714,
+        0.558
+      ],
+      "content": {
+        "text": "नीचे दिए ग्राफ में खरगोश और कछुएं की दौड़ की कहानी को ग्राफ में दर्शाया गया है।",
+        "en": "In the graph given below, the story of the race of the rabbit and the tortoise is shown in a graph."
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b10",
+      "type": "text",
+      "order": 10,
+      "box": [
+        0.103,
+        0.57,
+        0.866,
+        0.608
+      ],
+      "content": {
+        "text": "अपने दोस्त को बताओ कि एक दूसरे की तुलना में खरगोश और कछुआ पूरे समय किस तरह गतिशील रहे। आपको यह जानना ज़रूरी है कि किस तरह ग्राफ की व्याख्या की जाती है।",
+        "en": "Tell your friend how the rabbit and the tortoise moved during the whole time compared with each other. You need to know how a graph is explained."
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b11",
+      "type": "text",
+      "order": 11,
+      "box": [
+        0.103,
+        0.62,
+        0.32,
+        0.78
+      ],
+      "content": {
+        "text": "ग्राफ के अ-ब रेखाखंड पर दूरी d₁ व d₂ का मिलान समय t₁ व t₂ से हो रहा है जो समय के साथ स्थिति परिवर्तन को दर्शा रहा है।इसका मतलब हुआ कि ग्राफ में रेखाखंड AB गतिशीलता का प्रतिनिधित्व कर रहा है।",
+        "en": "On line segment A-B of the graph, distances d₁ and d₂ match times t₁ and t₂, which shows the change of position with time. This means that line segment AB in the graph represents motion."
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b12",
+      "type": "text",
+      "order": 12,
+      "box": [
+        0.103,
+        0.792,
+        0.329,
+        0.913
+      ],
+      "content": {
+        "text": "इसी तरह, रेखाखंड CD और AE भी गतिशीलता को दर्शा रहे हैं। अब आप रेखाखंड BC को देखिए। शुरूआती बिन्दु से दूरी d₃ मिलान कर रही है समय t₃ से। आगे चले तो, दूरी d₃ समय",
+        "en": "In the same way, line segments CD and AE also show motion. Now look at line segment BC. The distance d₃ from the starting point matches time t₃. Going further, distance d₃ time"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b13",
+      "type": "figure",
+      "order": 13,
+      "box": [
+        0.37,
+        0.624,
+        0.89,
+        0.934
+      ],
+      "content": {
+        "text": "दूरी-समय ग्राफ",
+        "en": "distance-time graph"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b14",
+      "type": "text",
+      "order": 14,
+      "box": [
+        0.829,
+        0.955,
+        0.905,
+        0.973
+      ],
+      "content": {
+        "text": "गति | 149",
+        "en": "Motion | 149"
+      },
+      "existing_alt": null
+    }
+  ],
+  "descriptions": [
+    {
+      "block_id": "b3",
+      "description": {
+        "text": "यह ग्राफ पेपर पर बनी एक आकृति है, यानी एक shape। इसमें दो चीज़ें हैं: बाईं तरफ एक बड़ा, खड़ा आयत, यानी rectangle, और दाईं तरफ ऊपर एक छोटा चौकोर खाना।\n\nबड़े rectangle के चार कोने हैं। ऊपर बाएँ A, ऊपर दाएँ B, नीचे दाएँ C और नीचे बाएँ D। A से B तक की चौड़ाई छोटे चौकोर जैसे 3 खानों के बराबर है। B से C तक की ऊँचाई ऐसे 6 खानों के बराबर है।\n\nछोटे चौकोर के बाईं तरफ ऊपर-नीचे का तीर है। उस पर यूनिट लिखा है। उसका नंबर धुंधला है, शायद 1 है। चौकोर के नीचे बाएँ-दाएँ का तीर है। उसका लेबल भी धुंधला है, शायद 2 यूनिट है।",
+        "en": "This is a shape drawn on graph paper. It has two things: on the left a big, upright rectangle, and on the right, towards the top, a small square box.\n\nThe big rectangle has four corners. Top left is A, top right is B, bottom right is C and bottom left is D. The width from A to B is equal to 3 boxes like the small square. The height from B to C is equal to 6 such boxes.\n\nOn the left of the small square there is an up-down arrow. \"Unit\" is written on it. Its number is blurred, it is perhaps 1. Below the square there is a left-right arrow. Its label is also blurred, it is perhaps 2 units."
+      },
+      "words": 113,
+      "tries": 1,
+      "state": "proposed"
+    },
+    {
+      "block_id": "b5",
+      "description": {
+        "text": "यह ग्राफ पेपर पर बना एक रेक्टेंगल, यानी आयत है। इसमें कोई axis नहीं है। ऊपर बाएँ कोने पर A और ऊपर दाएँ कोने पर B लिखा है। नीचे दाएँ कोने पर C और नीचे बाएँ कोने पर D है। ऊपर की लाइन A से B तक सीधी दाईं ओर जाती है। इसकी लंबाई का लेबल धुंधला है, पर 3 units जैसा लगता है। बाईं लाइन A से D तक सीधी नीचे जाती है। इस पर 2 units लिखा है। ग्राफ के खानों में A से B की लंबाई, A से D की दोगुनी है। यह 3 और 2 से मेल नहीं खाता, इसलिए शायद लेबल छपने में गलती है।",
+        "en": "This is a rectangle drawn on graph paper. It has no axes. A is written at the top left corner and B at the top right corner. C is at the bottom right corner and D at the bottom left corner. The top line goes straight to the right from A to B. The label for its length is blurred, but it seems to be 3 units. The left line goes straight down from A to D. It is marked 2 units. In graph squares, the length from A to B is double that from A to D. This does not match 3 and 2, so there may be a printing mistake in the labels."
+      },
+      "words": 110,
+      "tries": 1,
+      "state": "proposed"
+    },
+    {
+      "block_id": "b13",
+      "description": {
+        "text": "यह खरगोश और कछुए का डिस्टेंस-टाइम ग्राफ है। नीचे X एक्सिस पर टाइम है, 0 से 13 मिनट। खड़ी Y एक्सिस पर दूरी है, 0 से 100 मीटर।\n\nखरगोश की लाइन A, यानी 0 से शुरू होती है। t₁ आधे मिनट पर d₁ 10 मीटर है। t₂ 1 मिनट पर d₂ 20 मीटर है। t₃ 3 मिनट पर लाइन B तक चढ़ती है, d₃ 60 मीटर। फिर 7 मिनट फ्लैट रहकर C पहुँचती है, t₅ 10 मिनट पर। बीच में t₄ 4 मिनट है। फिर करीब डेढ़ मिनट में D, 100 मीटर तक चढ़ती है।\n\nकछुए की लाइन A से 10 मिनट में E, 100 मीटर तक चढ़ती है। फिर 12 मिनट तक फ्लैट है।\n\nदोनों 6 मिनट, 60 मीटर पर मिलती हैं। CD सबसे खड़ी है।",
+        "en": "This is a distance-time graph of the rabbit and the tortoise. Along the bottom, the X axis has time, 0 to 13 minutes. The upright Y axis has distance, 0 to 100 meters.\n\nThe rabbit's line starts at A, that is, 0. At t₁, half a minute, d₁ is 10 meters. At t₂, 1 minute, d₂ is 20 meters. At t₃, 3 minutes, the line has climbed to B, d₃, 60 meters. Then it stays flat for 7 minutes and reaches C, at t₅, 10 minutes. In between, t₄ is 4 minutes. Then in about one and a half minutes it climbs to D, 100 meters.\n\nThe tortoise's line climbs from A to E, 100 meters, in 10 minutes. Then it is flat until 12 minutes.\n\nThe two meet at 6 minutes, 60 meters. CD is the steepest."
+      },
+      "words": 127,
+      "tries": 1,
+      "state": "proposed"
+    }
+  ],
+  "exam": [
+    {
+      "id": "q1",
+      "ask": {
+        "text": "दूरी-समय ग्राफ में बिन्दु B से बिन्दु C तक कितना समय बीता?",
+        "en": "In the distance-time graph, how much time passed from point B to point C?"
+      },
+      "options": [
+        {
+          "text": "6 मिनट",
+          "en": "6 minutes"
+        },
+        {
+          "text": "3 मिनट",
+          "en": "3 minutes"
+        },
+        {
+          "text": "10 मिनट",
+          "en": "10 minutes"
+        },
+        {
+          "text": "7 मिनट",
+          "en": "7 minutes"
+        }
+      ],
+      "answer": 3,
+      "about": "b13",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": true
+    },
+    {
+      "id": "q3",
+      "ask": {
+        "text": "दूरी-समय ग्राफ में बिन्दु B और C के बीच, खरगोश और कछुए की रेखाएँ किस समय पर एक-दूसरे को काटती हैं?",
+        "en": "In the distance-time graph, between points B and C, at what time do the lines of the rabbit and the tortoise cross each other?"
+      },
+      "options": [
+        {
+          "text": "8 मिनट पर",
+          "en": "At 8 minutes"
+        },
+        {
+          "text": "6 मिनट पर",
+          "en": "At 6 minutes"
+        },
+        {
+          "text": "5 मिनट पर",
+          "en": "At 5 minutes"
+        },
+        {
+          "text": "4 मिनट पर",
+          "en": "At 4 minutes"
+        }
+      ],
+      "answer": 1,
+      "about": "b13",
+      "kind": "position",
+      "written_by": "ai",
+      "kept": true
+    },
+    {
+      "id": "q6",
+      "ask": {
+        "text": "ग्राफ में समय t₃ पर खरगोश और कछुए के बीच कितनी दूरी थी?",
+        "en": "In the graph, how far apart were the rabbit and the tortoise at time t₃?"
+      },
+      "options": [
+        {
+          "text": "30 मीटर",
+          "en": "30 metres"
+        },
+        {
+          "text": "20 मीटर",
+          "en": "20 metres"
+        },
+        {
+          "text": "40 मीटर",
+          "en": "40 metres"
+        },
+        {
+          "text": "10 मीटर",
+          "en": "10 metres"
+        }
+      ],
+      "answer": 0,
+      "about": "b13",
+      "kind": "comparison",
+      "written_by": "ai",
+      "kept": true
+    },
+    {
+      "id": "q9",
+      "ask": {
+        "text": "ग्राफ में बिन्दु C से D तक खरगोश ने कितनी दूरी तय की?",
+        "en": "In the graph, how much distance did the rabbit cover from point C to D?"
+      },
+      "options": [
+        {
+          "text": "40 मीटर",
+          "en": "40 metres"
+        },
+        {
+          "text": "20 मीटर",
+          "en": "20 metres"
+        },
+        {
+          "text": "30 मीटर",
+          "en": "30 metres"
+        },
+        {
+          "text": "60 मीटर",
+          "en": "60 metres"
+        }
+      ],
+      "answer": 0,
+      "about": "b13",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": true
+    },
+    {
+      "id": "q10",
+      "ask": {
+        "text": "ग्राफ में कौन-सा बिन्दु C के ठीक ऊपर, उसी समय पर है?",
+        "en": "In the graph, which point is exactly above C, at the same time?"
+      },
+      "options": [
+        {
+          "text": "बिन्दु E",
+          "en": "Point E"
+        },
+        {
+          "text": "बिन्दु A",
+          "en": "Point A"
+        },
+        {
+          "text": "बिन्दु B",
+          "en": "Point B"
+        },
+        {
+          "text": "बिन्दु D",
+          "en": "Point D"
+        }
+      ],
+      "answer": 0,
+      "about": "b13",
+      "kind": "position",
+      "written_by": "ai",
+      "kept": true
+    },
+    {
+      "id": "q11",
+      "ask": {
+        "text": "प्रश्न 2 में आकृति अ ब स द कितने वर्ग घेरती है?",
+        "en": "In question 2, how many squares does figure A B C D cover?"
+      },
+      "options": [
+        {
+          "text": "24 वर्ग",
+          "en": "24 squares"
+        },
+        {
+          "text": "12 वर्ग",
+          "en": "12 squares"
+        },
+        {
+          "text": "15 वर्ग",
+          "en": "15 squares"
+        },
+        {
+          "text": "18 वर्ग",
+          "en": "18 squares"
+        }
+      ],
+      "answer": 3,
+      "about": "b2",
+      "kind": "text",
+      "written_by": "ai",
+      "kept": true
+    },
+    {
+      "id": "q12",
+      "ask": {
+        "text": "प्रश्न 2 के चित्र में दाईं ओर एक छोटा वर्ग बना है। ऐसे कितने वर्ग भुजा AB के साथ एक पंक्ति में आएँगे?",
+        "en": "In the picture of question 2, a small square is drawn on the right. How many such squares will fit in one row along side AB?"
+      },
+      "options": [
+        {
+          "text": "2 वर्ग",
+          "en": "2 squares"
+        },
+        {
+          "text": "4 वर्ग",
+          "en": "4 squares"
+        },
+        {
+          "text": "6 वर्ग",
+          "en": "6 squares"
+        },
+        {
+          "text": "3 वर्ग",
+          "en": "3 squares"
+        }
+      ],
+      "answer": 3,
+      "about": "b3",
+      "kind": "comparison",
+      "written_by": "ai",
+      "kept": true
+    }
+  ]
+}

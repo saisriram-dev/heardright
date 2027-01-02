@@ -1,0 +1,120 @@
+{
+  "lesson": "te-82",
+  "figure": "b2",
+  "kind": "direction",
+  "what": "The rectangle lies flat instead of standing upright",
+  "description": "ఇది గ్రాఫ్ పేపర్ మీద గీసిన బొమ్మ. ఎడమ వైపు ఒక పెద్ద రెక్టాంగిల్, కుడి వైపు ఒక చిన్న స్క్వేర్ ఉన్నాయి. యాక్సిస్‌లు లేవు.\n\nరెక్టాంగిల్ అడ్డంగా, పొడవుగా ఉంది. దాని పైన ఎడమ మూల A, పైన కుడి మూల B. కింద కుడి మూల C, కింద ఎడమ మూల D.\n\nచిన్న స్క్వేర్ B కి కుడి వైపు, కొంచెం దూరంలో ఉంది. రెండింటి పై అంచులు ఒకే ఎత్తులో ఉన్నాయి. స్క్వేర్ ఎడమ పక్కన దాని ఎత్తు చూపే బాణాలు ఉన్నాయి. అక్కడి లేబుల్ మసకగా ఉంది, \"1 Unit\" లా కనిపిస్తుంది. స్క్వేర్ కింద దాని వెడల్పు చూపే బాణం ఉంది. అక్కడ \"Units\" అని ఉంది, కానీ నంబర్ స్పష్టంగా లేదు.\n\nఇప్పుడు రెండింటినీ పోలిస్తే, A నుంచి B వరకు వెడల్పు మూడు చిన్న స్క్వేర్‌లంత ఉంది. A నుంచి D వరకు ఎత్తు ఆరు చిన్న స్క్వేర్‌లంత ఉంది. అంటే రెక్టాంగిల్ ఎత్తు దాని వెడల్పుకి రెండింతలు.",
+  "date": "2027-01-02T15:46:04.447596Z",
+  "models": {
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "code": false,
+  "sarvam": true,
+  "exam": false,
+  "failed": [],
+  "about_figure": [],
+  "attempts": {
+    "q3": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q4": {
+      "choices": [
+        4,
+        4,
+        4
+      ],
+      "passed": false
+    },
+    "q5": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q7": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q11": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    "q12": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    }
+  },
+  "answers": {
+    "f44e3564b1e62e2bd64eba8e88dccdcb205b89c6180c9892e888d4b7de076281": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:45:25.610726+00:00",
+      "answer": {
+        "q3": "A",
+        "q4": "E",
+        "q5": "A",
+        "q7": "B",
+        "q11": "D",
+        "q12": "C"
+      }
+    },
+    "58fdcc9ad966b02dcde54edcec64e481877461bed1c29b1d3581d08022a25a8b": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:45:35.636850+00:00",
+      "answer": {
+        "q3": "D",
+        "q4": "E",
+        "q5": "D",
+        "q7": "A",
+        "q11": "C",
+        "q12": "B"
+      }
+    },
+    "abae7349f8e26dac7222bf3e240d0fef9772fa2128a9fd4a5b4e63bbe766f100": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:45:50.006891+00:00",
+      "answer": {
+        "q3": "C",
+        "q4": "E",
+        "q5": "C",
+        "q7": "D",
+        "q11": "B",
+        "q12": "A"
+      }
+    },
+    "74ebe00a0ee7daf08347e537f6decfd1a1192a223b3f74563a33dbbee0b3005d": {
+      "model": "sarvam-105b",
+      "schema": "DescriptionCheck",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:46:04.433585+00:00",
+      "answer": {
+        "good": "no"
+      }
+    }
+  }
+}

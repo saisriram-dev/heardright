@@ -1,0 +1,14 @@
+{
+  "model": "sarvam-105b",
+  "schema": "ListenerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T15:51:23.416603+00:00",
+  "prompt": "You are a student. A lesson in Telugu was read aloud to you. These are all the words you heard:\n\n<lesson>\nయూనిట్ 6\nరన్ కిట్టి రన్\nఇది బయో-మెకానిక్ అనే కంప్యూటర్ గేమ్ స్క్రీన్, లెవెల్ 3. పైన 60 మీటర్ల ట్రాక్ ఉంది. ఎలుక 40 మీటర్ల దగ్గర, పిల్లి 20 మీటర్ల కంటే వెనుక ఉన్నాయి. ఇద్దరి డిలే 0 సెకన్లు. స్పీడ్ కంట్రోల్ 20 దగ్గర ఉంది. కింద రెండు గ్రాఫ్‌లు. అడ్డంగా టైమ్, 30 సెకన్ల వరకు. మొదటి గ్రాఫ్‌లో నిలువుగా పొజిషన్, 60 మీటర్ల వరకు. ఎలుక లైన్ 60 నుంచి 4 సెకన్లలో 0కి తగ్గుతుంది. పిల్లి లైన్ 2 సెకన్ల వరకు 0 దగ్గర ఫ్లాట్, తర్వాత 5 సెకన్లకు 60కి చేరుతుంది. ఇదే ఎక్కువ స్టీప్. రెండో గ్రాఫ్‌లో నిలువుగా స్పీడ్, 60 మీటర్స్ పర్ సెకండ్ వరకు. ఎలుక 4 సెకన్ల వరకు 15 దగ్గర ఫ్లాట్. పిల్లి 2 సెకన్ల వరకు 0, తర్వాత 5 సెకన్ల వరకు 20. చివర టూ లేట్, ఆన్ టైమ్, టూ సూన్, గో బటన్లు.\nఇప్పుడు మనం ఒక ఆట ఆడదాం. మీరు ఆటను ఎలా ఆడాలో తెలుసుకోవడానికి మొదట సూచనలు తెలుసుకోవడం అవసరం.\nఇది ఇద్దరు ఆటగాళ్ల ఆట, మొదటి మీరు ఒక భాగస్వామిని ఎంచుకోవాలి. ప్రతి భాగస్వామి ఆడవలసిన ఆట కూడా మీరు అర్థం చేసుకోవాలి.\nఆడేటప్పుడు మీ భాగస్వామితో ఏదైనా చర్చించడానికి మీకు స్వేఛ్చ ఉంది.\nసంతోషంగా ఆడండి.\nచలనం | 29\n</lesson>\n\nAnswer every question using only the words in the lesson above.\n- Do not use general knowledge, and do not guess.\n- You may work out an answer from what the lesson says: compare, add, subtract, or follow what happens between two times.\n- If the answer is not said and cannot be worked out from the words, choose E.\n\nq2. ఆట తెర పైభాగంలో మధ్యలో పెద్ద అక్షరాలతో ఏ పేరు ఉంది?\nA. MOTION-MASTER\nB. ROBO-RUNNER\nC. BIO-MECHANIC\nD. SPEED-RACER\nE. పాఠంలో చెప్పలేదు\n\nq3. ఎలుక ఉన్న పై వరుసకు ఎడమవైపు పెట్టెలో ఎంత వేగం రాసి ఉంది?\nA. 25 m/s\nB. 10 m/s\nC. 15 m/s\nD. 20 m/s\nE. పాఠంలో చెప్పలేదు\n\nq5. పరుగు దారిపై ఎలుక బొమ్మ దేనికి దగ్గరగా ఉంది?\nA. 20M గుర్తు\nB. 40M గుర్తు\nC. 60M గుర్తు\nD. ప్రారంభ గీత\nE. పాఠంలో చెప్పలేదు\n\nq6. పరుగు దారిపై పిల్లి బొమ్మ ఎక్కడ ఉంది?\nA. 20M, 40M గుర్తుల మధ్య\nB. ప్రారంభ గీత, 20M గుర్తు మధ్య\nC. 40M, 60M గుర్తుల మధ్య\nD. 60M గుర్తు దాటిన తర్వాత\nE. పాఠంలో చెప్పలేదు\n\nq9. ఆట తెరపై ఉన్న సూచన ప్రకారం, Mechitty ముగింపు గీతను ఎప్పుడు చేరాలి?\nA. Mechamouse బయలుదేరే ముందే\nB. Mechamouse కంటే కొంచెం తర్వాత\nC. Mechamouse చేరే సమయానికే\nD. Mechamouse కంటే కొంచెం ముందు\nE. పాఠంలో చెప్పలేదు\n\nAnswer with only a JSON object, one allowed letter for each question, and no other words.\nAllowed letters: A, B, C, D, E\nWrite it like this: {\"q2\": \"<letter>\", \"q3\": \"<letter>\", \"q5\": \"<letter>\", \"q6\": \"<letter>\", \"q9\": \"<letter>\"}",
+  "answer": {
+    "q2": "C",
+    "q3": "E",
+    "q5": "B",
+    "q6": "B",
+    "q9": "E"
+  }
+}

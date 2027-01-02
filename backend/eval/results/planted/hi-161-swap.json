@@ -1,0 +1,164 @@
+{
+  "lesson": "hi-161",
+  "figure": "b7",
+  "kind": "swap",
+  "what": "The axis names X and Y changed places",
+  "description": "यह speed और time का ग्राफ है, यानी गति-समय ग्राफ। नीचे बाएँ से दाएँ Y लाइन पर टाइम है, मिनट में। इस पर 0 से 7 तक के नंबर हैं। नीचे से ऊपर X लाइन पर स्पीड है। इस पर 0, 20, 40, 60 और 80 लिखे हैं। स्पीड की यूनिट सिर्फ़ किलोमीटर छपी है। यह छपाई की गलती लगती है, क्योंकि इसमें समय नहीं लिखा है। ग्राफ में स्पीड की एक ही लाइन है। यह 0 मिनट पर, 60 से शुरू होती है। फिर दाईं ओर एकदम फ्लैट चलती है। यह 7 मिनट के थोड़ा आगे, करीब साढ़े 7 मिनट पर खत्म होती है। वहाँ भी स्पीड 60 ही है।",
+  "date": "2027-01-02T15:50:13.882446Z",
+  "models": {
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "code": false,
+  "sarvam": true,
+  "exam": false,
+  "failed": [],
+  "about_figure": [],
+  "attempts": {
+    "q1": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q2": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q9": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    "q10": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q12": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q14": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q15": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q16": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q18": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q19": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    }
+  },
+  "answers": {
+    "12d67b08a37f89e14c2f2431460caf0f149a97be44dccd348ec588353606eca5": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:49:43.666060+00:00",
+      "answer": {
+        "q1": "A",
+        "q2": "C",
+        "q9": "A",
+        "q10": "B",
+        "q12": "D",
+        "q14": "C",
+        "q15": "C",
+        "q16": "A",
+        "q18": "B",
+        "q19": "C"
+      }
+    },
+    "190d256049ca0f5633bb6c2a99453cf48355935469f14e536a5915dd95354988": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:49:56.444941+00:00",
+      "answer": {
+        "q1": "D",
+        "q2": "B",
+        "q9": "D",
+        "q10": "A",
+        "q12": "C",
+        "q14": "B",
+        "q15": "B",
+        "q16": "D",
+        "q18": "A",
+        "q19": "B"
+      }
+    },
+    "72c293c6100b2518a36059619507381c759d80518706687abcf02e3b7411f893": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:50:10.227954+00:00",
+      "answer": {
+        "q1": "C",
+        "q2": "A",
+        "q9": "C",
+        "q10": "D",
+        "q12": "B",
+        "q14": "A",
+        "q15": "A",
+        "q16": "C",
+        "q18": "D",
+        "q19": "A"
+      }
+    },
+    "0f6ef70f3a2649d7e0c87f26d1802b09dc2f1481065ac4bd290e48bed30b66a1": {
+      "model": "sarvam-105b",
+      "schema": "DescriptionCheck",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:50:13.867124+00:00",
+      "answer": {
+        "good": "no"
+      }
+    }
+  }
+}

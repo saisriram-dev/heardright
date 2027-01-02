@@ -1,6 +1,6 @@
 {
   "id": "clix-hare-tortoise-hi",
-  "state": "failed",
+  "state": "done",
   "steps": [
     {
       "name": "read_page",
@@ -24,20 +24,20 @@
     },
     {
       "name": "describe",
-      "state": "failed",
-      "detail": "This step did not finish."
+      "state": "done",
+      "detail": "Described 3 figures."
     },
     {
       "name": "listen_after",
-      "state": "waiting",
-      "detail": ""
+      "state": "done",
+      "detail": "With descriptions, the Listener got 7 of 7 questions right."
     },
     {
       "name": "speak",
-      "state": "waiting",
-      "detail": ""
+      "state": "done",
+      "detail": "Made audio of the lesson before and after."
     }
   ],
-  "report_id": null,
-  "error": "Claude answered twice in the wrong shape for DescriberAnswer. Last problem: text: Value error, the description has 124 words, but it must have fewer than 120 Everything finished so far is saved. Start the same run again to carry on from here."
+  "report_id": "clix-hare-tortoise-hi",
+  "error": null
 }

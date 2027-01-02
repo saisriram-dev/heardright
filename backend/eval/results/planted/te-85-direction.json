@@ -1,0 +1,164 @@
+{
+  "lesson": "te-85",
+  "figure": "b1",
+  "kind": "direction",
+  "what": "The second line goes up instead of staying flat",
+  "description": "ఇది డిస్టెన్స్-టైమ్ గ్రాఫ్, అంటే దూరం, సమయం చూపే గ్రాఫ్. అడ్డంగా ఉన్న X యాక్సిస్ మీద టైమ్, నిమిషాల్లో ఉంది. అది 12 గంటల నుండి 1 గంట వరకు ఉంది. నిలువుగా ఉన్న Y యాక్సిస్ మీద దూరం, 0 నుండి 30 కిలోమీటర్ల వరకు ఉంది. స్కేల్ ఇలా ఉంది: X యాక్సిస్ మీద 10 గడులకు 5 నిమిషాలు, Y యాక్సిస్ మీద 10 గడులకు 10 కిలోమీటర్లు.\n\nమొదటి లైన్ 12 గంటల దగ్గర, 0 కిలోమీటర్ల నుండి మొదలవుతుంది. అది నేరుగా కుడివైపు పైకి వెళ్తుంది. 15 నిమిషాల దగ్గర, 15 కిలోమీటర్ల వద్ద ఆగుతుంది.\n\nరెండో లైన్ 20 నిమిషాల దగ్గర, 10 కిలోమీటర్ల వద్ద మొదలవుతుంది. అది పైకి 40 నిమిషాల వరకు, అంటే 20 నిమిషాల పాటు వెళ్తుంది.\n\nచివర్లో 1 గంట దగ్గర, 20 కిలోమీటర్ల వద్ద ఒక పాయింట్ మాత్రమే ఉంది.\n\nఈ రెండు లైన్లు, ఆ పాయింట్ ఒకదానితో ఒకటి కలవవు.",
+  "date": "2027-01-02T15:47:19.193443Z",
+  "models": {
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "code": false,
+  "sarvam": true,
+  "exam": false,
+  "failed": [],
+  "about_figure": [],
+  "attempts": {
+    "q3": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q4": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q5": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q6": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q7": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    "q8": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    "q9": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q10": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q11": {
+      "choices": [
+        4,
+        4,
+        4
+      ],
+      "passed": false
+    },
+    "q12": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    }
+  },
+  "answers": {
+    "07a1f0c60f56f433e0c15a36334fdc83938cc9acaa10ee68cadcc91c15e238a6": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:46:26.188202+00:00",
+      "answer": {
+        "q3": "A",
+        "q4": "A",
+        "q5": "A",
+        "q6": "B",
+        "q7": "C",
+        "q8": "C",
+        "q9": "C",
+        "q10": "B",
+        "q11": "E",
+        "q12": "C"
+      }
+    },
+    "c0edc21c7e172b4af16d293aaf8c1cff3ce69178e43e2a2d7cc75919f9ec84c1": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:46:53.999427+00:00",
+      "answer": {
+        "q3": "D",
+        "q4": "D",
+        "q5": "D",
+        "q6": "A",
+        "q7": "B",
+        "q8": "B",
+        "q9": "B",
+        "q10": "A",
+        "q11": "E",
+        "q12": "B"
+      }
+    },
+    "de4d8ae6b2944f97b1bd145415b59e4a7b454bec082af7eefe959add9c700aa1": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:47:06.381188+00:00",
+      "answer": {
+        "q3": "C",
+        "q4": "C",
+        "q5": "C",
+        "q6": "D",
+        "q7": "A",
+        "q8": "A",
+        "q9": "A",
+        "q10": "D",
+        "q11": "E",
+        "q12": "A"
+      }
+    },
+    "400987438e9a55c489aa82d1915ebd49f3868d4f3bcd9461ac91cec0659a496c": {
+      "model": "sarvam-105b",
+      "schema": "DescriptionCheck",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:47:19.178195+00:00",
+      "answer": {
+        "good": "no"
+      }
+    }
+  }
+}

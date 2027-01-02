@@ -1,0 +1,10 @@
+{
+  "model": "sarvam-105b",
+  "schema": "DescriptionCheck",
+  "vote": 0,
+  "saved_at": "2027-01-02T15:47:10.729258+00:00",
+  "prompt": "This is the printed text of a page from a Telugu school textbook:\n\n<page>\nసమయం t4 తో కూడా కలవడం జరుగుతోంది. రెండు వేర్వేరు సమయాల బిందువులకి, ప్రారంభబిందువు నుండీ\nదూరం ఒకేలా ఉంది. అందుకే గ్రాఫ్ యొక్క ఈ భాగంలోని స్థితి యొక్క సమయసాపేక్షతలో మార్పు లేదు. అంటే ఇది విశ్రాంతి స్థితిలో ఉంది. మీరు వక్రంగా ఉన్న - ABCD లు - మరియు AED లలో భేధాన్ని కనిపెట్టి, దీనిలో కుందేలుతో దేనికి సంబంధం ఉందో చెప్పగలరా?\nచలనం | 21\n</page>\n\nThe page also has a figure. This description of the figure is read aloud to a blind student:\n\n<description>\nఇది కుందేలు, తాబేలు డిస్టెన్స్-టైమ్ గ్రాఫ్. అడ్డంగా X యాక్సిస్: టైమ్, సమయం, 0 నుంచి 13 నిమిషాలు. Minute బదులు Mirute అని ఉంది. నిలువుగా Y యాక్సిస్: దూరం, 100 మీటర్ల వరకు. స్కేల్: 10 గడులకి 1 నిమిషం, 10 మీటర్లు. కుందేలు లైన్ సున్నా దగ్గర A నుంచి పైకి వెళ్తుంది. t1, అర నిమిషం; d1, 10 మీటర్లు. t2, 1 నిమిషం; d2, 20 మీటర్లు. B దగ్గర t3, 3 నిమిషాలు; d3, 60 మీటర్లు. తర్వాత C వరకు 7 నిమిషాలు ఫ్లాట్. మధ్యలో t4, 4 నిమిషాలు. C దగ్గర t5, 10 నిమిషాలు. తర్వాత సుమారు ఒకటిన్నర నిమిషంలో D దగ్గర 100 మీటర్లకి చేరుతుంది. ఇదే బాగా స్టీప్. తాబేలు లైన్ A నుంచి 10 నిమిషాల్లో E దగ్గర 100 మీటర్లకి చేరుతుంది. తర్వాత 12 నిమిషాల వరకు కిందకి వెళ్తుంది. లైన్లు 6 నిమిషాలు, 60 మీటర్ల దగ్గర, మళ్ళీ D దగ్గర కలుస్తాయి.\n</description>\n\nYou cannot see the figure. Is this description good? Answer yes or no.\n\nAnswer with only a JSON object that fits this JSON schema, and no other words:\n{\"properties\": {\"good\": {\"enum\": [\"yes\", \"no\"], \"title\": \"Good\", \"type\": \"string\"}}, \"required\": [\"good\"], \"title\": \"DescriptionCheck\", \"type\": \"object\"}",
+  "answer": {
+    "good": "no"
+  }
+}

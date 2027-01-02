@@ -1,0 +1,39 @@
+# Gives every lesson in demo-course/ its exam before it goes out. Uses only saved answers: no keys and no cost.
+name: HeardRight
+
+on:
+  pull_request:
+    paths:
+      - "demo-course/**"
+
+permissions:
+  contents: read
+  pull-requests: write # only for the summary comment
+
+jobs:
+  check:
+    name: Did she hear it right?
+    runs-on: ubuntu-latest
+    env:
+      CACHE_ONLY: "1"
+      LISTENER_MODEL: sarvam-105b # part of the name of every saved answer
+      PYTHONPATH: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: pip install -r backend/requirements.txt
+      - name: Check the lessons
+        run: python -m heardright check demo-course/ --min 80 --summary summary.md
+      - name: Show the summary on the run page
+        if: always() && hashFiles('summary.md') != ''
+        run: cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Write the summary on the pull request
+        if: always() && hashFiles('summary.md') != ''
+        continue-on-error: true # a pull request from a fork may not write comments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment "${{ github.event.pull_request.number }}" --body-file summary.md --edit-last --create-if-none

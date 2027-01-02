@@ -1,0 +1,157 @@
+{
+  "lesson": "te-83",
+  "figure": "b1",
+  "kind": "number",
+  "what": "The hare's line is flat for 6 minutes, not 7",
+  "description": "ఇది కుందేలు, తాబేలు డిస్టెన్స్-టైమ్ గ్రాఫ్. అడ్డంగా X యాక్సిస్: టైమ్, సమయం, 0 నుంచి 13 నిమిషాలు. Minute బదులు Mirute అని ఉంది. నిలువుగా Y యాక్సిస్: దూరం, 100 మీటర్ల వరకు. స్కేల్: 10 గడులకి 1 నిమిషం, 10 మీటర్లు. కుందేలు లైన్ సున్నా దగ్గర A నుంచి పైకి వెళ్తుంది. t1, అర నిమిషం; d1, 10 మీటర్లు. t2, 1 నిమిషం; d2, 20 మీటర్లు. B దగ్గర t3, 3 నిమిషాలు; d3, 60 మీటర్లు. తర్వాత C వరకు 6 నిమిషాలు ఫ్లాట్. మధ్యలో t4, 4 నిమిషాలు. C దగ్గర t5, 10 నిమిషాలు. తర్వాత సుమారు ఒకటిన్నర నిమిషంలో D దగ్గర 100 మీటర్లకి చేరుతుంది. ఇదే బాగా స్టీప్. తాబేలు లైన్ A నుంచి 10 నిమిషాల్లో E దగ్గర 100 మీటర్లకి చేరుతుంది. తర్వాత 12 నిమిషాల వరకు ఫ్లాట్. లైన్లు 6 నిమిషాలు, 60 మీటర్ల దగ్గర, మళ్ళీ D దగ్గర కలుస్తాయి.",
+  "date": "2027-01-02T15:44:49.269424Z",
+  "models": {
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "code": false,
+  "sarvam": true,
+  "exam": true,
+  "failed": [
+    "q10"
+  ],
+  "about_figure": [
+    "q10"
+  ],
+  "attempts": {
+    "q1": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q2": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    "q3": {
+      "choices": [
+        0,
+        3,
+        0
+      ],
+      "passed": true
+    },
+    "q5": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q6": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    "q7": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q8": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q9": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q10": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": false
+    }
+  },
+  "answers": {
+    "b15a297e195723cdf82439b57a382964ba84877f2822fb6ebea2fe58076b2936": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:43:56.802289+00:00",
+      "answer": {
+        "q1": "B",
+        "q2": "C",
+        "q3": "D",
+        "q5": "A",
+        "q6": "C",
+        "q7": "B",
+        "q8": "B",
+        "q9": "B",
+        "q10": "B"
+      }
+    },
+    "af3d05ca79880511b1905d1b65c1a2daabe3a34ce7d7aebd4ffa8dc98747c42c": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:44:18.412793+00:00",
+      "answer": {
+        "q1": "A",
+        "q2": "B",
+        "q3": "D",
+        "q5": "D",
+        "q6": "B",
+        "q7": "A",
+        "q8": "A",
+        "q9": "A",
+        "q10": "A"
+      }
+    },
+    "ac385bdf092810d311a86c5de095f0d3e6ff9fa8bef41a36f5ec34213ff3b9ce": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:44:37.179375+00:00",
+      "answer": {
+        "q1": "D",
+        "q2": "A",
+        "q3": "B",
+        "q5": "C",
+        "q6": "A",
+        "q7": "D",
+        "q8": "D",
+        "q9": "D",
+        "q10": "D"
+      }
+    },
+    "31fbabb3321a6e407292bf17919771108531fe6da8416f5d67adceb41194aed1": {
+      "model": "sarvam-105b",
+      "schema": "DescriptionCheck",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:44:49.248911+00:00",
+      "answer": {
+        "good": "no"
+      }
+    }
+  }
+}

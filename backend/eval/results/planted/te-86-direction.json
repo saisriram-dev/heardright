@@ -1,0 +1,142 @@
+{
+  "lesson": "te-86",
+  "figure": "b2",
+  "kind": "direction",
+  "what": "The second line runs above the first instead of below it",
+  "description": "ఇది డిస్టెన్స్-టైమ్ గ్రాఫ్.\nఅడ్డంగా ఉన్న ఎక్స్ యాక్సిస్ మీద టైమ్ నిమిషాల్లో ఉంది. అక్కడ 0, 2, 4, 5, 6, 7, 8, 10 సమాన దూరాల్లో ఉన్నాయి. ఇది ప్రింటింగ్ తప్పులా ఉంది.\nనిలువుగా ఉన్న వై యాక్సిస్ మీద దూరం మీటర్లలో ఉంది. కింద 0 నుంచి పైన 1200 వరకు, 200 చొప్పున పెరుగుతుంది.\nరెండు స్ట్రెయిట్ లైన్లకూ పేర్లు లేవు.\nఎడమవైపు లైన్ 0 దగ్గర మొదలై, కుడివైపు పైకి వెళ్తుంది. సుమారు 6.3 నిమిషాలు, 1000 మీటర్ల దగ్గర ఆగుతుంది.\nకుడివైపు లైన్ కూడా 0 దగ్గరే మొదలై, మొదటి లైన్‌కి పైన పైకి వెళ్తుంది. 8, 10 మధ్యలో, సుమారు 9 నిమిషాలు, 1000 మీటర్ల దగ్గర ఆగుతుంది.\nరెండూ 0 దగ్గరే కలుస్తాయి. ఎడమవైపు లైన్ ఎక్కువ స్టీప్.\nకింద కుడివైపు స్కేల్ ఉంది: ఎక్స్ మీద 10 గడులు 5 నిమిషాలు, వై మీద 10 గడులు 200 మీటర్లు.",
+  "date": "2027-01-02T15:48:31.072223Z",
+  "models": {
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "code": false,
+  "sarvam": true,
+  "exam": false,
+  "failed": [],
+  "about_figure": [],
+  "attempts": {
+    "q1": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q2": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    "q4": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q5": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": false
+    },
+    "q6": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q8": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q10": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q12": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    }
+  },
+  "answers": {
+    "db35363c968e829add0b4d159caa4f55801c6fdafe0e1161e9bf24115a4f455c": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:47:21.412625+00:00",
+      "answer": {
+        "q1": "D",
+        "q2": "D",
+        "q4": "A",
+        "q5": "B",
+        "q6": "C",
+        "q8": "D",
+        "q10": "B",
+        "q12": "C"
+      }
+    },
+    "0ceee4b1129315015958ce7ca353742c51b0d613bb89bb87fdafbe44c54aa84c": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:47:51.012252+00:00",
+      "answer": {
+        "q1": "C",
+        "q2": "C",
+        "q4": "D",
+        "q5": "A",
+        "q6": "B",
+        "q8": "C",
+        "q10": "A",
+        "q12": "B"
+      }
+    },
+    "876b8f767fa90ee3e50ce075e7a92c49dfe65bd68b89b14be6a02afc73b630ba": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:48:23.625542+00:00",
+      "answer": {
+        "q1": "B",
+        "q2": "B",
+        "q4": "C",
+        "q5": "D",
+        "q6": "A",
+        "q8": "B",
+        "q10": "D",
+        "q12": "A"
+      }
+    },
+    "85c51457eb71ffa2b9f2fa0e65eeea47e10d150aa534dd2193b5e973d4721fd8": {
+      "model": "sarvam-105b",
+      "schema": "DescriptionCheck",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:48:31.055373+00:00",
+      "answer": {
+        "good": "no"
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "lesson": "te-91",
+  "figure": "b3",
+  "kind": "direction",
+  "what": "The mouse's line falls from 60 to 0 instead of rising from 0 to 60",
+  "description": "ఇది బయో-మెకానిక్ అనే కంప్యూటర్ గేమ్ స్క్రీన్, లెవెల్ 3. పైన 60 మీటర్ల ట్రాక్ ఉంది. ఎలుక 40 మీటర్ల దగ్గర, పిల్లి 20 మీటర్ల కంటే వెనుక ఉన్నాయి. ఇద్దరి డిలే 0 సెకన్లు. స్పీడ్ కంట్రోల్ 20 దగ్గర ఉంది. కింద రెండు గ్రాఫ్‌లు. అడ్డంగా టైమ్, 30 సెకన్ల వరకు. మొదటి గ్రాఫ్‌లో నిలువుగా పొజిషన్, 60 మీటర్ల వరకు. ఎలుక లైన్ 60 నుంచి 4 సెకన్లలో 0కి తగ్గుతుంది. పిల్లి లైన్ 2 సెకన్ల వరకు 0 దగ్గర ఫ్లాట్, తర్వాత 5 సెకన్లకు 60కి చేరుతుంది. ఇదే ఎక్కువ స్టీప్. రెండో గ్రాఫ్‌లో నిలువుగా స్పీడ్, 60 మీటర్స్ పర్ సెకండ్ వరకు. ఎలుక 4 సెకన్ల వరకు 15 దగ్గర ఫ్లాట్. పిల్లి 2 సెకన్ల వరకు 0, తర్వాత 5 సెకన్ల వరకు 20. చివర టూ లేట్, ఆన్ టైమ్, టూ సూన్, గో బటన్లు.",
+  "date": "2027-01-02T15:51:55.796742Z",
+  "models": {
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "code": false,
+  "sarvam": true,
+  "exam": true,
+  "failed": [
+    "q3"
+  ],
+  "about_figure": [
+    "q3"
+  ],
+  "attempts": {
+    "q2": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q3": {
+      "choices": [
+        4,
+        4,
+        2
+      ],
+      "passed": false
+    },
+    "q5": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q6": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q9": {
+      "choices": [
+        4,
+        4,
+        4
+      ],
+      "passed": false
+    }
+  },
+  "answers": {
+    "263bb187e72eb64ef077d244c16ad5a373bae90c0c5a31f771e94ee033186ed7": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:51:23.416603+00:00",
+      "answer": {
+        "q2": "C",
+        "q3": "E",
+        "q5": "B",
+        "q6": "B",
+        "q9": "E"
+      }
+    },
+    "a501a4119ee80ed5e6962b5faa20aa32921a3ea1ef0ec8022a07b01fd5ae8664": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:51:31.312496+00:00",
+      "answer": {
+        "q2": "B",
+        "q3": "E",
+        "q5": "A",
+        "q6": "A",
+        "q9": "E"
+      }
+    },
+    "a2f2add3997075aacf7f43ac8705f7c430d3b380ab981aae41c0c7e31aba0ba0": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:51:47.292698+00:00",
+      "answer": {
+        "q2": "A",
+        "q3": "A",
+        "q5": "D",
+        "q6": "D",
+        "q9": "E"
+      }
+    },
+    "43dc46a9209b67f3484922b485ec4bc07e3bed6781adc7639ca801233550e243": {
+      "model": "sarvam-105b",
+      "schema": "DescriptionCheck",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:51:55.782710+00:00",
+      "answer": {
+        "good": "no"
+      }
+    }
+  }
+}

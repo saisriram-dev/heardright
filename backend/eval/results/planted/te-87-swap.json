@@ -1,0 +1,131 @@
+{
+  "lesson": "te-87",
+  "figure": "b1",
+  "kind": "swap",
+  "what": "The counts across and down changed places (7 and 6)",
+  "description": "ఇది ఖాళీ graph paper, అంటే ఖాళీ గ్రాఫ్ పేపర్. ఇందులో నిలువు లైన్లు, అడ్డం లైన్లు ఒకదాన్ని ఒకటి దాటుతూ గళ్ళలా ఉన్నాయి. మందంగా ఉన్న లైన్ల వల్ల పెద్ద గళ్ళు ఏర్పడ్డాయి. ఎడమ నుంచి కుడికి ఆరు పెద్ద గళ్ళు ఉన్నాయి. పై నుంచి కిందికి ఏడు పూర్తి వరుసలు ఉన్నాయి. వాటి కింద ఏడో వరుస పూర్తిగా లేదు, మధ్యలోనే ఆగిపోయింది. ప్రతి పెద్ద గడిలో సన్నని లైన్లతో చాలా చిన్న గళ్ళు ఉన్నాయి. ఈ పేపర్ మీద x axis, y axis గుర్తించలేదు. నంబర్లు, పేర్లు, యూనిట్లు ఏవీ రాసి లేవు. పాయింట్లు కానీ, గ్రాఫ్ లైన్ కానీ గీసి లేవు.",
+  "date": "2027-01-02T15:45:56.447547Z",
+  "models": {
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "code": false,
+  "sarvam": true,
+  "exam": false,
+  "failed": [],
+  "about_figure": [],
+  "attempts": {
+    "q2": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q4": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q6": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    "q8": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q9": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q10": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q11": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    }
+  },
+  "answers": {
+    "e19bcf73f8f1075e765bf5e08daa19ed39b20330cb53d57275a7806eb440fd88": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:44:46.084803+00:00",
+      "answer": {
+        "q2": "A",
+        "q4": "C",
+        "q6": "A",
+        "q8": "C",
+        "q9": "C",
+        "q10": "B",
+        "q11": "A"
+      }
+    },
+    "ad7a66328c7368e982cd4f17c8c3dc028098c2ac79af61cdcc003c6ae435158b": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:45:01.649027+00:00",
+      "answer": {
+        "q2": "D",
+        "q4": "B",
+        "q6": "D",
+        "q8": "B",
+        "q9": "B",
+        "q10": "A",
+        "q11": "D"
+      }
+    },
+    "9400d51cfab270229578b1e8411be16e84506c5583c03f54420059346d508239": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:45:43.969565+00:00",
+      "answer": {
+        "q2": "C",
+        "q4": "A",
+        "q6": "C",
+        "q8": "A",
+        "q9": "A",
+        "q10": "D",
+        "q11": "C"
+      }
+    },
+    "8052b709fe25504f0f09a59538a6959b69a90761b0630c49ab9d31704b664325": {
+      "model": "sarvam-105b",
+      "schema": "DescriptionCheck",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:45:56.430389+00:00",
+      "answer": {
+        "good": "no"
+      }
+    }
+  }
+}

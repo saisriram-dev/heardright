@@ -1,0 +1,135 @@
+{
+  "lesson": "hi-157",
+  "figure": "b13",
+  "kind": "direction",
+  "what": "The hare's line climbs for 7 minutes instead of staying flat",
+  "description": "यह खरगोश और कछुए का डिस्टेंस-टाइम ग्राफ है। नीचे X एक्सिस पर टाइम है, 0 से 13 मिनट। खड़ी Y एक्सिस पर दूरी है, 0 से 100 मीटर।\n\nखरगोश की लाइन A, यानी 0 से शुरू होती है। t₁ आधे मिनट पर d₁ 10 मीटर है। t₂ 1 मिनट पर d₂ 20 मीटर है। t₃ 3 मिनट पर लाइन B तक चढ़ती है, d₃ 60 मीटर। फिर 7 मिनट ऊपर चढ़कर C पहुँचती है, t₅ 10 मिनट पर। बीच में t₄ 4 मिनट है। फिर करीब डेढ़ मिनट में D, 100 मीटर तक चढ़ती है।\n\nकछुए की लाइन A से 10 मिनट में E, 100 मीटर तक चढ़ती है। फिर 12 मिनट तक फ्लैट है।\n\nदोनों 6 मिनट, 60 मीटर पर मिलती हैं। CD सबसे खड़ी है।",
+  "date": "2027-01-02T15:51:29.129355Z",
+  "models": {
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "code": false,
+  "sarvam": true,
+  "exam": true,
+  "failed": [
+    "q9"
+  ],
+  "about_figure": [
+    "q9"
+  ],
+  "attempts": {
+    "q1": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    "q3": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q6": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q9": {
+      "choices": [
+        4,
+        4,
+        4
+      ],
+      "passed": false
+    },
+    "q10": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q11": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    "q12": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    }
+  },
+  "answers": {
+    "3ff8b4c1d647957d5b0f088573c0823348b235563cc57b7cbe79d519e500c06b": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:50:41.193840+00:00",
+      "answer": {
+        "q1": "C",
+        "q3": "D",
+        "q6": "D",
+        "q9": "E",
+        "q10": "B",
+        "q11": "A",
+        "q12": "D"
+      }
+    },
+    "79f0e1a6c4647b1e8198a51a8c2c9235b98fa6c962cdfca72f0312e704f5c6ba": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:51:00.346557+00:00",
+      "answer": {
+        "q1": "B",
+        "q3": "C",
+        "q6": "C",
+        "q9": "E",
+        "q10": "A",
+        "q11": "D",
+        "q12": "C"
+      }
+    },
+    "f46afa778f1b62656c6de3352ff92e45e1b76f78ac7bdc632983c9695a76a883": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:51:22.720851+00:00",
+      "answer": {
+        "q1": "A",
+        "q3": "B",
+        "q6": "B",
+        "q9": "E",
+        "q10": "D",
+        "q11": "C",
+        "q12": "B"
+      }
+    },
+    "757f05b3230c473903d1e7994094eab7a6a99a4d676269116d3ff0ac6dfade75": {
+      "model": "sarvam-105b",
+      "schema": "DescriptionCheck",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:51:29.116008+00:00",
+      "answer": {
+        "good": "no"
+      }
+    }
+  }
+}

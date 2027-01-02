@@ -1,0 +1,131 @@
+{
+  "lesson": "te-88",
+  "figure": "b11",
+  "kind": "swap",
+  "what": "Width and height changed places: narrow and tall, not wide and short",
+  "description": "ఇది ఖాళీ గ్రాఫ్ పేపర్. ఇది టేబుల్ కి సరిగ్గా కింద ఉంది. దీని వెడల్పు తక్కువ, ఎత్తు ఎక్కువ. దీని నిండా సన్నని గీతలు దగ్గర దగ్గరగా ఉన్నాయి. కొన్ని గీతలు పై నుండి కిందకి ఉన్నాయి. కొన్ని ఎడమ నుండి కుడికి ఉన్నాయి. ఈ గీతలు కలిసి చిన్న చిన్న గళ్ళు అయ్యాయి. మధ్య మధ్యలో కొన్ని గీతలు కొంచెం ముదురుగా ఉన్నాయి. దీని మీద X axis, Y axis గీయలేదు. నంబర్లు, పేర్లు ఏమీ రాయలేదు. పాయింట్లు గానీ, గ్రాఫ్ లైన్ గానీ ఏమీ లేవు.",
+  "date": "2027-01-02T15:47:55.149013Z",
+  "models": {
+    "listener": "sarvam-105b",
+    "thinking": "medium"
+  },
+  "code": false,
+  "sarvam": true,
+  "exam": false,
+  "failed": [],
+  "about_figure": [],
+  "attempts": {
+    "q2": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q3": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q6": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q7": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q8": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q9": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q11": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    }
+  },
+  "answers": {
+    "3b244aa7f7098d9081c86e9269b695a7c4e8721c487baa1596a3df6b15aca6b2": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:47:16.633480+00:00",
+      "answer": {
+        "q2": "B",
+        "q3": "B",
+        "q6": "B",
+        "q7": "D",
+        "q8": "A",
+        "q9": "C",
+        "q11": "D"
+      }
+    },
+    "d2cfa340e01573ebdfe0cd34019dfd98bcd63faa4b27bc6cbc37e1f7dd0961f6": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 1,
+      "saved_at": "2027-01-02T15:47:26.308990+00:00",
+      "answer": {
+        "q2": "A",
+        "q3": "A",
+        "q6": "A",
+        "q7": "C",
+        "q8": "D",
+        "q9": "B",
+        "q11": "C"
+      }
+    },
+    "871d68511cfcd24ba12986033b417bdb627abb21bbdbe3f41e64788f2f728975": {
+      "model": "sarvam-105b",
+      "schema": "ListenerAnswer",
+      "vote": 2,
+      "saved_at": "2027-01-02T15:47:46.693002+00:00",
+      "answer": {
+        "q2": "D",
+        "q3": "D",
+        "q6": "D",
+        "q7": "B",
+        "q8": "C",
+        "q9": "A",
+        "q11": "B"
+      }
+    },
+    "3bfa75a13672b1b21bad4057c3d804db5fa854f765e909fe1bb172922646312b": {
+      "model": "sarvam-105b",
+      "schema": "DescriptionCheck",
+      "vote": 0,
+      "saved_at": "2027-01-02T15:47:55.131223+00:00",
+      "answer": {
+        "good": "no"
+      }
+    }
+  }
+}

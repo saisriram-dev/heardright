@@ -1,0 +1,17 @@
+{
+  "model": "sarvam-105b",
+  "schema": "ListenerAnswer",
+  "vote": 2,
+  "saved_at": "2027-01-02T15:36:03.436207+00:00",
+  "prompt": "You are a student. A lesson in Telugu was read aloud to you. These are all the words you heard:\n\n<lesson>\nచిత్రం\nసమయం t4 తో కూడా కలవడం జరుగుతోంది. రెండు వేర్వేరు సమయాల బిందువులకి, ప్రారంభబిందువు నుండీ\nదూరం ఒకేలా ఉంది. అందుకే గ్రాఫ్ యొక్క ఈ భాగంలోని స్థితి యొక్క సమయసాపేక్షతలో మార్పు లేదు. అంటే ఇది విశ్రాంతి స్థితిలో ఉంది. మీరు వక్రంగా ఉన్న - ABCD లు - మరియు AED లలో భేధాన్ని కనిపెట్టి, దీనిలో కుందేలుతో దేనికి సంబంధం ఉందో చెప్పగలరా?\nచలనం | 21\n</lesson>\n\nAnswer every question using only the words in the lesson above.\n- Do not use general knowledge, and do not guess.\n- You may work out an answer from what the lesson says: compare, add, subtract, or follow what happens between two times.\n- If the answer is not said and cannot be worked out from the words, choose E.\n\nq1. గ్రాఫ్‌లో B బిందువు దగ్గర దూరం ఎంత?\nA. 50 మీటర్లు\nB. 40 మీటర్లు\nC. 80 మీటర్లు\nD. 60 మీటర్లు\nE. పాఠంలో చెప్పలేదు\n\nq2. గ్రాఫ్‌లో కుందేలు B నుండి C వరకు విశ్రాంతిగా ఉంది. ఈ విశ్రాంతి ఎంతసేపు ఉంది?\nA. 6 నిమిషాలు\nB. 10 నిమిషాలు\nC. 7 నిమిషాలు\nD. 3 నిమిషాలు\nE. పాఠంలో చెప్పలేదు\n\nq3. AE గీత, BC గీతను ఏ సమయం దగ్గర దాటుతుంది?\nA. 4వ నిమిషం\nB. 5వ నిమిషం\nC. 8వ నిమిషం\nD. 6వ నిమిషం\nE. పాఠంలో చెప్పలేదు\n\nq6. గ్రాఫ్‌లోని ఈ భాగాలలో ఏది అన్నిటికంటే నిటారుగా ఉంది?\nA. CD భాగం\nB. AE భాగం\nC. AB భాగం\nD. BC భాగం\nE. పాఠంలో చెప్పలేదు\n\nq7. t4 సమయానికి తాబేలు ఎంత దూరం వెళ్ళింది?\nA. 40 మీటర్లు\nB. 60 మీటర్లు\nC. 30 మీటర్లు\nD. 20 మీటర్లు\nE. పాఠంలో చెప్పలేదు\n\nq8. t3 సమయం దగ్గర కుందేలు, తాబేలు మధ్య దూరం ఎంత?\nA. 40 మీటర్లు\nB. 20 మీటర్లు\nC. 30 మీటర్లు\nD. 60 మీటర్లు\nE. పాఠంలో చెప్పలేదు\n\nq9. E నుండి D వైపు వెళ్ళే గీత ఎలా ఉంది?\nA. ఒకే ఎత్తులో అడ్డంగా ఉంది\nB. వేగంగా పైకి వెళ్తుంది\nC. నెమ్మదిగా పైకి వెళ్తుంది\nD. నెమ్మదిగా కిందికి దిగుతుంది\nE. పాఠంలో చెప్పలేదు\n\nq10. గ్రాఫ్‌లో d1 గుర్తు ఎంత దూరాన్ని చూపుతుంది?\nA. 30 మీటర్లు\nB. 60 మీటర్లు\nC. 10 మీటర్లు\nD. 20 మీటర్లు\nE. పాఠంలో చెప్పలేదు\n\nAnswer with only a JSON object, one allowed letter for each question, and no other words.\nAllowed letters: A, B, C, D, E\nWrite it like this: {\"q1\": \"<letter>\", \"q2\": \"<letter>\", \"q3\": \"<letter>\", \"q6\": \"<letter>\", \"q7\": \"<letter>\", \"q8\": \"<letter>\", \"q9\": \"<letter>\", \"q10\": \"<letter>\"}",
+  "answer": {
+    "q1": "E",
+    "q2": "E",
+    "q3": "E",
+    "q6": "E",
+    "q7": "E",
+    "q8": "E",
+    "q9": "E",
+    "q10": "E"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "model": "sarvam-105b",
+  "schema": "ListenerAnswer",
+  "vote": 2,
+  "saved_at": "2027-01-02T15:39:36.392540+00:00",
+  "prompt": "You are a student. A lesson in Telugu was read aloud to you. These are all the words you heard:\n\n<lesson>\nచిత్రం\nసమయం t4 తో కూడా కలవడం జరుగుతోంది. రెండు వేర్వేరు సమయాల బిందువులకి, ప్రారంభబిందువు నుండీ దూరం ఒకేలా ఉంది. అందుకే గ్రాఫ్ యొక్క ఈ భాగంలోని స్థితి యొక్క సమయసాపేక్షతలో మార్పు లేదు. అంటే ఇది విశ్రాంతి స్థితిలో ఉంది. మీరు వక్రంగా ఉన్న - ABCD లు - మరియు AED లలో భేధాన్ని కనిపెట్టి, దీనిలో కుందేలుతో దేనికి సంబంధం ఉందో చెప్పగలరా?\nచలనం | 21\n</lesson>\n\nAnswer every question using only the words in the lesson above.\n- Do not use general knowledge, and do not guess.\n- You may work out an answer from what the lesson says: compare, add, subtract, or follow what happens between two times.\n- If the answer is not said and cannot be worked out from the words, choose E.\n\nq1. గ్రాఫ్‌లో B బిందువు దగ్గర కుందేలు ప్రారంభ బిందువు నుండి ఎంత దూరంలో ఉంది?\nA. 50 మీటర్లు\nB. 40 మీటర్లు\nC. 70 మీటర్లు\nD. 60 మీటర్లు\nE. పాఠంలో చెప్పలేదు\n\nq2. గ్రాఫ్‌లో B నుండి C వరకు ఉన్న భాగం ఎంత సమయం కొనసాగింది?\nA. 6 నిమిషాలు\nB. 7 నిమిషాలు\nC. 3 నిమిషాలు\nD. 5 నిమిషాలు\nE. పాఠంలో చెప్పలేదు\n\nq5. దూరం అక్షం మీద d2 గుర్తు ఏ విలువ దగ్గర ఉంది?\nA. 40 మీటర్లు\nB. 10 మీటర్లు\nC. 30 మీటర్లు\nD. 20 మీటర్లు\nE. పాఠంలో చెప్పలేదు\n\nq6. గ్రాఫ్‌లోని ఈ భాగాలలో ఏది అన్నిటికంటే నిటారుగా ఉంది?\nA. AE భాగం\nB. CD భాగం\nC. AB భాగం\nD. BC భాగం\nE. పాఠంలో చెప్పలేదు\n\nq9. గ్రాఫ్‌లో ఏ బిందువు E బిందువుకు సరిగ్గా కింద ఉంది?\nA. B బిందువు\nB. D బిందువు\nC. A బిందువు\nD. C బిందువు\nE. పాఠంలో చెప్పలేదు\n\nAnswer with only a JSON object, one allowed letter for each question, and no other words.\nAllowed letters: A, B, C, D, E\nWrite it like this: {\"q1\": \"<letter>\", \"q2\": \"<letter>\", \"q5\": \"<letter>\", \"q6\": \"<letter>\", \"q9\": \"<letter>\"}",
+  "answer": {
+    "q1": "E",
+    "q2": "E",
+    "q5": "E",
+    "q6": "E",
+    "q9": "E"
+  }
+}

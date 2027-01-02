@@ -1,0 +1,21 @@
+{
+  "model": "sarvam-105b",
+  "schema": "GuesserAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T15:41:47.500475+00:00",
+  "prompt": "These exam questions are in Telugu. They are about a lesson that you have NOT seen.\nPick your best guess for every question. Use common sense and anything you know. You must always choose one letter.\n\nq1. గ్రాఫ్‌లో B బిందువు దగ్గర దూరం ఎంత?\nA. 30 మీటర్లు\nB. 60 మీటర్లు\nC. 70 మీటర్లు\nD. 50 మీటర్లు\n\nq2. గ్రాఫ్ ప్రకారం కుందేలు B నుండి C వరకు ఎంతసేపు విశ్రాంతి తీసుకుంది?\nA. 7 నిమిషాలు\nB. 3 నిమిషాలు\nC. 10 నిమిషాలు\nD. 5 నిమిషాలు\n\nq3. B, C బిందువుల మధ్య తాబేలు గీత కుందేలు గీతను ఏ సమయంలో దాటుతుంది?\nA. 4వ నిమిషం\nB. 5వ నిమిషం\nC. 8వ నిమిషం\nD. 6వ నిమిషం\n\nq4. t4 సమయంలో తాబేలు ఎంత దూరంలో ఉంది?\nA. 40 మీటర్లు\nB. 60 మీటర్లు\nC. 20 మీటర్లు\nD. 50 మీటర్లు\n\nq5. నిలువు అక్షం మీద d2 గుర్తు ఏ దూరాన్ని చూపిస్తుంది?\nA. 20 మీటర్లు\nB. 10 మీటర్లు\nC. 30 మీటర్లు\nD. 40 మీటర్లు\n\nq6. C నుండి D వరకు కుందేలు ఎంత దూరం వెళ్ళింది?\nA. 20 మీటర్లు\nB. 30 మీటర్లు\nC. 40 మీటర్లు\nD. 60 మీటర్లు\n\nq7. గ్రాఫ్‌లోని ఈ భాగాలలో ఏది అన్నిటికంటే ఎక్కువ నిటారుగా ఉంది?\nA. AB భాగం\nB. BC భాగం\nC. AE భాగం\nD. CD భాగం\n\nq8. E నుండి D వరకు గ్రాఫ్ గీత ఎలా ఉంది?\nA. కిందికి దిగుతుంది\nB. పైకి వెళ్తుంది\nC. ఒకే ఎత్తులో ఉంటుంది\nD. పైకి వెళ్ళి దిగుతుంది\n\nq9. C బిందువు ఉన్న సమయంలోనే ఉన్న మరో బిందువు ఏది?\nA. A బిందువు\nB. B బిందువు\nC. E బిందువు\nD. D బిందువు\n\nq10. D బిందువు ఏ రెండు సమయాల మధ్య ఉంది?\nA. 9, 10 నిమిషాల మధ్య\nB. 11, 12 నిమిషాల మధ్య\nC. 10, 11 నిమిషాల మధ్య\nD. 12, 13 నిమిషాల మధ్య\n\nq11. సమయ అక్షం మీద 1 నిమిషం దగ్గర ఏ గుర్తు ఉంది?\nA. t3 గుర్తు\nB. t4 గుర్తు\nC. t2 గుర్తు\nD. t1 గుర్తు\n\nq12. పాఠం ఏ రెండు వక్రాల మధ్య భేదాన్ని కనిపెట్టమని అడుగుతోంది?\nA. ABCE మరియు ABD\nB. ABCD మరియు AED\nC. ABED మరియు ACD\nD. ACED మరియు ABE\n\nAnswer with only a JSON object, one allowed letter for each question, and no other words.\nAllowed letters: A, B, C, D\nWrite it like this: {\"q1\": \"<letter>\", \"q2\": \"<letter>\", \"q3\": \"<letter>\", \"q4\": \"<letter>\", \"q5\": \"<letter>\", \"q6\": \"<letter>\", \"q7\": \"<letter>\", \"q8\": \"<letter>\", \"q9\": \"<letter>\", \"q10\": \"<letter>\", \"q11\": \"<letter>\", \"q12\": \"<letter>\"}",
+  "answer": {
+    "q1": "A",
+    "q2": "B",
+    "q3": "A",
+    "q4": "A",
+    "q5": "A",
+    "q6": "B",
+    "q7": "A",
+    "q8": "B",
+    "q9": "C",
+    "q10": "C",
+    "q11": "D",
+    "q12": "D"
+  }
+}
