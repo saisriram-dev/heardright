@@ -42,11 +42,14 @@ class NotSaved(AIError):
 
 
 def make_key(model: str, prompt: str, image: bytes | None, schema_name: str, vote: int,
-             close_up: bytes | None = None) -> str:
+             close_up: bytes | None = None, effort: str | None = None) -> str:
+    """effort = the thinking level. Only Sarvam text answers give one."""
     image_hash = hashlib.sha256(image).hexdigest() if image is not None else None
     parts = [model, prompt, image_hash, schema_name, vote]
     if close_up is not None:  # only then, so that all older saved answers keep their keys
         parts.append(hashlib.sha256(close_up).hexdigest())
+    if effort is not None:  # the same here
+        parts.append(f"effort={effort}")
     parts = json.dumps(parts, ensure_ascii=False)
     return hashlib.sha256(parts.encode("utf-8")).hexdigest()
 

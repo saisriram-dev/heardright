@@ -5,3 +5,13 @@ Real measured results only. Add new lines at the bottom. Never change or delete 
 | Date | Book | PDF page | Eyes | Questions kept | Before | After | Description rules |
 |---|---|---|---|---|---|---|---|
 | 2 January 2027 | Telugu | 83 | claude-opus-5-6 | 10 of 12 | 10 | 50 | First rules (under 90 words) |
+| 2 January 2027 | Telugu | 83 | claude-opus-5-6 | 10 of 12 | 10 | 60 | New rules (every label, how long, how steep, limit 120 words) |
+
+Both rows in the table above used thinking level "low".
+
+2 January 2027, 15:54: Thinking level for Listener and Guesser changed from low to medium. Decided before any medium score was seen, but after seeing page 83 at low. It stays medium for all later scores.
+
+New page chosen before any score was seen: Telugu PDF page 87. We will report it whatever it gets, with no changes to the rules.
+
+| Date | Book | PDF page | Eyes | Questions kept | Before | After | Description rules | Thinking level |
+|---|---|---|---|---|---|---|---|---|

@@ -13,7 +13,7 @@ import pytest
 from pydantic import BaseModel
 
 from app import db
-from app.ai import cache, gemini, sarvam, speech, spend
+from app.ai import cache, claude_code, gemini, sarvam, speech, spend
 from app.ai.common import AIError
 from app.ai.languages import LANGUAGES, Language
 from app.ai.smoke import red_square
@@ -59,8 +59,8 @@ def reply(status, body):
     return SimpleNamespace(status_code=status, json=lambda: body, text=json.dumps(body))
 
 
-def chat(content):
-    return reply(200, {"choices": [{"message": {"content": content}}],
+def chat(content, finish_reason="stop"):
+    return reply(200, {"choices": [{"message": {"content": content}, "finish_reason": finish_reason}],
                        "usage": {"prompt_tokens": 1000, "completion_tokens": 2000}})
 
 
@@ -109,7 +109,7 @@ def test_sarvam_request_is_what_we_agreed(use_sarvam):
     path, sent = fake.calls[0]
     assert path == "/v1/chat/completions"
     assert sent["messages"] == [{"role": "user", "content": "Which one?"}]
-    assert sent["reasoning_effort"] == "low"
+    assert sent["reasoning_effort"] == "medium"
     assert sent["max_tokens"] == 6000
     assert sent["response_format"]["type"] == "json_schema"
     assert sent["response_format"]["json_schema"]["schema"] == Pick.model_json_schema()
@@ -139,6 +139,49 @@ def test_key_changes_with_every_part():
     others = [("m2", "p", b"i", "S", 0), ("m", "p2", b"i", "S", 0), ("m", "p", b"i2", "S", 0),
               ("m", "p", None, "S", 0), ("m", "p", b"i", "S2", 0), ("m", "p", b"i", "S", 1)]
     assert len({cache.make_key(*parts) for parts in [same, *others]}) == 7
+
+
+def test_a_different_effort_gives_a_different_key(use_sarvam, monkeypatch):
+    fake = use_sarvam(chat('{"choice": 1}'), chat(GOOD))
+    assert sarvam.ask("Q", Pick).choice == 1
+    monkeypatch.setattr(sarvam, "REASONING_EFFORT", "high")
+    assert sarvam.ask("Q", Pick).choice == 2
+    assert len(fake.calls) == 2
+    assert len(list(cache.CACHE_DIR.glob("*.json"))) == 2
+
+
+def test_an_answer_saved_with_the_old_key_is_not_reused(use_sarvam):
+    old_key = "d495bff98ffd3f3a50b384249953c13779682e6c080ffe4bfadf73168e1199c8"  # made before effort was in the key
+    assert cache.make_key("sarvam-105b", "Q", None, "Pick", 0) == old_key
+    cache.save(old_key, model="sarvam-105b", prompt="Q", schema_name="Pick", vote=0, answer={"choice": 1})
+    fake = use_sarvam(chat(GOOD))
+    assert sarvam.ask("Q", Pick).choice == 2
+    assert len(fake.calls) == 1
+    assert cache.load(old_key)["answer"] == {"choice": 1}  # still there
+
+
+# These keys were written down before effort became a part of Sarvam text keys.
+
+@pytest.mark.parametrize("model, close_up, key", [
+    ("claude-opus-5-6", None, "d9feb1dff63b331957d4b0703405976d01f8f978d09c70c7b206ddbb490c775d"),
+    ("claude-opus-5-6", b"close", "0b1cbe3b64f74949fcaeb01ad8c902c1024a8f9fdddf1a7a50b2a11f3d01c3b6"),
+    ("eyes-model", None, "02fafc8f61640780fedaa4dff7da8102857065ff818276fe8d9407f523e1fa3a"),
+    ("eyes-model", b"close", "167db2ac76e715681097b37589bcbdd7c0bcd900caccf76992b52a053f2d27cc"),
+])
+def test_claude_and_gemini_keys_have_not_changed(monkeypatch, model, close_up, key):
+    """Each client must find an answer that lies under its old key. No AI is called."""
+    cache.save(key, model=model, prompt="Q", schema_name="Pick", vote=0, answer={"choice": 2})
+    if model == "eyes-model":
+        answer = gemini.ask("Q", b"page", schema=Pick, close_up=close_up)
+    else:
+        monkeypatch.setattr(claude_code, "MODEL", model)
+        answer = claude_code.ask("Q", b"page", schema=Pick, close_up=close_up)
+    assert answer == Pick(choice=2)
+
+
+def test_sound_keys_have_not_changed(monkeypatch):
+    monkeypatch.setattr(speech, "_voice_name", lambda language: "speech/te-IN/x")
+    assert speech._key("Q", speech.get_language("te")) == "5dd19c9ad23eea4c7bf3be9d0824a12c1caf80bb696e03e9f5464413c26d2ec9"
 
 
 @pytest.mark.parametrize("call", [
@@ -292,6 +335,18 @@ def test_wrong_shape_twice_fails_in_plain_words(use_sarvam):
     assert len(fake.calls) == 2
     assert not cache.CACHE_DIR.exists()
     assert spend.totals()["text_tokens_out"] == 4000  # wrong answers cost money too
+
+
+@pytest.mark.parametrize("content", [None, '{"choice"', GOOD])
+def test_hitting_max_tokens_is_a_clear_error(use_sarvam, content):
+    fake = use_sarvam(chat(content, finish_reason="length"))
+    with pytest.raises(AIError, match=r"used up all 6000 tokens \(max_tokens\) for Pick"):
+        sarvam.ask("Q", Pick)
+    assert len(fake.calls) == 1  # not asked again
+    assert not cache.CACHE_DIR.exists()
+    now = spend.totals()
+    assert (now["text_tokens_in"], now["text_tokens_out"]) == (1000, 2000)  # it still cost money
+    assert now["rupees"] > 0
 
 
 # Spending
