@@ -9,7 +9,7 @@ from typing import Literal, NamedTuple
 
 from pydantic import BaseModel, create_model
 
-from app.ai import gemini, sarvam
+from app.ai import eyes, sarvam
 from app.ai.languages import get_language
 from app.models import Block, Question
 from app.pipeline.exam_rules import about_drawing, needs_figure, why_too_weak
@@ -124,7 +124,7 @@ def sighted_answers(image: bytes, blocks: list[Block], questions: list[Question]
         needs=(Literal[("figure", *(block.id for block in texts))], ...),
         repeats=(Literal[("none", *(q.id for q in [*(earlier or []), *questions]))], ...))
     sheet = create_model("SightedCheckerAnswer", **{question.id: (shape, ...) for question in questions})
-    answer = gemini.ask(prompt, image, schema=sheet, eyes_only=True)
+    answer = eyes.ask(prompt, image, schema=sheet)
     return {id: Seen(choice=None if found["answer"] == "unclear" else LETTERS.index(found["answer"]),
                      text_block=None if found["needs"] == "figure" else found["needs"],
                      repeats=None if found["repeats"] in ("none", id) else found["repeats"])

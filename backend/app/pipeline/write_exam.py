@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from app.ai import gemini
+from app.ai import eyes
 from app.ai.common import AIError
 from app.ai.languages import get_language
 from app.models import Bilingual, Block, Kind, Question
@@ -117,8 +117,7 @@ def write_exam(image: bytes, blocks: list[Block], language: str, earlier: list[Q
         earlier=EARLIER.format(questions="\n".join(
             as_line(question=q.ask.en, answer=q.options[q.answer].en, dropped=q.dropped_because or "no") for q in earlier)) if earlier else "")
 
-    written = gemini.ask(prompt, image, schema=_answer_schema(blocks, figures, fewest, most, bool(earlier)),
-                         eyes_only=True).questions
+    written = eyes.ask(prompt, image, schema=_answer_schema(blocks, figures, fewest, most, bool(earlier))).questions
     first_id = len(earlier or []) + 1
     return [_to_question(f"q{number}", question) for number, question in enumerate(written, start=first_id)]
 

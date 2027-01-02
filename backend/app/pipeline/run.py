@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import get_args
 
-from app.ai import calls, speech, spend
+from app.ai import calls, eyes, speech, spend
 from app.ai.cache import write_json
 from app.ai.common import AIError
 from app.ai.languages import LANGUAGES, get_language
@@ -126,7 +126,7 @@ def run_page(image: bytes, *, id: str, language: str, class_level: int, source: 
             id=id, is_sample=is_sample, created_at=datetime.now(timezone.utc), language=language, class_level=class_level,
             source=source, page_image_url=f"/files/{id}/page.png", blocks=blocks, exam=exam,
             heard_before=heard_before, heard_after=heard_after, fixes=fixes, scores=grade(exam),
-            models_used={"eyes": settings.gemini_eyes_model or "", "listener": settings.listener_model or "",
+            models_used={"eyes": eyes.model_name(), "listener": settings.listener_model or "",
                          "voice": settings.tts_model or ""})
         (folder / "page.png").write_bytes(image)
         save_report(folder, report, image)
@@ -173,8 +173,12 @@ def _folder(id: str) -> Path:
 
 
 def _work(folder: Path, image: bytes, language: str, class_level: int, is_sample: bool) -> Work:
-    """Carries on with the saved steps if the last run of this same page did not finish."""
-    page = hashlib.sha256(json.dumps([hashlib.sha256(image).hexdigest(), language, class_level, is_sample]).encode()).hexdigest()
+    """Carries on with the saved steps if the last run of this same page did not finish.
+
+    The "eyes" model is part of the name, so one report never mixes answers of two models.
+    """
+    page = hashlib.sha256(json.dumps([hashlib.sha256(image).hexdigest(), language, class_level, is_sample,
+                                      eyes.model_name()]).encode()).hexdigest()
     steps, last_run = folder / "steps.json", folder / "run.json"
     saved = Saved(page=page)
     if steps.exists() and last_run.exists():
@@ -241,11 +245,11 @@ def _retry_words(work: Work, first: dict[str, Attempt]) -> str:
 
 def _ask_to_start(most: Most) -> bool:
     print("\nThe most new AI calls this run could make, after using saved answers and with the one retry for each figure:")
-    print(f'  Gemini "eyes" ({settings.gemini_eyes_model}): {most.eyes}')
+    print(f'  {eyes.service()} "eyes" ({eyes.model_name()}): {most.eyes}')
     print(f"  Sarvam text ({settings.listener_model}): {most.text}")
     print(f"  Sarvam voice ({settings.tts_model}): {most.voice}")
     print("If a service is busy or answers in the wrong shape, the same call is sent again. At the very worst that makes:")
-    print(f"  Gemini {most_eyes_sends(most.eyes)}, Sarvam text {most.text * MOST_SENDS_WITH_SHAPE}, "
+    print(f"  {eyes.service()} {most_eyes_sends(most.eyes)}, Sarvam text {most.text * MOST_SENDS_WITH_SHAPE}, "
           f"Sarvam voice {most.voice * MOST_SENDS}")
     print(spend.summary())
     if settings.cache_only:
@@ -303,7 +307,7 @@ def main() -> int:
         print("\nYou stopped the run. " + CARRY_ON)
         return 1
     show_run(run)
-    print(f'\n"Eyes" requests sent: {calls.requests[settings.gemini_eyes_model]}')
+    print(f'\n"Eyes" requests sent: {calls.requests[eyes.model_name()]}')
     print(spend.summary())
     return 0 if run.state == "done" else 1
 

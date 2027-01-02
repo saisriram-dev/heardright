@@ -12,7 +12,7 @@ import sys
 from collections import Counter
 from dataclasses import dataclass
 
-from app.ai import calls
+from app.ai import calls, eyes
 from app.ai.cache import NotSaved
 from app.ai.common import AIError
 from app.ai.languages import LANGUAGES, get_language
@@ -28,7 +28,6 @@ from app.pipeline.page_image import PageError, book_page
 from app.pipeline.plan import only_saved
 from app.pipeline.read_page import read_page
 from app.pipeline.write_exam import write_exam
-from app.settings import settings
 from eval.exam_preview import show_calls
 
 NOT_MEASURED = "Not measured"
@@ -98,13 +97,14 @@ def eyes_calls_needed(image: bytes, language: str) -> tuple[int, int]:
 
 def may_start(images: dict[int, bytes], language: str) -> bool:
     """Says what the run needs and waits for "go"."""
-    print(f'\n"Eyes" calls this run needs ({settings.gemini_eyes_model}), after using saved answers:')
+    print(f'\n"Eyes" calls this run needs ({eyes.model_name()}), after using saved answers:')
     needs = {page: eyes_calls_needed(image, language) for page, image in images.items()}
     for page, need in needs.items():
         print(f"  page {page}: {_range(*need)}")
     print(f"  in total: {_range(*map(sum, zip(*needs.values())))}")
     print("A page that was never read before is counted with one figure. Each further figure needs one more call.")
-    print("If Gemini is busy or answers in the wrong shape, we ask again, and that can use more calls.")
+    print(f"If {eyes.service()} is busy or answers in the wrong shape, we ask again, at most 2 times for each call. "
+          f"The whole run stops at {calls.MOST_EYES_PER_RUN} calls.")
     try:
         return input("Type go to start, or anything else to stop: ").strip().lower() == "go"
     except EOFError:

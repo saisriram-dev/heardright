@@ -1,5 +1,6 @@
 """Settings come from backend/.env. The names are explained in env.example.txt."""
 from pathlib import Path
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -20,6 +21,9 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None
     sarvam_api_key: SecretStr | None = None
     admin_key: SecretStr | None = None
+
+    # Who does the "eyes" jobs. "claude_code" works only on a laptop, and its one fixed model is in ai/claude_code.py.
+    eyes_provider: Literal["gemini", "claude_code"] = "gemini"
 
     # No default names here: models are chosen in .env, never in code.
     gemini_eyes_model: str | None = None

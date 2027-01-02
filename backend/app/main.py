@@ -17,7 +17,7 @@ from starlette.datastructures import UploadFile
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import db, listening, listening_pages, reports, runs, visitors
-from app.ai import speech
+from app.ai import eyes, speech
 from app.ai.cache import NotSaved, for_upload
 from app.ai.common import AIError, ServiceBusy
 from app.ai.languages import LANGUAGES
@@ -49,6 +49,7 @@ TOO_MANY_RETESTS = f"You have tried {visitors.retests.most} descriptions in the 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    eyes.stop_if_not_allowed()
     await run_in_threadpool(runs.clean_up)
     yield
 

@@ -3,9 +3,9 @@ from collections.abc import Callable
 from contextlib import contextmanager
 from typing import NamedTuple
 
-from app.ai import calls, gemini, speech
+from app.ai import calls, speech
 from app.ai.cache import NotSaved
-from app.ai.common import RETRY_WAITS
+from app.ai.common import EYES_RETRY_WAITS, RETRY_WAITS
 from app.pipeline.check_exam import GUESSES
 from app.pipeline.describe import MOST_CHARACTERS, figures_of
 from app.pipeline.listen import VOTES
@@ -22,12 +22,12 @@ MOST_SENDS_WITH_SHAPE = 2 * MOST_SENDS
 
 
 def most_eyes_sends(eyes: int) -> int:
-    """Gemini has stricter limits: few retries for one call, and a limit for the whole run."""
-    return min(eyes * (len(gemini.RETRY_WAITS) + 1), calls.MOST_EYES_PER_RUN)
+    """"eyes" has stricter limits: few retries for one call, and a limit for the whole run."""
+    return min(eyes * (len(EYES_RETRY_WAITS) + 1), calls.MOST_EYES_PER_RUN)
 
 
 class Most(NamedTuple):
-    eyes: int    # Gemini
+    eyes: int    # Gemini or Claude
     text: int    # Sarvam: Guesser and Listener
     voice: int   # Sarvam: speech
 

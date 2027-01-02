@@ -7,7 +7,7 @@ import argparse
 import logging
 import sys
 
-from app.ai import calls, spend
+from app.ai import calls, eyes, spend
 from app.ai.common import AIError
 from app.ai.languages import LANGUAGES, get_language
 from app.pipeline.books import get_book
@@ -50,7 +50,7 @@ def show_calls() -> None:
     print("\nWho answered:")
     for answer in calls.answers:
         print(f"  {JOBS[answer.schema]}: {answer.model}{' (saved answer, no new call)' if answer.saved else ''}")
-    print(f'"Eyes" calls used ({settings.gemini_eyes_model}): {calls.requests[settings.gemini_eyes_model]}')
+    print(f'"Eyes" calls used ({eyes.model_name()}): {calls.requests[eyes.model_name()]}')
     print(f'"Fast" calls used ({settings.gemini_fast_model}): {calls.requests[settings.gemini_fast_model]}')
     print(spend.summary())
 

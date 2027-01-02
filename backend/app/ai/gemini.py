@@ -11,16 +11,8 @@ from google import genai
 from google.genai import types
 
 from app.ai import cache, calls
-from app.ai.common import AIError, Answer, ServiceBusy, ask_until_it_fits, hide_keys, log, wait_and_retry
+from app.ai.common import AIError, Answer, EyesUnavailable, ServiceBusy, ask_with_few_retries, hide_keys, log, mime_type, shorten
 from app.settings import settings
-
-
-# One call is sent again at most 2 times, whatever went wrong. 75 seconds in total, so a "too many this minute" limit can clear.
-RETRY_WAITS = (20, 55)
-
-
-class EyesUnavailable(AIError):
-    """"eyes" cannot answer now, and this job may not use "fast"."""
 
 
 @lru_cache
@@ -85,15 +77,16 @@ def ask(prompt: str, image: bytes | None = None, *, schema: type[Answer],
 
 def _ask_eyes_or_stop(model_name: str, *question) -> Answer:
     global _eyes_back_at
+    why = ""
     if not (_eyes_back_at and datetime.now(timezone.utc) < _eyes_back_at):
         try:
             return _ask_and_save(model_name, *question)
         except ServiceBusy as error:
             if not error.daily:
-                raise EyesUnavailable(f'Stopped: "eyes" ({model_name}) is too busy right now. Try again in a few minutes. '
+                raise EyesUnavailable(f'Stopped: "eyes" ({model_name}) is too busy right now ({error.short}). Try again in a few minutes. '
                                       'The weaker "fast" model was not used.') from None
-            _eyes_back_at = _next_daily_reset()
-    raise EyesUnavailable(f'Stopped: "eyes" ({model_name}) has used up its daily limit. Try again after '
+            _eyes_back_at, why = _next_daily_reset(), f" ({error.short})"
+    raise EyesUnavailable(f'Stopped: "eyes" ({model_name}) has used up its daily limit{why}. Try again after '
                           f'{_eyes_back_at.astimezone():%d %B, %H:%M} (this computer\'s time). '
                           'The weaker "fast" model was not used.')
 
@@ -110,7 +103,7 @@ def _ask_and_save(model_name: str, prompt: str, image: bytes | None, schema: typ
                   close_up: bytes | None) -> Answer:
     """The answer is always saved under the model that gave it."""
     cache.stop_if_cache_only(f"{model_name} ({schema.__name__})")
-    answer = _ask_model(model_name, prompt, image, schema, close_up)
+    answer = ask_with_few_retries(lambda text: _call(model_name, text, image, schema, close_up), prompt, schema, "Gemini")
     cache.save(cache.make_key(model_name, prompt, image, schema.__name__, vote, close_up), model=model_name, prompt=prompt,
                schema_name=schema.__name__, vote=vote, answer=answer.model_dump(mode="json"))
     calls.answers.append(calls.Answered(schema.__name__, model_name, saved=False))
@@ -133,24 +126,11 @@ def _model_name(model: str) -> str:
     return names[model]
 
 
-def _ask_model(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], close_up: bytes | None) -> Answer:
-    waits = iter(RETRY_WAITS)  # shared, so a busy service and a wrong shape together still give at most 2 retries
-    sent = False
-
-    def send(text: str) -> str:
-        nonlocal sent
-        if sent and next(waits, None) is None:
-            raise AIError(f"Gemini answered in the wrong shape, and this call was already sent {len(RETRY_WAITS) + 1} times.")
-        sent = True
-        return wait_and_retry(lambda: _call(model_name, text, image, schema, close_up), "Gemini", waits)
-    return ask_until_it_fits(send, prompt, schema, "Gemini")
-
-
 def _call(model_name: str, prompt: str, image: bytes | None, schema: type[Answer], close_up: bytes | None) -> str:
     parts = [{"type": "text", "text": prompt}]
     for picture in (image, close_up):
         if picture is not None:
-            parts.append({"type": "image", "data": base64.b64encode(picture).decode("ascii"), "mime_type": _mime_type(picture)})
+            parts.append({"type": "image", "data": base64.b64encode(picture).decode("ascii"), "mime_type": mime_type(picture)})
     client = make_client()
     if model_name == settings.gemini_eyes_model:
         calls.count_eyes(model_name)
@@ -165,24 +145,28 @@ def _call(model_name: str, prompt: str, image: bytes | None, schema: type[Answer
     except Exception as error:
         status = getattr(error, "status_code", None)
         message = hide_keys(str(error))
+        said = {"status": status, "reason": _short_reason(error)}
         if status == 429:
             # Google's docs do not say how a daily limit looks. Its quota names contain "PerDay".
             squashed = message.lower().replace(" ", "").replace("_", "")
-            raise ServiceBusy(f"Gemini limit reached: {message}", daily="perday" in squashed or "daily" in squashed) from None
+            raise ServiceBusy(f"Gemini limit reached (429): {message}", daily="perday" in squashed or "daily" in squashed, **said) from None
         if status == 503:
-            raise ServiceBusy(f"Gemini is overloaded: {message}") from None
+            raise ServiceBusy(f"Gemini is overloaded (503): {message}", **said) from None
         if type(error).__name__ == "APITimeoutError":
             # We already waited for the full timeout, so do not wait again.
-            raise ServiceBusy("Gemini did not answer in time", try_again=False) from None
+            raise ServiceBusy("Gemini did not answer in time", try_again=False, reason="no answer in time") from None
         raise AIError(f"Gemini call to {model_name} failed ({status or type(error).__name__}): {message}") from None
     return result.output_text or ""
 
 
-def _mime_type(image: bytes) -> str:
-    if image.startswith(b"\x89PNG"):
-        return "image/png"
-    if image.startswith(b"\xff\xd8"):
-        return "image/jpeg"
-    if image[:4] == b"RIFF" and image[8:12] == b"WEBP":
-        return "image/webp"
-    raise AIError("The image must be a PNG, JPEG or WebP file.")
+def _short_reason(error: Exception) -> str:
+    """Only Google's own sentence, without the details around it."""
+    body = getattr(error, "body", None)
+    if isinstance(body, list) and body:
+        body = body[0]
+    if isinstance(body, dict):
+        inner = body.get("error", body)
+        said = inner.get("message") if isinstance(inner, dict) else inner
+        if said:
+            return shorten(hide_keys(str(said)))
+    return shorten(hide_keys(str(error)))

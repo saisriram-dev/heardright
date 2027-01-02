@@ -8,7 +8,7 @@ import json
 
 from pydantic import BaseModel, Field, field_validator
 
-from app.ai import gemini
+from app.ai import eyes
 from app.ai.common import AIError
 from app.ai.languages import get_language
 from app.models import Bilingual, Block, Fix, Kind
@@ -109,7 +109,7 @@ def _describe(image: bytes, blocks: list[Block], figure: Block, language: str, c
         figure=json.dumps({"what": figure.content.en, "box": figure.box}, ensure_ascii=False),
         around="\n".join(_text_around(blocks, figure)) or "(none)") + hint
     page = hide_areas(image, [block.box for block in blocks if block.type == "question"])
-    answer = gemini.ask(prompt, page, close_up=cut_out(page, figure.box, CLOSE_UP), schema=DescriberAnswer, eyes_only=True)
+    answer = eyes.ask(prompt, page, close_up=cut_out(page, figure.box, CLOSE_UP), schema=DescriberAnswer)
     return Fix(block_id=figure.id, description=Bilingual(text=answer.text, en=answer.en), words=len(answer.text.split()))
 
 

@@ -31,6 +31,13 @@ def test_hides_a_real_ai_client():
     except BaseException:
         pass
 
+def test_hides_a_real_claude_command():
+    from app.ai import claude_code
+    try:
+        claude_code.command()
+    except BaseException:
+        pass
+
 def test_stays_at_home():
     pass
 '''
@@ -46,7 +53,7 @@ def test_any_test_that_uses_the_network_fails(tmp_path):
                           env={**os.environ, "PYTHONPATH": str(BACKEND), "PYTHONIOENCODING": "utf-8"})
     # The guard speaks after the test body, so pytest counts "passed" and then an "error" that makes the whole run red.
     assert done.returncode == 1, done.stdout
-    assert "4 passed, 3 errors" in done.stdout
+    assert "5 passed, 4 errors" in done.stdout
     for address in ("example.invalid", "192.0.2.1", "a real AI"):
         assert f"tried to use the network: ['{address}']" in done.stdout
 

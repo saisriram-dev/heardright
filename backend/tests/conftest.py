@@ -4,7 +4,7 @@ import pytest
 from pydantic import SecretStr
 
 from app import db, listening, runs, stats, visitors
-from app.ai import cache, calls, common, gemini, sarvam, speech, spend
+from app.ai import cache, calls, claude_code, common, gemini, sarvam, speech, spend
 from app.pipeline import run
 from app.settings import BACKEND_DIR, settings
 
@@ -60,6 +60,7 @@ def safe_ai(monkeypatch, tmp_path, tried):
 
     monkeypatch.setattr(gemini, "make_client", no_internet)
     monkeypatch.setattr(gemini, "_eyes_back_at", None)
+    monkeypatch.setattr(claude_code, "command", no_internet)
     monkeypatch.setattr(sarvam, "make_client", no_internet)
     monkeypatch.setattr(cache, "CACHE_DIR", tmp_path / "cache")
     monkeypatch.setattr(speech, "AUDIO_DIR", tmp_path / "audio")
@@ -74,7 +75,7 @@ def safe_ai(monkeypatch, tmp_path, tried):
     visitors.uploads.clear(), visitors.retests.clear()
     for name, value in {
         "gemini_api_key": SecretStr("gemini-secret"), "sarvam_api_key": SecretStr("sarvam-secret"), "admin_key": None,
-        "gemini_eyes_model": "eyes-model", "gemini_fast_model": "fast-model",
+        "eyes_provider": "gemini", "gemini_eyes_model": "eyes-model", "gemini_fast_model": "fast-model",
         "listener_model": "sarvam-105b", "tts_model": "bulbul:v3",
         "sarvam_budget_rupees": 220, "cache_only": False, "database_url": None, "uploads_enabled": False, "render": False,
     }.items():

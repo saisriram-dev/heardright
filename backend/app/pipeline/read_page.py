@@ -4,7 +4,7 @@ Boxes: https://ai.google.dev/gemini-api/docs/image-understanding
 """
 from pydantic import BaseModel, Field
 
-from app.ai import gemini
+from app.ai import eyes
 from app.ai.common import AIError
 from app.ai.languages import get_language
 from app.models import Bilingual, Block, BlockType
@@ -49,7 +49,7 @@ class ReaderAnswer(BaseModel):
 def read_page(image: bytes, language: str) -> list[Block]:
     """language is a code from languages.py."""
     prompt = PROMPT.format(language=get_language(language).english_name)
-    found = gemini.ask(prompt, image, schema=ReaderAnswer, eyes_only=True).blocks
+    found = eyes.ask(prompt, image, schema=ReaderAnswer).blocks
     if not found:
         raise AIError("The Reader found nothing on this page. Is it blank?")
     return [
@@ -60,6 +60,6 @@ def read_page(image: bytes, language: str) -> list[Block]:
 
 
 def _to_box(box_2d: list[int]) -> tuple[float, float, float, float]:
-    """Gemini says y first and counts to 1000. We say x first and count to 1."""
+    """The Reader says y first and counts to 1000. We say x first and count to 1."""
     y0, x0, y1, x1 = (min(max(value, 0), 1000) / 1000 for value in box_2d)
     return min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)

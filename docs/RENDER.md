@@ -51,6 +51,8 @@ Read from Render's docs on 2 January 2027. Push your commit to GitHub first. Ren
     | `TTS_MODEL` | `bulbul:v3` |
 
     Do **not** add `GEMINI_API_KEY` or `SARVAM_API_KEY` now. The model names are not secret: saved answers are found by them.
+
+    Do **not** add `EYES_PROVIDER=claude_code`. It works only on a laptop, and the server refuses to start with it.
 16. Open **Advanced**. Health check path: `/api/health`.
 17. Click **Deploy web service**. Wait until it says it is live.
 18. In the service, open **Settings**, then **Build**, then **Build Filters**, then **Edit**. Add two included paths: `backend/**` and `contract/**`. Now a change to the website does not restart the backend.

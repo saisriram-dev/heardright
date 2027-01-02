@@ -91,3 +91,35 @@ def test_a_run_that_hits_the_limit_keeps_its_steps(use, monkeypatch):
     assert [step.state for step in done.steps][:5] == ["done"] * 4 + ["failed"] and len(ai.eyes) == 3
     assert go().state == "done"
     assert jobs(ai.eyes) == ["ReaderAnswer", "ExaminerAnswer", "SightedCheckerAnswer", "DescriberAnswer"]
+
+
+# What the screen says when Google is busy
+
+def google_error(status, message):
+    """Like the SDK: the whole answer is in the text, and the same as a dict in "body"."""
+    body = {"error": {"message": message, "code": "some_code"}}
+    error = Exception(f"Error code: {status} - {body}")
+    error.status_code, error.body = status, body
+    return error
+
+
+@pytest.mark.parametrize("status, message, shown", [
+    (503, "The model is overloaded. Please try again later.", "503: The model is overloaded. Please try again later."),
+    (429, "Too many requests for key gemini-secret", "429: Too many requests for key ****"),
+    (429, "x" * 190 + " gemini-secret", "429: " + "x" * 190 + " ****"),  # the key is hidden before the text is cut
+    (503, "key=AIzaSy" + "a" * 33 + " " + "long " * 99, "503: key=**** long long"),
+])
+def test_busy_shows_the_real_status_and_googles_reason(use_gemini, waits, caplog, status, message, shown):
+    use_gemini(*[google_error(status, message)] * 3)
+    with pytest.raises(gemini.EyesUnavailable) as caught:
+        ask()
+    for words in (caplog.text, str(caught.value)):
+        assert shown in words and "some_code" not in words
+        assert "gemini-secret" not in words and "AIza" not in words
+    assert "Gemini is busy (" in caplog.text and len(str(caught.value)) < 420
+
+
+def test_the_daily_limit_shows_googles_reason_too(use_gemini, waits):
+    use_gemini(google_error(429, "Quota exceeded: requests per day, limit 20"))
+    with pytest.raises(gemini.EyesUnavailable, match=r"daily limit \(429: Quota exceeded: requests per day, limit 20\)"):
+        ask()
