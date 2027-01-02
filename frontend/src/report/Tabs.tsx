@@ -1,9 +1,11 @@
-import { useRef, type KeyboardEvent, type ReactNode, type Ref } from 'react'
+import { useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react'
 
 export interface Tab<Id extends string> {
   id: Id
   name: string
   content: ReactNode
+  /** true = once opened it stays on the page, only hidden, so nothing typed in it is lost */
+  keep?: boolean
 }
 
 /** Arrow keys, Home and End move between tabs. Tab goes into the open one. */
@@ -20,6 +22,8 @@ export default function Tabs<Id extends string>({
   onOpen: (id: Id) => void
   ref?: Ref<HTMLDivElement>
 }) {
+  const [opened, setOpened] = useState<Id[]>([open])
+  if (!opened.includes(open)) setOpened([...opened, open])
   const buttons = useRef<Partial<Record<Id, HTMLButtonElement | null>>>({})
 
   function onKeyDown(event: KeyboardEvent) {
@@ -61,9 +65,9 @@ export default function Tabs<Id extends string>({
         ))}
       </div>
       {tabs
-        .filter((tab) => tab.id === open)
+        .filter((tab) => tab.id === open || (tab.keep && opened.includes(tab.id)))
         .map((tab) => (
-          <div key={tab.id} role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} tabIndex={0} className="pt-8">
+          <div key={tab.id} role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} tabIndex={0} hidden={tab.id !== open} className="pt-8">
             {tab.content}
           </div>
         ))}

@@ -1,6 +1,7 @@
 import type { Attempt, DropReason, Question, Report } from '../types'
 import LessonText from './LessonText'
 import Mark from './Mark'
+import Votes from './Votes'
 
 // The sentences from contract/API_CONTRACT.md.
 const DROPPED: Record<DropReason, string> = {
@@ -97,8 +98,6 @@ function Picked({
   question: Question
   lang: string
 }) {
-  const votes = new Map<number, number>()
-  attempt?.choices.forEach((choice) => votes.set(choice, (votes.get(choice) ?? 0) + 1))
   return (
     <div>
       <dt>Listener's pick {when}</dt>
@@ -108,23 +107,9 @@ function Picked({
             <Mark passed={attempt.passed} />
             {attempt.passed ? 'Right' : 'Wrong'}
           </dd>
-          {[...votes].map(([choice, times]) => {
-            const option = question.options[choice]
-            return (
-              <dd key={choice} className="mt-2">
-                {option ? (
-                  <LessonText words={option} lang={lang} className="text-xl" enClassName="" />
-                ) : (
-                  <span className="block text-xl">The lesson doesn't say</span>
-                )}
-                {votes.size > 1 && (
-                  <span className="block">
-                    {times} of {attempt.choices.length} tries
-                  </span>
-                )}
-              </dd>
-            )
-          })}
+          <dd>
+            <Votes attempt={attempt} question={question} lang={lang} />
+          </dd>
         </>
       ) : (
         <dd className="text-xl font-bold">Not measured yet</dd>

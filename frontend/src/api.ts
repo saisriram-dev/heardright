@@ -202,6 +202,13 @@ export function lessonHtmlUrl(id: string): string {
   return `${API_URL}/api/reports/${encodeURIComponent(id)}/lesson.html`
 }
 
+/** The real size in bytes. It downloads the page, because the server does not say the size beforehand. */
+export async function getLessonSize(id: string): Promise<number> {
+  const response = await fetch(lessonHtmlUrl(id))
+  if (!response.ok) throw new ApiError("The lesson didn't load.", response.status)
+  return (await response.blob()).size
+}
+
 export function listenPageUrl(code: string): string {
   return `${API_URL}/listen/${encodeURIComponent(code)}`
 }
