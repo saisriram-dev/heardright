@@ -15,3 +15,7 @@ New page chosen before any score was seen: Telugu PDF page 87. We will report it
 
 | Date | Book | PDF page | Eyes | Questions kept | Before | After | Description rules | Thinking level |
 |---|---|---|---|---|---|---|---|---|
+| 2 January 2027 | Telugu | 83 | claude-opus-5-6 | 11 of 12 | 9 | 36 | New rules (every label, how long, how steep, limit 120 words) | medium |
+| 2 January 2027 | Telugu | 87 | claude-opus-5-6 | 7 of 12 | 0 | 14 | New rules (every label, how long, how steep, limit 120 words) | medium |
+
+All Sarvam calls so far wrote about 65 tokens each, so the model was probably not thinking at low or medium. Being checked.
