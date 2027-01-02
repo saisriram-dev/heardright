@@ -202,6 +202,53 @@ def test_steps_of_another_page_are_never_used(use, monkeypatch):
     assert go("hi", id="fake-te").state == "done" and len(ai.eyes) == 4
 
 
+def new_rules(monkeypatch):
+    monkeypatch.setattr(describe, "PROMPT", describe.PROMPT + "\nA new rule.")
+    monkeypatch.setattr(run, "RULES", "new rules")
+
+
+def test_new_describer_rules_make_new_descriptions_and_keep_the_exam(use, monkeypatch):
+    ai = use(first="weak", second="weak")
+    go()
+    old, used = run.load_report("fake-te"), len(ai.eyes)
+    new_rules(monkeypatch)
+    ai.first = "good"
+    assert go().state == "done"
+    new = run.load_report("fake-te")
+    assert jobs(ai.eyes[used:]) == ["DescriberAnswer"] and "A new rule." in ai.eyes[-1][1]
+    assert [q.model_copy(update={"after": None}) for q in new.exam] == [q.model_copy(update={"after": None}) for q in old.exam]
+    assert (old.scores.after, new.scores.after) == (80, 100)
+    assert new.fixes[0].description != old.fixes[0].description and new.heard_after.audio_url != old.heard_after.audio_url
+
+
+def test_a_failed_start_never_brings_old_descriptions_back(use, monkeypatch):
+    """A run with the wrong "eyes" model fails at once, and leaves the old steps.json next to a failed run.json."""
+    ai = use()
+    go()
+    monkeypatch.setattr(run.settings, "gemini_eyes_model", "another-model")
+    monkeypatch.setattr(run.settings, "cache_only", True)
+    assert go().state == "failed"
+    monkeypatch.setattr(run.settings, "gemini_eyes_model", "eyes-model")
+    monkeypatch.setattr(run.settings, "cache_only", False)
+    assert json.loads(file("te", "steps.json").read_text(encoding="utf-8"))["first_fixes"]
+    used = len(ai.eyes)
+    new_rules(monkeypatch)
+    assert go().state == "done" and jobs(ai.eyes[used:]) == ["DescriberAnswer"]
+
+
+def test_a_new_run_keeps_the_links_to_other_languages(use):
+    use()
+    go()
+    assert run.load_report("fake-te").same_page_in == {}
+    path = file("te", "report.json")
+    report = json.loads(path.read_text(encoding="utf-8"))
+    path.write_text(json.dumps({**report, "same_page_in": {"hi": "fake-hi"}}), encoding="utf-8")
+    go()
+    assert run.load_report("fake-te").same_page_in == {"hi": "fake-hi"}
+    go(source=SOURCE.model_copy(update={"page": 8}))  # another page is not the same page in Hindi
+    assert run.load_report("fake-te").same_page_in == {}
+
+
 def test_work_that_a_person_approved_is_never_written_over(use):
     ai = use()
     go()

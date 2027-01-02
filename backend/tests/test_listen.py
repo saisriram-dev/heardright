@@ -165,6 +165,15 @@ def test_the_describer_never_gets_questions_or_answers(describer):
         assert (near.width, near.height) != (picture.width, picture.height) and near.pixel(50, 50) == (0, 0, 0)
 
 
+@pytest.mark.parametrize("language, name", [("te", "Telugu"), ("hi", "Hindi")])
+def test_the_describer_is_told_to_use_everyday_words(describer, language, name):
+    describe.describe_figures(page_picture(), [block(1, "figure")], language, 9)
+    prompt = " ".join(describer[0][0].split())
+    assert f"talks to a Class 9 student today: everyday spoken {name}, never old or bookish words." in prompt
+    assert f"use that word, written in the script of {name}." in prompt
+    assert "say that word once next to the everyday word." in prompt
+
+
 def test_the_retry_only_learns_the_kind_of_thing_that_is_missing(describer):
     blocks = [block(1, "figure")]
     first, = describe.describe_figures(page_picture(), blocks, "te", 8)

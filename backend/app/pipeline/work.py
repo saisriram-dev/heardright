@@ -23,6 +23,7 @@ Result = TypeVar("Result")
 class Saved(BaseModel):
     """What is finished so far. None = not done yet."""
     page: str = ""                               # which page this belongs to, so steps never mix
+    rules: str = ""                              # which Describer rules the descriptions below were made with
     blocks: list[Block] | None = None
     written: list[Question] | None = None
     exam: list[Question] | None = None

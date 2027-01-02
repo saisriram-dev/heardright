@@ -4,6 +4,7 @@ It never gets the exam: there is no way to pass questions in. Exercises printed 
 and left out of the text, because the Examiner may use them word for word.
 The kill test and the real run both use this file with the same words, so they share the same saved answers.
 """
+import hashlib
 import json
 
 from pydantic import BaseModel, Field, field_validator
@@ -41,6 +42,11 @@ Say these things, in this order. Skip what this figure does not have:
 6. Any other key values that are clearly marked, with their units.
 
 How to say it:
+- Talk the way a friendly teacher talks to a Class {class_level} student today: everyday spoken {language}, never old or
+  bookish words.
+- If students normally use the English word, such as graph, line, point, speed or flat, use that word, written in the
+  script of {language}.
+- If the printed page has its own word for an important thing, say that word once next to the everyday word.
 - Short sentences that are easy to follow by ear. Fewer than {words} words in all.
 - Say directions in words, such as up, down, left, right, flat.
 - Name a line or part by what it stands for, not by how it is drawn. Do not mention a colour unless the printed text above does.
@@ -69,6 +75,10 @@ MISSING: dict[Kind, str] = {
     "position": "where things are is missing, or not clear",
     "text": "words printed in the figure are missing, or not clear",
 }
+
+
+# Changes when the words above change, so an unfinished run never carries on with descriptions made under older rules.
+RULES = hashlib.sha256(json.dumps([PROMPT, AGAIN, MISSING]).encode()).hexdigest()
 
 
 class DescriberAnswer(BaseModel):

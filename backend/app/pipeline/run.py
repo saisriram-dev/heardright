@@ -22,7 +22,7 @@ from app.ai.common import AIError
 from app.ai.languages import LANGUAGES, get_language
 from app.models import Attempt, Bilingual, Heard, Question, Report, Run, Source, Step, StepName
 from app.pipeline.books import get_book
-from app.pipeline.describe import figures_of
+from app.pipeline.describe import RULES, figures_of
 from app.pipeline.export import lesson_html
 from app.pipeline.grade import grade
 from app.pipeline.page_image import PageError, book_page
@@ -126,7 +126,8 @@ def run_page(image: bytes, *, id: str, language: str, class_level: int, source: 
                 for question in exam]
         report = Report(
             id=id, is_sample=is_sample, created_at=datetime.now(timezone.utc), language=language, class_level=class_level,
-            source=source, page_image_url=f"/files/{id}/page.png", blocks=blocks, exam=exam,
+            source=source, same_page_in=_same_page_in(folder, language, source),
+            page_image_url=f"/files/{id}/page.png", blocks=blocks, exam=exam,
             heard_before=heard_before, heard_after=heard_after, fixes=fixes, scores=grade(exam),
             models_used={"eyes": eyes.model_name(), "listener": settings.listener_model or "",
                          "voice": settings.tts_model or ""})
@@ -182,17 +183,29 @@ def _work(folder: Path, image: bytes, language: str, class_level: int, is_sample
     page = hashlib.sha256(json.dumps([hashlib.sha256(image).hexdigest(), language, class_level, is_sample,
                                       eyes.model_name()]).encode()).hexdigest()
     steps, last_run = folder / "steps.json", folder / "run.json"
-    saved = Saved(page=page)
+    saved = Saved(page=page, rules=RULES)
     if steps.exists() and last_run.exists():
         finished = Run.model_validate_json(last_run.read_text(encoding="utf-8")).state == "done"
         old = Saved.model_validate_json(steps.read_text(encoding="utf-8"))
         if old.page == page and not finished:
             saved = old
+            if old.rules != RULES:  # the exam stays, but everything that came from the old descriptions is made again
+                saved = old.model_copy(update={"rules": RULES, "first_fixes": None, "first_after": None,
+                                               "second_fixes": None, "second_after": None})
     return Work(image, language, class_level, saved, lambda now: write_json(steps, now.model_dump(mode="json")))
 
 
 def _save_run(folder: Path, run: Run) -> None:
     write_json(folder / "run.json", run.model_dump(mode="json"))
+
+
+def _same_page_in(folder: Path, language: str, source: Source) -> dict[str, str]:
+    """These links are written by hand, so a new run of the same page keeps them."""
+    path = folder / "report.json"
+    if not path.exists():
+        return {}
+    old = Report.model_validate_json(path.read_text(encoding="utf-8"))
+    return old.same_page_in if (old.language, old.source.page) == (language, source.page) else {}
 
 
 def _stop_if_approved(folder: Path) -> None:
