@@ -1,0 +1,1348 @@
+{
+  "page": "16eca627fe5fa7173626a6014ea72caf5848a16558d95f904c31b24edd6b83d6",
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "text",
+      "order": 1,
+      "box": [
+        0.104,
+        0.066,
+        0.328,
+        0.092
+      ],
+      "content": {
+        "text": "5.5 गति-समय ग्राफ",
+        "en": "5.5 Speed-Time Graph"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b2",
+      "type": "text",
+      "order": 2,
+      "box": [
+        0.104,
+        0.105,
+        0.304,
+        0.126
+      ],
+      "content": {
+        "text": "आइए कुछ अभ्यास करें",
+        "en": "Let us do some practice"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b3",
+      "type": "question",
+      "order": 3,
+      "box": [
+        0.104,
+        0.136,
+        0.882,
+        0.252
+      ],
+      "content": {
+        "text": "1. नीचे दिया गया ग्राफ एक मोटर सायकल के सफर से जुड़ा है।\n- ग्राफ में उन बिन्दु या बिन्दुओं को चिन्हित कीजिए जो मोटर सायकल सवार की विश्राम अवस्था को दर्शा रहे हों।\n- ग्राफ में उन बिन्दु या बिन्दुओं को चिन्हित कीजिए जो निरंतर एक जैसे वेग को दर्शा रहे हों।\n- ग्राफ के आधार पर नीचे दी गई तालिका को पूरा कीजिए।",
+        "en": "1. The graph given below is about the journey of a motorcycle.\n- Mark the point or points on the graph that show the motorcycle rider at rest.\n- Mark the point or points on the graph that show a constant, unchanging velocity.\n- Complete the table given below on the basis of the graph."
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b4",
+      "type": "figure",
+      "order": 4,
+      "box": [
+        0.15,
+        0.274,
+        0.5,
+        0.562
+      ],
+      "content": {
+        "text": "वेग-समय ग्राफ",
+        "en": "velocity-time graph"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b5",
+      "type": "table",
+      "order": 5,
+      "box": [
+        0.533,
+        0.256,
+        0.827,
+        0.578
+      ],
+      "content": {
+        "text": "(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | ",
+        "en": "(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | "
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b6",
+      "type": "question",
+      "order": 6,
+      "box": [
+        0.104,
+        0.588,
+        0.898,
+        0.668
+      ],
+      "content": {
+        "text": "2. पुलिस कंट्रोल रूम को एक काली संदेहास्पद कार के बारे में सूचना मिली कि उस गुज़रती हुई काली कार को रोकना व चेक करना है। ठीक 12 बजे कार स्टेशन के सामने से गुज़री। पुलिस ने भी पेट्रोलिंग जीप ठीक 12 बजे शुरू की। लेकिन 2 मिनट तक जीप के इंजन संबंधी कुछ गड़बड़ी की वजह से आगे न चल सके। कृपया जवाब दीजिए।",
+        "en": "2. The police control room got information about a suspicious black car, that the passing black car had to be stopped and checked. At exactly 12 o'clock the car passed in front of the station. The police also started their patrolling jeep at exactly 12 o'clock. But for 2 minutes they could not move ahead because of some trouble with the jeep's engine. Please answer."
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b7",
+      "type": "figure",
+      "order": 7,
+      "box": [
+        0.228,
+        0.691,
+        0.77,
+        0.928
+      ],
+      "content": {
+        "text": "चाल-समय ग्राफ",
+        "en": "speed-time graph"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b8",
+      "type": "text",
+      "order": 8,
+      "box": [
+        0.828,
+        0.954,
+        0.906,
+        0.974
+      ],
+      "content": {
+        "text": "गति | 153",
+        "en": "Motion | 153"
+      },
+      "existing_alt": null
+    }
+  ],
+  "written": [
+    {
+      "id": "q1",
+      "ask": {
+        "text": "मोटर सायकल के ग्राफ में सबसे ज़्यादा वेग कितना है?",
+        "en": "What is the highest velocity in the motorcycle graph?"
+      },
+      "options": [
+        {
+          "text": "35 मीटर/सेकंड",
+          "en": "35 metres/second"
+        },
+        {
+          "text": "40 मीटर/सेकंड",
+          "en": "40 metres/second"
+        },
+        {
+          "text": "45 मीटर/सेकंड",
+          "en": "45 metres/second"
+        },
+        {
+          "text": "30 मीटर/सेकंड",
+          "en": "30 metres/second"
+        }
+      ],
+      "answer": 1,
+      "about": "b4",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q2",
+      "ask": {
+        "text": "मोटर सायकल का वेग सबसे ऊँचे हिस्से से पहली बार गिरता है। फिर वह किस मान पर थोड़ी देर एक जैसा रहता है?",
+        "en": "The motorcycle's velocity falls for the first time from its highest part. At what value does it then stay the same for a short while?"
+      },
+      "options": [
+        {
+          "text": "35 मीटर/सेकंड",
+          "en": "35 metres/second"
+        },
+        {
+          "text": "30 मीटर/सेकंड",
+          "en": "30 metres/second"
+        },
+        {
+          "text": "25 मीटर/सेकंड",
+          "en": "25 metres/second"
+        },
+        {
+          "text": "20 मीटर/सेकंड",
+          "en": "20 metres/second"
+        }
+      ],
+      "answer": 1,
+      "about": "b4",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q3",
+      "ask": {
+        "text": "अंत में रुकने से ठीक पहले मोटर सायकल का वेग कुछ देर एक जैसा रहता है। यह वेग कितना है?",
+        "en": "Just before it finally stops, the motorcycle's velocity stays the same for some time. What is this velocity?"
+      },
+      "options": [
+        {
+          "text": "15 मीटर/सेकंड",
+          "en": "15 metres/second"
+        },
+        {
+          "text": "10 मीटर/सेकंड",
+          "en": "10 metres/second"
+        },
+        {
+          "text": "5 मीटर/सेकंड",
+          "en": "5 metres/second"
+        },
+        {
+          "text": "20 मीटर/सेकंड",
+          "en": "20 metres/second"
+        }
+      ],
+      "answer": 1,
+      "about": "b4",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q4",
+      "ask": {
+        "text": "इनमें से किस समय पर मोटर सायकल का वेग सबसे ज़्यादा है?",
+        "en": "At which of these times is the motorcycle's velocity the greatest?"
+      },
+      "options": [
+        {
+          "text": "2 सेकंड पर",
+          "en": "At 2 seconds"
+        },
+        {
+          "text": "10 सेकंड पर",
+          "en": "At 10 seconds"
+        },
+        {
+          "text": "5 सेकंड पर",
+          "en": "At 5 seconds"
+        },
+        {
+          "text": "7 सेकंड पर",
+          "en": "At 7 seconds"
+        }
+      ],
+      "answer": 2,
+      "about": "b4",
+      "kind": "comparison",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q5",
+      "ask": {
+        "text": "8 सेकंड से 9 सेकंड के बीच मोटर सायकल के वेग का क्या होता है?",
+        "en": "What happens to the motorcycle's velocity between 8 seconds and 9 seconds?"
+      },
+      "options": [
+        {
+          "text": "वेग एक जैसा रहता है",
+          "en": "The velocity stays the same"
+        },
+        {
+          "text": "वेग लगातार बढ़ता है",
+          "en": "The velocity keeps rising"
+        },
+        {
+          "text": "वेग घटकर फिर बढ़ता है",
+          "en": "The velocity falls and then rises"
+        },
+        {
+          "text": "वेग लगातार घटता है",
+          "en": "The velocity keeps falling"
+        }
+      ],
+      "answer": 3,
+      "about": "b4",
+      "kind": "shape",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q6",
+      "ask": {
+        "text": "चलने के बाद मोटर सायकल का वेग लगभग किस समय फिर से शून्य हो जाता है?",
+        "en": "After it has started moving, at about what time does the motorcycle's velocity become zero again?"
+      },
+      "options": [
+        {
+          "text": "लगभग 18 सेकंड पर",
+          "en": "At about 18 seconds"
+        },
+        {
+          "text": "लगभग 15 सेकंड पर",
+          "en": "At about 15 seconds"
+        },
+        {
+          "text": "लगभग 9 सेकंड पर",
+          "en": "At about 9 seconds"
+        },
+        {
+          "text": "लगभग 12 सेकंड पर",
+          "en": "At about 12 seconds"
+        }
+      ],
+      "answer": 3,
+      "about": "b4",
+      "kind": "position",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q7",
+      "ask": {
+        "text": "मोटर सायकल के ग्राफ में रेखा कितने अलग-अलग हिस्सों में नीचे गिरती है?",
+        "en": "In the motorcycle graph, in how many separate parts does the line go down?"
+      },
+      "options": [
+        {
+          "text": "4 हिस्सों में",
+          "en": "In 4 parts"
+        },
+        {
+          "text": "2 हिस्सों में",
+          "en": "In 2 parts"
+        },
+        {
+          "text": "5 हिस्सों में",
+          "en": "In 5 parts"
+        },
+        {
+          "text": "3 हिस्सों में",
+          "en": "In 3 parts"
+        }
+      ],
+      "answer": 3,
+      "about": "b4",
+      "kind": "shape",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q8",
+      "ask": {
+        "text": "मोटर सायकल के ग्राफ के सबसे ऊपर वाले सपाट हिस्से पर कितने बिन्दु लगे हैं?",
+        "en": "How many points are marked on the topmost flat part of the motorcycle graph?"
+      },
+      "options": [
+        {
+          "text": "3 बिन्दु",
+          "en": "3 points"
+        },
+        {
+          "text": "2 बिन्दु",
+          "en": "2 points"
+        },
+        {
+          "text": "5 बिन्दु",
+          "en": "5 points"
+        },
+        {
+          "text": "4 बिन्दु",
+          "en": "4 points"
+        }
+      ],
+      "answer": 0,
+      "about": "b4",
+      "kind": "position",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q9",
+      "ask": {
+        "text": "पुलिस वाले सवाल के ग्राफ में रेखा चाल की किस संख्या के सामने बनी है?",
+        "en": "In the graph for the police question, at which speed number is the line drawn?"
+      },
+      "options": [
+        {
+          "text": "80 के सामने",
+          "en": "At 80"
+        },
+        {
+          "text": "20 के सामने",
+          "en": "At 20"
+        },
+        {
+          "text": "40 के सामने",
+          "en": "At 40"
+        },
+        {
+          "text": "60 के सामने",
+          "en": "At 60"
+        }
+      ],
+      "answer": 3,
+      "about": "b7",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q10",
+      "ask": {
+        "text": "पुलिस की जीप कितनी देर तक आगे नहीं चल सकी?",
+        "en": "For how long could the police jeep not move ahead?"
+      },
+      "options": [
+        {
+          "text": "3 मिनट तक",
+          "en": "For 3 minutes"
+        },
+        {
+          "text": "4 मिनट तक",
+          "en": "For 4 minutes"
+        },
+        {
+          "text": "2 मिनट तक",
+          "en": "For 2 minutes"
+        },
+        {
+          "text": "5 मिनट तक",
+          "en": "For 5 minutes"
+        }
+      ],
+      "answer": 2,
+      "about": "b6",
+      "kind": "text",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q11",
+      "ask": {
+        "text": "पुलिस की जीप तुरंत आगे क्यों नहीं चल सकी?",
+        "en": "Why could the police jeep not move ahead at once?"
+      },
+      "options": [
+        {
+          "text": "जीप का टायर पंचर था",
+          "en": "The jeep had a flat tyre"
+        },
+        {
+          "text": "जीप के ब्रेक खराब थे",
+          "en": "The jeep's brakes were bad"
+        },
+        {
+          "text": "जीप में ईंधन कम था",
+          "en": "The jeep was low on fuel"
+        },
+        {
+          "text": "जीप के इंजन में गड़बड़ी थी",
+          "en": "The jeep's engine had trouble"
+        }
+      ],
+      "answer": 3,
+      "about": "b6",
+      "kind": "text",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q12",
+      "ask": {
+        "text": "काली कार स्टेशन के सामने से ठीक कितने बजे गुज़री?",
+        "en": "At exactly what time did the black car pass in front of the station?"
+      },
+      "options": [
+        {
+          "text": "ठीक 10 बजे",
+          "en": "Exactly 10 o'clock"
+        },
+        {
+          "text": "ठीक 12 बजे",
+          "en": "Exactly 12 o'clock"
+        },
+        {
+          "text": "ठीक 1 बजे",
+          "en": "Exactly 1 o'clock"
+        },
+        {
+          "text": "ठीक 11 बजे",
+          "en": "Exactly 11 o'clock"
+        }
+      ],
+      "answer": 1,
+      "about": "b6",
+      "kind": "text",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    }
+  ],
+  "exam": [
+    {
+      "id": "q1",
+      "ask": {
+        "text": "मोटर सायकल के ग्राफ में सबसे ज़्यादा वेग कितना है?",
+        "en": "What is the highest velocity in the motorcycle graph?"
+      },
+      "options": [
+        {
+          "text": "35 मीटर/सेकंड",
+          "en": "35 metres/second"
+        },
+        {
+          "text": "40 मीटर/सेकंड",
+          "en": "40 metres/second"
+        },
+        {
+          "text": "45 मीटर/सेकंड",
+          "en": "45 metres/second"
+        },
+        {
+          "text": "30 मीटर/सेकंड",
+          "en": "30 metres/second"
+        }
+      ],
+      "answer": 1,
+      "about": "b4",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q2",
+      "ask": {
+        "text": "मोटर सायकल का वेग सबसे ऊँचे हिस्से से पहली बार गिरता है। फिर वह किस मान पर थोड़ी देर एक जैसा रहता है?",
+        "en": "The motorcycle's velocity falls for the first time from its highest part. At what value does it then stay the same for a short while?"
+      },
+      "options": [
+        {
+          "text": "35 मीटर/सेकंड",
+          "en": "35 metres/second"
+        },
+        {
+          "text": "30 मीटर/सेकंड",
+          "en": "30 metres/second"
+        },
+        {
+          "text": "25 मीटर/सेकंड",
+          "en": "25 metres/second"
+        },
+        {
+          "text": "20 मीटर/सेकंड",
+          "en": "20 metres/second"
+        }
+      ],
+      "answer": 1,
+      "about": "b4",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q3",
+      "ask": {
+        "text": "अंत में रुकने से ठीक पहले मोटर सायकल का वेग कुछ देर एक जैसा रहता है। यह वेग कितना है?",
+        "en": "Just before it finally stops, the motorcycle's velocity stays the same for some time. What is this velocity?"
+      },
+      "options": [
+        {
+          "text": "15 मीटर/सेकंड",
+          "en": "15 metres/second"
+        },
+        {
+          "text": "10 मीटर/सेकंड",
+          "en": "10 metres/second"
+        },
+        {
+          "text": "5 मीटर/सेकंड",
+          "en": "5 metres/second"
+        },
+        {
+          "text": "20 मीटर/सेकंड",
+          "en": "20 metres/second"
+        }
+      ],
+      "answer": 1,
+      "about": "b4",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q4",
+      "ask": {
+        "text": "इनमें से किस समय पर मोटर सायकल का वेग सबसे ज़्यादा है?",
+        "en": "At which of these times is the motorcycle's velocity the greatest?"
+      },
+      "options": [
+        {
+          "text": "2 सेकंड पर",
+          "en": "At 2 seconds"
+        },
+        {
+          "text": "10 सेकंड पर",
+          "en": "At 10 seconds"
+        },
+        {
+          "text": "5 सेकंड पर",
+          "en": "At 5 seconds"
+        },
+        {
+          "text": "7 सेकंड पर",
+          "en": "At 7 seconds"
+        }
+      ],
+      "answer": 2,
+      "about": "b4",
+      "kind": "comparison",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q5",
+      "ask": {
+        "text": "8 सेकंड से 9 सेकंड के बीच मोटर सायकल के वेग का क्या होता है?",
+        "en": "What happens to the motorcycle's velocity between 8 seconds and 9 seconds?"
+      },
+      "options": [
+        {
+          "text": "वेग एक जैसा रहता है",
+          "en": "The velocity stays the same"
+        },
+        {
+          "text": "वेग लगातार बढ़ता है",
+          "en": "The velocity keeps rising"
+        },
+        {
+          "text": "वेग घटकर फिर बढ़ता है",
+          "en": "The velocity falls and then rises"
+        },
+        {
+          "text": "वेग लगातार घटता है",
+          "en": "The velocity keeps falling"
+        }
+      ],
+      "answer": 3,
+      "about": "b4",
+      "kind": "shape",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q6",
+      "ask": {
+        "text": "चलने के बाद मोटर सायकल का वेग लगभग किस समय फिर से शून्य हो जाता है?",
+        "en": "After it has started moving, at about what time does the motorcycle's velocity become zero again?"
+      },
+      "options": [
+        {
+          "text": "लगभग 18 सेकंड पर",
+          "en": "At about 18 seconds"
+        },
+        {
+          "text": "लगभग 15 सेकंड पर",
+          "en": "At about 15 seconds"
+        },
+        {
+          "text": "लगभग 9 सेकंड पर",
+          "en": "At about 9 seconds"
+        },
+        {
+          "text": "लगभग 12 सेकंड पर",
+          "en": "At about 12 seconds"
+        }
+      ],
+      "answer": 3,
+      "about": "b4",
+      "kind": "position",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q7",
+      "ask": {
+        "text": "मोटर सायकल के ग्राफ में रेखा कितने अलग-अलग हिस्सों में नीचे गिरती है?",
+        "en": "In the motorcycle graph, in how many separate parts does the line go down?"
+      },
+      "options": [
+        {
+          "text": "4 हिस्सों में",
+          "en": "In 4 parts"
+        },
+        {
+          "text": "2 हिस्सों में",
+          "en": "In 2 parts"
+        },
+        {
+          "text": "5 हिस्सों में",
+          "en": "In 5 parts"
+        },
+        {
+          "text": "3 हिस्सों में",
+          "en": "In 3 parts"
+        }
+      ],
+      "answer": 3,
+      "about": "b4",
+      "kind": "shape",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q8",
+      "ask": {
+        "text": "मोटर सायकल के ग्राफ के सबसे ऊपर वाले सपाट हिस्से पर कितने बिन्दु लगे हैं?",
+        "en": "How many points are marked on the topmost flat part of the motorcycle graph?"
+      },
+      "options": [
+        {
+          "text": "3 बिन्दु",
+          "en": "3 points"
+        },
+        {
+          "text": "2 बिन्दु",
+          "en": "2 points"
+        },
+        {
+          "text": "5 बिन्दु",
+          "en": "5 points"
+        },
+        {
+          "text": "4 बिन्दु",
+          "en": "4 points"
+        }
+      ],
+      "answer": 0,
+      "about": "b4",
+      "kind": "position",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q9",
+      "ask": {
+        "text": "पुलिस वाले सवाल के ग्राफ में रेखा चाल की किस संख्या के सामने बनी है?",
+        "en": "In the graph for the police question, at which speed number is the line drawn?"
+      },
+      "options": [
+        {
+          "text": "80 के सामने",
+          "en": "At 80"
+        },
+        {
+          "text": "20 के सामने",
+          "en": "At 20"
+        },
+        {
+          "text": "40 के सामने",
+          "en": "At 40"
+        },
+        {
+          "text": "60 के सामने",
+          "en": "At 60"
+        }
+      ],
+      "answer": 3,
+      "about": "b7",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q10",
+      "ask": {
+        "text": "पुलिस की जीप कितनी देर तक आगे नहीं चल सकी?",
+        "en": "For how long could the police jeep not move ahead?"
+      },
+      "options": [
+        {
+          "text": "3 मिनट तक",
+          "en": "For 3 minutes"
+        },
+        {
+          "text": "4 मिनट तक",
+          "en": "For 4 minutes"
+        },
+        {
+          "text": "2 मिनट तक",
+          "en": "For 2 minutes"
+        },
+        {
+          "text": "5 मिनट तक",
+          "en": "For 5 minutes"
+        }
+      ],
+      "answer": 2,
+      "about": "b6",
+      "kind": "text",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q11",
+      "ask": {
+        "text": "पुलिस की जीप तुरंत आगे क्यों नहीं चल सकी?",
+        "en": "Why could the police jeep not move ahead at once?"
+      },
+      "options": [
+        {
+          "text": "जीप का टायर पंचर था",
+          "en": "The jeep had a flat tyre"
+        },
+        {
+          "text": "जीप के ब्रेक खराब थे",
+          "en": "The jeep's brakes were bad"
+        },
+        {
+          "text": "जीप में ईंधन कम था",
+          "en": "The jeep was low on fuel"
+        },
+        {
+          "text": "जीप के इंजन में गड़बड़ी थी",
+          "en": "The jeep's engine had trouble"
+        }
+      ],
+      "answer": 3,
+      "about": "b6",
+      "kind": "text",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q12",
+      "ask": {
+        "text": "काली कार स्टेशन के सामने से ठीक कितने बजे गुज़री?",
+        "en": "At exactly what time did the black car pass in front of the station?"
+      },
+      "options": [
+        {
+          "text": "ठीक 10 बजे",
+          "en": "Exactly 10 o'clock"
+        },
+        {
+          "text": "ठीक 12 बजे",
+          "en": "Exactly 12 o'clock"
+        },
+        {
+          "text": "ठीक 1 बजे",
+          "en": "Exactly 1 o'clock"
+        },
+        {
+          "text": "ठीक 11 बजे",
+          "en": "Exactly 11 o'clock"
+        }
+      ],
+      "answer": 1,
+      "about": "b6",
+      "kind": "text",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q13",
+      "ask": {
+        "text": "मोटर सायकल के ग्राफ में चढ़ती हुई रेखा पर, 0 और 40 के बीच दो बिन्दु बने हैं। ये किन वेगों पर हैं?",
+        "en": "In the motorcycle graph, two points are marked on the rising line between 0 and 40. At which velocities are they?"
+      },
+      "options": [
+        {
+          "text": "15 और 30 मीटर/सेकंड",
+          "en": "15 and 30 metres/second"
+        },
+        {
+          "text": "5 और 20 मीटर/सेकंड",
+          "en": "5 and 20 metres/second"
+        },
+        {
+          "text": "20 और 35 मीटर/सेकंड",
+          "en": "20 and 35 metres/second"
+        },
+        {
+          "text": "10 और 25 मीटर/सेकंड",
+          "en": "10 and 25 metres/second"
+        }
+      ],
+      "answer": 3,
+      "about": "b4",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q14",
+      "ask": {
+        "text": "चलना शुरू करने के बाद मोटर सायकल का वेग तीन बार कुछ देर एक जैसा रहता है। कौन-सी बार यह सबसे लंबे समय तक रहता है?",
+        "en": "After it starts moving, the motorcycle's velocity stays the same for a while three times. Which time does this last the longest?"
+      },
+      "options": [
+        {
+          "text": "पहली बार",
+          "en": "The first time"
+        },
+        {
+          "text": "तीनों बार बराबर",
+          "en": "Equal all three times"
+        },
+        {
+          "text": "तीसरी बार",
+          "en": "The third time"
+        },
+        {
+          "text": "दूसरी बार",
+          "en": "The second time"
+        }
+      ],
+      "answer": 2,
+      "about": "b4",
+      "kind": "comparison",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q15",
+      "ask": {
+        "text": "मोटर सायकल का वेग तीन अलग-अलग हिस्सों में घटता है। किस हिस्से में वेग सबसे ज़्यादा मीटर/सेकंड घटता है?",
+        "en": "The motorcycle's velocity falls in three separate parts. In which part does it fall by the most metres/second?"
+      },
+      "options": [
+        {
+          "text": "दूसरे हिस्से में",
+          "en": "In the second part"
+        },
+        {
+          "text": "तीनों में बराबर",
+          "en": "Equal in all three"
+        },
+        {
+          "text": "पहले हिस्से में",
+          "en": "In the first part"
+        },
+        {
+          "text": "तीसरे हिस्से में",
+          "en": "In the third part"
+        }
+      ],
+      "answer": 0,
+      "about": "b4",
+      "kind": "comparison",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q16",
+      "ask": {
+        "text": "ग्राफ में ठीक 10 सेकंड के समय मोटर सायकल के वेग के बारे में क्या दिखता है?",
+        "en": "What does the graph show about the motorcycle's velocity at exactly 10 seconds?"
+      },
+      "options": [
+        {
+          "text": "वेग एक जैसा बना हुआ है",
+          "en": "The velocity is staying the same"
+        },
+        {
+          "text": "वेग तेज़ी से घट रहा है",
+          "en": "The velocity is falling fast"
+        },
+        {
+          "text": "वेग फिर से बढ़ रहा है",
+          "en": "The velocity is rising again"
+        },
+        {
+          "text": "वेग शून्य हो चुका है",
+          "en": "The velocity has become zero"
+        }
+      ],
+      "answer": 0,
+      "about": "b4",
+      "kind": "shape",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q17",
+      "ask": {
+        "text": "मोटर सायकल लगभग किस समय पहली बार अपने सबसे अधिक वेग पर पहुँचती है?",
+        "en": "At about what time does the motorcycle first reach its highest velocity?"
+      },
+      "options": [
+        {
+          "text": "लगभग 2 सेकंड पर",
+          "en": "At about 2 seconds"
+        },
+        {
+          "text": "लगभग 4 सेकंड पर",
+          "en": "At about 4 seconds"
+        },
+        {
+          "text": "लगभग 7 सेकंड पर",
+          "en": "At about 7 seconds"
+        },
+        {
+          "text": "लगभग 9 सेकंड पर",
+          "en": "At about 9 seconds"
+        }
+      ],
+      "answer": 1,
+      "about": "b4",
+      "kind": "position",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q18",
+      "ask": {
+        "text": "मोटर सायकल के ग्राफ में 0 सेकंड के ठीक बाद, सबसे पहले छोटे-से हिस्से में वेग का क्या होता है?",
+        "en": "In the motorcycle graph, what happens to the velocity in the very first small part, just after 0 seconds?"
+      },
+      "options": [
+        {
+          "text": "वेग पहले थोड़ा घटता है",
+          "en": "The velocity first falls a little"
+        },
+        {
+          "text": "वेग 5 पर थोड़ा रुकता है",
+          "en": "The velocity stays at 5 for a little"
+        },
+        {
+          "text": "वेग थोड़ी देर शून्य रहता है",
+          "en": "The velocity stays zero for a little"
+        },
+        {
+          "text": "वेग तुरंत बढ़ने लगता है",
+          "en": "The velocity starts rising at once"
+        }
+      ],
+      "answer": 2,
+      "about": "b4",
+      "kind": "shape",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q19",
+      "ask": {
+        "text": "पुलिस वाले सवाल के ग्राफ में समय की रेखा पर लिखी सबसे बड़ी संख्या कौन-सी है?",
+        "en": "In the graph for the police question, what is the largest number written on the time axis?"
+      },
+      "options": [
+        {
+          "text": "6 मिनट",
+          "en": "6 minutes"
+        },
+        {
+          "text": "5 मिनट",
+          "en": "5 minutes"
+        },
+        {
+          "text": "7 मिनट",
+          "en": "7 minutes"
+        },
+        {
+          "text": "8 मिनट",
+          "en": "8 minutes"
+        }
+      ],
+      "answer": 2,
+      "about": "b7",
+      "kind": "label",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": null,
+      "after": null
+    }
+  ],
+  "before": {
+    "q1": {
+      "choices": [
+        4,
+        4,
+        4
+      ],
+      "passed": false
+    },
+    "q2": {
+      "choices": [
+        4,
+        4,
+        4
+      ],
+      "passed": false
+    },
+    "q9": {
+      "choices": [
+        4,
+        4,
+        4
+      ],
+      "passed": false
+    },
+    "q10": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q12": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q14": {
+      "choices": [
+        4,
+        4,
+        4
+      ],
+      "passed": false
+    },
+    "q15": {
+      "choices": [
+        4,
+        4,
+        4
+      ],
+      "passed": false
+    },
+    "q16": {
+      "choices": [
+        4,
+        4,
+        4
+      ],
+      "passed": false
+    },
+    "q18": {
+      "choices": [
+        4,
+        4,
+        4
+      ],
+      "passed": false
+    },
+    "q19": {
+      "choices": [
+        4,
+        4,
+        4
+      ],
+      "passed": false
+    }
+  },
+  "first_fixes": [
+    {
+      "block_id": "b4",
+      "description": {
+        "text": "यह वेग-समय ग्राफ है। नीचे X अक्ष पर समय है, 0 से 20 सेकंड तक। खड़े Y अक्ष पर वेग है, 0 से 45 मीटर प्रति सेकंड तक। बीच के समय लगभग हैं। वेग 0 से शुरू होता है और आधा सेकंड 0 रहता है। फिर वह ऊपर जाता है और 4 सेकंड पर 40 तक पहुँचता है। लगभग सवा सेकंड वह 40 पर सपाट रहता है। फिर 6.3 सेकंड तक गिरकर 30 होता है। लगभग एक सेकंड 30 पर सपाट रहता है। फिर 9 सेकंड तक गिरकर 10 होता है। लगभग ढाई सेकंड 10 पर सपाट रहता है। आखिर में गिरकर 12.3 सेकंड पर 0 हो जाता है।",
+        "en": "This is a velocity-time graph. Along the bottom, the X axis shows time, from 0 to 20 seconds. The upright Y axis shows velocity, from 0 to 45 metres per second. The times in between are approximate. Velocity starts at 0 and stays 0 for half a second. Then it goes up and reaches 40 at 4 seconds. It stays flat at 40 for about one and a quarter seconds. Then it falls to 30 by 6.3 seconds. It stays flat at 30 for about one second. Then it falls to 10 by 9 seconds. It stays flat at 10 for about two and a half seconds. Finally it falls to 0 at 12.3 seconds."
+      },
+      "words": 109,
+      "tries": 1,
+      "state": "proposed"
+    },
+    {
+      "block_id": "b7",
+      "description": {
+        "text": "यह गति-समय ग्राफ है। नीचे बाएँ से दाएँ जाने वाला अक्ष X है। इस पर समय मिनट में है, 0 से 7 तक, हर 1 मिनट पर अंक है। नीचे से ऊपर जाने वाला अक्ष Y है। इस पर गति है, 0 से 80 तक, हर 20 पर अंक है। गति की इकाई केवल Km छपी है। यह छपाई की गलती लगती है, क्योंकि इसमें समय की इकाई नहीं है। ग्राफ में गति की एक ही रेखा है। यह 0 मिनट पर, 60 के निशान से शुरू होती है। यह दाईं ओर सीधी और सपाट चलती है। यह 7 मिनट के थोड़ा बाद, लगभग साढ़े सात मिनट पर, 60 पर ही खत्म होती है।",
+        "en": "This is a speed-time graph. The axis going from left to right at the bottom is X. It shows time in minutes, from 0 to 7, with a number at every 1 minute. The axis going from bottom to top is Y. It shows speed, from 0 to 80, with a number at every 20. The unit of speed is printed only as Km. This looks like a printing mistake, because it has no unit of time. The graph has only one line, for speed. It starts at 0 minutes, at the 60 mark. It runs straight and flat to the right. It ends a little after 7 minutes, at about seven and a half minutes, still at 60."
+      },
+      "words": 114,
+      "tries": 1,
+      "state": "proposed"
+    }
+  ],
+  "first_after": {
+    "q1": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q2": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q9": {
+      "choices": [
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    "q10": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q12": {
+      "choices": [
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "q14": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q15": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q16": {
+      "choices": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "q18": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    "q19": {
+      "choices": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    }
+  },
+  "second_fixes": null,
+  "second_after": null
+}

@@ -145,7 +145,7 @@ def _read(output: str, problems: str, pictures: list[Path]) -> str:
     if opened - set(pictures):
         raise AIError("Claude used something other than the pictures of this call, so this answer is not used.")
     if set(pictures) - opened:
-        raise AIError("Claude answered without opening every picture, so this answer is not used. Start the same run again.")
+        raise AIError("Claude answered without opening every picture, so this answer is not used.")
 
     answer = result.get("structured_output")
     return "" if answer is None else json.dumps(answer, ensure_ascii=False)  # "" counts as a wrong shape
@@ -156,7 +156,7 @@ def _raise_problem(result: dict, steps: list[dict]) -> None:
     kind = next((step["error"] for step in reversed(steps) if step.get("error")), "")
     reason = shorten(hide_keys(str(result.get("result") or kind)))
     if kind == "authentication_failed" or status == 401 or "logged in" in reason.lower() or "/login" in reason:
-        raise AIError("Claude Code is not logged in. Open PowerShell, type claude, then /login. After that, start the same run again.")
+        raise AIError("Claude Code is not logged in. Open PowerShell, type claude, then /login.")
     if re.search(r"(hit|reached) your|usage limit", reason, re.I):  # the limit of the plan. A short wait cannot help
         raise EyesUnavailable(f'Stopped: "eyes" ({MODEL}) has reached the limit of your Claude plan: {reason}. No other model was used.')
     if status == 429 or (status or 0) >= 500 or kind in ("rate_limit", "overloaded", "server_error"):

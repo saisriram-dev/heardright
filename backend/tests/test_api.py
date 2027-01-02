@@ -382,6 +382,8 @@ def test_a_failed_run_can_be_uploaded_again_without_paying_twice(web, use, uploa
     ai = use(eyes_stop_at=3)
     done = finished(web, upload(web))
     assert done.state == "failed" and "daily limit" in done.error and done.report_id is None
+    assert done.error.endswith(" Nothing was kept from this run. Please upload the page again.")
+    assert "same run" not in done.error and "is saved" not in done.error
     assert [step.state for step in done.steps][3:6] == ["done", "failed", "waiting"]
     assert list(runs.UPLOADS_DIR.iterdir()) == []
     ai.eyes_stop_at = None
@@ -391,12 +393,15 @@ def test_a_failed_run_can_be_uploaded_again_without_paying_twice(web, use, uploa
 
 def test_a_mistake_in_our_own_code_is_a_failed_run(web, use, uploads_on, monkeypatch):
     use()
+    said, save = [], db.save_run
+    monkeypatch.setattr(db, "save_run", lambda run: (said.append(run.error), save(run)))
 
     def broken(*_):
         raise RuntimeError("private detail C:/secret")
     monkeypatch.setattr(work, "listen", broken)
     done = finished(web, upload(web))
     assert done.state == "failed" and "on our side" in done.error and "secret" not in done.error
+    assert not any("same run" in error or "is saved" in error for error in said if error)  # the screen can see these for a moment
     assert done.steps[3].state == "failed" and list(runs.UPLOADS_DIR.iterdir()) == []
     monkeypatch.undo()
 

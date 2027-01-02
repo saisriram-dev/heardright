@@ -20,7 +20,7 @@ from app.pipeline import run as pipeline
 from app.settings import settings
 from tests.fake_lessons import make_lesson
 
-IDS = {"te": {"A": "clix-hare-tortoise", "B": "clix-kimi-ziki"}, "hi": {"A": "clix-hare-tortoise-hi", "B": "clix-kimi-ziki-hi"}}
+IDS = {"te": {"A": "clix-hare-tortoise", "B": "clix-motorcycle"}, "hi": {"A": "clix-hare-tortoise-hi", "B": "clix-motorcycle-hi"}}
 ORDER = {"green": [("A", "before"), ("B", "after")], "blue": [("A", "after"), ("B", "before")]}
 AGREED = {"adult": "yes", "agree": "yes"}
 BOTH = [(group, language) for group in ORDER for language in IDS]

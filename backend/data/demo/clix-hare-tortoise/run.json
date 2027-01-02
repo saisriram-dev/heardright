@@ -1,0 +1,43 @@
+{
+  "id": "clix-hare-tortoise",
+  "state": "done",
+  "steps": [
+    {
+      "name": "read_page",
+      "state": "done",
+      "detail": "Read the page: 4 blocks, 1 of them a figure."
+    },
+    {
+      "name": "write_exam",
+      "state": "done",
+      "detail": "Wrote 12 questions."
+    },
+    {
+      "name": "check_exam",
+      "state": "done",
+      "detail": "Kept 9 of 12 questions. Dropped 3 that anyone could guess."
+    },
+    {
+      "name": "listen_before",
+      "state": "done",
+      "detail": "Without descriptions, the Listener got 0 of 9 questions right."
+    },
+    {
+      "name": "describe",
+      "state": "done",
+      "detail": "Described 1 figure."
+    },
+    {
+      "name": "listen_after",
+      "state": "done",
+      "detail": "With descriptions, the Listener got 9 of 9 questions right."
+    },
+    {
+      "name": "speak",
+      "state": "done",
+      "detail": "Made audio of the lesson before and after."
+    }
+  ],
+  "report_id": "clix-hare-tortoise",
+  "error": null
+}

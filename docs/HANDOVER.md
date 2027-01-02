@@ -4,15 +4,19 @@ Written on 2 January 2027, after the first deploy. "Not ready yet" means exactly
 
 - Backend address: https://heardright-api.onrender.com (on a laptop: `http://localhost:8000`)
 - Check it opens: [address]/api/health shows "ok": true: yes, checked on 2 January 2027: https://heardright-api.onrender.com/api/health
-- Ready demo reports (ids): **not ready yet**. Planned: `clix-hare-tortoise` (Telugu, PDF page 83), `clix-hare-tortoise-hi` (Hindi, PDF page 157) and one more Telugu page, not chosen yet.
+- Ready demo reports (ids), finished on the laptop on 2 January 2027. They are online only after they are committed, pushed and deployed:
+  - `clix-hare-tortoise` (Telugu, PDF page 83)
+  - `clix-hare-tortoise-hi` (Hindi, PDF page 157)
+  - `clix-motorcycle` (Telugu, PDF page 87)
+- **Not ready yet**: `clix-motorcycle-hi` (Hindi, PDF page 161). Its run was still going when this was written.
 - Demo report to build against first: `sample-hare-tortoise`. It is hand-made sample data (`is_sample: true`), so show the "Sample data" banner. Its scores are made up.
 - Last commit message when this was tested online: "Step 8 part 1 deploy settings and admin key."
 
 ## Things that do not work yet
-- Real demo reports, real scores and real audio: **not ready yet**.
+- Real demo reports, real scores and real audio: ready for the three ids above, but not online until they are deployed. No person has approved their descriptions yet.
 - `GET /api/stats`: every measured number is `null`. Show "Not measured yet".
-- `same_page_in`: still empty in every real report. It gets filled when the demo reports are made.
-- The listening test (`/listen/green`, `/listen/blue`) says "not ready" until a language has two real lessons with audio. With the three planned pages, Hindi has only one lesson, so the Hindi test stays closed.
+- `same_page_in`: filled for `clix-hare-tortoise` and `clix-hare-tortoise-hi`, in both directions. Still empty for `clix-motorcycle`.
+- The listening test (`/listen/green`, `/listen/blue`) says "not ready" until a language has two real lessons with audio. Telugu has both (`clix-hare-tortoise` and `clix-motorcycle`). Hindi stays closed until `clix-motorcycle-hi` is ready.
 - Uploads are **off**. `POST /api/runs` answers 503 with a plain sentence. Show that sentence and do not offer the upload as working.
 - Retest online: no AI is called for now (`CACHE_ONLY=1`). A description without a saved answer gets 503 and "Only saved AI answers are switched on right now". Show that sentence.
 - Approvals and edits of demo reports on the live site are lost when the free server sleeps or restarts. To keep them, approve on the laptop and commit.

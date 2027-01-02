@@ -14,7 +14,7 @@ from typing import NamedTuple
 from app import db
 from app.ai import cache
 from app.models import Report, Run, Source
-from app.pipeline.run import run_page, start_run
+from app.pipeline.run import UPLOAD_AGAIN, run_page, start_run
 from app.settings import BACKEND_DIR
 
 log = logging.getLogger("heardright.runs")
@@ -89,7 +89,7 @@ def _do(job: Job) -> None:
         image = (folder / "page.png").read_bytes()
         with cache.for_upload():
             run_page(image, id=job.id, language=job.language, class_level=job.class_level, source=job.source,
-                     folder=folder, tell=tell)
+                     folder=folder, tell=tell, if_it_stops=UPLOAD_AGAIN)
     except Exception as error:
         log.exception("Run %s failed in our own code: %s", job.id, type(error).__name__)
         _fail(db.load_run(job.id), "Something went wrong on our side. Please upload the page again.")

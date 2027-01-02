@@ -1,0 +1,347 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ExaminerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T11:50:05.692758+00:00",
+  "prompt": "You write an exam about one page of a school textbook for Class 8 students. The page is in Hindi.\nYou see the page. These are its blocks:\n{\"id\": \"b1\", \"type\": \"text\", \"text\": \"5.5 गति-समय ग्राफ\", \"en\": \"5.5 Speed-Time Graph\"}\n{\"id\": \"b2\", \"type\": \"text\", \"text\": \"आइए कुछ अभ्यास करें\", \"en\": \"Let us do some practice\"}\n{\"id\": \"b3\", \"type\": \"question\", \"text\": \"1. नीचे दिया गया ग्राफ एक मोटर सायकल के सफर से जुड़ा है।\\n- ग्राफ में उन बिन्दु या बिन्दुओं को चिन्हित कीजिए जो मोटर सायकल सवार की विश्राम अवस्था को दर्शा रहे हों।\\n- ग्राफ में उन बिन्दु या बिन्दुओं को चिन्हित कीजिए जो निरंतर एक जैसे वेग को दर्शा रहे हों।\\n- ग्राफ के आधार पर नीचे दी गई तालिका को पूरा कीजिए।\", \"en\": \"1. The graph given below is about the journey of a motorcycle.\\n- Mark the point or points on the graph that show the motorcycle rider at rest.\\n- Mark the point or points on the graph that show a constant, unchanging velocity.\\n- Complete the table given below on the basis of the graph.\"}\n{\"id\": \"b4\", \"type\": \"figure\", \"text\": \"वेग-समय ग्राफ\", \"en\": \"velocity-time graph\"}\n{\"id\": \"b5\", \"type\": \"table\", \"text\": \"(sec) | Speed (m/s)\\n0 | \\n1 | \\n2 | \\n3 | \\n4 | \\n5 | \\n6 | \\n7 | \\n8 | \\n9 | \\n10 | \\n11 | \\n12 | \", \"en\": \"(sec) | Speed (m/s)\\n0 | \\n1 | \\n2 | \\n3 | \\n4 | \\n5 | \\n6 | \\n7 | \\n8 | \\n9 | \\n10 | \\n11 | \\n12 | \"}\n{\"id\": \"b6\", \"type\": \"question\", \"text\": \"2. पुलिस कंट्रोल रूम को एक काली संदेहास्पद कार के बारे में सूचना मिली कि उस गुज़रती हुई काली कार को रोकना व चेक करना है। ठीक 12 बजे कार स्टेशन के सामने से गुज़री। पुलिस ने भी पेट्रोलिंग जीप ठीक 12 बजे शुरू की। लेकिन 2 मिनट तक जीप के इंजन संबंधी कुछ गड़बड़ी की वजह से आगे न चल सके। कृपया जवाब दीजिए।\", \"en\": \"2. The police control room got information about a suspicious black car, that the passing black car had to be stopped and checked. At exactly 12 o'clock the car passed in front of the station. The police also started their patrolling jeep at exactly 12 o'clock. But for 2 minutes they could not move ahead because of some trouble with the jeep's engine. Please answer.\"}\n{\"id\": \"b7\", \"type\": \"figure\", \"text\": \"चाल-समय ग्राफ\", \"en\": \"speed-time graph\"}\n{\"id\": \"b8\", \"type\": \"text\", \"text\": \"गति | 153\", \"en\": \"Motion | 153\"}\n\nWrite 12 multiple-choice questions. Write fewer only if the page has no more facts that fit the rules below,\nbut never fewer than 10.\n\nWhich questions:\n- At least 7 must need a figure. At least 1 must be answerable from the printed text alone.\n- If the page itself prints multiple-choice questions with four options, use those first, word for word, with written_by \"book\".\n  Every other question has written_by \"ai\".\n- Every question tests a different fact. Two questions test the same fact if a student who knows the answer to one\n  also knows the answer to the other, even if the words are different or the question is turned around.\n- A question needs a figure only if the printed text does not give the answer. Read all the text blocks above first.\n  If they give the answer, \"about\" is that text block and \"kind\" is \"text\".\n- Ask about what THIS figure shows, never about general science.\n- Most questions must ask for something that only this figure can tell. For a graph: the value at a labelled point,\n  the time when something happens, the distance between two points, how long something lasted, or which of two parts is steeper.\n  For any other figure: what exactly is at a labelled place, what is joined to what, how many there are, or what comes\n  before or after.\n- Never ask what a student can know from how such figures usually look: what an axis shows, its unit, or where it starts.\n- Never ask how a line is drawn: not dashed, dotted, thick or thin, and not its colour. Do not use these words in the\n  options either, and do not ask which kind of line stands for whom. Such questions are thrown away.\n- At most one question in the whole exam may be about the scale of an axis.\n- Include exactly one question about the main result of the lesson. Ask for a detail of it that only this page gives, not for something a student could know or guess.\n- A student who has not seen this page must not be able to work out any answer from common sense or from a well-known story.\n  If the lesson tells a story that many people know, do not ask what happens in it or how it ends. Ask for the exact\n  details that only this page gives.\n- No question, and none of its options, may give away the answer to another question. Read the whole exam again before you\n  finish. If you ask for a difference or for how long something lasted, do not also ask for both values it is worked out from.\n- Every answer must be clearly readable from the figure or the text. Only ask for a number if the axis labels or the\n  printed labels make it clear. If a point sits between two grid lines or two numbers on an axis, do not ask for its\n  exact value. For a distance or a length of time, both ends must be clear. Textbooks have printing mistakes: if a label,\n  a number or an axis looks wrong, does not fit the text or is hard to read, skip it and ask about something else.\n- Name the exact part you mean. If a line has several parts that behave differently, ask about one part, not the whole line.\n- Spread the kinds: \"number\" (read a value), \"comparison\" (compare two things), \"shape\" (what a part does: rises, falls, stays flat, gets steeper),\n  \"label\" (what a label or sign stands for), \"position\" (where something is), \"text\" (answered by the printed text).\n\nHow to write them:\n- Exactly 4 options, one clearly right, the other three wrong but believable. All four have a similar length.\n- All four options are the same kind of thing. Numbers have the same unit, are written in the same way and are close in size,\n  but far enough apart that a student who reads the figure carefully is sure. Good wrong options are other values from\n  the same figure, or what a student gets by reading the wrong point.\n- The right option must not stand out. It is not always the biggest, the smallest or the middle value, and it is not the\n  only exact, the only detailed or the only sensible one. Never use a silly option.\n- Never \"all of the above\" or \"none of the above\".\n- \"text\" is in Hindi, with short sentences and words a Class 8 student knows. \"en\" says the same in simple English.\n- \"answer\" is the letter of the right option: A is the first option, D is the last.\n- \"about\" is the id of the one block the student needs for the answer.",
+  "answer": {
+    "questions": [
+      {
+        "ask": {
+          "text": "मोटर सायकल के ग्राफ में सबसे ज़्यादा वेग कितना है?",
+          "en": "What is the highest velocity in the motorcycle graph?"
+        },
+        "options": [
+          {
+            "text": "30 मीटर/सेकंड",
+            "en": "30 metres/second"
+          },
+          {
+            "text": "35 मीटर/सेकंड",
+            "en": "35 metres/second"
+          },
+          {
+            "text": "40 मीटर/सेकंड",
+            "en": "40 metres/second"
+          },
+          {
+            "text": "45 मीटर/सेकंड",
+            "en": "45 metres/second"
+          }
+        ],
+        "answer": "C",
+        "about": "b4",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "मोटर सायकल का वेग सबसे ऊँचे हिस्से से पहली बार गिरता है। फिर वह किस मान पर थोड़ी देर एक जैसा रहता है?",
+          "en": "The motorcycle's velocity falls for the first time from its highest part. At what value does it then stay the same for a short while?"
+        },
+        "options": [
+          {
+            "text": "30 मीटर/सेकंड",
+            "en": "30 metres/second"
+          },
+          {
+            "text": "25 मीटर/सेकंड",
+            "en": "25 metres/second"
+          },
+          {
+            "text": "20 मीटर/सेकंड",
+            "en": "20 metres/second"
+          },
+          {
+            "text": "35 मीटर/सेकंड",
+            "en": "35 metres/second"
+          }
+        ],
+        "answer": "A",
+        "about": "b4",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "अंत में रुकने से ठीक पहले मोटर सायकल का वेग कुछ देर एक जैसा रहता है। यह वेग कितना है?",
+          "en": "Just before it finally stops, the motorcycle's velocity stays the same for some time. What is this velocity?"
+        },
+        "options": [
+          {
+            "text": "5 मीटर/सेकंड",
+            "en": "5 metres/second"
+          },
+          {
+            "text": "10 मीटर/सेकंड",
+            "en": "10 metres/second"
+          },
+          {
+            "text": "15 मीटर/सेकंड",
+            "en": "15 metres/second"
+          },
+          {
+            "text": "20 मीटर/सेकंड",
+            "en": "20 metres/second"
+          }
+        ],
+        "answer": "B",
+        "about": "b4",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "इनमें से किस समय पर मोटर सायकल का वेग सबसे ज़्यादा है?",
+          "en": "At which of these times is the motorcycle's velocity the greatest?"
+        },
+        "options": [
+          {
+            "text": "2 सेकंड पर",
+            "en": "At 2 seconds"
+          },
+          {
+            "text": "7 सेकंड पर",
+            "en": "At 7 seconds"
+          },
+          {
+            "text": "10 सेकंड पर",
+            "en": "At 10 seconds"
+          },
+          {
+            "text": "5 सेकंड पर",
+            "en": "At 5 seconds"
+          }
+        ],
+        "answer": "D",
+        "about": "b4",
+        "kind": "comparison",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "8 सेकंड से 9 सेकंड के बीच मोटर सायकल के वेग का क्या होता है?",
+          "en": "What happens to the motorcycle's velocity between 8 seconds and 9 seconds?"
+        },
+        "options": [
+          {
+            "text": "वेग लगातार बढ़ता है",
+            "en": "The velocity keeps rising"
+          },
+          {
+            "text": "वेग लगातार घटता है",
+            "en": "The velocity keeps falling"
+          },
+          {
+            "text": "वेग एक जैसा रहता है",
+            "en": "The velocity stays the same"
+          },
+          {
+            "text": "वेग घटकर फिर बढ़ता है",
+            "en": "The velocity falls and then rises"
+          }
+        ],
+        "answer": "B",
+        "about": "b4",
+        "kind": "shape",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "चलने के बाद मोटर सायकल का वेग लगभग किस समय फिर से शून्य हो जाता है?",
+          "en": "After it has started moving, at about what time does the motorcycle's velocity become zero again?"
+        },
+        "options": [
+          {
+            "text": "लगभग 12 सेकंड पर",
+            "en": "At about 12 seconds"
+          },
+          {
+            "text": "लगभग 15 सेकंड पर",
+            "en": "At about 15 seconds"
+          },
+          {
+            "text": "लगभग 9 सेकंड पर",
+            "en": "At about 9 seconds"
+          },
+          {
+            "text": "लगभग 18 सेकंड पर",
+            "en": "At about 18 seconds"
+          }
+        ],
+        "answer": "A",
+        "about": "b4",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "मोटर सायकल के ग्राफ में रेखा कितने अलग-अलग हिस्सों में नीचे गिरती है?",
+          "en": "In the motorcycle graph, in how many separate parts does the line go down?"
+        },
+        "options": [
+          {
+            "text": "2 हिस्सों में",
+            "en": "In 2 parts"
+          },
+          {
+            "text": "4 हिस्सों में",
+            "en": "In 4 parts"
+          },
+          {
+            "text": "5 हिस्सों में",
+            "en": "In 5 parts"
+          },
+          {
+            "text": "3 हिस्सों में",
+            "en": "In 3 parts"
+          }
+        ],
+        "answer": "D",
+        "about": "b4",
+        "kind": "shape",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "मोटर सायकल के ग्राफ के सबसे ऊपर वाले सपाट हिस्से पर कितने बिन्दु लगे हैं?",
+          "en": "How many points are marked on the topmost flat part of the motorcycle graph?"
+        },
+        "options": [
+          {
+            "text": "2 बिन्दु",
+            "en": "2 points"
+          },
+          {
+            "text": "3 बिन्दु",
+            "en": "3 points"
+          },
+          {
+            "text": "4 बिन्दु",
+            "en": "4 points"
+          },
+          {
+            "text": "5 बिन्दु",
+            "en": "5 points"
+          }
+        ],
+        "answer": "B",
+        "about": "b4",
+        "kind": "position",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "पुलिस वाले सवाल के ग्राफ में रेखा चाल की किस संख्या के सामने बनी है?",
+          "en": "In the graph for the police question, at which speed number is the line drawn?"
+        },
+        "options": [
+          {
+            "text": "20 के सामने",
+            "en": "At 20"
+          },
+          {
+            "text": "40 के सामने",
+            "en": "At 40"
+          },
+          {
+            "text": "60 के सामने",
+            "en": "At 60"
+          },
+          {
+            "text": "80 के सामने",
+            "en": "At 80"
+          }
+        ],
+        "answer": "C",
+        "about": "b7",
+        "kind": "number",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "पुलिस की जीप कितनी देर तक आगे नहीं चल सकी?",
+          "en": "For how long could the police jeep not move ahead?"
+        },
+        "options": [
+          {
+            "text": "2 मिनट तक",
+            "en": "For 2 minutes"
+          },
+          {
+            "text": "3 मिनट तक",
+            "en": "For 3 minutes"
+          },
+          {
+            "text": "4 मिनट तक",
+            "en": "For 4 minutes"
+          },
+          {
+            "text": "5 मिनट तक",
+            "en": "For 5 minutes"
+          }
+        ],
+        "answer": "A",
+        "about": "b6",
+        "kind": "text",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "पुलिस की जीप तुरंत आगे क्यों नहीं चल सकी?",
+          "en": "Why could the police jeep not move ahead at once?"
+        },
+        "options": [
+          {
+            "text": "जीप का टायर पंचर था",
+            "en": "The jeep had a flat tyre"
+          },
+          {
+            "text": "जीप में ईंधन कम था",
+            "en": "The jeep was low on fuel"
+          },
+          {
+            "text": "जीप के ब्रेक खराब थे",
+            "en": "The jeep's brakes were bad"
+          },
+          {
+            "text": "जीप के इंजन में गड़बड़ी थी",
+            "en": "The jeep's engine had trouble"
+          }
+        ],
+        "answer": "D",
+        "about": "b6",
+        "kind": "text",
+        "written_by": "ai"
+      },
+      {
+        "ask": {
+          "text": "काली कार स्टेशन के सामने से ठीक कितने बजे गुज़री?",
+          "en": "At exactly what time did the black car pass in front of the station?"
+        },
+        "options": [
+          {
+            "text": "ठीक 10 बजे",
+            "en": "Exactly 10 o'clock"
+          },
+          {
+            "text": "ठीक 11 बजे",
+            "en": "Exactly 11 o'clock"
+          },
+          {
+            "text": "ठीक 12 बजे",
+            "en": "Exactly 12 o'clock"
+          },
+          {
+            "text": "ठीक 1 बजे",
+            "en": "Exactly 1 o'clock"
+          }
+        ],
+        "answer": "C",
+        "about": "b6",
+        "kind": "text",
+        "written_by": "ai"
+      }
+    ]
+  }
+}

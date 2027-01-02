@@ -28,5 +28,6 @@ Found: response_format turned the Listener's and Guesser's thinking off. All sco
 |---|---|---|---|---|---|---|---|---|
 | 2 January 2027 | Telugu | 83 | claude-opus-5-6 | 9 of 12 | 0 | 100 | New rules (every label, how long, how steep, limit 120 words) | medium |
 | 2 January 2027 | Telugu | 87 | claude-opus-5-6 | 7 of 12 | 14 | 100 | New rules (every label, how long, how steep, limit 120 words) | medium |
+| 2 January 2027 | Hindi | 157 | claude-opus-5-6 | 7 of 12 | 29 | 100 | New rules (every label, how long, how steep, limit 120 words) | medium |
 
 The Listener was fixed after seeing both pages, so new pages are still needed as proof.

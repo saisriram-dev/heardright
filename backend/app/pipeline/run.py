@@ -33,6 +33,7 @@ from app.settings import BACKEND_DIR, settings
 log = logging.getLogger("heardright.run")
 REPORTS_DIR = BACKEND_DIR / "data" / "demo"
 CARRY_ON = "Everything finished so far is saved. Start the same run again to carry on from here."
+UPLOAD_AGAIN = "Nothing was kept from this run. Please upload the page again."  # the files of an upload are deleted
 
 
 class Stopped(AIError):
@@ -45,12 +46,13 @@ def start_run(id: str) -> Run:
 
 @calls.one_run()
 def run_page(image: bytes, *, id: str, language: str, class_level: int, source: Source,
-             is_sample: bool = False, agreed: Most | None = None, folder: Path | None = None,
+             is_sample: bool = False, agreed: Most | None = None, folder: Path | None = None, if_it_stops: str = CARRY_ON,
              tell: Callable[[Run], None] = lambda run: None) -> Run:
     """Makes the report and the offline lesson. The Run says how it went, and is saved after every change.
 
     agreed = the most calls a person said yes to. If the page turns out to need more, the run stops after the Reader.
     folder = where the files go, if not in data/demo. tell = called with the Run after every change.
+    if_it_stops = what a person should do then. Uploads give UPLOAD_AGAIN.
     """
     folder = folder or _folder(id)
     run = start_run(id)
@@ -132,10 +134,10 @@ def run_page(image: bytes, *, id: str, language: str, class_level: int, source: 
         save_report(folder, report, image)
         run.state, run.report_id = "done", id
     except (AIError, PageError) as error:
-        _fail(run, step, str(error) if isinstance(error, Stopped) else f"{error} {CARRY_ON}")
+        _fail(run, step, str(error) if isinstance(error, Stopped) else f"{error} {if_it_stops}")
     except BaseException as error:
-        _fail(run, step, "You stopped the run. " + CARRY_ON if isinstance(error, KeyboardInterrupt)
-              else "Something in our own code went wrong. " + CARRY_ON)
+        _fail(run, step, "You stopped the run. " + if_it_stops if isinstance(error, KeyboardInterrupt)
+              else "Something in our own code went wrong. " + if_it_stops)
         save_run()
         raise
     save_run()

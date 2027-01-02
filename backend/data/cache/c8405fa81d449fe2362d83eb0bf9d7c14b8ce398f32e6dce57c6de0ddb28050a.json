@@ -1,0 +1,165 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ReaderAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T11:23:16.884994+00:00",
+  "prompt": "You copy one page of a school textbook so that it can be read aloud. The page is in Hindi.\n\nSplit the page into blocks, in the order a person would read them. Leave nothing out.\nEach block has a type:\n- \"text\": a heading, paragraph, caption, list or page footer\n- \"figure\": a graph, diagram, drawing, map or photo\n- \"table\": a table. Copy its cells row by row.\n- \"question\": only a real exercise or exam question that stands on its own, for example a numbered question or one with\n  options to choose from. Keep each question together with its options.\n  A paragraph that explains something is \"text\", even if it has a question in it or ends with one.\n\nFor text, table and question blocks:\n- \"text\" is exactly what is printed, in the language it is printed in. Do not shorten, explain or translate.\n- Copy the spelling letter by letter, with every vowel sign and every joined letter as printed. Textbooks have spelling\n  mistakes: keep them. Never change a word to the usual or correct spelling. Before you answer, compare each word with the page.\n- \"en\" is a simple English version.\n\nFor figure blocks:\n- Say only what KIND of thing it is, in a few words, for example \"distance-time graph\" or \"photo of a plant\".\n  \"text\" says it in Hindi, \"en\" says it in English.\n- Never say what the figure shows: no values, no results, no labels, no colours.\n- Words printed inside a figure belong to the figure. Do not copy them and do not make a block for them.\n\n\"box_2d\" is the place of the block on the page: [ymin, xmin, ymax, xmax], normalized to 0-1000.",
+  "answer": {
+    "blocks": [
+      {
+        "type": "text",
+        "text": "और क्यों?",
+        "en": "And why?",
+        "box_2d": [
+          66,
+          103,
+          84,
+          182
+        ]
+      },
+      {
+        "type": "question",
+        "text": "2. आकृति अ ब स द 18 वर्ग घेरती है। मान लीजिए एक वर्ग की ऊंचाई 1 इकाई और चौड़ाई 2 इकाई है। तो आकृति अ ब स द की ऊंचाई और चौड़ाई होगी\nक – ऊंचाई 3 इकाई, चौड़ाई 6 इकाई\nख – ऊंचाई 6 इकाई, चौड़ाई 6 इकाई\nग – ऊंचाई 6 इकाई, चौड़ाई 3 इकाई",
+        "en": "2. Figure A B C D covers 18 squares. Suppose the height of one square is 1 unit and its width is 2 units. Then the height and width of figure A B C D will be\nA – height 3 units, width 6 units\nB – height 6 units, width 6 units\nC – height 6 units, width 3 units",
+        "box_2d": [
+          97,
+          103,
+          233,
+          614
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "ग्राफ पेपर पर बनी आकृति",
+        "en": "shape drawn on graph paper",
+        "box_2d": [
+          66,
+          635,
+          245,
+          879
+        ]
+      },
+      {
+        "type": "question",
+        "text": "3. आकृति अ ब स द की ऊंचाई 2 इकाई व चौड़ाई 3 इकाई है। इस आकृति द्वारा घेरा गया क्षेत्र होगा\nक – 6 इकाई,\nख – 6 वर्ग इकाई,\nग – 10 वर्ग इकाई",
+        "en": "3. The height of figure A B C D is 2 units and its width is 3 units. The area covered by this figure will be\nA – 6 units,\nB – 6 square units,\nC – 10 square units",
+        "box_2d": [
+          262,
+          103,
+          378,
+          552
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "ग्राफ पेपर पर बनी आकृति",
+        "en": "shape drawn on graph paper",
+        "box_2d": [
+          260,
+          582,
+          426,
+          895
+        ]
+      },
+      {
+        "type": "text",
+        "text": "5.3 ग्राफ की व्याख्या",
+        "en": "5.3 Explaining a graph",
+        "box_2d": [
+          402,
+          103,
+          425,
+          337
+        ]
+      },
+      {
+        "type": "text",
+        "text": "कछुए और खरगोश की दौड़",
+        "en": "The race of the tortoise and the rabbit",
+        "box_2d": [
+          438,
+          103,
+          458,
+          341
+        ]
+      },
+      {
+        "type": "text",
+        "text": "शुरुआत सबकी सुनी हुई मशहूर कहानी कछुए और खरगोश की दौड़ से करते हैं। इस कहानी में खरगोश अपेक्षाकृत तेज़ दौड़ लगाता है और बीच रास्ते में आराम फरमाता है। वहीं कछुआ धीमी गति के साथ दौड़ता है लेकिन इसी तरह अंतिम बिन्दु तक चलता रहता है। और अंत में धीमा किन्तु नियमित धावक दौड़ जीतता है।",
+        "en": "Let us begin with the famous story everyone has heard, the race of the tortoise and the rabbit. In this story the rabbit runs faster and rests midway. The tortoise runs at a slow speed but keeps going like this to the final point. And in the end the slow but steady runner wins the race.",
+        "box_2d": [
+          469,
+          103,
+          527,
+          884
+        ]
+      },
+      {
+        "type": "text",
+        "text": "नीचे दिए ग्राफ में खरगोश और कछुएं की दौड़ की कहानी को ग्राफ में दर्शाया गया है।",
+        "en": "In the graph given below, the story of the race of the rabbit and the tortoise is shown in a graph.",
+        "box_2d": [
+          540,
+          103,
+          558,
+          714
+        ]
+      },
+      {
+        "type": "text",
+        "text": "अपने दोस्त को बताओ कि एक दूसरे की तुलना में खरगोश और कछुआ पूरे समय किस तरह गतिशील रहे। आपको यह जानना ज़रूरी है कि किस तरह ग्राफ की व्याख्या की जाती है।",
+        "en": "Tell your friend how the rabbit and the tortoise moved during the whole time compared with each other. You need to know how a graph is explained.",
+        "box_2d": [
+          570,
+          103,
+          608,
+          866
+        ]
+      },
+      {
+        "type": "text",
+        "text": "ग्राफ के अ-ब रेखाखंड पर दूरी d₁ व d₂ का मिलान समय t₁ व t₂ से हो रहा है जो समय के साथ स्थिति परिवर्तन को दर्शा रहा है।इसका मतलब हुआ कि ग्राफ में रेखाखंड AB गतिशीलता का प्रतिनिधित्व कर रहा है।",
+        "en": "On line segment A-B of the graph, distances d₁ and d₂ match times t₁ and t₂, which shows the change of position with time. This means that line segment AB in the graph represents motion.",
+        "box_2d": [
+          620,
+          103,
+          780,
+          320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "इसी तरह, रेखाखंड CD और AE भी गतिशीलता को दर्शा रहे हैं। अब आप रेखाखंड BC को देखिए। शुरूआती बिन्दु से दूरी d₃ मिलान कर रही है समय t₃ से। आगे चले तो, दूरी d₃ समय",
+        "en": "In the same way, line segments CD and AE also show motion. Now look at line segment BC. The distance d₃ from the starting point matches time t₃. Going further, distance d₃ time",
+        "box_2d": [
+          792,
+          103,
+          913,
+          329
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "दूरी-समय ग्राफ",
+        "en": "distance-time graph",
+        "box_2d": [
+          624,
+          370,
+          934,
+          890
+        ]
+      },
+      {
+        "type": "text",
+        "text": "गति | 149",
+        "en": "Motion | 149",
+        "box_2d": [
+          955,
+          829,
+          973,
+          905
+        ]
+      }
+    ]
+  }
+}

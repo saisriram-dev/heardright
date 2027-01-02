@@ -1,0 +1,670 @@
+{
+  "id": "clix-motorcycle",
+  "is_sample": false,
+  "created_at": "2027-01-02T11:23:32.967950Z",
+  "language": "te",
+  "same_page_in": {},
+  "class_level": 8,
+  "learner": {
+    "id": "blind_screen_reader",
+    "name": "Blind student using a screen reader",
+    "barrier": "Figures with no spoken description"
+  },
+  "source": {
+    "title": "CLIx Science Student Handbook, Telugu",
+    "url": "https://www.clix.tiss.edu",
+    "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "credit": "Connected Learning Initiative (CLIx), © TISS, 2018",
+    "page": 87
+  },
+  "page_image_url": "/files/clix-motorcycle/page.png",
+  "pass_mark": 80,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "figure",
+      "order": 1,
+      "box": [
+        0.104,
+        0.066,
+        0.896,
+        0.383
+      ],
+      "content": {
+        "text": "ఖాళీ గ్రాఫ్ కాగితం",
+        "en": "blank graph paper"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b2",
+      "type": "question",
+      "order": 2,
+      "box": [
+        0.104,
+        0.394,
+        0.732,
+        0.51
+      ],
+      "content": {
+        "text": "1. కింద ఇవ్వబడిన గ్రాఫ్ ఒక మోటారు సైకిల్ ప్రయాణానికి సంబంధించినది.\n(i) గ్రాఫ్ లో మోటారు సైకిల్ విశ్రామ స్థితిలో ఉన్న బిందువు లేదా బిందువులను గుర్తించండి.\n(ii) గ్రాఫ్ లో నిరంతరంగా ఒకే వేగం చూపుతున్న బిందువు లేదా బిందువులను గుర్తించండి.\n(iii) గ్రాఫ్ ఆధారంగా కింద ఇవ్వబడిన పట్టికను పూరించండి.",
+        "en": "1. The graph given below is about the journey of a motorcycle.\n(i) Identify the point or points on the graph where the motorcycle is at rest.\n(ii) Identify the point or points on the graph that show the same speed continuously.\n(iii) Fill in the table given below based on the graph."
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b3",
+      "type": "figure",
+      "order": 3,
+      "box": [
+        0.138,
+        0.532,
+        0.502,
+        0.844
+      ],
+      "content": {
+        "text": "వేగం-కాలం గ్రాఫ్",
+        "en": "velocity-time graph"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b4",
+      "type": "table",
+      "order": 4,
+      "box": [
+        0.538,
+        0.519,
+        0.832,
+        0.889
+      ],
+      "content": {
+        "text": "(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | ",
+        "en": "(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | "
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b5",
+      "type": "question",
+      "order": 5,
+      "box": [
+        0.104,
+        0.908,
+        0.896,
+        0.931
+      ],
+      "content": {
+        "text": "2. పోలీసు కంట్రోలు రూముకి సమాచారం అందింది: సందేహాస్పదంగా ఉన్న ఒక నల్లకారు అటువైపుగా వస్తుందనీ, దానిని",
+        "en": "2. The police control room received information: that a suspicious black car is coming that way, and it"
+      },
+      "existing_alt": null
+    },
+    {
+      "id": "b6",
+      "type": "text",
+      "order": 6,
+      "box": [
+        0.792,
+        0.95,
+        0.888,
+        0.968
+      ],
+      "content": {
+        "text": "చలనం | 25",
+        "en": "Motion | 25"
+      },
+      "existing_alt": null
+    }
+  ],
+  "exam": [
+    {
+      "id": "q1",
+      "ask": {
+        "text": "గ్రాఫ్‌లో మోటారు సైకిల్ చేరిన అత్యధిక వేగం ఎంత?",
+        "en": "What is the highest speed the motorcycle reaches in the graph?"
+      },
+      "options": [
+        {
+          "text": "45 మీ/సె",
+          "en": "45 m/s"
+        },
+        {
+          "text": "40 మీ/సె",
+          "en": "40 m/s"
+        },
+        {
+          "text": "30 మీ/సె",
+          "en": "30 m/s"
+        },
+        {
+          "text": "35 మీ/సె",
+          "en": "35 m/s"
+        }
+      ],
+      "answer": 1,
+      "about": "b3",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q2",
+      "ask": {
+        "text": "గీత పైకి వెళ్లిన తర్వాత మూడు సమతల భాగాలు ఉన్నాయి. వాటిలో రెండవ భాగం ఏ వేగాన్ని చూపుతుంది?",
+        "en": "After the line goes up, it has three level parts. What speed does the second of them show?"
+      },
+      "options": [
+        {
+          "text": "20 మీ/సె",
+          "en": "20 m/s"
+        },
+        {
+          "text": "35 మీ/సె",
+          "en": "35 m/s"
+        },
+        {
+          "text": "30 మీ/సె",
+          "en": "30 m/s"
+        },
+        {
+          "text": "25 మీ/సె",
+          "en": "25 m/s"
+        }
+      ],
+      "answer": 2,
+      "about": "b3",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "after": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "q3",
+      "ask": {
+        "text": "మోటారు సైకిల్ చివరగా ఆగడానికి ముందు కొంతసేపు ఒకే వేగంతో వెళ్లింది. ఆ వేగం ఎంత?",
+        "en": "Just before its final slowing to a stop, the motorcycle moved at one steady speed for a while. What was that speed?"
+      },
+      "options": [
+        {
+          "text": "15 మీ/సె",
+          "en": "15 m/s"
+        },
+        {
+          "text": "10 మీ/సె",
+          "en": "10 m/s"
+        },
+        {
+          "text": "20 మీ/సె",
+          "en": "20 m/s"
+        },
+        {
+          "text": "5 మీ/సె",
+          "en": "5 m/s"
+        }
+      ],
+      "answer": 1,
+      "about": "b3",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q4",
+      "ask": {
+        "text": "గ్రాఫ్‌లో ఏ సమతల భాగం ఎక్కువ సమయం కొనసాగింది?",
+        "en": "Which level part of the graph lasts for the longest time?"
+      },
+      "options": [
+        {
+          "text": "ప్రారంభంలో సున్నా వద్ద ఉన్న భాగం",
+          "en": "The part at zero at the start"
+        },
+        {
+          "text": "పైకి వెళ్లాక వచ్చే మూడవ భాగం",
+          "en": "The third part after going up"
+        },
+        {
+          "text": "పైకి వెళ్లాక వచ్చే మొదటి భాగం",
+          "en": "The first part after going up"
+        },
+        {
+          "text": "పైకి వెళ్లాక వచ్చే రెండవ భాగం",
+          "en": "The second part after going up"
+        }
+      ],
+      "answer": 1,
+      "about": "b3",
+      "kind": "comparison",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "after": {
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "q5",
+      "ask": {
+        "text": "గ్రాఫ్‌లో అన్నిటికంటే ఎత్తున ఉన్న సమతల భాగంపై ఎన్ని బిందువులు గుర్తించారు?",
+        "en": "How many points are marked on the highest level part of the graph?"
+      },
+      "options": [
+        {
+          "text": "2 బిందువులు",
+          "en": "2 points"
+        },
+        {
+          "text": "5 బిందువులు",
+          "en": "5 points"
+        },
+        {
+          "text": "4 బిందువులు",
+          "en": "4 points"
+        },
+        {
+          "text": "3 బిందువులు",
+          "en": "3 points"
+        }
+      ],
+      "answer": 3,
+      "about": "b3",
+      "kind": "number",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q6",
+      "ask": {
+        "text": "8 సెకన్ల సమయం వద్ద గ్రాఫ్ గీత ఎలా ఉంది?",
+        "en": "What is the graph line doing at 8 seconds?"
+      },
+      "options": [
+        {
+          "text": "సున్నా వద్ద ఉంది",
+          "en": "It is at zero"
+        },
+        {
+          "text": "సమతలంగా ఉంది",
+          "en": "It is staying level"
+        },
+        {
+          "text": "పైకి వెళ్తోంది",
+          "en": "It is going up"
+        },
+        {
+          "text": "కిందికి దిగుతోంది",
+          "en": "It is going down"
+        }
+      ],
+      "answer": 3,
+      "about": "b3",
+      "kind": "shape",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "after": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "q7",
+      "ask": {
+        "text": "10 సెకన్ల సమయం వద్ద మోటారు సైకిల్ వేగం ఎలా ఉంది?",
+        "en": "What is happening to the motorcycle's speed at 10 seconds?"
+      },
+      "options": [
+        {
+          "text": "వేగం మారడం లేదు",
+          "en": "The speed is not changing"
+        },
+        {
+          "text": "వేగం తగ్గుతోంది",
+          "en": "The speed is decreasing"
+        },
+        {
+          "text": "వేగం సున్నాగా ఉంది",
+          "en": "The speed is zero"
+        },
+        {
+          "text": "వేగం పెరుగుతోంది",
+          "en": "The speed is increasing"
+        }
+      ],
+      "answer": 0,
+      "about": "b3",
+      "kind": "shape",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "q8",
+      "ask": {
+        "text": "ప్రయాణం చివర గీత మళ్లీ సున్నా వేగాన్ని ఏ సమయాల మధ్య చేరింది?",
+        "en": "Between which times does the line come back to zero speed at the end of the journey?"
+      },
+      "options": [
+        {
+          "text": "15 మరియు 20 సెకన్ల మధ్య",
+          "en": "Between 15 and 20 seconds"
+        },
+        {
+          "text": "0 మరియు 5 సెకన్ల మధ్య",
+          "en": "Between 0 and 5 seconds"
+        },
+        {
+          "text": "10 మరియు 15 సెకన్ల మధ్య",
+          "en": "Between 10 and 15 seconds"
+        },
+        {
+          "text": "5 మరియు 10 సెకన్ల మధ్య",
+          "en": "Between 5 and 10 seconds"
+        }
+      ],
+      "answer": 2,
+      "about": "b3",
+      "kind": "position",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "after": {
+        "choices": [
+          2,
+          2,
+          2
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "q9",
+      "ask": {
+        "text": "పైకి వెళ్లే గీతపై, సున్నాకు పైన రెండవ బిందువు ఏ వేగం వద్ద ఉంది?",
+        "en": "On the line going up, at what speed is the second marked point above zero?"
+      },
+      "options": [
+        {
+          "text": "25 మీ/సె",
+          "en": "25 m/s"
+        },
+        {
+          "text": "30 మీ/సె",
+          "en": "30 m/s"
+        },
+        {
+          "text": "20 మీ/సె",
+          "en": "20 m/s"
+        },
+        {
+          "text": "15 మీ/సె",
+          "en": "15 m/s"
+        }
+      ],
+      "answer": 0,
+      "about": "b3",
+      "kind": "position",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "after": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "q10",
+      "ask": {
+        "text": "గ్రాఫ్‌లో గీత మూడుసార్లు కిందికి దిగింది. ఏ సారి వేగం ఎక్కువగా తగ్గింది?",
+        "en": "The line goes down three times in the graph. Which time does the speed drop the most?"
+      },
+      "options": [
+        {
+          "text": "రెండవ సారి",
+          "en": "The second time"
+        },
+        {
+          "text": "మొదటి సారి",
+          "en": "The first time"
+        },
+        {
+          "text": "మూడవ సారి",
+          "en": "The third time"
+        },
+        {
+          "text": "మూడుసార్లు సమానంగా",
+          "en": "Equally all three times"
+        }
+      ],
+      "answer": 0,
+      "about": "b3",
+      "kind": "comparison",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          4,
+          4,
+          4
+        ],
+        "passed": false
+      },
+      "after": {
+        "choices": [
+          0,
+          0,
+          0
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "q11",
+      "ask": {
+        "text": "రెండవ ప్రశ్నలో సందేహాస్పదంగా ఉన్న కారు ఏ రంగులో ఉంది?",
+        "en": "In question 2, what colour is the suspicious car?"
+      },
+      "options": [
+        {
+          "text": "నీలం",
+          "en": "Blue"
+        },
+        {
+          "text": "తెలుపు",
+          "en": "White"
+        },
+        {
+          "text": "ఎరుపు",
+          "en": "Red"
+        },
+        {
+          "text": "నలుపు",
+          "en": "Black"
+        }
+      ],
+      "answer": 3,
+      "about": "b5",
+      "kind": "text",
+      "written_by": "ai",
+      "kept": true,
+      "dropped_because": null,
+      "before": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      },
+      "after": {
+        "choices": [
+          3,
+          3,
+          3
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "q12",
+      "ask": {
+        "text": "రెండవ ప్రశ్నలో కారు వస్తున్న సమాచారం ఎక్కడికి అందింది?",
+        "en": "In question 2, where was the information about the coming car received?"
+      },
+      "options": [
+        {
+          "text": "పోలీసు కంట్రోలు రూముకి",
+          "en": "At the police control room"
+        },
+        {
+          "text": "టోల్ గేటు కార్యాలయానికి",
+          "en": "At the toll gate office"
+        },
+        {
+          "text": "రైల్వే స్టేషన్ కార్యాలయానికి",
+          "en": "At the railway station office"
+        },
+        {
+          "text": "అగ్నిమాపక కేంద్రానికి",
+          "en": "At the fire station"
+        }
+      ],
+      "answer": 0,
+      "about": "b5",
+      "kind": "text",
+      "written_by": "ai",
+      "kept": false,
+      "dropped_because": "guessable",
+      "before": null,
+      "after": null
+    }
+  ],
+  "heard_before": {
+    "content": {
+      "text": "చిత్రం\n1. కింద ఇవ్వబడిన గ్రాఫ్ ఒక మోటారు సైకిల్ ప్రయాణానికి సంబంధించినది.\n(i) గ్రాఫ్ లో మోటారు సైకిల్ విశ్రామ స్థితిలో ఉన్న బిందువు లేదా బిందువులను గుర్తించండి.\n(ii) గ్రాఫ్ లో నిరంతరంగా ఒకే వేగం చూపుతున్న బిందువు లేదా బిందువులను గుర్తించండి.\n(iii) గ్రాఫ్ ఆధారంగా కింద ఇవ్వబడిన పట్టికను పూరించండి.\nచిత్రం\n(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | \n2. పోలీసు కంట్రోలు రూముకి సమాచారం అందింది: సందేహాస్పదంగా ఉన్న ఒక నల్లకారు అటువైపుగా వస్తుందనీ, దానిని\nచలనం | 25",
+      "en": "Image\n1. The graph given below is about the journey of a motorcycle.\n(i) Identify the point or points on the graph where the motorcycle is at rest.\n(ii) Identify the point or points on the graph that show the same speed continuously.\n(iii) Fill in the table given below based on the graph.\nImage\n(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | \n2. The police control room received information: that a suspicious black car is coming that way, and it\nMotion | 25"
+    },
+    "audio_url": "/audio/5bc6a06ece7e19ad04422a4cf25a455d5c086ab16fc719fb6baf33c60acf6941.mp3",
+    "seconds": 32.53
+  },
+  "heard_after": {
+    "content": {
+      "text": "ఇది ఖాళీ గ్రాఫ్ కాగితం. దీనిలో నిలువు గీతలు, అడ్డ గీతలు ఒకదానినొకటి దాటుతూ గళ్లుగా ఏర్పడ్డాయి. మందమైన గీతలు పెద్ద గళ్లను చూపుతాయి. ఎడమ నుండి కుడికి ఏడు పెద్ద గళ్లు ఉన్నాయి. పై నుండి కిందికి ఆరు పూర్తి వరుసలు ఉన్నాయి. వాటి కింద ఏడవ వరుస పూర్తిగా లేదు, మధ్యలో తెగిపోయింది. ప్రతి పెద్ద గడిలో సన్నని గీతలతో చాలా చిన్న గళ్లు ఉన్నాయి. ఈ కాగితంపై అక్షాలు గుర్తించలేదు. సంఖ్యలు, పేర్లు, ప్రమాణాలు ఏవీ లేవు. బిందువులు గానీ, గ్రాఫ్ రేఖ గానీ గీయలేదు.\n1. కింద ఇవ్వబడిన గ్రాఫ్ ఒక మోటారు సైకిల్ ప్రయాణానికి సంబంధించినది.\n(i) గ్రాఫ్ లో మోటారు సైకిల్ విశ్రామ స్థితిలో ఉన్న బిందువు లేదా బిందువులను గుర్తించండి.\n(ii) గ్రాఫ్ లో నిరంతరంగా ఒకే వేగం చూపుతున్న బిందువు లేదా బిందువులను గుర్తించండి.\n(iii) గ్రాఫ్ ఆధారంగా కింద ఇవ్వబడిన పట్టికను పూరించండి.\nఇది వేగం-కాలం గ్రాఫ్. అడ్డంగా ఉన్న అక్షం కాలం, సెకన్లలో, 0 నుండి 20 వరకు. దాని చివర ఉన్న అక్షరం సగం తెగిపోయింది. నిలువుగా ఉన్న Y అక్షం వేగం, మీటర్/సెకనులో, 0 నుండి 45 వరకు. ఇక్కడ చెప్పే కాలాలు సుమారు విలువలు.\nవేగం మొదట అర సెకను పాటు 0 వద్ద ఉంటుంది. తర్వాత పైకి వెళ్లి, 4 సెకన్ల వద్ద 40కి చేరుతుంది. ఈ పెరుగుదలలో 10 వద్ద, 25 వద్ద చుక్కలు ఉన్నాయి. 40 వద్ద గీత ఒక సెకనుకు పైగా సమతలంగా ఉంటుంది. తర్వాత ఒక సెకనులో 30కి దిగుతుంది. అక్కడ ఒక సెకను సమతలంగా ఉంటుంది. 7.5 సెకన్ల నుండి 9 సెకన్ల వరకు 10కి దిగుతుంది. అక్కడ రెండున్నర సెకన్లు సమతలంగా ఉంటుంది. చివరగా 11.5 సెకన్ల నుండి దిగి, 12.5 సెకన్ల వద్ద 0కి చేరుతుంది.\n(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | \n2. పోలీసు కంట్రోలు రూముకి సమాచారం అందింది: సందేహాస్పదంగా ఉన్న ఒక నల్లకారు అటువైపుగా వస్తుందనీ, దానిని\nచలనం | 25",
+      "en": "This is a blank sheet of graph paper. On it, vertical lines and horizontal lines cross each other and form boxes. Thick lines show the big boxes. There are seven big boxes from left to right. There are six full rows from top to bottom. Below them, the seventh row is not complete; it is cut off partway. Inside each big box, thin lines make many small boxes. No axes are marked on this paper. There are no numbers, names or units. No points and no graph line are drawn.\n1. The graph given below is about the journey of a motorcycle.\n(i) Identify the point or points on the graph where the motorcycle is at rest.\n(ii) Identify the point or points on the graph that show the same speed continuously.\n(iii) Fill in the table given below based on the graph.\nThis is a velocity-time graph. The axis going across is time, in seconds, from 0 to 20. The letter at its end is half cut off. The upright Y axis is velocity, in metres per second, from 0 to 45. The times given here are approximate.\nThe velocity first stays at 0 for half a second. Then it goes up and reaches 40 at 4 seconds. On this rise there are dots at 10 and at 25. At 40 the line is flat for a little over one second. Then it goes down to 30 in one second. It is flat there for one second. From 7.5 seconds to 9 seconds it goes down to 10. It is flat there for two and a half seconds. Last, it goes down from 11.5 seconds and reaches 0 at 12.5 seconds.\n(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | \n2. The police control room received information: that a suspicious black car is coming that way, and it\nMotion | 25"
+    },
+    "audio_url": "/audio/ee89e00a020c40baa2d082a55e0abfdaf9e3cefc4b94a8ed115a51cd1566197e.mp3",
+    "seconds": 127.06
+  },
+  "fixes": [
+    {
+      "block_id": "b1",
+      "description": {
+        "text": "ఇది ఖాళీ గ్రాఫ్ కాగితం. దీనిలో నిలువు గీతలు, అడ్డ గీతలు ఒకదానినొకటి దాటుతూ గళ్లుగా ఏర్పడ్డాయి. మందమైన గీతలు పెద్ద గళ్లను చూపుతాయి. ఎడమ నుండి కుడికి ఏడు పెద్ద గళ్లు ఉన్నాయి. పై నుండి కిందికి ఆరు పూర్తి వరుసలు ఉన్నాయి. వాటి కింద ఏడవ వరుస పూర్తిగా లేదు, మధ్యలో తెగిపోయింది. ప్రతి పెద్ద గడిలో సన్నని గీతలతో చాలా చిన్న గళ్లు ఉన్నాయి. ఈ కాగితంపై అక్షాలు గుర్తించలేదు. సంఖ్యలు, పేర్లు, ప్రమాణాలు ఏవీ లేవు. బిందువులు గానీ, గ్రాఫ్ రేఖ గానీ గీయలేదు.",
+        "en": "This is a blank sheet of graph paper. On it, vertical lines and horizontal lines cross each other and form boxes. Thick lines show the big boxes. There are seven big boxes from left to right. There are six full rows from top to bottom. Below them, the seventh row is not complete; it is cut off partway. Inside each big box, thin lines make many small boxes. No axes are marked on this paper. There are no numbers, names or units. No points and no graph line are drawn."
+      },
+      "words": 64,
+      "tries": 1,
+      "state": "proposed"
+    },
+    {
+      "block_id": "b3",
+      "description": {
+        "text": "ఇది వేగం-కాలం గ్రాఫ్. అడ్డంగా ఉన్న అక్షం కాలం, సెకన్లలో, 0 నుండి 20 వరకు. దాని చివర ఉన్న అక్షరం సగం తెగిపోయింది. నిలువుగా ఉన్న Y అక్షం వేగం, మీటర్/సెకనులో, 0 నుండి 45 వరకు. ఇక్కడ చెప్పే కాలాలు సుమారు విలువలు.\nవేగం మొదట అర సెకను పాటు 0 వద్ద ఉంటుంది. తర్వాత పైకి వెళ్లి, 4 సెకన్ల వద్ద 40కి చేరుతుంది. ఈ పెరుగుదలలో 10 వద్ద, 25 వద్ద చుక్కలు ఉన్నాయి. 40 వద్ద గీత ఒక సెకనుకు పైగా సమతలంగా ఉంటుంది. తర్వాత ఒక సెకనులో 30కి దిగుతుంది. అక్కడ ఒక సెకను సమతలంగా ఉంటుంది. 7.5 సెకన్ల నుండి 9 సెకన్ల వరకు 10కి దిగుతుంది. అక్కడ రెండున్నర సెకన్లు సమతలంగా ఉంటుంది. చివరగా 11.5 సెకన్ల నుండి దిగి, 12.5 సెకన్ల వద్ద 0కి చేరుతుంది.",
+        "en": "This is a velocity-time graph. The axis going across is time, in seconds, from 0 to 20. The letter at its end is half cut off. The upright Y axis is velocity, in metres per second, from 0 to 45. The times given here are approximate.\nThe velocity first stays at 0 for half a second. Then it goes up and reaches 40 at 4 seconds. On this rise there are dots at 10 and at 25. At 40 the line is flat for a little over one second. Then it goes down to 30 in one second. It is flat there for one second. From 7.5 seconds to 9 seconds it goes down to 10. It is flat there for two and a half seconds. Last, it goes down from 11.5 seconds and reaches 0 at 12.5 seconds."
+      },
+      "words": 98,
+      "tries": 1,
+      "state": "proposed"
+    }
+  ],
+  "scores": {
+    "asked": 12,
+    "kept": 7,
+    "dropped_guessable": 5,
+    "dropped_unclear": 0,
+    "before": 14,
+    "after": 100
+  },
+  "human": null,
+  "models_used": {
+    "eyes": "claude-opus-5-6",
+    "listener": "sarvam-105b",
+    "voice": "bulbul:v3"
+  },
+  "status_before": "fail",
+  "status_after": "pass"
+}

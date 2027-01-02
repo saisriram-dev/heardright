@@ -1,0 +1,69 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "SightedCheckerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T11:50:15.899457+00:00",
+  "prompt": "You are a careful student. You see one page of a Hindi school textbook. Answer every question using only this page.\nLook closely at the figure: read the labels, the key and the axes before you answer.\nFor each question give:\n- \"answer\": the letter of the right option. If the page does not clearly show one right option, answer \"unclear\".\n- \"needs\": what a student needs for the answer. Imagine that every figure is covered and only the printed text below is left.\n  If that text says the answer, or the answer follows from it, give the id of the text block that helps most.\n  If not, answer \"figure\".\n- \"repeats\": the id of another question that tests the same fact, or \"none\". Two questions test the same fact if a student\n  who knows the answer to one also knows the answer to the other, even if the words are different or the question is turned\n  around. If there are several, give the first one. For the first question about a fact, answer \"none\".\n\nThe printed text of the page:\n{\"id\": \"b1\", \"text\": \"5.5 गति-समय ग्राफ\"}\n{\"id\": \"b2\", \"text\": \"आइए कुछ अभ्यास करें\"}\n{\"id\": \"b3\", \"text\": \"1. नीचे दिया गया ग्राफ एक मोटर सायकल के सफर से जुड़ा है।\\n- ग्राफ में उन बिन्दु या बिन्दुओं को चिन्हित कीजिए जो मोटर सायकल सवार की विश्राम अवस्था को दर्शा रहे हों।\\n- ग्राफ में उन बिन्दु या बिन्दुओं को चिन्हित कीजिए जो निरंतर एक जैसे वेग को दर्शा रहे हों।\\n- ग्राफ के आधार पर नीचे दी गई तालिका को पूरा कीजिए।\"}\n{\"id\": \"b5\", \"text\": \"(sec) | Speed (m/s)\\n0 | \\n1 | \\n2 | \\n3 | \\n4 | \\n5 | \\n6 | \\n7 | \\n8 | \\n9 | \\n10 | \\n11 | \\n12 | \"}\n{\"id\": \"b6\", \"text\": \"2. पुलिस कंट्रोल रूम को एक काली संदेहास्पद कार के बारे में सूचना मिली कि उस गुज़रती हुई काली कार को रोकना व चेक करना है। ठीक 12 बजे कार स्टेशन के सामने से गुज़री। पुलिस ने भी पेट्रोलिंग जीप ठीक 12 बजे शुरू की। लेकिन 2 मिनट तक जीप के इंजन संबंधी कुछ गड़बड़ी की वजह से आगे न चल सके। कृपया जवाब दीजिए।\"}\n{\"id\": \"b8\", \"text\": \"गति | 153\"}\n\nThe questions:\n\nq1. मोटर सायकल के ग्राफ में सबसे ज़्यादा वेग कितना है?\nA. 35 मीटर/सेकंड\nB. 40 मीटर/सेकंड\nC. 45 मीटर/सेकंड\nD. 30 मीटर/सेकंड\n\nq2. मोटर सायकल का वेग सबसे ऊँचे हिस्से से पहली बार गिरता है। फिर वह किस मान पर थोड़ी देर एक जैसा रहता है?\nA. 35 मीटर/सेकंड\nB. 30 मीटर/सेकंड\nC. 25 मीटर/सेकंड\nD. 20 मीटर/सेकंड\n\nq3. अंत में रुकने से ठीक पहले मोटर सायकल का वेग कुछ देर एक जैसा रहता है। यह वेग कितना है?\nA. 15 मीटर/सेकंड\nB. 10 मीटर/सेकंड\nC. 5 मीटर/सेकंड\nD. 20 मीटर/सेकंड\n\nq4. इनमें से किस समय पर मोटर सायकल का वेग सबसे ज़्यादा है?\nA. 2 सेकंड पर\nB. 10 सेकंड पर\nC. 5 सेकंड पर\nD. 7 सेकंड पर\n\nq5. 8 सेकंड से 9 सेकंड के बीच मोटर सायकल के वेग का क्या होता है?\nA. वेग एक जैसा रहता है\nB. वेग लगातार बढ़ता है\nC. वेग घटकर फिर बढ़ता है\nD. वेग लगातार घटता है\n\nq6. चलने के बाद मोटर सायकल का वेग लगभग किस समय फिर से शून्य हो जाता है?\nA. लगभग 18 सेकंड पर\nB. लगभग 15 सेकंड पर\nC. लगभग 9 सेकंड पर\nD. लगभग 12 सेकंड पर\n\nq7. मोटर सायकल के ग्राफ में रेखा कितने अलग-अलग हिस्सों में नीचे गिरती है?\nA. 4 हिस्सों में\nB. 2 हिस्सों में\nC. 5 हिस्सों में\nD. 3 हिस्सों में\n\nq8. मोटर सायकल के ग्राफ के सबसे ऊपर वाले सपाट हिस्से पर कितने बिन्दु लगे हैं?\nA. 3 बिन्दु\nB. 2 बिन्दु\nC. 5 बिन्दु\nD. 4 बिन्दु\n\nq9. पुलिस वाले सवाल के ग्राफ में रेखा चाल की किस संख्या के सामने बनी है?\nA. 80 के सामने\nB. 20 के सामने\nC. 40 के सामने\nD. 60 के सामने\n\nq10. पुलिस की जीप कितनी देर तक आगे नहीं चल सकी?\nA. 3 मिनट तक\nB. 4 मिनट तक\nC. 2 मिनट तक\nD. 5 मिनट तक\n\nq11. पुलिस की जीप तुरंत आगे क्यों नहीं चल सकी?\nA. जीप का टायर पंचर था\nB. जीप के ब्रेक खराब थे\nC. जीप में ईंधन कम था\nD. जीप के इंजन में गड़बड़ी थी\n\nq12. काली कार स्टेशन के सामने से ठीक कितने बजे गुज़री?\nA. ठीक 10 बजे\nB. ठीक 12 बजे\nC. ठीक 1 बजे\nD. ठीक 11 बजे",
+  "answer": {
+    "q1": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q2": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q3": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q4": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q5": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q6": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q7": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q8": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q9": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q10": {
+      "answer": "C",
+      "needs": "b6",
+      "repeats": "none"
+    },
+    "q11": {
+      "answer": "D",
+      "needs": "b6",
+      "repeats": "none"
+    },
+    "q12": {
+      "answer": "B",
+      "needs": "b6",
+      "repeats": "none"
+    }
+  }
+}

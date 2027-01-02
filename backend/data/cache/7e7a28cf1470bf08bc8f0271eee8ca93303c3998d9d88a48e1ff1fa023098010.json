@@ -1,0 +1,69 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "SightedCheckerAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T11:24:20.848305+00:00",
+  "prompt": "You are a careful student. You see one page of a Hindi school textbook. Answer every question using only this page.\nLook closely at the figure: read the labels, the key and the axes before you answer.\nFor each question give:\n- \"answer\": the letter of the right option. If the page does not clearly show one right option, answer \"unclear\".\n- \"needs\": what a student needs for the answer. Imagine that every figure is covered and only the printed text below is left.\n  If that text says the answer, or the answer follows from it, give the id of the text block that helps most.\n  If not, answer \"figure\".\n- \"repeats\": the id of another question that tests the same fact, or \"none\". Two questions test the same fact if a student\n  who knows the answer to one also knows the answer to the other, even if the words are different or the question is turned\n  around. If there are several, give the first one. For the first question about a fact, answer \"none\".\n\nThe printed text of the page:\n{\"id\": \"b1\", \"text\": \"और क्यों?\"}\n{\"id\": \"b2\", \"text\": \"2. आकृति अ ब स द 18 वर्ग घेरती है। मान लीजिए एक वर्ग की ऊंचाई 1 इकाई और चौड़ाई 2 इकाई है। तो आकृति अ ब स द की ऊंचाई और चौड़ाई होगी\\nक – ऊंचाई 3 इकाई, चौड़ाई 6 इकाई\\nख – ऊंचाई 6 इकाई, चौड़ाई 6 इकाई\\nग – ऊंचाई 6 इकाई, चौड़ाई 3 इकाई\"}\n{\"id\": \"b4\", \"text\": \"3. आकृति अ ब स द की ऊंचाई 2 इकाई व चौड़ाई 3 इकाई है। इस आकृति द्वारा घेरा गया क्षेत्र होगा\\nक – 6 इकाई,\\nख – 6 वर्ग इकाई,\\nग – 10 वर्ग इकाई\"}\n{\"id\": \"b6\", \"text\": \"5.3 ग्राफ की व्याख्या\"}\n{\"id\": \"b7\", \"text\": \"कछुए और खरगोश की दौड़\"}\n{\"id\": \"b8\", \"text\": \"शुरुआत सबकी सुनी हुई मशहूर कहानी कछुए और खरगोश की दौड़ से करते हैं। इस कहानी में खरगोश अपेक्षाकृत तेज़ दौड़ लगाता है और बीच रास्ते में आराम फरमाता है। वहीं कछुआ धीमी गति के साथ दौड़ता है लेकिन इसी तरह अंतिम बिन्दु तक चलता रहता है। और अंत में धीमा किन्तु नियमित धावक दौड़ जीतता है।\"}\n{\"id\": \"b9\", \"text\": \"नीचे दिए ग्राफ में खरगोश और कछुएं की दौड़ की कहानी को ग्राफ में दर्शाया गया है।\"}\n{\"id\": \"b10\", \"text\": \"अपने दोस्त को बताओ कि एक दूसरे की तुलना में खरगोश और कछुआ पूरे समय किस तरह गतिशील रहे। आपको यह जानना ज़रूरी है कि किस तरह ग्राफ की व्याख्या की जाती है।\"}\n{\"id\": \"b11\", \"text\": \"ग्राफ के अ-ब रेखाखंड पर दूरी d₁ व d₂ का मिलान समय t₁ व t₂ से हो रहा है जो समय के साथ स्थिति परिवर्तन को दर्शा रहा है।इसका मतलब हुआ कि ग्राफ में रेखाखंड AB गतिशीलता का प्रतिनिधित्व कर रहा है।\"}\n{\"id\": \"b12\", \"text\": \"इसी तरह, रेखाखंड CD और AE भी गतिशीलता को दर्शा रहे हैं। अब आप रेखाखंड BC को देखिए। शुरूआती बिन्दु से दूरी d₃ मिलान कर रही है समय t₃ से। आगे चले तो, दूरी d₃ समय\"}\n{\"id\": \"b14\", \"text\": \"गति | 149\"}\n\nThe questions:\n\nq1. दूरी-समय ग्राफ में बिन्दु B से बिन्दु C तक कितना समय बीता?\nA. 6 मिनट\nB. 3 मिनट\nC. 10 मिनट\nD. 7 मिनट\n\nq2. दूरी-समय ग्राफ में d₂ कितनी दूरी दिखाता है?\nA. 20 मीटर\nB. 60 मीटर\nC. 10 मीटर\nD. 30 मीटर\n\nq3. दूरी-समय ग्राफ में बिन्दु B और C के बीच, खरगोश और कछुए की रेखाएँ किस समय पर एक-दूसरे को काटती हैं?\nA. 8 मिनट पर\nB. 6 मिनट पर\nC. 5 मिनट पर\nD. 4 मिनट पर\n\nq4. ग्राफ के अनुसार, कछुआ दौड़ के अंतिम बिन्दु E पर किस समय पहुँचा?\nA. 10 मिनट पर\nB. 12 मिनट पर\nC. 9 मिनट पर\nD. 8 मिनट पर\n\nq5. ग्राफ में समय t₄ पर कछुआ शुरुआती बिन्दु से कितनी दूर था?\nA. 50 मीटर\nB. 60 मीटर\nC. 40 मीटर\nD. 30 मीटर\n\nq6. ग्राफ में समय t₃ पर खरगोश और कछुए के बीच कितनी दूरी थी?\nA. 30 मीटर\nB. 20 मीटर\nC. 40 मीटर\nD. 10 मीटर\n\nq7. ग्राफ में कौन-सा रेखाखंड ऊपर चढ़ता है, पर उसकी चढ़ाई सबसे कम तीखी है?\nA. रेखाखंड CD\nB. रेखाखंड BC\nC. रेखाखंड AE\nD. रेखाखंड AB\n\nq8. ग्राफ में बिन्दु B से C तक जाते हुए दूरी का क्या होता है?\nA. दूरी पहले बढ़ती, फिर घटती है\nB. दूरी लगातार बढ़ती है\nC. दूरी लगातार घटती है\nD. दूरी एक समान बनी रहती है\n\nq9. ग्राफ में बिन्दु C से D तक खरगोश ने कितनी दूरी तय की?\nA. 40 मीटर\nB. 20 मीटर\nC. 30 मीटर\nD. 60 मीटर\n\nq10. ग्राफ में कौन-सा बिन्दु C के ठीक ऊपर, उसी समय पर है?\nA. बिन्दु E\nB. बिन्दु A\nC. बिन्दु B\nD. बिन्दु D\n\nq11. प्रश्न 2 में आकृति अ ब स द कितने वर्ग घेरती है?\nA. 24 वर्ग\nB. 12 वर्ग\nC. 15 वर्ग\nD. 18 वर्ग\n\nq12. प्रश्न 2 के चित्र में दाईं ओर एक छोटा वर्ग बना है। ऐसे कितने वर्ग भुजा AB के साथ एक पंक्ति में आएँगे?\nA. 2 वर्ग\nB. 4 वर्ग\nC. 6 वर्ग\nD. 3 वर्ग",
+  "answer": {
+    "q1": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q2": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q3": {
+      "answer": "B",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q4": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q5": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q6": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q7": {
+      "answer": "C",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q8": {
+      "answer": "D",
+      "needs": "b12",
+      "repeats": "none"
+    },
+    "q9": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q10": {
+      "answer": "A",
+      "needs": "figure",
+      "repeats": "none"
+    },
+    "q11": {
+      "answer": "D",
+      "needs": "b2",
+      "repeats": "none"
+    },
+    "q12": {
+      "answer": "D",
+      "needs": "figure",
+      "repeats": "none"
+    }
+  }
+}

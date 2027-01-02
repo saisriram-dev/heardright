@@ -1,0 +1,99 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ReaderAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T11:49:16.203054+00:00",
+  "prompt": "You copy one page of a school textbook so that it can be read aloud. The page is in Hindi.\n\nSplit the page into blocks, in the order a person would read them. Leave nothing out.\nEach block has a type:\n- \"text\": a heading, paragraph, caption, list or page footer\n- \"figure\": a graph, diagram, drawing, map or photo\n- \"table\": a table. Copy its cells row by row.\n- \"question\": only a real exercise or exam question that stands on its own, for example a numbered question or one with\n  options to choose from. Keep each question together with its options.\n  A paragraph that explains something is \"text\", even if it has a question in it or ends with one.\n\nFor text, table and question blocks:\n- \"text\" is exactly what is printed, in the language it is printed in. Do not shorten, explain or translate.\n- Copy the spelling letter by letter, with every vowel sign and every joined letter as printed. Textbooks have spelling\n  mistakes: keep them. Never change a word to the usual or correct spelling. Before you answer, compare each word with the page.\n- \"en\" is a simple English version.\n\nFor figure blocks:\n- Say only what KIND of thing it is, in a few words, for example \"distance-time graph\" or \"photo of a plant\".\n  \"text\" says it in Hindi, \"en\" says it in English.\n- Never say what the figure shows: no values, no results, no labels, no colours.\n- Words printed inside a figure belong to the figure. Do not copy them and do not make a block for them.\n\n\"box_2d\" is the place of the block on the page: [ymin, xmin, ymax, xmax], normalized to 0-1000.",
+  "answer": {
+    "blocks": [
+      {
+        "type": "text",
+        "text": "5.5 गति-समय ग्राफ",
+        "en": "5.5 Speed-Time Graph",
+        "box_2d": [
+          66,
+          104,
+          92,
+          328
+        ]
+      },
+      {
+        "type": "text",
+        "text": "आइए कुछ अभ्यास करें",
+        "en": "Let us do some practice",
+        "box_2d": [
+          105,
+          104,
+          126,
+          304
+        ]
+      },
+      {
+        "type": "question",
+        "text": "1. नीचे दिया गया ग्राफ एक मोटर सायकल के सफर से जुड़ा है।\n- ग्राफ में उन बिन्दु या बिन्दुओं को चिन्हित कीजिए जो मोटर सायकल सवार की विश्राम अवस्था को दर्शा रहे हों।\n- ग्राफ में उन बिन्दु या बिन्दुओं को चिन्हित कीजिए जो निरंतर एक जैसे वेग को दर्शा रहे हों।\n- ग्राफ के आधार पर नीचे दी गई तालिका को पूरा कीजिए।",
+        "en": "1. The graph given below is about the journey of a motorcycle.\n- Mark the point or points on the graph that show the motorcycle rider at rest.\n- Mark the point or points on the graph that show a constant, unchanging velocity.\n- Complete the table given below on the basis of the graph.",
+        "box_2d": [
+          136,
+          104,
+          252,
+          882
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "वेग-समय ग्राफ",
+        "en": "velocity-time graph",
+        "box_2d": [
+          274,
+          150,
+          562,
+          500
+        ]
+      },
+      {
+        "type": "table",
+        "text": "(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | ",
+        "en": "(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | ",
+        "box_2d": [
+          256,
+          533,
+          578,
+          827
+        ]
+      },
+      {
+        "type": "question",
+        "text": "2. पुलिस कंट्रोल रूम को एक काली संदेहास्पद कार के बारे में सूचना मिली कि उस गुज़रती हुई काली कार को रोकना व चेक करना है। ठीक 12 बजे कार स्टेशन के सामने से गुज़री। पुलिस ने भी पेट्रोलिंग जीप ठीक 12 बजे शुरू की। लेकिन 2 मिनट तक जीप के इंजन संबंधी कुछ गड़बड़ी की वजह से आगे न चल सके। कृपया जवाब दीजिए।",
+        "en": "2. The police control room got information about a suspicious black car, that the passing black car had to be stopped and checked. At exactly 12 o'clock the car passed in front of the station. The police also started their patrolling jeep at exactly 12 o'clock. But for 2 minutes they could not move ahead because of some trouble with the jeep's engine. Please answer.",
+        "box_2d": [
+          588,
+          104,
+          668,
+          898
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "चाल-समय ग्राफ",
+        "en": "speed-time graph",
+        "box_2d": [
+          691,
+          228,
+          928,
+          770
+        ]
+      },
+      {
+        "type": "text",
+        "text": "गति | 153",
+        "en": "Motion | 153",
+        "box_2d": [
+          954,
+          828,
+          974,
+          906
+        ]
+      }
+    ]
+  }
+}

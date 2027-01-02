@@ -172,7 +172,7 @@ EVERY_CALL = [("eyes_stop_at", place) for place in range(5)] + [("text_stops_at"
 def test_a_run_that_stops_anywhere_carries_on_without_paying_again(use, limit, stop_at, monkeypatch):
     ai = use(first="weak", **{limit: stop_at})
     done = go()
-    assert done.state == "failed" and "Start the same run again" in done.error
+    assert done.state == "failed" and done.error.endswith(run.CARRY_ON)
     assert not file("te", "report.json").exists()
     setattr(ai, limit, None)
     monkeypatch.setattr(gemini, "_eyes_back_at", None)  # the next day
