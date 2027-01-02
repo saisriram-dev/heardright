@@ -19,7 +19,7 @@ export default function RealListeners({ reportId }: { reportId: string }) {
   }, [reportId])
 
   return (
-    <section aria-labelledby="listeners-title" data-listeners className="border-t-4 border-ink pt-8">
+    <section aria-labelledby="listeners-title" data-listeners className="paper">
       <h2 id="listeners-title" className="display-type text-[2.5rem]">
         Real listeners
       </h2>

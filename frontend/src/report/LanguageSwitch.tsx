@@ -7,13 +7,13 @@ export default function LanguageSwitch({ report }: { report: Report }) {
   if (others.length === 0) return null
   return (
     <nav aria-label="This page in other languages">
-      <ul className="flex flex-wrap items-center text-2xl font-bold">
-        <li lang={report.language} aria-current="page" className="border-4 border-ink bg-ink px-4 py-1 text-paper">
+      <ul className="flex flex-wrap items-center gap-4">
+        <li lang={report.language} aria-current="page" className="pill cursor-default">
           {ownName(report.language)}
         </li>
         {others.map(([code, id]) => (
           <li key={code}>
-            <Link to={`/report/${encodeURIComponent(id)}`} lang={code} className="block border-4 border-ink px-4 py-1 underline underline-offset-4">
+            <Link to={`/report/${encodeURIComponent(id)}`} lang={code} className="pill">
               {ownName(code)}
             </Link>
           </li>

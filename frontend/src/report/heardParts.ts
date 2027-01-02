@@ -42,6 +42,17 @@ export function heardParts(report: Report, view: View): HeardPart[] | null {
   }))
 }
 
+/** What she gets at one figure. hole = no description. Its text is the word for "image", or empty when we can't tell. */
+export function figureWords(report: Report, figure: Block, view: View): { text: string; hole: boolean } {
+  // Nothing was heard after the fix yet: then it is still as before.
+  const heard: View = view === 'after' && report.heard_after ? 'after' : 'before'
+  const part = heardParts(report, heard)?.find(({ block }) => block.id === figure.id)
+  if (part) return { text: part.words.text, hole: part.hole }
+  const fix = heard === 'after' ? report.fixes.find(({ block_id }) => block_id === figure.id) : undefined
+  const text = fix?.description.text.trim() || figure.existing_alt?.trim() || ''
+  return { text, hole: !text }
+}
+
 interface Known {
   words: string
   figure: boolean

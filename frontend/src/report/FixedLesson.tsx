@@ -22,8 +22,8 @@ export default function FixedLesson({ report }: { report: Report }) {
   }, [report])
 
   return (
-    <p className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t-4 border-ink pt-8 text-xl">
-      <a href={lessonHtmlUrl(report.id)} target="_blank" rel="noreferrer" className="bg-ink px-6 py-3 font-bold text-paper">
+    <p className="paper flex flex-wrap items-center gap-x-6 gap-y-3 text-xl">
+      <a href={lessonHtmlUrl(report.id)} target="_blank" rel="noreferrer" className="button-gold">
         Download the fixed lesson<span className="sr-only"> (opens in a new tab)</span>
       </a>
       {size !== null && <span data-size>{inWords(size)}</span>}

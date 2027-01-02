@@ -25,7 +25,7 @@ export default function TurnCards({
         return (
           <li key={question.id} className="turn-card" data-question={question.id} data-turned={over}>
             <div style={{ transitionDelay: `${i * 70}ms` }}>
-              <div inert={over} className="border-2 border-ink">
+              <div inert={over} className="border-2 border-[#8a7a5c] bg-[#fffdf8]">
                 <Ask question={question} lang={lang} />
                 <p className="mt-4">With the saved words:</p>
                 {question.after ? (

@@ -6,7 +6,7 @@ export default function WakingNotice() {
   const waking = useSyncExternalStore(onWakingChange, isWaking)
   return (
     <div role="status">
-      {waking && <p className="bg-marigold px-6 py-3">Waking the server up. This can take a minute.</p>}
+      {waking && <p className="bg-marigold px-6 py-3 text-ink">Waking the server up. This can take a minute.</p>}
     </div>
   )
 }

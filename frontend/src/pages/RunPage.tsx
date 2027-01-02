@@ -7,6 +7,7 @@ import Band from '../report/Band'
 import OwnPicture from '../run/OwnPicture'
 import StepList from '../run/StepList'
 import type { Report, Run } from '../types'
+import { useWorld } from '../world'
 
 const ASK_EVERY_MS = 1500
 const RESULT_MS = 1200 // about a second, after the band's arrow has started to move
@@ -23,6 +24,7 @@ function OneRun({ id }: { id: string }) {
   const [trouble, setTrouble] = useState('') // we could not ask, but the run may well be going on
   const [lost, setLost] = useState('') // the server does not know this run
   const [report, setReport] = useState<Report | null>(null)
+  useWorld(report ? 'dark' : null)
 
   // The button that was pressed is gone, so the keyboard starts at the top of this page.
   useEffect(() => {
@@ -90,7 +92,7 @@ function OneRun({ id }: { id: string }) {
 
   if (report) {
     return (
-      <div className="-mx-6 -mt-12" role="status">
+      <div className="-mx-6" role="status">
         <title>The result | HeardRight</title>
         <h1 className="sr-only">The result</h1>
         <Band report={report} />

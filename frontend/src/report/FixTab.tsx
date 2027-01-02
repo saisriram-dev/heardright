@@ -16,8 +16,8 @@ export default function FixTab({
   onAdminKey: (key: string) => void
 }) {
   return (
-    <div className="space-y-16">
-      {report.fixes.length === 0 && <p className="text-xl">No description has been written for this page yet.</p>}
+    <div className="space-y-8">
+      {report.fixes.length === 0 && <p className="paper text-xl">No description has been written for this page yet.</p>}
       {report.fixes.map((fix) => (
         <OneFix key={fix.block_id} fix={fix} report={report} onChange={onChange} adminKey={adminKey} onAdminKey={onAdminKey} />
       ))}

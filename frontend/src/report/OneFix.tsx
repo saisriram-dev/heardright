@@ -13,8 +13,6 @@ const STATE: Record<Fix['state'], string> = {
   approved: 'Approved',
 }
 
-const SECOND_BUTTON = 'border-2 border-ink px-6 py-3 text-xl font-bold aria-disabled:opacity-60'
-
 interface Tested {
   result: RetestResult
   /** The words in the box when this was tested */
@@ -145,18 +143,18 @@ export default function OneFix({
   }
 
   return (
-    <article data-fix={fix.block_id}>
+    <article data-fix={fix.block_id} className="paper">
       {figure && (
-        <h2 className="text-2xl leading-snug font-bold">
+        <h2 className="text-xl leading-snug font-bold">
           <LessonText words={figure.content} lang={report.language} />
         </h2>
       )}
-      <p ref={stateLine} tabIndex={-1} role="status" className="display-type mt-6 w-fit text-[2.5rem]">
+      <p ref={stateLine} tabIndex={-1} role="status" className="mt-3 w-fit rounded-full border-2 border-ink px-4 py-1 font-bold">
         {STATE[fix.state]}
       </p>
 
       <label htmlFor={id('words')} className="mt-6 block font-bold">
-        What she hears for this figure. Change it and test it.
+        <span className="display-type block pb-2 text-[2.4rem]">What she hears for this figure.</span> Change it and test it.
       </label>
       <div className="mt-2">
         <WordsBox
@@ -182,14 +180,14 @@ export default function OneFix({
           type="button"
           aria-disabled={busy !== null}
           onClick={() => !working.current && void test(text, planted)}
-          className="bg-ink px-6 py-3 text-xl font-bold text-paper aria-disabled:opacity-60"
+          className="button-gold"
         >
           {busy === 'test' ? 'Listening...' : 'Test my version'}
         </button>
-        <button type="button" aria-disabled={busy !== null} onClick={onPlant} className={`bg-marigold ${SECOND_BUTTON}`}>
+        <button type="button" aria-disabled={busy !== null} onClick={onPlant} className="button-dark">
           {busy === 'plant' ? 'Listening...' : 'Plant a mistake'}
         </button>
-        <button type="button" aria-disabled={busy !== null} onClick={onPutBack} className={SECOND_BUTTON}>
+        <button type="button" aria-disabled={busy !== null} onClick={onPutBack} className="button-line">
           Put it back
         </button>
       </div>
@@ -232,7 +230,7 @@ export default function OneFix({
       {fix.description.en.trim() && (
         <>
           <h3 className="mt-8 font-bold">The saved words in English</h3>
-          <p lang="en" className="mt-1 whitespace-pre-line">
+          <p lang="en" className="en mt-1 whitespace-pre-line">
             {fix.description.en}
           </p>
         </>
@@ -257,9 +255,9 @@ export default function OneFix({
                 autoComplete="off"
                 value={adminKey}
                 onChange={(event) => onAdminKey(event.target.value)}
-                className="w-full max-w-72 border-2 border-ink bg-paper px-4 py-3"
+                className="w-full max-w-72 rounded-md border-2 border-[#8a7a5c] bg-[#fffdf8] px-4 py-3"
               />
-              <button type="submit" aria-disabled={busy !== null} className="bg-ink px-6 py-3 text-xl font-bold text-paper aria-disabled:opacity-60">
+              <button type="submit" aria-disabled={busy !== null} className="button-dark">
                 {busy === 'save' ? (changed ? 'Saving' : 'Approving') : changed ? 'Save and approve' : 'Approve'}
               </button>
             </div>
@@ -273,7 +271,7 @@ export default function OneFix({
 
 function Problem({ words }: { words: string }) {
   return (
-    <p ref={bringIntoSight} role="alert" className="mt-4 border-4 border-ink p-4 font-bold">
+    <p ref={bringIntoSight} role="alert" className="mt-4 rounded-md border-4 border-ink bg-[#fffdf8] p-4 font-bold">
       {words}
     </p>
   )

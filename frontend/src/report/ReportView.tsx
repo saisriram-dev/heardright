@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { titleLang } from '../languages'
 import type { Report } from '../types'
+import { useWorld, type WorldName } from '../world'
 import Band from './Band'
 import ExamTab from './ExamTab'
 import FixTab from './FixTab'
@@ -12,12 +13,29 @@ import type { View } from './heardParts'
 
 type TabId = 'hears' | 'exam' | 'fix'
 
-export default function ReportView({ report, onChange }: { report: Report; onChange: (report: Report) => void }) {
+/** Dark while the lesson fails, a field in the morning once she can hear it. */
+function worldOf(tab: TabId, view: View, report: Report): WorldName {
+  if (tab === 'fix') return 'night'
+  if (view === 'after' && report.status_after === 'pass') return 'field'
+  return tab === 'exam' ? 'exam' : 'dark'
+}
+
+export default function ReportView({
+  report,
+  onChange,
+  seenBefore,
+}: {
+  report: Report
+  onChange: (report: Report) => void
+  /** true = the run page has just shown the scores, so they don't roll again */
+  seenBefore: boolean
+}) {
   const [view, setView] = useState<View>('before')
   const [tab, setTab] = useState<TabId>('hears')
   const [selected, setSelected] = useState<string | null>(null)
   const [adminKey, setAdminKey] = useState('')
   const tabs = useRef<HTMLDivElement>(null)
+  useWorld(worldOf(tab, view, report))
 
   function choose(blockId: string | null) {
     setSelected(blockId)
@@ -35,43 +53,40 @@ export default function ReportView({ report, onChange }: { report: Report; onCha
   const lang = titleLang(title, report.language)
 
   return (
-    <div className="-mx-6 -mt-12">
+    <div className="-mx-6 -my-12 pb-8">
       <title>{`${title} | HeardRight`}</title>
       {report.is_sample && (
-        <p className="display-type bg-marigold px-6 pt-7 pb-4 text-[2.25rem] sm:text-5xl/[0.85]">Sample data. Not a real result.</p>
+        <p className="display-type bg-marigold px-[4vw] pt-7 text-ink pb-4 text-[2.25rem] sm:text-5xl/[0.85]">Sample data. Not a real result.</p>
       )}
       <h1 className="sr-only">
         Report: <span lang={lang}>{title}</span>
       </h1>
-      <Band report={report} />
-
-      <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-4 px-6 py-6">
-        <p className="text-xl">
-          <strong>{report.learner.name}.</strong> Barrier: {report.learner.barrier}.
-        </p>
-        <LanguageSwitch report={report} />
+      <div className="hero">
+        <Band report={report} roll={!seenBefore} />
+        <div className="hero-meta plate">
+          <p>
+            <strong>{report.learner.name}.</strong> Barrier: {report.learner.barrier}.
+          </p>
+          <LanguageSwitch report={report} />
+        </div>
       </div>
 
-      <div role="group" aria-label="Show the lesson before or after the fix" className="sticky top-0 z-20 flex border-y-4 border-ink bg-paper">
+      <div role="group" aria-label="Show the lesson before or after the fix" className="switch">
         {(['before', 'after'] as const).map((choice) => (
           <button
             key={choice}
             type="button"
             aria-pressed={view === choice}
             onClick={() => setView(choice)}
-            className={`flex-1 px-6 py-3 text-xl font-bold transition-colors duration-200 focus-visible:-outline-offset-8 ${
-              view === choice ? 'bg-ink text-paper focus-visible:outline-marigold' : 'hover:underline'
-            }`}
+            className="pill"
           >
             {choice === 'before' ? 'Before' : 'After'}
           </button>
         ))}
       </div>
 
-      <div className="grid gap-12 px-6 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="self-start lg:sticky lg:top-24">
-          <PagePicture report={report} view={view} selected={selected} onSelect={choose} />
-        </div>
+      <div className="desk">
+        <PagePicture report={report} view={view} selected={selected} onSelect={choose} />
         <Tabs
           ref={tabs}
           label="Report"
@@ -82,7 +97,7 @@ export default function ReportView({ report, onChange }: { report: Report; onCha
             {
               id: 'exam',
               name: 'The exam',
-              content: <ExamTab report={report} selected={selected} onShowAll={() => setSelected(null)} />,
+              content: <ExamTab report={report} view={view} selected={selected} onShowAll={() => setSelected(null)} />,
             },
             {
               id: 'fix',
@@ -94,7 +109,7 @@ export default function ReportView({ report, onChange }: { report: Report; onCha
         />
       </div>
 
-      <footer className="border-t-4 border-ink px-6 py-8">
+      <footer className="plate mx-[4vw] py-5">
         <p>
           Page {page} of{' '}
           {/^https?:\/\//.test(url) ? (

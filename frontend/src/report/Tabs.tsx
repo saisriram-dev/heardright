@@ -42,7 +42,7 @@ export default function Tabs<Id extends string>({
 
   return (
     <div ref={ref} className="scroll-mt-28">
-      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="flex border-b-4 border-ink">
+      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="tabs">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -56,9 +56,6 @@ export default function Tabs<Id extends string>({
             aria-controls={open === tab.id ? `panel-${tab.id}` : undefined}
             tabIndex={open === tab.id ? 0 : -1}
             onClick={() => onOpen(tab.id)}
-            className={`display-type flex-auto px-2 pt-4 pb-3 text-2xl/[0.85] transition-colors duration-200 sm:flex-none sm:px-6 sm:text-4xl/[0.85] ${
-              open === tab.id ? 'bg-ink text-paper' : 'hover:underline'
-            }`}
           >
             {tab.name}
           </button>
@@ -67,7 +64,7 @@ export default function Tabs<Id extends string>({
       {tabs
         .filter((tab) => tab.id === open || (tab.keep && opened.includes(tab.id)))
         .map((tab) => (
-          <div key={tab.id} role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} tabIndex={0} hidden={tab.id !== open} className="pt-8">
+          <div key={tab.id} role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} tabIndex={0} hidden={tab.id !== open} className="tab-panel">
             {tab.content}
           </div>
         ))}

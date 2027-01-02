@@ -18,7 +18,7 @@ export default function LessonText({
         {words.text}
       </span>
       {words.en.trim() && words.en !== words.text && (
-        <span lang="en" className={`block whitespace-pre-line text-lg font-normal ${enClassName}`}>
+        <span lang="en" className={`en block font-normal whitespace-pre-line ${enClassName}`}>
           {words.en}
         </span>
       )}
