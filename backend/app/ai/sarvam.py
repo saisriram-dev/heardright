@@ -11,6 +11,7 @@ from app.ai.common import AIError, Answer, ServiceBusy, ask_until_it_fits, hide_
 from app.settings import settings
 
 MAX_TOKENS = 6000  # thinking uses these up too
+REASONING_EFFORT = "medium"  # the same for the Listener and the Guesser, before and after. It is part of the saved-answer key.
 
 
 @lru_cache
@@ -33,7 +34,7 @@ def ask(prompt: str, schema: type[Answer], vote: int = 0) -> Answer:
     model_name = settings.listener_model
     if not model_name:
         raise AIError("LISTENER_MODEL is missing. Add it to backend/.env.")
-    key = cache.make_key(model_name, prompt, None, schema.__name__, vote)
+    key = cache.make_key(model_name, prompt, None, schema.__name__, vote, effort=REASONING_EFFORT)
     saved = cache.load_answer(key, schema)
     if saved is not None:
         calls.answers.append(calls.Answered(schema.__name__, model_name, saved=True))
@@ -53,7 +54,7 @@ def _chat(model_name: str, prompt: str, schema: type[Answer]) -> str:
     result = post("/v1/chat/completions", {
         "model": model_name,
         "messages": [{"role": "user", "content": prompt}],
-        "reasoning_effort": "low",
+        "reasoning_effort": REASONING_EFFORT,
         "max_tokens": MAX_TOKENS,
         "response_format": {
             "type": "json_schema",
@@ -63,7 +64,10 @@ def _chat(model_name: str, prompt: str, schema: type[Answer]) -> str:
     usage = result["usage"]
     tokens_in, tokens_out = usage["prompt_tokens"], usage["completion_tokens"]
     spend.add(spend.text_cost(model_name, tokens_in, tokens_out), text_tokens_in=tokens_in, text_tokens_out=tokens_out)
-    return result["choices"][0]["message"]["content"] or ""
+    choice = result["choices"][0]
+    if choice.get("finish_reason") == "length":  # checked after the cost is counted
+        raise AIError(f"Sarvam stopped before it finished: it used up all {MAX_TOKENS} tokens (max_tokens) for {schema.__name__}.")
+    return choice["message"]["content"] or ""
 
 
 def post(path: str, payload: dict) -> dict:

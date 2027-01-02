@@ -1,0 +1,77 @@
+{
+  "model": "claude-opus-5-6",
+  "schema": "ReaderAnswer",
+  "vote": 0,
+  "saved_at": "2027-01-02T10:33:39.194956+00:00",
+  "prompt": "You copy one page of a school textbook so that it can be read aloud. The page is in Telugu.\n\nSplit the page into blocks, in the order a person would read them. Leave nothing out.\nEach block has a type:\n- \"text\": a heading, paragraph, caption, list or page footer\n- \"figure\": a graph, diagram, drawing, map or photo\n- \"table\": a table. Copy its cells row by row.\n- \"question\": only a real exercise or exam question that stands on its own, for example a numbered question or one with\n  options to choose from. Keep each question together with its options.\n  A paragraph that explains something is \"text\", even if it has a question in it or ends with one.\n\nFor text, table and question blocks:\n- \"text\" is exactly what is printed, in the language it is printed in. Do not shorten, explain or translate.\n- Copy the spelling letter by letter, with every vowel sign and every joined letter as printed. Textbooks have spelling\n  mistakes: keep them. Never change a word to the usual or correct spelling. Before you answer, compare each word with the page.\n- \"en\" is a simple English version.\n\nFor figure blocks:\n- Say only what KIND of thing it is, in a few words, for example \"distance-time graph\" or \"photo of a plant\".\n  \"text\" says it in Telugu, \"en\" says it in English.\n- Never say what the figure shows: no values, no results, no labels, no colours.\n- Words printed inside a figure belong to the figure. Do not copy them and do not make a block for them.\n\n\"box_2d\" is the place of the block on the page: [ymin, xmin, ymax, xmax], normalized to 0-1000.",
+  "answer": {
+    "blocks": [
+      {
+        "type": "figure",
+        "text": "ఖాళీ గ్రాఫ్ కాగితం",
+        "en": "blank graph paper",
+        "box_2d": [
+          66,
+          104,
+          383,
+          896
+        ]
+      },
+      {
+        "type": "question",
+        "text": "1. కింద ఇవ్వబడిన గ్రాఫ్ ఒక మోటారు సైకిల్ ప్రయాణానికి సంబంధించినది.\n(i) గ్రాఫ్ లో మోటారు సైకిల్ విశ్రామ స్థితిలో ఉన్న బిందువు లేదా బిందువులను గుర్తించండి.\n(ii) గ్రాఫ్ లో నిరంతరంగా ఒకే వేగం చూపుతున్న బిందువు లేదా బిందువులను గుర్తించండి.\n(iii) గ్రాఫ్ ఆధారంగా కింద ఇవ్వబడిన పట్టికను పూరించండి.",
+        "en": "1. The graph given below is about the journey of a motorcycle.\n(i) Identify the point or points on the graph where the motorcycle is at rest.\n(ii) Identify the point or points on the graph that show the same speed continuously.\n(iii) Fill in the table given below based on the graph.",
+        "box_2d": [
+          394,
+          104,
+          510,
+          732
+        ]
+      },
+      {
+        "type": "figure",
+        "text": "వేగం-కాలం గ్రాఫ్",
+        "en": "velocity-time graph",
+        "box_2d": [
+          532,
+          138,
+          844,
+          502
+        ]
+      },
+      {
+        "type": "table",
+        "text": "(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | ",
+        "en": "(sec) | Speed (m/s)\n0 | \n1 | \n2 | \n3 | \n4 | \n5 | \n6 | \n7 | \n8 | \n9 | \n10 | \n11 | \n12 | ",
+        "box_2d": [
+          519,
+          538,
+          889,
+          832
+        ]
+      },
+      {
+        "type": "question",
+        "text": "2. పోలీసు కంట్రోలు రూముకి సమాచారం అందింది: సందేహాస్పదంగా ఉన్న ఒక నల్లకారు అటువైపుగా వస్తుందనీ, దానిని",
+        "en": "2. The police control room received information: that a suspicious black car is coming that way, and it",
+        "box_2d": [
+          908,
+          104,
+          931,
+          896
+        ]
+      },
+      {
+        "type": "text",
+        "text": "చలనం | 25",
+        "en": "Motion | 25",
+        "box_2d": [
+          950,
+          792,
+          968,
+          888
+        ]
+      }
+    ]
+  }
+}
