@@ -37,3 +37,138 @@
   font-stretch: 75%;
   line-height: 0.85;
 }
+
+/* The report page */
+
+@layer components {
+  .band {
+    --tip: 2.5rem; /* how far the arrow points into the other half */
+    --gap: 0.625rem; /* white edge, so two halves of the same colour still look like two */
+    display: grid;
+    overflow: hidden;
+  }
+  .band-arrow-edge,
+  .band-arrow {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--tip)), 50% 100%, 0 calc(100% - var(--tip)));
+  }
+  /* Only the tip grows. The words never move. */
+  .band-arrow-edge,
+  .band-arrow {
+    animation: point-down 600ms 150ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .band-arrow-edge {
+    z-index: 1;
+    margin-bottom: calc(-1 * var(--tip));
+    padding-bottom: var(--gap);
+    background: var(--color-paper);
+  }
+  .band-arrow,
+  .band-after {
+    padding: 1.5rem;
+  }
+  .band-arrow {
+    padding-bottom: calc(var(--tip) + 1rem);
+  }
+  .band-after {
+    padding-top: calc(var(--tip) + 1.5rem);
+  }
+  .band-words {
+    font-size: 16vw;
+  }
+  .band-score {
+    font-size: 32vw;
+  }
+
+  @media (width >= 48rem) {
+    .band {
+      --tip: 5vw;
+      grid-template-columns: 1fr 1fr;
+    }
+    .band-arrow-edge,
+    .band-arrow {
+      height: 100%;
+      clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+      animation-name: point-right;
+    }
+    .band-arrow-edge {
+      margin: 0 calc(-1 * var(--tip)) 0 0;
+      padding: 0 var(--gap) 0 0;
+    }
+    .band-arrow,
+    .band-after {
+      padding: 1.5rem;
+    }
+    .band-after {
+      padding-left: calc(var(--tip) + 2rem);
+    }
+    .band-words {
+      font-size: min(7.5vw, 8rem);
+    }
+    .band-score {
+      font-size: min(15vw, 16rem);
+    }
+  }
+
+  .page-picture {
+    display: block;
+    width: auto;
+    max-width: 100%;
+  }
+  @media (width >= 64rem) {
+    .page-picture {
+      max-height: max(28rem, calc(100vh - 11rem));
+    }
+  }
+
+  .figure-box {
+    cursor: pointer;
+    transition:
+      border-width 150ms,
+      border-color 250ms;
+  }
+
+  .hole-word {
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 10vw, 9rem);
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: 1.15;
+  }
+
+  .appear {
+    animation: appear 250ms ease-out;
+  }
+}
+
+@keyframes point-right {
+  from {
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, calc(100% - var(--tip)) 50%, calc(100% - var(--tip)) 100%, 0 100%);
+  }
+}
+@keyframes point-down {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--tip)), 50% calc(100% - var(--tip)), 0 calc(100% - var(--tip)));
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem; /* room for the Before and After bar, so it never covers the focused thing */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
