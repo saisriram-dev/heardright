@@ -52,7 +52,7 @@ export async function visit(browser, { width = 1440, height = 900, reducedMotion
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion })
   const page = await context.newPage()
   page.setDefaultTimeout(15000)
-  const fake = { run: null, reports: [sample], refuse: null, runProblem: null, uploads: [], asked: [], retests: [], approvals: [], retest: null, approve: null, listening: null, lesson: null, unknown: [], errors: [] }
+  const fake = { run: null, reports: [sample], refuse: null, runProblem: null, uploads: [], asked: [], retests: [], approvals: [], retest: null, approve: null, listening: null, lesson: null, stats: { pages_tested: 0, avg_before: null, avg_after: null, planted_mistakes: null, planted_caught: null, human: null }, sound: null, unknown: [], errors: [] }
   page.on('pageerror', (error) => fake.errors.push(String(error)))
 
   const ours = new URL(SITE).origin
@@ -81,6 +81,9 @@ export async function visit(browser, { width = 1440, height = 900, reducedMotion
       return fake.lesson === null
         ? send({ error: 'There is no such file.' }, 404)
         : route.fulfill({ body: fake.lesson, contentType: 'text/html', headers: { 'access-control-allow-origin': '*' } })
+    if (pathname === '/api/stats') return send(fake.stats)
+    if (pathname.startsWith('/audio/'))
+      return route.fulfill({ status: fake.sound ? 200 : 404, body: fake.sound ?? '', contentType: 'audio/wav', headers: { 'access-control-allow-origin': '*' } })
     if (pathname.startsWith('/api/listening/')) return send(fake.listening)
     if (pathname === '/api/runs' && request.method() === 'POST') {
       fake.uploads.push(request.postDataBuffer()?.toString('latin1') ?? '')

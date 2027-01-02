@@ -3,8 +3,8 @@ import { useStill } from '../calm'
 
 const ROLL_MS = 900
 
-/** A score that counts up once, when it first appears. Screen readers only get the real score. */
-export default function Roll({ score, roll }: { score: number; roll: boolean }) {
+/** A score that counts up once, when it first appears. Screen readers only get the real score, in the words of "spoken". */
+export default function Roll({ score, roll, spoken = `${score} out of 100` }: { score: number; roll: boolean; spoken?: string }) {
   const still = useStill()
   const [part, setPart] = useState(roll && !still ? 0 : 1)
   const done = useRef(part === 1)
@@ -26,7 +26,7 @@ export default function Roll({ score, roll }: { score: number; roll: boolean }) 
   return (
     <>
       <span aria-hidden="true">{Math.round(score * (still ? 1 : part))}</span>
-      <span className="sr-only">{score} out of 100</span>
+      <span className="sr-only">{spoken}</span>
     </>
   )
 }

@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { after, before, describe, it } from 'node:test'
-import { openBrowser, SITE, visit } from './fake.mjs'
+import { openBrowser, report, SITE, visit } from './fake.mjs'
 
 const NAMES = ['Book', 'Page', 'Silence', 'Exam', 'Race', 'Night']
 const WORDS = [
@@ -44,7 +44,7 @@ function test(name, options, work) {
 
 const isOpen = (page) => page.locator('.landing-cover[data-open=true]').waitFor({ state: 'attached' })
 const isCalm = (page) => page.locator('.landing-calm').waitFor()
-const place = (page) => page.evaluate(() => scrollY / (document.documentElement.scrollHeight - innerHeight))
+const place = (page) => page.evaluate(() => scrollY / (document.querySelector('.landing-track').offsetHeight - innerHeight))
 const chapter = (page, name) => page.getByRole('navigation', { name: 'Chapters' }).getByRole('link', { name })
 const isShown = (page, i) => page.waitForFunction((i) => document.querySelectorAll('.landing section')[i].classList.contains('on'), i)
 
@@ -150,7 +150,7 @@ describe('The landing page', { concurrency: 1 }, () => {
 
   test('Tab reaches the last button from the top, and brings its words along', {}, async ({ page }) => {
     await page.goto(`${SITE}/`)
-    for (const name of ['Calm version, no motion', 'Skip to the end', 'Test a page']) {
+    for (const name of ['Sound on', 'Calm version, no motion', 'Skip to the end', 'Test a page']) {
       await page.keyboard.press('Tab')
       assert.equal(await page.evaluate(() => document.activeElement.textContent), name)
     }
@@ -271,6 +271,141 @@ describe('The landing page', { concurrency: 1 }, () => {
     await page.getByRole('button', { name: 'Calm version, no motion' }).click()
     await isCalm(page)
   })
+
+  // ---------- Sound, results, and the way to /app ----------
+
+  /** 3 seconds of a loud tone */
+  function tone() {
+    const count = 24000
+    const file = Buffer.alloc(44 + count * 2)
+    file.write('RIFF', 0); file.writeUInt32LE(36 + count * 2, 4); file.write('WAVEfmt ', 8); file.writeUInt32LE(16, 16)
+    file.writeUInt16LE(1, 20); file.writeUInt16LE(1, 22); file.writeUInt32LE(8000, 24); file.writeUInt32LE(16000, 28)
+    file.writeUInt16LE(2, 32); file.writeUInt16LE(16, 34); file.write('data', 36); file.writeUInt32LE(count * 2, 40)
+    for (let i = 0; i < count; i++) file.writeInt16LE(Math.round(20000 * Math.sin(i / 3)), 44 + i * 2)
+    return file
+  }
+  const lesson = (before, after) => {
+    const one = report({ id: 'clix-hare-tortoise' })
+    return { ...one, heard_before: { ...one.heard_before, audio_url: before }, heard_after: { ...one.heard_after, audio_url: after } }
+  }
+  /** Notes every sound that starts and stops. */
+  const listenIn = (page) => page.addInitScript(() => {
+    window.sounds = []
+    const { start, stop } = AudioBufferSourceNode.prototype
+    AudioBufferSourceNode.prototype.start = function () { window.sounds.push('start'); return start.call(this) }
+    AudioBufferSourceNode.prototype.stop = function () { window.sounds.push('stop'); return stop.call(this) }
+  })
+  const soundButton = (page) => page.getByRole('button', { name: 'Sound on' })
+  const sounds = (page, wanted) => page.waitForFunction((wanted) => window.sounds.join() === wanted, wanted)
+
+  for (const calm of [false, true])
+    test(`sound, ${calm ? 'calm' : '3D'}: off at first, plays in Silence and Race only, with captions`, { reducedMotion: calm ? 'reduce' : 'no-preference' }, async ({ page, fake }) => {
+      const asked = []
+      page.on('request', (request) => request.url().includes('/audio/') && asked.push(request.url().split('/').pop()))
+      fake.reports = [lesson('/audio/before.wav', '/audio/after.wav')]
+      fake.sound = tone()
+      await listenIn(page)
+      await page.route('**/three/world.js*', async (route) => {
+        const answer = await route.fetch()
+        await route.fulfill({ response: answer, body: (await answer.text()).replace('speak(v) {', 'speak(v) { (window.said ??= []).push(v);') })
+      })
+      await page.goto(`${SITE}/`)
+      await (calm ? isCalm(page) : isOpen(page))
+      assert.equal(await page.title(), 'HeardRight')
+      await chapter(page, 'Silence').press('Enter')
+      await page.waitForFunction(() => document.title === 'Image.')
+      await page.waitForTimeout(500)
+      assert.deepEqual([asked, await page.evaluate(() => window.sounds)], [[], []], 'nothing before the button')
+      await soundButton(page).press('Enter')
+      assert.equal(await soundButton(page).getAttribute('aria-pressed'), 'true')
+      await sounds(page, 'start')
+      const captions = page.locator('#silence .captions')
+      await captions.getByText('Telugu lesson').waitFor()
+      assert.ok((await captions.innerText()).includes(fake.reports[0].heard_before.content.text.split('\n')[0]))
+      if (!calm) await page.waitForFunction(() => Math.max(...window.said) > 0.9)
+      await chapter(page, 'Exam').press('Enter')
+      await sounds(page, 'start,stop')
+      await page.waitForFunction(() => document.title === 'HeardRight')
+      if (!calm) assert.equal(await page.evaluate(() => window.said.at(-1)), 0.55, 'the dots rest again')
+      await chapter(page, 'Race').press('Enter')
+      await sounds(page, 'start,stop,start')
+      await page.locator('#race .captions').getByText('Telugu lesson').waitFor()
+      assert.deepEqual(asked, ['before.wav', 'after.wav'])
+      await soundButton(page).press('Enter')
+      await sounds(page, 'start,stop,start,stop')
+      assert.equal(await page.locator('.captions').count(), 0)
+    })
+
+  test('no sound address, or a sound that fails: silent, and it says so', { reducedMotion: 'reduce' }, async ({ page, fake }) => {
+    fake.reports = [lesson(null, '/audio/missing.wav')]
+    await listenIn(page)
+    await page.goto(`${SITE}/`)
+    await isCalm(page)
+    await soundButton(page).click()
+    for (const name of ['Silence', 'Race']) {
+      await chapter(page, name).press('Enter')
+      await page.locator(`#${name.toLowerCase()}`).getByText('No audio for this one').waitFor()
+    }
+    assert.deepEqual(await page.evaluate(() => window.sounds), [])
+  })
+
+  for (const calm of [false, true])
+    test(`results, ${calm ? 'calm' : '3D'}: real pages and measured numbers, by keyboard`, { reducedMotion: calm ? 'reduce' : 'no-preference' }, async ({ page, fake }) => {
+      fake.reports = [...fake.reports, report({ id: 'clix-hare-tortoise' }, { before: 7, after: 93 })]
+      fake.stats = { pages_tested: 5, avg_before: 11, avg_after: 77, planted_mistakes: 21, planted_caught: 9, human: null }
+      await page.goto(`${SITE}/`)
+      await (calm ? isCalm(page) : isOpen(page))
+      const results = page.locator('#results')
+      const card = results.locator('.results-pages a')
+      await card.waitFor()
+      assert.equal(await card.count(), 1, 'the sample is not here')
+      assert.match((await card.innerText()).replace(/\s+/g, ' '), /Telugu, Class \d+ Before 7 After 93/)
+      await results.getByText('5 Telugu pages tested so far.').waitFor()
+      const big = results.locator('.results-big')
+      await big.first().scrollIntoViewIfNeeded()
+      await page.waitForTimeout(1500)
+      assert.deepEqual(await big.locator('span[aria-hidden]').allInnerTexts().then((all) => all.map((one) => one.trim())), ['11', '→', '77', '9', '21'])
+      await results.getByText('It misses some. That is why a teacher approves every description.').waitFor()
+      assert.equal(await results.getByText('Not measured yet').count(), 1, 'the real listeners')
+      assert.doesNotMatch(await results.innerText(), /always|100% accurate|every mistake/i)
+      assert.deepEqual(await results.locator('.results-pulls a').evaluateAll((all) => all.map((one) => one.href)), [1, 2].map((n) => `https://github.com/saisriram-dev/heardright/pull/${n}`))
+      await nothingSideways(page)
+      await page.getByRole('link', { name: 'Test a page' }).focus()
+      await page.keyboard.press('Tab')
+      assert.equal(await card.evaluate((one) => one === document.activeElement), true)
+      await page.keyboard.press('Enter')
+      await page.waitForURL('**/report/clix-hare-tortoise')
+    })
+
+  test('numbers that are null say "Not measured yet"', { reducedMotion: 'reduce' }, async ({ page }) => {
+    await page.goto(`${SITE}/`)
+    await page.locator('.results-none').nth(2).waitFor()
+    assert.deepEqual(await page.locator('.results-none').allInnerTexts(), Array(3).fill('Not measured yet'))
+    await page.getByText('No page is ready yet.').waitFor()
+  })
+
+  for (const calm of [false, true])
+    test(`the last button: ${calm ? 'no circle in the calm version' : 'a circle, under 0.7 seconds'}`, { reducedMotion: calm ? 'reduce' : 'no-preference' }, async ({ page }) => {
+      await page.addInitScript(() => {
+        const real = document.startViewTransition
+        document.startViewTransition = function (work) {
+          const move = real.call(this, work)
+          move.ready.then(() => { window.circle = { from: performance.now(), name: document.getAnimations().map((one) => one.animationName).join() } })
+          move.finished.then(() => { window.circle.ms = performance.now() - window.circle.from })
+          return move
+        }
+      })
+      await page.goto(`${SITE}/`)
+      await (calm ? isCalm(page) : isOpen(page))
+      await page.getByRole('link', { name: 'Test a page' }).press('Enter')
+      await page.getByRole('heading', { level: 1, name: 'Test a page' }).waitFor()
+      if (calm) return assert.equal(await page.evaluate(() => window.circle), undefined)
+      await page.waitForFunction(() => window.circle?.ms)
+      const { name, ms } = await page.evaluate(() => window.circle)
+      assert.match(name, /circle/)
+      assert.ok(ms < 700, `it took ${ms} ms`)
+      assert.equal(await page.evaluate(() => document.documentElement.classList.contains('circle')), false)
+    })
 
   for (const calm of [false, true])
     test(`390 wide, ${calm ? 'calm' : '3D'}: nothing runs off the side, and the credit line is there`, { width: 390, height: 844, reducedMotion: calm ? 'reduce' : 'no-preference' }, async ({ page }) => {

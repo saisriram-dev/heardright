@@ -1,8 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useCalmChosen, useStill } from '../calm'
 import CalmButton from '../CalmButton'
 import '../landing.css'
+import Captions, { followSound } from '../landing/Captions'
+import { openLikeACircle } from '../landing/circle'
+import Results from '../landing/Results'
+import { useLessonSound, type Lesson } from '../landing/useLessonSound'
 import { AllWords, ChangingWord } from '../PictureWord'
 import { can3d } from '../three/can3d'
 import { FILES, open3d, type Opened } from '../three/open'
@@ -18,8 +22,14 @@ const CHAPTERS = [
   { id: 'night', name: 'Night', at: 1, from: 0.95, to: 2 },
 ]
 const LAST = CHAPTERS.length - 1
+/** Everything the visitor can be at: the six worlds, then the results under them. */
+const PLACES = [...CHAPTERS.map(({ id }) => id), 'results']
+const RESULTS = PLACES.length - 1
+/** The two worlds with sound */
+const LESSONS: Record<string, Lesson> = { silence: 'before', race: 'after' }
 
-const room = () => document.documentElement.scrollHeight - window.innerHeight
+// The worlds belong to the track, not to the whole page: the results come after it.
+const room = () => (document.querySelector<HTMLElement>('.landing-track')?.offsetHeight ?? 0) - window.innerHeight
 const progress = () => Math.min(1, Math.max(0, window.scrollY / (room() || 1)))
 
 /** The words come up one by one. A screen reader gets the sentence once, as a whole. */
@@ -51,11 +61,19 @@ export default function Landing() {
   const [files, setFiles] = useState(0)
   const [theme, setTheme] = useState<Theme>('sea')
   const [shown, setShown] = useState(0) // -1 = between two chapters
-  const [current, setCurrent] = useState(0)
+  const [current, setCurrent] = useState(0) // -1 = in the results
+  const [over, setOver] = useState<'none' | 'part' | 'all'>('none') // how much of the screen the results cover
   const host = useRef<HTMLDivElement>(null)
   const bar = useRef<HTMLSpanElement>(null)
   const opened = useRef<Opened>(null)
   const last = useRef(0)
+  const navigate = useNavigate()
+  const gone = useRef<() => void>(null)
+  const open = calm || ready
+  const sound = useLessonSound((open && LESSONS[CHAPTERS[shown]?.id]) || null, (loudness, part) => {
+    opened.current?.speak(loudness)
+    if (!calm) followSound(part)
+  })
 
   // Pressing the button on and off again gives the 3D a second try.
   useEffect(() => {
@@ -63,14 +81,34 @@ export default function Landing() {
   }, [chosen])
 
   useLayoutEffect(() => {
-    const linked = CHAPTERS.findIndex(({ id }) => `#${id}` === window.location.hash)
-    const toTop = () => window.scrollTo({ top: 0, behavior: 'instant' })
+    const linked = PLACES.findIndex((id) => `#${id}` === window.location.hash)
+    const toTop = () => {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      gone.current?.()
+    }
+    const showPlace = (at: number) => document.getElementById(PLACES[at])?.scrollIntoView({ behavior: 'instant' })
     if (calm) {
       // Stay at the chapter the visitor was reading.
       const at = last.current || linked
-      if (at > 0) document.getElementById(CHAPTERS[at].id)?.scrollIntoView({ behavior: 'instant' })
+      if (at > 0) showPlace(at)
       last.current = 0
-      return toTop
+      setOver('none')
+      // The visitor is in the world that lies on the middle of the screen.
+      const look = () => {
+        const middle = window.innerHeight / 2
+        setShown(CHAPTERS.findIndex(({ id }) => {
+          const box = document.getElementById(id)!.getBoundingClientRect()
+          return box.top <= middle && box.bottom > middle
+        }))
+      }
+      look()
+      window.addEventListener('scroll', look, { passive: true })
+      window.addEventListener('resize', look)
+      return () => {
+        window.removeEventListener('scroll', look)
+        window.removeEventListener('resize', look)
+        toTop()
+      }
     }
 
     function follow() {
@@ -79,11 +117,18 @@ export default function Landing() {
       if (bar.current) bar.current.style.transform = `scaleX(${p})`
       const now = CHAPTERS.findIndex(({ from, to }) => p >= from && p <= to)
       setShown(now)
+      const top = document.getElementById('results')!.getBoundingClientRect().top
+      setOver(top >= window.innerHeight ? 'none' : top > 80 ? 'part' : 'all')
+      if (top <= 80) {
+        last.current = RESULTS
+        return setCurrent(-1)
+      }
       if (now < 0) return
       last.current = now
       setCurrent(now)
     }
-    if (linked > 0) window.scrollTo({ top: CHAPTERS[linked].at * room(), behavior: 'instant' })
+    if (linked === RESULTS) showPlace(linked)
+    else if (linked > 0) window.scrollTo({ top: CHAPTERS[linked].at * room(), behavior: 'instant' })
     follow()
     window.addEventListener('scroll', follow, { passive: true })
     window.addEventListener('resize', follow)
@@ -120,7 +165,24 @@ export default function Landing() {
   }
   /** Tab can reach the last button from everywhere. Then its chapter has to be on screen. */
   function showButton() {
-    if (!calm && progress() < CHAPTERS[LAST].from) opened.current?.scrollTo(room(), false)
+    if (!calm && (progress() < CHAPTERS[LAST].from || over !== 'none')) opened.current?.scrollTo(room(), false)
+  }
+
+  function onLastButton(event: MouseEvent<HTMLAnchorElement>) {
+    if (calm || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return // a normal link
+    event.preventDefault()
+    openLikeACircle(event.currentTarget, () => new Promise((done) => {
+      gone.current = done
+      navigate('/app')
+    }))
+  }
+
+  const captions = (i: number) => {
+    const lesson = LESSONS[CHAPTERS[i].id]
+    // In 3D they are drawn before their world comes, but nobody can see or reach them yet. The first drawing is slow.
+    return sound.on && open && (
+      <Captions lesson={lesson} waiting={!calm && shown !== i} report={sound.report} failed={sound.failed === 'both' || sound.failed === lesson} />
+    )
   }
 
   const waiting = files < FILES ? `Opening the book: ${files} of ${FILES} files are in.` : `All ${FILES} files are in. Building the six worlds…`
@@ -132,8 +194,8 @@ export default function Landing() {
   )
 
   return (
-    <div className={`landing ${calm ? 'landing-calm' : ''}`} data-theme={ready ? theme : 'sea'}>
-      <title>HeardRight</title>
+    <div className={`landing ${calm ? 'landing-calm' : ''}`} data-theme={ready ? theme : 'sea'} data-over={over}>
+      <title>{open && shown === 2 ? 'Image.' : 'HeardRight'}</title>
       {!calm && (
         <>
           <div ref={host} className="landing-canvas" />
@@ -145,6 +207,9 @@ export default function Landing() {
       )}
       <header>
         <b className="brand">HeardRight</b>
+        <button type="button" className="pill" aria-pressed={sound.on} onClick={sound.toggle}>
+          Sound on
+        </button>
         <CalmButton />
         <button type="button" className="pill" onClick={() => goTo(LAST, false)}>
           Skip<span className="sr-only"> to the end</span>
@@ -169,6 +234,7 @@ export default function Landing() {
           {calm ? <AllWords /> : <ChangingWord playing={ready && shown === 2} />}
           <p>Image. In every language, one word is all she hears.</p>
           <p className="tested">Tested in Telugu and Hindi so far.</p>
+          {captions(2)}
         </>)}
         {chapter(3, 'mid top', <>
           <h2><Rise>What distance does point B show on the graph?</Rise></h2>
@@ -177,13 +243,15 @@ export default function Landing() {
         {chapter(4, 'top', <>
           <h2><Rise>Now she hears the race.</Rise></h2>
           <p>The hare rests at 60 metres for 7 minutes. The tortoise never stops.</p>
+          {captions(4)}
         </>)}
         {chapter(5, 'mid end', <>
           <h2><Rise>Test the lesson, not the student.</Rise></h2>
-          <Link to="/app" className="cta" onFocus={showButton}>Test a page</Link>
+          <Link to="/app" className="cta" onFocus={showButton} onClick={onLastButton}>Test a page</Link>
         </>)}
+        {!calm && <div className="landing-track" />}
+        <Results />
       </main>
-      {!calm && <div className="landing-track" />}
       <footer>
         {!calm && <span ref={bar} className="landing-bar" />}
         <nav aria-label="Chapters">

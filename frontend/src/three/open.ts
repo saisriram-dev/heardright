@@ -33,6 +33,8 @@ interface Options {
 
 export interface Opened {
   setProgress: (value: number) => void
+  /** How loud the dots in the Silence world are, 0 to 1 */
+  speak: (loudness: number) => void
   /** Smooth when Lenis is here. Before that, a jump. */
   scrollTo: (top: number, smooth: boolean) => void
   close: () => void
@@ -156,6 +158,7 @@ export function open3d({ host, progress, onTheme, onFile, onReady, onFail }: Opt
 
   return {
     setProgress: (value) => world?.setProgress(value),
+    speak: (loudness) => world?.speak(loudness),
     scrollTo: (top, smooth) => {
       if (lenis) lenis.scrollTo(top, { immediate: !smooth })
       else window.scrollTo({ top, behavior: 'instant' })
