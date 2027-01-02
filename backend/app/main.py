@@ -7,7 +7,7 @@ import re
 import secrets
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
@@ -16,7 +16,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app import db, listening, listening_pages, reports, runs
+from app import db, listening, listening_pages, reports, runs, visitors
 from app.ai import speech
 from app.ai.cache import NotSaved, for_upload
 from app.ai.common import AIError, ServiceBusy
@@ -43,6 +43,8 @@ def keep_log_private(record: logging.LogRecord) -> bool:
 logging.getLogger("uvicorn.access").addFilter(keep_log_private)
 CLASS_LEVELS = range(8, 11)
 LONGEST_TITLE = 200
+TOO_MANY_RUNS = f"You have started {visitors.uploads.most} runs in the last hour, which is the limit. Please try again later."
+TOO_MANY_RETESTS = f"You have tried {visitors.retests.most} descriptions in the last hour, which is the limit. Please try again later."
 
 
 @asynccontextmanager
@@ -146,21 +148,20 @@ def get_listening(report_id: str) -> HumanResult | None:
 
 @app.get("/admin/listening.csv")
 def download_listening(key: str = "") -> Response:
-    right = settings.admin_key.get_secret_value().strip() if settings.admin_key else ""
-    if not right:
-        raise HTTPException(403, "The download is switched off, because ADMIN_KEY is empty.")
-    if not secrets.compare_digest(key.encode(), right.encode()):
-        raise HTTPException(403, "The key is missing or wrong.")
+    _check_admin_key(key, "The download is")
     return Response(listening.as_csv(), media_type="text/csv; charset=utf-8", headers={
         "Content-Disposition": 'attachment; filename="listening.csv"', "Cache-Control": "no-store"})
 
 
 @app.post("/api/reports/{id}/retest")
-def try_description(id: str, wanted: RetestRequest) -> RetestResult:
+def try_description(id: str, wanted: RetestRequest, request: Request, x_admin_key: str = Header("")) -> RetestResult:
     if wanted.keep:
+        _check_admin_key(x_admin_key, "Saving a description is")
         _stop_if_sample(id)
+    report = _find(id)
+    if not visitors.retests.has_turn(visitors.visitor(request), use_it=True):
+        raise HTTPException(429, TOO_MANY_RETESTS)
     try:
-        report = _find(id)
         with for_upload(reports.is_upload(id)):
             result = retest(report, wanted.block_id, wanted.description)
         if wanted.keep:
@@ -172,7 +173,8 @@ def try_description(id: str, wanted: RetestRequest) -> RetestResult:
 
 
 @app.post("/api/reports/{id}/approve")
-def approve(id: str, wanted: ApproveRequest) -> Report:
+def approve(id: str, wanted: ApproveRequest, x_admin_key: str = Header("")) -> Report:
+    _check_admin_key(x_admin_key, "Approving is")
     _stop_if_sample(id)
     with reports.changing:
         report = _find(id)
@@ -182,6 +184,17 @@ def approve(id: str, wanted: ApproveRequest) -> Report:
             fix.model_copy(update={"state": "approved"}) if fix.block_id == wanted.block_id else fix for fix in report.fixes]})
         reports.save_change(report)
     return reports.for_screen(report)
+
+
+def _check_admin_key(given: str, what: str) -> None:
+    """Without an ADMIN_KEY on the server nobody gets in, not even with an empty key."""
+    right = settings.admin_key.get_secret_value().strip() if settings.admin_key else ""
+    if not right:
+        raise HTTPException(403, f"{what} switched off, because ADMIN_KEY is empty on the server.")
+    if not given.strip():
+        raise HTTPException(403, "The admin key is missing. Please enter it and try again.")
+    if not secrets.compare_digest(given.strip().encode(), right.encode()):
+        raise HTTPException(403, "The admin key is wrong. Please check it and try again.")
 
 
 def _stop_if_sample(id: str) -> None:
@@ -210,9 +223,9 @@ async def start_run(request: Request) -> Run:
     # The form is read by hand, so that a refused upload is refused before the whole file is taken in.
     if not settings.uploads_enabled:
         raise HTTPException(503, "New uploads are paused right now. The demo reports still work.")
-    visitor = request.client.host if request.client else "unknown"
-    if not runs.has_turn(visitor):
-        raise HTTPException(429, f"You have started {runs.RUNS_AN_HOUR} runs in the last hour, which is the limit. Please try again later.")
+    visitor = visitors.visitor(request)
+    if not visitors.uploads.has_turn(visitor):
+        raise HTTPException(429, TOO_MANY_RUNS)
     size = request.headers.get("content-length", "")
     if not size.isdecimal():
         raise HTTPException(411, "The size of the upload is missing. Please try again with another browser.")
@@ -246,8 +259,8 @@ def _accept(data: bytes, fields: dict[str, str], visitor: str) -> Run:
         image = uploaded_page(data, page)
     except PageError as error:
         raise HTTPException(400, str(error)) from None
-    if not runs.has_turn(visitor, use_it=True):
-        raise HTTPException(429, f"You have started {runs.RUNS_AN_HOUR} runs in the last hour, which is the limit. Please try again later.")
+    if not visitors.uploads.has_turn(visitor, use_it=True):
+        raise HTTPException(429, TOO_MANY_RUNS)
     return runs.start(image, language=fields["language"], class_level=class_level, title=title, page=page)
 
 
@@ -277,7 +290,7 @@ def get_lesson_file(id: str) -> HTMLResponse:
 
 @app.get("/audio/{name}")
 def get_audio(name: str) -> FileResponse:
-    path = speech.find_sound(name) if re.fullmatch(r"[0-9a-f]{64}\.wav", name) else None
+    path = speech.find_sound(name) if re.fullmatch(r"[0-9a-f]{64}\.(mp3|wav)", name) else None
     if path is None:
         raise HTTPException(404, "There is no such sound.")
-    return FileResponse(path, media_type="audio/wav")
+    return FileResponse(path, media_type="audio/mpeg" if path.suffix == ".mp3" else "audio/wav")

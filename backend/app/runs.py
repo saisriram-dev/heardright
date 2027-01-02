@@ -8,8 +8,6 @@ import queue
 import re
 import secrets
 import threading
-import time
-from collections import defaultdict
 from pathlib import Path
 from typing import NamedTuple
 
@@ -22,8 +20,6 @@ from app.settings import BACKEND_DIR
 log = logging.getLogger("heardright.runs")
 UPLOADS_DIR = BACKEND_DIR / "uploads"
 MOST_AT_ONCE = 2
-RUNS_AN_HOUR = 6
-HOUR = 60 * 60
 
 
 class Job(NamedTuple):
@@ -36,7 +32,6 @@ class Job(NamedTuple):
 waiting: queue.Queue[Job] = queue.Queue()
 _workers: list[threading.Thread] = []
 _lock = threading.Lock()
-_started: dict[str, list[float]] = defaultdict(list)  # visitor -> when their runs started. Never saved.
 
 
 def start(image: bytes, *, language: str, class_level: int, title: str, page: int) -> Run:
@@ -50,21 +45,6 @@ def start(image: bytes, *, language: str, class_level: int, title: str, page: in
     waiting.put(Job(run.id, language, class_level, Source(title=title, page=page)))
     _start_workers()
     return run
-
-
-def has_turn(visitor: str, use_it: bool = False) -> bool:
-    """False = this visitor already started 6 runs in the last hour."""
-    with _lock:
-        now = time.time()
-        for name in list(_started):
-            _started[name] = [when for when in _started[name] if when > now - HOUR]
-            if not _started[name]:
-                del _started[name]
-        if len(_started.get(visitor, [])) >= RUNS_AN_HOUR:
-            return False
-        if use_it:
-            _started[visitor].append(now)
-        return True
 
 
 def clean_up() -> None:

@@ -33,6 +33,7 @@ class Settings(BaseSettings):
     allowed_origins: str = "http://localhost:5173"  # split with commas for more than one
     cache_only: bool = False
     uploads_enabled: bool = False  # off = nobody can start a new run on the website
+    render: bool = False  # Render sets RENDER=true by itself. Never set it on a laptop.
 
     @property
     def origins(self) -> list[str]:
@@ -43,6 +44,8 @@ class Settings(BaseSettings):
     def missing_keys(self) -> list[str]:
         """Names only, never values."""
         names = ("gemini_api_key", "sarvam_api_key", "admin_key")
+        if self.render:  # there the disk is emptied at every restart, so without Postgres all answers would be lost
+            names += ("database_url",)
         return [name.upper() for name in names if getattr(self, name) is None]
 
 

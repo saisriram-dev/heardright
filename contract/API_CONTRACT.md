@@ -11,13 +11,18 @@ Every shape below is defined in `contract/models.py`. `contract/sample_report.js
 | `GET /api/reports/{id}` | nothing | `Report` |
 | `POST /api/runs` | form: `file` (PDF, PNG or JPG, max 10 MB), `page` (number, PDFs only), `language` (`te`, `hi`, `ta`), `class_level` (8 to 10), `title`, `i_may_use_this` (`true`) | `Run` |
 | `GET /api/runs/{id}` | nothing | `Run`. Ask every 1.5 seconds until `state` is `done` or `failed` |
-| `POST /api/reports/{id}/retest` | `RetestRequest` | `RetestResult` |
-| `POST /api/reports/{id}/approve` | `{ "block_id": "b2" }` | updated `Report` |
+| `POST /api/reports/{id}/retest` | `RetestRequest`. With `keep: true` also the header `X-Admin-Key` | `RetestResult` |
+| `POST /api/reports/{id}/approve` | `{ "block_id": "b2" }` and the header `X-Admin-Key` | updated `Report` |
 | `GET /api/reports/{id}/lesson.html` | nothing | the fixed lesson as one offline web page |
 | `GET /listen/{code}` | nothing | plain page for the human listening test (not JSON) |
 | `GET /api/listening/{report_id}` | nothing | `HumanResult` or `null` |
 
 Errors always look like this, in plain words: `{ "error": "This PDF has no page 200. It has 104 pages." }`
+
+## Admin key and limits
+- Approve, and retest with `keep: true`, need the admin key in a header called `X-Admin-Key`. Wrong, missing or empty: status 403 and the usual `error` in plain words.
+- Retest with `keep: false` is open to everybody and needs no key.
+- Each visitor can do 20 retests an hour. After that: status 429 and the usual `error`.
 
 ## Words on screen
 | Field | Say this |

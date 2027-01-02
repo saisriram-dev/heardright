@@ -1,4 +1,4 @@
-"""Turn text into one sound file with Sarvam text-to-speech.
+"""Turn text into one MP3 file with Sarvam text-to-speech.
 
 Docs: https://docs.sarvam.ai/api-reference/text-to-speech/convert
 """
@@ -9,6 +9,8 @@ import wave
 from pathlib import Path
 from typing import NamedTuple
 
+import lameenc
+
 from app.ai import cache, sarvam, spend
 from app.ai.common import AIError
 from app.ai.languages import SENTENCE_ENDS, Language, get_language
@@ -17,6 +19,7 @@ from app.settings import BACKEND_DIR, settings
 AUDIO_DIR = BACKEND_DIR / "data" / "audio"
 UPLOADS_AUDIO_DIR = BACKEND_DIR / "data" / "uploads" / "audio"  # git ignores this one
 MAX_CHARACTERS = 2399  # every piece stays under 2,400. Sarvam itself allows 2,500.
+MP3_KILOBITS = 64       # a second. Plenty for one voice.
 
 
 class Sound(NamedTuple):
@@ -25,7 +28,7 @@ class Sound(NamedTuple):
 
 
 def speak(text: str, language: str) -> Sound:
-    """language is a code from languages.py. Gives back the path of one WAV file and its length in seconds."""
+    """language is a code from languages.py. Gives back the path of one MP3 file and its length in seconds."""
     chosen = get_language(language)
     pieces = split_text(text)
     if not pieces:
@@ -34,8 +37,9 @@ def speak(text: str, language: str) -> Sound:
     if len(sounds) == 1:
         return sounds[0]
     path = _new_path(_key(text, chosen))
-    _join([sound.path for sound in sounds], path)
-    return Sound(path, _seconds(path))
+    # An MP3 file is a row of small frames, so files made with the same settings can simply be put one after the other.
+    path.write_bytes(b"".join(sound.path.read_bytes() for sound in sounds))
+    return Sound(path, round(sum(sound.seconds for sound in sounds), 2))
 
 
 def pieces_to_pay(text: str, language: str) -> int:
@@ -50,12 +54,12 @@ def find_sound(name: str) -> Path | None:
 
 
 def _saved_path(key: str) -> Path | None:
-    paths = (folder / f"{key}.wav" for folder in cache.folders(AUDIO_DIR, UPLOADS_AUDIO_DIR))
+    paths = (folder / f"{key}.mp3" for folder in cache.folders(AUDIO_DIR, UPLOADS_AUDIO_DIR))
     return next((path for path in paths if path.exists()), None)
 
 
 def _new_path(key: str) -> Path:
-    return cache.folders(AUDIO_DIR, UPLOADS_AUDIO_DIR)[0] / f"{key}.wav"
+    return cache.folders(AUDIO_DIR, UPLOADS_AUDIO_DIR)[0] / f"{key}.mp3"
 
 
 def split_text(text: str, limit: int = MAX_CHARACTERS) -> list[str]:
@@ -102,8 +106,7 @@ def _speak_piece(text: str, language: Language) -> Sound:
     })
     spend.add(cost, voice_characters=len(text))
     path = _new_path(key)
-    _join([io.BytesIO(base64.b64decode(audio)) for audio in result["audios"]], path)
-    sound = Sound(path, _seconds(path))
+    sound = Sound(path, _save_mp3([base64.b64decode(audio) for audio in result["audios"]], path))
     cache.save(key, model=settings.tts_model, prompt=text,
                schema_name=_voice_name(language), vote=0, answer={"file": path.name, "seconds": sound.seconds})
     return sound
@@ -119,16 +122,21 @@ def _voice_name(language: Language) -> str:
     return f"speech/{language.sarvam_code}/{language.voice}"
 
 
-def _join(sources: list, path: Path) -> None:
+def _save_mp3(recordings: list[bytes], path: Path) -> float:
+    """WAV recordings in, one MP3 file out, about 6 times smaller. Gives back its length in seconds."""
+    samples, rate, channels = b"", 0, 0
+    for recording in recordings:
+        with wave.open(io.BytesIO(recording), "rb") as sound:
+            if sound.getsampwidth() != 2 or (rate and (rate, channels) != (sound.getframerate(), sound.getnchannels())):
+                raise AIError("The voice sent a kind of sound that we cannot save as MP3.")
+            rate, channels = sound.getframerate(), sound.getnchannels()
+            samples += sound.readframes(sound.getnframes())
+    encoder = lameenc.Encoder()
+    encoder.silence()
+    encoder.set_in_sample_rate(rate)
+    encoder.set_channels(channels)
+    encoder.set_bit_rate(MP3_KILOBITS)
+    encoder.set_quality(2)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with wave.open(str(path), "wb") as joined:
-        for number, source in enumerate(sources):
-            with wave.open(str(source) if isinstance(source, Path) else source, "rb") as piece:
-                if number == 0:
-                    joined.setparams(piece.getparams())
-                joined.writeframes(piece.readframes(piece.getnframes()))
-
-
-def _seconds(path: Path) -> float:
-    with wave.open(str(path), "rb") as sound:
-        return round(sound.getnframes() / sound.getframerate(), 2)
+    path.write_bytes(bytes(encoder.encode(samples) + encoder.flush()))
+    return round(len(samples) / (2 * channels * rate), 2)

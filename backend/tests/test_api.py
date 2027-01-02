@@ -8,8 +8,9 @@ import time
 import pymupdf
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 
-from app import db, reports, runs, stats
+from app import db, reports, runs, stats, visitors
 from app.ai import cache, sarvam, speech
 from app.main import app
 from app.models import Report, RetestResult, Run
@@ -17,6 +18,7 @@ from app.pipeline import run as pipeline
 from app.pipeline import work
 from app.settings import BACKEND_DIR, REPO_DIR, settings
 from tests.fakes import PAGE_PICTURE, PAGES
+from tests.test_ai import is_mp3
 from tests.test_run import go, use  # noqa: F401
 
 SAMPLE = "sample-hare-tortoise"
@@ -25,8 +27,10 @@ FORM = {"language": "te", "class_level": "8", "title": "Pretend upload", "i_may_
 
 
 @pytest.fixture
-def web():
-    with TestClient(app, raise_server_exceptions=False) as client:
+def web(monkeypatch):
+    """A teacher who has typed in the right admin key. Who has not is in test_online.py."""
+    monkeypatch.setattr(settings, "admin_key", SecretStr("teacher"))
+    with TestClient(app, raise_server_exceptions=False, headers={"X-Admin-Key": "teacher"}) as client:
         yield client
         runs.waiting.join()  # no run may live longer than its test
 
@@ -155,7 +159,7 @@ def test_the_addresses_in_a_report_work(web, use):
     assert picture.content == PAGE_PICTURE and picture.headers["content-type"] == "image/png"
     for heard in (report["heard_before"], report["heard_after"]):
         sound = web.get(heard["audio_url"])
-        assert sound.status_code == 200 and sound.content[:4] == b"RIFF" and sound.headers["content-type"] == "audio/wav"
+        assert sound.status_code == 200 and is_mp3(sound.content) and sound.headers["content-type"] == "audio/mpeg"
     for address in ("/api/reports/fake-te/lesson.html", "/files/fake-te/lesson.html"):
         lesson = web.get(address)
         assert lesson.headers["content-type"].startswith("text/html") and GOOD in lesson.text
@@ -164,7 +168,7 @@ def test_the_addresses_in_a_report_work(web, use):
 def test_a_sound_that_is_gone_becomes_null(web, use):
     use()
     go()
-    for file in speech.AUDIO_DIR.glob("*.wav"):
+    for file in speech.AUDIO_DIR.glob("*.mp3"):
         file.unlink()
     report = web.get("/api/reports/fake-te").json()
     assert report["heard_after"]["audio_url"] is None and report["heard_after"]["content"]["text"]
@@ -319,16 +323,16 @@ def test_answers_and_audio_of_an_upload_stay_out_of_git(web, use, uploads_on):
     done = finished(web, upload(web))
     assert not cache.CACHE_DIR.exists() and not speech.AUDIO_DIR.exists()
     saved = len(list(cache.UPLOADS_CACHE_DIR.glob("*.json")))
-    assert saved and len(list(speech.UPLOADS_AUDIO_DIR.glob("*.wav"))) == 2
+    assert saved and len(list(speech.UPLOADS_AUDIO_DIR.glob("*.mp3"))) == 2
     retest(web, WEAK, id=done.report_id)
     assert not cache.CACHE_DIR.exists() and len(list(cache.UPLOADS_CACHE_DIR.glob("*.json"))) == saved + 3
     sound = web.get(f"/api/reports/{done.report_id}").json()["heard_after"]["audio_url"]
-    assert web.get(sound).content[:4] == b"RIFF"
+    assert is_mp3(web.get(sound).content)
 
     used = len(ai.eyes)
     go()  # the same page as a book page: nothing is borrowed from the upload
     assert len(ai.eyes) == 2 * used
-    assert list(cache.CACHE_DIR.glob("*.json")) and len(list(speech.AUDIO_DIR.glob("*.wav"))) == 2
+    assert list(cache.CACHE_DIR.glob("*.json")) and len(list(speech.AUDIO_DIR.glob("*.mp3"))) == 2
     used = len(ai.eyes)
     finished(web, upload(web))  # but an upload may use the answers for a book page
     assert len(ai.eyes) == used
@@ -364,7 +368,7 @@ def test_git_ignores_everything_from_uploads():
 def test_a_bad_upload_is_refused_in_plain_words(web, use, uploads_on, data, changes, status, words):
     ai = use()
     assert words in problem(upload(web, pdf(3) if data == "pdf" else data, **changes), status)
-    assert not runs.UPLOADS_DIR.exists() and ai.eyes == [] and not runs._started
+    assert not runs.UPLOADS_DIR.exists() and ai.eyes == [] and not visitors.uploads._used
 
 
 def test_a_weak_exam_is_a_failed_run(web, use, uploads_on):
@@ -425,10 +429,10 @@ def test_six_runs_an_hour(web, use, uploads_on, monkeypatch):
     for _ in range(6):
         assert upload(web).status_code == 200
     assert "6 runs in the last hour" in problem(upload(web), 429)
-    assert runs.has_turn("somebody else")
+    assert visitors.uploads.has_turn("somebody else")
     runs.waiting.join()
     now = time.time()
-    monkeypatch.setattr(runs.time, "time", lambda: now + 3601)
+    monkeypatch.setattr(visitors.time, "time", lambda: now + 3601)
     assert upload(web).status_code == 200
 
 

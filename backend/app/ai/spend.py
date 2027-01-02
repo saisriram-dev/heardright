@@ -1,22 +1,22 @@
-"""A running estimate of Sarvam spending, kept in backend/data/spend.json.
+"""A running estimate of Sarvam spending, kept in the database, so a restart of the online server does not forget it.
+
+The laptop and the online server have different databases, so each counts only its own spending.
 
 Prices: https://docs.sarvam.ai/api/getting-started/pricing (pay as you go, before GST, read 1 January 2027).
 """
 import json
-import threading
 
-from app.ai.cache import write_json
+from app import db
 from app.ai.common import AIError
 from app.settings import BACKEND_DIR, settings
 
-SPEND_FILE = BACKEND_DIR / "data" / "spend.json"
+OLD_FILE = BACKEND_DIR / "data" / "spend.json"  # where the total was until 2 January 2027. Read once, never written.
+NAMES = ("text_tokens_in", "text_tokens_out", "voice_characters", "rupees")
 
 # Rupees per 1 million tokens: (input, output). Thinking counts as output.
 TEXT_PRICES = {"sarvam-105b": (10, 25), "sarvam-105b-conversations": (10, 25)}
 # Rupees per 1,000 characters.
 VOICE_PRICES = {"bulbul:v3": 3, "bulbul:v4-flash": 2}
-
-_lock = threading.RLock()  # Windows cannot replace a file while another run reads it
 
 
 class BudgetReached(AIError):
@@ -33,14 +33,31 @@ def voice_cost(model: str, characters: int) -> float:
 
 
 def totals() -> dict:
+    """Before the first use of a new database, the total of the old file is taken over, if there is one."""
+    row = _ask_database(db.load_spend)
+    if row is None:
+        _ask_database(db.start_spend, *_old_file())
+        row = _ask_database(db.load_spend)
+    return dict(zip(NAMES, row))
+
+
+def _old_file() -> list:
+    if not OLD_FILE.exists():
+        return [0, 0, 0, 0.0]
     try:
-        with _lock:
-            if not SPEND_FILE.exists():
-                return {"text_tokens_in": 0, "text_tokens_out": 0, "voice_characters": 0, "rupees": 0.0}
-            return json.loads(SPEND_FILE.read_text(encoding="utf-8"))
-    except ValueError:
+        old = json.loads(OLD_FILE.read_text(encoding="utf-8"))
+        return [old[name] for name in NAMES]
+    except (ValueError, KeyError, TypeError):
         # Starting again from zero would hide real spending.
-        raise AIError(f"{SPEND_FILE} is damaged, so the spending so far is unknown. Fix it before calling Sarvam.")
+        raise AIError(f"{OLD_FILE} is damaged, so the spending so far is unknown. Fix it before calling Sarvam.") from None
+
+
+def _ask_database(ask, *values):
+    """If the total cannot be read or written, no more money may be spent."""
+    try:
+        return ask(*values)
+    except Exception as error:
+        raise AIError(f"The database with the Sarvam spending did not answer ({type(error).__name__}), so Sarvam is not called.") from None
 
 
 def stop_if_over_budget(next_cost: float) -> None:
@@ -54,13 +71,8 @@ def stop_if_over_budget(next_cost: float) -> None:
 
 
 def add(rupees: float, *, text_tokens_in: int = 0, text_tokens_out: int = 0, voice_characters: int = 0) -> None:
-    with _lock:
-        now = totals()
-        now["text_tokens_in"] += text_tokens_in
-        now["text_tokens_out"] += text_tokens_out
-        now["voice_characters"] += voice_characters
-        now["rupees"] = round(now["rupees"] + rupees, 6)
-        write_json(SPEND_FILE, now)
+    totals()  # makes sure that there is a row to add to
+    _ask_database(db.add_spend, text_tokens_in, text_tokens_out, voice_characters, rupees)
 
 
 def summary() -> str:

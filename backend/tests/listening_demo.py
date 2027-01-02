@@ -26,7 +26,7 @@ def use_only(folder: Path) -> None:
     """Nothing may reach the real data, the real database or an AI."""
     cache.CACHE_DIR, cache.UPLOADS_CACHE_DIR = folder / "cache", folder / "uploads-cache"
     speech.AUDIO_DIR, speech.UPLOADS_AUDIO_DIR = folder / "audio", folder / "uploads-audio"
-    spend.SPEND_FILE, run.REPORTS_DIR = folder / "spend.json", folder / "reports"
+    spend.OLD_FILE, run.REPORTS_DIR = folder / "spend.json", folder / "reports"
     db.DB_FILE, runs.UPLOADS_DIR, stats.RESULTS_DIR = folder / "demo.db", folder / "uploads", folder / "results"
     settings.database_url = settings.gemini_api_key = settings.sarvam_api_key = None
     settings.cache_only, settings.uploads_enabled, settings.admin_key = True, False, SecretStr(KEY)

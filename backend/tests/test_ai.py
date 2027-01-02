@@ -3,6 +3,7 @@ import inspect
 import io
 import json
 import re
+import threading
 import wave
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -11,6 +12,7 @@ from types import SimpleNamespace
 import pytest
 from pydantic import BaseModel
 
+from app import db
 from app.ai import cache, gemini, sarvam, speech, spend
 from app.ai.common import AIError
 from app.ai.languages import LANGUAGES, Language
@@ -313,7 +315,57 @@ def test_budget_stops_before_the_call(use_sarvam):
     assert fake.calls == []
 
 
+def test_the_total_of_the_old_file_is_taken_over_once():
+    old = {"text_tokens_in": 7, "text_tokens_out": 8, "voice_characters": 9, "rupees": 1.5}
+    spend.OLD_FILE.write_text(json.dumps(old))
+    assert spend.totals() == old
+    spend.add(2, voice_characters=1)
+    assert spend.totals() == {**old, "voice_characters": 10, "rupees": 3.5}
+    assert json.loads(spend.OLD_FILE.read_text()) == old
+
+
+@pytest.mark.parametrize("damaged", ["", "[]", '{"rupees": 1}'])
+def test_a_damaged_old_file_never_means_zero(damaged):
+    spend.OLD_FILE.write_text(damaged)
+    with pytest.raises(AIError, match="damaged"):
+        spend.totals()
+    assert db.load_spend() is None
+
+
+def test_no_call_when_the_spending_cannot_be_read(use_sarvam, monkeypatch):
+    fake = use_sarvam()
+
+    def broken():
+        raise OSError("private address")
+    monkeypatch.setattr(db, "load_spend", broken)
+    for call in (lambda: sarvam.ask("Q", Pick), lambda: speech.speak("x", "te")):
+        with pytest.raises(AIError, match="did not answer") as caught:
+            call()
+        assert "private" not in str(caught.value)
+    assert fake.calls == []
+
+
+def test_two_runs_at_once_lose_no_spending():
+    threads = [threading.Thread(target=lambda: [spend.add(0.5, text_tokens_in=1) for _ in range(10)]) for _ in range(4)]
+    [thread.start() for thread in threads], [thread.join() for thread in threads]
+    assert (spend.totals()["text_tokens_in"], spend.totals()["rupees"]) == (40, 20)
+
+
 # Speech
+
+def is_mp3(data: bytes) -> bool:
+    """Every MP3 frame starts with 11 bits that are 1."""
+    return len(data) > 1 and data[0] == 0xFF and data[1] & 0xE0 == 0xE0
+
+
+def test_sounds_are_small_mp3_files(use_sarvam):
+    use_sarvam(voice(10))
+    sound = speech.speak("Q", "te")
+    data = sound.path.read_bytes()
+    assert sound.path.suffix == ".mp3" and sound.seconds == 10 and is_mp3(data)
+    assert 75_000 < len(data) < 90_000  # 64 kilobits a second. As WAV this is 441,000.
+    assert speech.speak("Q", "te") == sound  # the second time it is a saved one
+
 
 def test_split_keeps_every_word_and_cuts_at_sentence_ends():
     text = " ".join(f"वाक्य {n} में 3.5 मीटर है।" for n in range(400)) + "\n" + "long " * 1000
@@ -327,7 +379,7 @@ def test_long_text_becomes_one_file(use_sarvam):
     fake = use_sarvam(voice(1), voice(2))
     sound = speech.speak("A short sentence here. " * 150, "te")
     assert len(fake.calls) == 2
-    assert sound.path.exists() and sound.seconds == 3
+    assert is_mp3(sound.path.read_bytes()) and sound.seconds == 3
 
 
 # Languages

@@ -13,7 +13,7 @@ import time
 import httpx
 import pytest
 import uvicorn
-from pydantic import TypeAdapter
+from pydantic import SecretStr, TypeAdapter
 
 from app import runs
 from app.main import app
@@ -21,6 +21,7 @@ from app.models import HumanResult, Report, RetestResult, Run, Stats
 from app.pipeline.books import get_book
 from app.settings import settings
 from tests.fakes import PAGES
+from tests.test_ai import is_mp3
 from tests.test_run import use  # noqa: F401
 
 PAUSE = 0.3  # seconds for each pretend AI answer, so that the progress can be seen
@@ -63,6 +64,7 @@ def test_upload_page_85_and_every_call(address, use, monkeypatch):
     ai = use(first="weak")
     slow(ai, "create"), slow(ai, "post")
     monkeypatch.setattr(settings, "uploads_enabled", True)
+    monkeypatch.setattr(settings, "admin_key", SecretStr("teacher"))
     table = []
 
     def call(name, method, path, shape=None, **more):
@@ -103,13 +105,13 @@ def test_upload_page_85_and_every_call(address, use, monkeypatch):
                       json={"block_id": "b3", "description": PAGES["te"]["weak"]}).json()
         print(f"Retest with a worse description: score {broken['score']}, broken {broken['broken']}, repaired {broken['repaired']}")
         assert broken["broken"] == ["q3", "q4"]
-        approved = call("POST /api/reports/{id}/approve", "POST", f"{here}/approve", Report, json={"block_id": "b3"}).json()
+        approved = call("POST /api/reports/{id}/approve", "POST", f"{here}/approve", Report, headers={"X-Admin-Key": "teacher"}, json={"block_id": "b3"}).json()
         assert approved["fixes"][0]["state"] == "approved"
         assert "<h1" in call("GET /api/reports/{id}/lesson.html", "GET", f"{here}/lesson.html").text
         call("GET /api/listening/{report_id}", "GET", f"/api/listening/{run.report_id}", HumanResult | None)
         assert web.get(report.page_image_url).content.startswith(b"\x89PNG")
         sound = web.get(report.heard_after.audio_url, headers={"Range": "bytes=0-3"})
-        assert sound.status_code == 206 and sound.content == b"RIFF"  # a player can jump to any place
+        assert sound.status_code == 206 and is_mp3(sound.content)  # a player can jump to any place
 
         for path in ("/files/../../.env", "/files/../.env", "/audio/../../.env", "/files/..%2f..%2f.env", "/audio/..%5c..%5c.env"):
             assert raw_status(address, path) == 404, path

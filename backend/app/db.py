@@ -1,9 +1,10 @@
-"""Saves uploaded reports, runs and the answers of the human listening test. SQLite on a laptop, Postgres if DATABASE_URL is set.
+"""Saves uploaded reports, runs, the answers of the human listening test and the Sarvam spending. SQLite on a laptop, Postgres if DATABASE_URL is set.
 
 Demo reports are not here: they are files in data/demo/ (see reports.py).
 The page picture is kept in the database too, because the disk of the online server is emptied when it restarts.
 """
 import sqlite3
+import threading
 import time
 from contextlib import contextmanager
 from typing import NamedTuple
@@ -24,8 +25,12 @@ TABLES = (
     # Only remembers which page comes next, for one day. sent = how many lessons are answered.
     'CREATE TABLE IF NOT EXISTS listening_visits (code TEXT PRIMARY KEY, created DOUBLE PRECISION NOT NULL, "group" TEXT NOT NULL, '
     'language TEXT NOT NULL, screen_reader TEXT NOT NULL, sent INTEGER NOT NULL)',
+    # One row: everything ever spent on Sarvam. See ai/spend.py.
+    "CREATE TABLE IF NOT EXISTS sarvam_spend (id INTEGER PRIMARY KEY, text_tokens_in BIGINT NOT NULL, text_tokens_out BIGINT NOT NULL, "
+    "voice_characters BIGINT NOT NULL, rupees DOUBLE PRECISION NOT NULL)",
 )
 _ready: set[str] = set()  # the databases whose tables exist
+_making = threading.Lock()  # Postgres fails if two threads make the same table at the same moment
 
 
 def save_new_report(report: Report, page: bytes) -> None:
@@ -112,6 +117,26 @@ def all_listening() -> list[tuple]:
                'ORDER BY "time", lesson, question_id')
 
 
+# The Sarvam spending
+
+def load_spend() -> tuple[int, int, int, float] | None:
+    """text tokens in, text tokens out, voice characters, rupees. None = nothing was ever written down here."""
+    rows = _do("SELECT text_tokens_in, text_tokens_out, voice_characters, rupees FROM sarvam_spend WHERE id = 1")
+    return rows[0] if rows else None
+
+
+def start_spend(*so_far) -> None:
+    """Only the first time. It can never write over a total that is already there."""
+    _do("INSERT INTO sarvam_spend (id, text_tokens_in, text_tokens_out, voice_characters, rupees) VALUES (1, ?, ?, ?, ?) "
+        "ON CONFLICT (id) DO NOTHING", *so_far)
+
+
+def add_spend(*more) -> None:
+    """The database does the adding, so two runs at the same time cannot lose each other's part."""
+    _do("UPDATE sarvam_spend SET text_tokens_in = text_tokens_in + ?, text_tokens_out = text_tokens_out + ?, "
+        "voice_characters = voice_characters + ?, rupees = rupees + ? WHERE id = 1", *more)
+
+
 def _oldest() -> float:
     return time.time() - KEEP_DAYS * 24 * 60 * 60
 
@@ -134,10 +159,12 @@ def _open():
         connection = sqlite3.connect(DB_FILE, timeout=15)
     try:
         name = address or str(DB_FILE)
-        if name not in _ready:
-            for table in TABLES:
-                connection.execute(table.format(bytes="BYTEA" if address else "BLOB"))
-            _ready.add(name)
+        with _making:
+            if name not in _ready:
+                for table in TABLES:
+                    connection.execute(table.format(bytes="BYTEA" if address else "BLOB"))
+                connection.commit()
+                _ready.add(name)
         yield connection, bool(address)
         connection.commit()
     finally:
