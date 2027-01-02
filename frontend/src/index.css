@@ -152,6 +152,59 @@
     transition: opacity 4s ease-in;
   }
 
+  /* The textarea lies on a copy of its own words. The copy makes it as tall as the words, and marks what was changed. */
+  .words-box {
+    display: grid;
+  }
+  .words-box > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+    margin: 0;
+    padding: 1rem;
+    border: 2px solid var(--color-ink);
+    font-family: inherit;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    letter-spacing: normal;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .words-box > textarea {
+    width: 100%;
+    min-height: 9rem;
+    resize: none;
+    overflow: hidden;
+    background: transparent;
+  }
+  .words-box > div {
+    color: transparent;
+  }
+  .words-box mark {
+    background: var(--color-marigold);
+    color: transparent;
+  }
+
+  /* A question card: the saved answer in front, the new answer behind. */
+  .turn-card {
+    perspective: 70rem;
+  }
+  .turn-card > div {
+    display: grid;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 500ms cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+  .turn-card > div > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+    padding: 1.25rem;
+    backface-visibility: hidden;
+  }
+  .turn-card-back,
+  .turn-card[data-turned='true'] > div {
+    transform: rotateY(180deg);
+  }
+
   .appear {
     animation: appear 250ms ease-out;
   }

@@ -160,7 +160,7 @@ export interface RetestResult {
   attempts: Record<string, Attempt>
 }
 
-/** null means not measured yet. Say "Not measured yet", never invent a number. */
+/** null means not measured yet. Say "Not measured yet", never invent a number. These are Telugu pages only, so say "Telugu pages". */
 export interface Stats {
   pages_tested: number
   avg_before: number | null

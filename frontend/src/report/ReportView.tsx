@@ -87,6 +87,7 @@ export default function ReportView({ report, onChange }: { report: Report; onCha
             {
               id: 'fix',
               name: 'The fix',
+              keep: true,
               content: <FixTab report={report} onChange={onChange} adminKey={adminKey} onAdminKey={setAdminKey} />,
             },
           ]}

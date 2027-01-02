@@ -27,7 +27,10 @@ export default function ReportPage() {
     }
   }, [id, tries])
 
-  if (report) return <ReportView key={report.id} report={report} onChange={setReport} />
+  // A slow answer can come back after the visitor opened another report. Then it must not replace that one.
+  const change = (changed: Report) => setReport((now) => (now?.id === changed.id ? changed : now))
+
+  if (report) return <ReportView key={report.id} report={report} onChange={change} />
 
   if (error) {
     return (
